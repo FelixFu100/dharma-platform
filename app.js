@@ -21,10 +21,11 @@
     view: "lectures",             // 預設開啟「法師講經」：'lectures' | 'home' | 'study' | 'player'
     previousBrowseView: "lectures",
     practiceSubFilter: "all",     // 'all' | 'nianfo' | 'shurangama-mantra' | 'puja' | 'ddm-meditation'
-    lectureSubView: "sutras",     // 'sutras'(依主題／經典) | 'masters'(依法師)
+    lectureSubView: "sutras",     // 'sutras'(依主題／經典) | 'masters'(依法師) | 'podcasts'(🎧純音播客)
     topicFilter: "all",           // 主題快捷篩選
     sectFilter: "all",            // 'all' | 'chan' | 'pureland' | 'dual'
     ddmOnly: false,
+    podcastOnly: false,
     searchQuery: "",
     activeSeriesId: null,
     activeEpisode: 1,
@@ -32,6 +33,11 @@
     playbackRate: 1,
     podcastMode: false,
     liveVideoTitle: "",
+    // 全域背景純音檔播客狀態（切頁、縮小、關螢幕皆不中斷）
+    audioPlayingSeriesId: null,
+    audioPlayingEpisode: 1,
+    sleepTimerMinutes: 0,
+    sleepTimerEndAt: 0,
     user: loadUserState()
   };
 
@@ -40,6 +46,8 @@
   let pendingPlayerLoad = null;
   let deferredInstallPrompt = null;
   let toastTimer = null;
+  let sleepInterval = null;
+  let lastSavedAudioSec = 0;
 
   window.onYouTubeIframeAPIReady = function () {
     ytApiReady = true;
@@ -92,7 +100,8 @@
   }
 
   function getAllSeries() {
-    return [...window.DHARMA_DATA.series, ...appState.user.customSeries];
+    const pods = Array.isArray(window.DHARMA_PODCASTS) ? window.DHARMA_PODCASTS : [];
+    return [...pods, ...window.DHARMA_DATA.series, ...appState.user.customSeries];
   }
 
   function getPracticeSeries() {
@@ -140,7 +149,7 @@
   }
 
   function getSeriesEpisodeCount(series) {
-    if (series.type === "collection" && Array.isArray(series.episodes) && series.episodes.length > 0) {
+    if ((series.type === "collection" || series.type === "podcast") && Array.isArray(series.episodes) && series.episodes.length > 0) {
       return series.episodes.length;
     }
     const prog = appState.user.progress[series.id];
@@ -151,11 +160,21 @@
   }
 
   function getCollectionEpisode(series, episode) {
-    if (series.type !== "collection" || !Array.isArray(series.episodes) || series.episodes.length === 0) {
+    if ((series.type !== "collection" && series.type !== "podcast") || !Array.isArray(series.episodes) || series.episodes.length === 0) {
       return null;
     }
     const idx = Math.min(Math.max(0, (episode || 1) - 1), series.episodes.length - 1);
     return series.episodes[idx];
+  }
+
+  function formatAudioTime(sec) {
+    if (!Number.isFinite(sec) || sec < 0) return "00:00";
+    const total = Math.floor(sec);
+    const h = Math.floor(total / 3600);
+    const m = Math.floor((total % 3600) / 60);
+    const s = total % 60;
+    if (h > 0) return `${h}:${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+    return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
   }
 
   function getSeriesProgress(series) {
@@ -296,9 +315,12 @@
     const prog = getSeriesProgress(series);
     const fav = isFavorite(series.id);
     const isPractice = Boolean(series.practiceGroup);
+    const isPod = series.type === "podcast";
 
     const countLabel =
-      series.type === "collection"
+      isPod
+        ? `純音 ${prog.total} 集`
+        : series.type === "collection"
         ? `共 ${prog.total} 個版本`
         : series.type === "playlist"
         ? `共 ${prog.total} 集`
@@ -309,6 +331,10 @@
     const cta =
       series.type === "channel"
         ? "開啟頻道 →"
+        : isPod
+        ? prog.lastWatchedAt
+          ? `🎧 續聽第 ${prog.lastEpisode} 集`
+          : "🎧 立即聽播客"
         : isPractice
         ? "▶ 開始修持"
         : prog.lastWatchedAt
@@ -319,6 +345,7 @@
       <article class="series-card" data-open-series="${escapeHtml(series.id)}" tabindex="0" role="button">
         <div class="card-top">
           <div class="card-badges">
+            ${isPod ? `<span class="badge badge-podcast">🎧 純音播客・關螢幕可聽</span>` : ""}
             ${isPractice ? `<span class="badge badge-pureland">自我修持</span>` : getSectBadgeHtml(series.sect)}
             ${series.ddmHall ? `<span class="badge badge-ddm">法鼓山</span>` : ""}
           </div>
@@ -337,7 +364,7 @@
           <span style="font-size:0.8rem;color:var(--text-muted);">
             ${prog.doneCount > 0 ? `已完成 ${prog.doneCount}/${prog.total}` : escapeHtml(series.level || "")}
           </span>
-          <span class="card-play-pill">${cta}</span>
+          <span class="card-play-pill" ${isPod ? `style="background:var(--success);"` : ""}>${cta}</span>
         </div>
       </article>
     `;
@@ -455,6 +482,9 @@
   function getFilteredLectures() {
     const q = appState.searchQuery.trim().toLowerCase();
     return getLectureSeries().filter((series) => {
+      if ((appState.lectureSubView === "podcasts" || appState.podcastOnly) && series.type !== "podcast") {
+        return false;
+      }
       if (appState.ddmOnly && !series.ddmHall) return false;
       if (appState.sectFilter !== "all" && series.sect !== appState.sectFilter) return false;
       if (appState.lectureSubView === "sutras" && appState.topicFilter !== "all" && series.sutraId !== appState.topicFilter) {
@@ -495,6 +525,7 @@
         <div class="segment-switch" role="tablist">
           <button type="button" class="segment-btn ${appState.lectureSubView === "sutras" ? "active" : ""}" data-lecture-sub="sutras">依主題／經典</button>
           <button type="button" class="segment-btn ${appState.lectureSubView === "masters" ? "active" : ""}" data-lecture-sub="masters">依法師找</button>
+          <button type="button" class="segment-btn ${appState.lectureSubView === "podcasts" ? "active" : ""}" data-lecture-sub="podcasts">🎧 純音播客</button>
         </div>
       </div>
 
@@ -504,14 +535,15 @@
           id="lectureSearchInput"
           class="simple-search-input"
           value="${escapeHtml(appState.searchQuery)}"
-          placeholder="🔍 搜尋主題、經名或法師（例：默照、話頭、常啟、繼程、見輝）"
+          placeholder="🔍 搜尋法師、經名或播客（例：播客、果如、懺雲、慧開、覺培、聖嚴）"
           aria-label="搜尋主題、經名或法師"
         />
         ${appState.searchQuery ? `<button type="button" class="btn-secondary" id="clearLectureSearchBtn">清除</button>` : ""}
       </div>
 
       <div class="sect-pills">
-        <button type="button" class="sect-pill ${appState.sectFilter === "all" && !appState.ddmOnly ? "active" : ""}" data-sect="all">全部宗派</button>
+        <button type="button" class="sect-pill ${appState.sectFilter === "all" && !appState.ddmOnly && !appState.podcastOnly ? "active" : ""}" data-sect="all">全部宗派</button>
+        <button type="button" class="sect-pill sect-pill-podcast ${appState.podcastOnly || appState.lectureSubView === "podcasts" ? "active" : ""}" id="podcastOnlyToggle">🎧 純音播客（可關螢幕聽）</button>
         <button type="button" class="sect-pill ${appState.sectFilter === "chan" && !appState.ddmOnly ? "active" : ""}" data-sect="chan">禪宗</button>
         <button type="button" class="sect-pill sect-pill-ddm ${appState.ddmOnly ? "active" : ""}" id="ddmOnlyToggle">🏮 法鼓山・法鼓講堂</button>
         <button type="button" class="sect-pill ${appState.sectFilter === "pureland" && !appState.ddmOnly ? "active" : ""}" data-sect="pureland">淨土宗</button>
@@ -546,6 +578,41 @@
       `;
     }
 
+    // 專屬「🎧 純音播客」視圖（優先呈現 繼程法師、聖嚴法師，接續法鼓山與見輝法師）
+    if (appState.lectureSubView === "podcasts") {
+      const priorityOrder = ["chi-chern", "shengyen", "ddm-sangha", "jian-hui"];
+      const sectionsHtml = priorityOrder
+        .map((mid) => {
+          const items = filtered.filter((s) => s.masterId === mid);
+          if (items.length === 0) return "";
+          const m = getMasterById(mid);
+          const totalPodEps = items.reduce((sum, s) => sum + getSeriesEpisodeCount(s), 0);
+          return `
+            <section class="group-block">
+              <div class="group-block-head">
+                <div>
+                  <h3>🎧 ${escapeHtml(m.name)} — 純音檔播客 <span class="badge badge-podcast">${items.length} 部・共 ${totalPodEps} 集</span></h3>
+                  <p class="practice-hero-sub" style="margin-top:4px;">${escapeHtml(m.title)}</p>
+                </div>
+              </div>
+              <div class="cards-grid">
+                ${items.map(renderSimpleCard).join("")}
+              </div>
+            </section>
+          `;
+        })
+        .join("");
+
+      return `
+        ${topControls}
+        <div class="podcast-banner-box">
+          <strong>✓ 原生純音檔 Podcast（支援 iPhone／安卓關螢幕・通勤・運動收聽）</strong><br/>
+          全數串流官方 MP3／M4A 音檔，<strong>不經過 YouTube</strong>：手機縮到最小、放口袋或關閉螢幕皆可持續播放並自動接播下一集，支援鎖屏與藍牙耳機控制，並自動記憶上次聽到的秒數！
+        </div>
+        ${sectionsHtml}
+      `;
+    }
+
     if (appState.lectureSubView === "masters") {
       const mastersHtml = window.DHARMA_DATA.masters
         .map((master) => {
@@ -565,8 +632,8 @@
                   .map(
                     (s) => `
                   <button type="button" class="master-series-btn" data-open-series="${escapeHtml(s.id)}">
-                    <strong>${escapeHtml(s.title)}</strong>
-                    <span>${s.type === "channel" ? "開啟 →" : `${getSeriesEpisodeCount(s)} 集 ▶`}</span>
+                    <strong>${s.type === "podcast" ? "🎧 " : ""}${escapeHtml(s.title)}</strong>
+                    <span>${s.type === "channel" ? "開啟 →" : s.type === "podcast" ? `🎧 ${getSeriesEpisodeCount(s)} 集 ▶` : `${getSeriesEpisodeCount(s)} 集 ▶`}</span>
                   </button>`
                   )
                   .join("")}
@@ -674,11 +741,138 @@
   /* ========================================================================
      主視圖 4：播放室（大按鈕＋播客省電模式＋背景播放整合）
      ======================================================================== */
+  function renderPodcastPlayerView(series, master, prog, currentEp, totalEps, fav, isEpDone, noteObj) {
+    const epObj = getCollectionEpisode(series, currentEp);
+    const audioEl = document.getElementById("globalPodcastAudio");
+    const isThisLoaded = appState.audioPlayingSeriesId === series.id && appState.audioPlayingEpisode === currentEp;
+    const isPlaying = Boolean(isThisLoaded && audioEl && !audioEl.paused);
+    const curSec = isThisLoaded && audioEl ? audioEl.currentTime || 0 : (prog.positions && prog.positions[currentEp]) || 0;
+    const durSec = isThisLoaded && audioEl && Number.isFinite(audioEl.duration) ? audioEl.duration : 0;
+
+    // 超過 30 集自動分區
+    const CHUNK = 30;
+    const totalChunks = Math.ceil(totalEps / CHUNK);
+    if (appState.activeRangeStart < 1 || appState.activeRangeStart > totalEps) {
+      appState.activeRangeStart = Math.floor((currentEp - 1) / CHUNK) * CHUNK + 1;
+    }
+    const rangeTabsHtml =
+      totalChunks > 1
+        ? Array.from({ length: totalChunks }, (_, idx) => {
+            const start = idx * CHUNK + 1;
+            const end = Math.min(totalEps, (idx + 1) * CHUNK);
+            return `<button type="button" class="range-tab ${appState.activeRangeStart === start ? "active" : ""}" data-range-start="${start}">${start}–${end}</button>`;
+          }).join("")
+        : "";
+
+    const rangeEnd = Math.min(totalEps, appState.activeRangeStart + CHUNK - 1);
+    const listHtml = (series.episodes || [])
+      .slice(appState.activeRangeStart - 1, rangeEnd)
+      .map((ep, idx) => {
+        const num = appState.activeRangeStart + idx;
+        const done = prog.completedEpisodes.includes(num);
+        const active = num === currentEp;
+        return `
+          <button type="button" class="collection-ep-item ${active ? "active" : ""} ${done ? "completed" : ""}" data-select-ep="${num}">
+            <span class="collection-ep-num">${done ? "✓" : num}</span>
+            <div>
+              <div class="collection-ep-title">${escapeHtml(ep.title)}</div>
+              <div class="collection-ep-meta">${ep.duration ? `時長 ${escapeHtml(ep.duration)}` : "純音檔"}${active && isPlaying ? " ・ 正在播放" : ""}</div>
+            </div>
+          </button>`;
+      })
+      .join("");
+
+    const sleepLabel = appState.sleepTimerMinutes > 0 ? `⏰ ${appState.sleepTimerMinutes}分後停` : "⏰ 定時關閉";
+
+    return `
+      <div class="player-top-bar">
+        <button type="button" class="btn-secondary" id="backToBrowseBtn">← 返回</button>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" class="btn-secondary" data-fav-id="${escapeHtml(series.id)}">${fav ? "★ 已收藏" : "☆ 收藏"}</button>
+          ${series.rssUrl ? `<a href="${escapeHtml(series.rssUrl)}" target="_blank" rel="noopener noreferrer" class="btn-secondary">📡 官方 RSS</a>` : ""}
+        </div>
+      </div>
+
+      <div class="player-grid">
+        <div>
+          <section class="player-card" id="playerCard">
+            <div class="podcast-studio-stage">
+              <div class="podcast-stage-top">
+                <div class="podcast-cover-seal">${escapeHtml(master.seal)}</div>
+                <div style="min-width:0;flex:1;">
+                  <div class="podcast-live-badge">🎧 原生純音播客・縮小或關螢幕皆可續播</div>
+                  <h2 class="podcast-ep-heading" id="podcastEpHeading">${escapeHtml(epObj ? epObj.title : series.title)}</h2>
+                  <p class="podcast-ep-sub">${escapeHtml(master.name)} ・ 第 ${currentEp} / ${totalEps} 集</p>
+                </div>
+              </div>
+
+              <div class="audio-progress-area">
+                <input type="range" id="audioSeekSlider" class="audio-seek-slider" min="0" max="${durSec > 0 ? Math.floor(durSec) : 100}" value="${Math.floor(curSec)}" aria-label="音檔播放進度" />
+                <div class="audio-time-row">
+                  <span id="audioCurrentTime">${formatAudioTime(curSec)}</span>
+                  <span id="audioDurationTime">${durSec > 0 ? formatAudioTime(durSec) : escapeHtml((epObj && epObj.duration) || "--:--")}</span>
+                </div>
+              </div>
+
+              <div class="audio-main-transport">
+                <button type="button" class="audio-skip-btn" id="audioBack15Btn">⏪ -15秒</button>
+                <button type="button" class="audio-play-big-btn" id="audioPlayPauseBtn" aria-label="播放或暫停">${isPlaying ? "⏸" : "▶"}</button>
+                <button type="button" class="audio-skip-btn" id="audioFwd30Btn">⏩ +30秒</button>
+              </div>
+            </div>
+
+            <div class="player-controls">
+              <div class="controls-row">
+                <button type="button" class="btn-secondary" id="prevEpBtn" ${currentEp <= 1 ? "disabled" : ""}>⏮ 上一集</button>
+                <strong style="font-size:0.96rem;">第 ${currentEp} / ${totalEps} 集</strong>
+                <button type="button" class="btn-secondary" id="nextEpBtn" ${currentEp >= totalEps ? "disabled" : ""}>下一集 ⏭</button>
+              </div>
+
+              <div class="controls-row">
+                <button type="button" class="${isEpDone ? "btn-primary" : "btn-secondary"}" id="toggleEpDoneBtn">
+                  ${isEpDone ? "✓ 已聽完" : "○ 標記聽完"}
+                </button>
+                <button type="button" class="btn-secondary" id="sleepTimerBtn">${sleepLabel}</button>
+                <div class="speed-pills" title="調整語速">
+                  ${[0.75, 1, 1.25, 1.5]
+                    .map((r) => `<button type="button" class="speed-btn ${appState.playbackRate === r ? "active" : ""}" data-speed="${r}">${r}x</button>`)
+                    .join("")}
+                </div>
+              </div>
+            </div>
+
+            <div class="lecture-body">
+              <h2>${escapeHtml(series.title)}</h2>
+              <p style="margin:0;color:var(--text-secondary);font-size:0.9rem;">${escapeHtml(series.description)}</p>
+            </div>
+          </section>
+
+          <details class="notes-details">
+            <summary>✍ 聞思筆記（點擊展開記錄心得）</summary>
+            <textarea id="lectureNoteInput" class="notes-textarea" placeholder="記下喜歡的法語或修持心得（會自動存檔）……">${escapeHtml(noteObj.text)}</textarea>
+            <div style="margin-top:8px;font-size:0.78rem;color:var(--text-muted);" id="noteSavedStatus">
+              ${noteObj.updatedAt ? `上次儲存：${formatDate(noteObj.updatedAt)}` : "輸入後自動儲存"}
+            </div>
+          </details>
+        </div>
+
+        <aside class="episode-panel">
+          <div class="episode-panel-head">
+            <h3>🎧 集數音檔選單</h3>
+            <span class="badge badge-done">已完成 ${prog.doneCount}/${totalEps}</span>
+          </div>
+          ${rangeTabsHtml ? `<div class="range-tabs">${rangeTabsHtml}</div>` : ""}
+          <div class="collection-list">${listHtml}</div>
+        </aside>
+      </div>
+    `;
+  }
+
   function renderPlayerView() {
     const series = getAllSeries().find((s) => s.id === appState.activeSeriesId);
     if (!series) {
-      appState.view = "home";
-      return renderHomeView();
+      appState.view = "lectures";
+      return renderLecturesView();
     }
 
     const master = getMasterById(series.masterId);
@@ -689,9 +883,15 @@
 
     const fav = isFavorite(series.id);
     const isEpDone = prog.completedEpisodes.includes(currentEp);
+    const noteObj = appState.user.notes[series.id] || { text: "", updatedAt: 0 };
+
+    // 原生純音檔 Podcast 專屬播放介面
+    if (series.type === "podcast") {
+      return renderPodcastPlayerView(series, master, prog, currentEp, totalEps, fav, isEpDone, noteObj);
+    }
+
     const watchUrl = buildYouTubeWatchUrl(series, currentEp);
     const epObj = getCollectionEpisode(series, currentEp);
-    const noteObj = appState.user.notes[series.id] || { text: "", updatedAt: 0 };
 
     const nowTitle =
       series.type === "collection"
@@ -851,6 +1051,293 @@
   }
 
   /* ========================================================================
+     原生 HTML5 純音檔 Podcast 引擎（關螢幕・縮小・通勤運動皆可持續播放）
+     ======================================================================== */
+  function getAudioEl() {
+    return document.getElementById("globalPodcastAudio");
+  }
+
+  function updateMiniAudioBar() {
+    const bar = document.getElementById("miniAudioBar");
+    const audio = getAudioEl();
+    if (!bar || !audio) return;
+
+    const sid = appState.audioPlayingSeriesId;
+    const series = sid ? getAllSeries().find((s) => s.id === sid) : null;
+    const shouldShow = Boolean(
+      series &&
+      audio.src &&
+      !(appState.view === "player" && appState.activeSeriesId === sid)
+    );
+
+    bar.style.display = shouldShow ? "flex" : "none";
+    if (!series) return;
+
+    const epObj = getCollectionEpisode(series, appState.audioPlayingEpisode);
+    const titleEl = document.getElementById("miniAudioTitle");
+    const ppBtn = document.getElementById("miniPlayPauseBtn");
+    if (titleEl) titleEl.textContent = (epObj && epObj.title) || series.title;
+    if (ppBtn) ppBtn.textContent = audio.paused ? "▶" : "⏸";
+  }
+
+  function updatePodcastMediaSession(series, episode) {
+    if (!("mediaSession" in navigator)) return;
+    const master = getMasterById(series.masterId);
+    const epObj = getCollectionEpisode(series, episode);
+    const audio = getAudioEl();
+
+    try {
+      navigator.mediaSession.metadata = new window.MediaMetadata({
+        title: (epObj && epObj.title) || `${series.title} 第 ${episode} 集`,
+        artist: master.name,
+        album: "法海津梁・純音播客",
+        artwork: [
+          { src: "./icons/icon-192.png", sizes: "192x192", type: "image/png" },
+          { src: "./icons/icon-512.png", sizes: "512x512", type: "image/png" }
+        ]
+      });
+
+      navigator.mediaSession.setActionHandler("play", () => {
+        if (audio) audio.play().catch(() => {});
+      });
+      navigator.mediaSession.setActionHandler("pause", () => {
+        if (audio) audio.pause();
+      });
+      navigator.mediaSession.setActionHandler("seekbackward", (details) => {
+        if (audio) audio.currentTime = Math.max(0, audio.currentTime - (details.seekOffset || 15));
+      });
+      navigator.mediaSession.setActionHandler("seekforward", (details) => {
+        if (audio && Number.isFinite(audio.duration)) {
+          audio.currentTime = Math.min(audio.duration, audio.currentTime + (details.seekOffset || 30));
+        }
+      });
+      navigator.mediaSession.setActionHandler("seekto", (details) => {
+        if (audio && typeof details.seekTime === "number") audio.currentTime = details.seekTime;
+      });
+      navigator.mediaSession.setActionHandler("previoustrack", () => {
+        if (appState.audioPlayingEpisode > 1) {
+          playPodcastTrack(series, appState.audioPlayingEpisode - 1, true);
+        }
+      });
+      navigator.mediaSession.setActionHandler("nexttrack", () => {
+        const total = getSeriesEpisodeCount(series);
+        if (appState.audioPlayingEpisode < total) {
+          playPodcastTrack(series, appState.audioPlayingEpisode + 1, true);
+        }
+      });
+    } catch (e) {}
+  }
+
+  function syncAudioPositionState() {
+    const audio = getAudioEl();
+    if (!audio || !("mediaSession" in navigator) || typeof navigator.mediaSession.setPositionState !== "function") return;
+    if (Number.isFinite(audio.duration) && audio.duration > 0) {
+      try {
+        navigator.mediaSession.setPositionState({
+          duration: audio.duration,
+          playbackRate: audio.playbackRate || 1,
+          position: Math.min(audio.currentTime || 0, audio.duration)
+        });
+      } catch (e) {}
+    }
+  }
+
+  function playPodcastTrack(series, episode, autoPlay) {
+    const audio = getAudioEl();
+    if (!audio || !series || series.type !== "podcast") return;
+
+    destroyYouTubePlayer();
+    const epObj = getCollectionEpisode(series, episode);
+    if (!epObj || !epObj.audioUrl) return;
+
+    const isSameTrack =
+      appState.audioPlayingSeriesId === series.id &&
+      appState.audioPlayingEpisode === episode &&
+      audio.src === epObj.audioUrl;
+
+    appState.audioPlayingSeriesId = series.id;
+    appState.audioPlayingEpisode = episode;
+    recordWatchProgress(series.id, episode);
+
+    if (appState.view === "player" && appState.activeSeriesId === series.id) {
+      appState.activeEpisode = episode;
+    }
+
+    if (!isSameTrack) {
+      audio.src = epObj.audioUrl;
+      audio.playbackRate = appState.playbackRate || 1;
+      const prog = ensureProgressObj(series.id);
+      const savedSec = prog.positions && prog.positions[episode];
+      if (savedSec && savedSec > 3) {
+        const restoreOnce = () => {
+          if (Number.isFinite(audio.duration) && savedSec < audio.duration - 5) {
+            audio.currentTime = savedSec;
+          }
+          audio.removeEventListener("loadedmetadata", restoreOnce);
+        };
+        audio.addEventListener("loadedmetadata", restoreOnce);
+      }
+      lastSavedAudioSec = 0;
+    }
+
+    updatePodcastMediaSession(series, episode);
+
+    if (autoPlay) {
+      audio.play().then(() => {
+        syncPodcastUI();
+        updateMiniAudioBar();
+      }).catch(() => {
+        syncPodcastUI();
+        updateMiniAudioBar();
+      });
+    } else {
+      syncPodcastUI();
+      updateMiniAudioBar();
+    }
+  }
+
+  function syncPodcastUI() {
+    const audio = getAudioEl();
+    if (!audio) return;
+    const isViewingActivePod =
+      appState.view === "player" &&
+      appState.activeSeriesId === appState.audioPlayingSeriesId &&
+      appState.activeEpisode === appState.audioPlayingEpisode;
+
+    if (isViewingActivePod) {
+      const ppBtn = document.getElementById("audioPlayPauseBtn");
+      const curEl = document.getElementById("audioCurrentTime");
+      const durEl = document.getElementById("audioDurationTime");
+      const slider = document.getElementById("audioSeekSlider");
+      if (ppBtn) ppBtn.textContent = audio.paused ? "▶" : "⏸";
+      if (curEl) curEl.textContent = formatAudioTime(audio.currentTime || 0);
+      if (Number.isFinite(audio.duration) && audio.duration > 0) {
+        if (durEl) durEl.textContent = formatAudioTime(audio.duration);
+        if (slider) {
+          slider.max = String(Math.floor(audio.duration));
+          slider.value = String(Math.floor(audio.currentTime || 0));
+        }
+      }
+    }
+    updateMiniAudioBar();
+  }
+
+  function initGlobalPodcastEngine() {
+    const audio = getAudioEl();
+    if (!audio) return;
+
+    audio.addEventListener("play", () => {
+      if ("mediaSession" in navigator) navigator.mediaSession.playbackState = "playing";
+      syncPodcastUI();
+      syncAudioPositionState();
+    });
+
+    audio.addEventListener("pause", () => {
+      if ("mediaSession" in navigator) navigator.mediaSession.playbackState = "paused";
+      syncPodcastUI();
+    });
+
+    audio.addEventListener("loadedmetadata", () => {
+      syncPodcastUI();
+      syncAudioPositionState();
+    });
+
+    audio.addEventListener("timeupdate", () => {
+      syncPodcastUI();
+      // 每 5 秒儲存一次精確斷點秒數，方便下次通勤續聽
+      const nowSec = Math.floor(audio.currentTime || 0);
+      if (appState.audioPlayingSeriesId && Math.abs(nowSec - lastSavedAudioSec) >= 5) {
+        lastSavedAudioSec = nowSec;
+        const p = ensureProgressObj(appState.audioPlayingSeriesId);
+        if (!p.positions) p.positions = {};
+        p.positions[appState.audioPlayingEpisode] = nowSec;
+        saveUserState();
+        syncAudioPositionState();
+      }
+    });
+
+    audio.addEventListener("ended", () => {
+      const sid = appState.audioPlayingSeriesId;
+      const ep = appState.audioPlayingEpisode;
+      if (!sid) return;
+      const series = getAllSeries().find((s) => s.id === sid);
+      if (!series) return;
+
+      // 清除本集斷點並標記已完成，自動連播下一集（關螢幕時同樣自動續播！）
+      const p = ensureProgressObj(sid);
+      if (p.positions) delete p.positions[ep];
+      markEpisodeCompleted(sid, ep, true);
+
+      const total = getSeriesEpisodeCount(series);
+      if (ep < total) {
+        playPodcastTrack(series, ep + 1, true);
+        if (appState.view === "player" && appState.activeSeriesId === sid) {
+          appState.activeEpisode = ep + 1;
+          renderCurrentView();
+        }
+      }
+    });
+
+    // 迷你背景播放條按鈕
+    document.getElementById("miniOpenPlayerBtn").addEventListener("click", () => {
+      if (appState.audioPlayingSeriesId) {
+        openSeries(appState.audioPlayingSeriesId, appState.audioPlayingEpisode);
+      }
+    });
+
+    document.getElementById("miniPlayPauseBtn").addEventListener("click", () => {
+      if (audio.paused) audio.play().catch(() => {});
+      else audio.pause();
+    });
+
+    document.getElementById("miniNextBtn").addEventListener("click", () => {
+      const sid = appState.audioPlayingSeriesId;
+      const series = sid ? getAllSeries().find((s) => s.id === sid) : null;
+      if (series && appState.audioPlayingEpisode < getSeriesEpisodeCount(series)) {
+        playPodcastTrack(series, appState.audioPlayingEpisode + 1, true);
+      }
+    });
+
+    document.getElementById("miniCloseBtn").addEventListener("click", () => {
+      audio.pause();
+      audio.removeAttribute("src");
+      audio.load();
+      appState.audioPlayingSeriesId = null;
+      updateMiniAudioBar();
+    });
+  }
+
+  function cycleSleepTimer() {
+    const steps = [0, 15, 30, 60];
+    const next = steps[(steps.indexOf(appState.sleepTimerMinutes) + 1) % steps.length];
+    appState.sleepTimerMinutes = next;
+    clearInterval(sleepInterval);
+
+    if (next === 0) {
+      appState.sleepTimerEndAt = 0;
+      showToast("已取消睡眠定時");
+    } else {
+      appState.sleepTimerEndAt = Date.now() + next * 60 * 1000;
+      showToast(`已設定 ${next} 分鐘後自動暫停播放`);
+      sleepInterval = setInterval(() => {
+        if (Date.now() >= appState.sleepTimerEndAt) {
+          const audio = getAudioEl();
+          if (audio) audio.pause();
+          appState.sleepTimerMinutes = 0;
+          appState.sleepTimerEndAt = 0;
+          clearInterval(sleepInterval);
+          showToast("定時時間已到，已自動暫停播放");
+          const btn = document.getElementById("sleepTimerBtn");
+          if (btn) btn.textContent = "⏰ 定時關閉";
+        }
+      }, 5000);
+    }
+
+    const btn = document.getElementById("sleepTimerBtn");
+    if (btn) btn.textContent = next > 0 ? `⏰ ${next}分後停` : "⏰ 定時關閉";
+  }
+
+  /* ========================================================================
      YouTube 播放器控制
      ======================================================================== */
   function destroyYouTubePlayer() {
@@ -875,7 +1362,11 @@
 
   function mountYouTubePlayer(series, episode) {
     const mountEl = document.getElementById("yt-player-mount");
-    if (!mountEl || series.type === "channel") return;
+    if (!mountEl || series.type === "channel" || series.type === "podcast") return;
+
+    // 播放 YouTube 時先暫停背景純音播客，避免雙聲道重疊
+    const audio = getAudioEl();
+    if (audio && !audio.paused) audio.pause();
 
     destroyYouTubePlayer();
     updateMediaSession(series, episode);
@@ -1048,14 +1539,18 @@
     if (appState.view !== "player") appState.previousBrowseView = appState.view;
 
     const prog = getSeriesProgress(series);
+    const chunkSize = series.type === "podcast" ? 30 : 40;
     appState.view = "player";
     appState.activeSeriesId = seriesId;
     appState.activeEpisode = Math.min(Math.max(1, epOpt || prog.lastEpisode || 1), prog.total);
-    appState.activeRangeStart = Math.floor((appState.activeEpisode - 1) / 40) * 40 + 1;
+    appState.activeRangeStart = Math.floor((appState.activeEpisode - 1) / chunkSize) * chunkSize + 1;
     appState.liveVideoTitle = "";
 
     recordWatchProgress(seriesId, appState.activeEpisode);
     renderCurrentView();
+    if (series.type === "podcast") {
+      playPodcastTrack(series, appState.activeEpisode, true);
+    }
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
@@ -1064,11 +1559,19 @@
     if (!series) return;
     const total = getSeriesEpisodeCount(series);
     const clamped = Math.min(Math.max(1, Number(epNum) || 1), total);
+    const chunkSize = series.type === "podcast" ? 30 : 40;
 
     appState.activeEpisode = clamped;
-    appState.activeRangeStart = Math.floor((clamped - 1) / 40) * 40 + 1;
+    appState.activeRangeStart = Math.floor((clamped - 1) / chunkSize) * chunkSize + 1;
     appState.liveVideoTitle = "";
     recordWatchProgress(series.id, clamped);
+
+    if (series.type === "podcast") {
+      playPodcastTrack(series, clamped, true);
+      renderCurrentView();
+      return;
+    }
+
     updateMediaSession(series, clamped);
 
     if (series.type === "collection" && ytPlayer && typeof ytPlayer.loadVideoById === "function") {
@@ -1170,10 +1673,13 @@
 
     if (appState.view === "player") {
       const series = getAllSeries().find((s) => s.id === appState.activeSeriesId);
-      if (series && series.type !== "channel") {
+      if (series && series.type !== "channel" && series.type !== "podcast") {
         mountYouTubePlayer(series, appState.activeEpisode);
+      } else if (series && series.type === "podcast") {
+        syncPodcastUI();
       }
     }
+    updateMiniAudioBar();
   }
 
   function bindEpisodePanelEvents(container) {
@@ -1249,9 +1755,24 @@
     root.querySelectorAll("[data-lecture-sub]").forEach((btn) => {
       btn.addEventListener("click", () => {
         appState.lectureSubView = btn.getAttribute("data-lecture-sub");
+        if (appState.lectureSubView !== "podcasts") appState.podcastOnly = false;
         renderCurrentView();
       });
     });
+
+    const podOnlyBtn = document.getElementById("podcastOnlyToggle");
+    if (podOnlyBtn) {
+      podOnlyBtn.addEventListener("click", () => {
+        if (appState.lectureSubView === "podcasts") {
+          appState.lectureSubView = "sutras";
+          appState.podcastOnly = false;
+        } else {
+          appState.lectureSubView = "podcasts";
+          appState.podcastOnly = false;
+        }
+        renderCurrentView();
+      });
+    }
 
     const lectureSearch = document.getElementById("lectureSearchInput");
     if (lectureSearch) {
@@ -1281,6 +1802,8 @@
     root.querySelectorAll(".sect-pill[data-sect]").forEach((pill) => {
       pill.addEventListener("click", () => {
         appState.ddmOnly = false;
+        appState.podcastOnly = false;
+        if (appState.lectureSubView === "podcasts") appState.lectureSubView = "sutras";
         appState.sectFilter = pill.getAttribute("data-sect");
         renderCurrentView();
       });
@@ -1308,6 +1831,7 @@
       resetLecture.addEventListener("click", () => {
         appState.sectFilter = "all";
         appState.ddmOnly = false;
+        appState.podcastOnly = false;
         appState.topicFilter = "all";
         appState.searchQuery = "";
         renderCurrentView();
@@ -1334,6 +1858,55 @@
       toggleDone.addEventListener("click", () => toggleEpisodeCompleted(appState.activeSeriesId, appState.activeEpisode));
     }
 
+    // 原生純音檔 Podcast 播放控制（播放/暫停、-15s/+30s、拉條、睡眠定時）
+    const audioPlayBtn = document.getElementById("audioPlayPauseBtn");
+    if (audioPlayBtn) {
+      audioPlayBtn.addEventListener("click", () => {
+        const audio = getAudioEl();
+        const series = getAllSeries().find((s) => s.id === appState.activeSeriesId);
+        if (!audio || !series) return;
+        const isLoaded = appState.audioPlayingSeriesId === series.id && appState.audioPlayingEpisode === appState.activeEpisode && audio.src;
+        if (!isLoaded) {
+          playPodcastTrack(series, appState.activeEpisode, true);
+        } else if (audio.paused) {
+          audio.play().catch(() => {});
+        } else {
+          audio.pause();
+        }
+      });
+    }
+
+    const back15 = document.getElementById("audioBack15Btn");
+    if (back15) {
+      back15.addEventListener("click", () => {
+        const audio = getAudioEl();
+        if (audio) audio.currentTime = Math.max(0, (audio.currentTime || 0) - 15);
+      });
+    }
+
+    const fwd30 = document.getElementById("audioFwd30Btn");
+    if (fwd30) {
+      fwd30.addEventListener("click", () => {
+        const audio = getAudioEl();
+        if (audio && Number.isFinite(audio.duration)) {
+          audio.currentTime = Math.min(audio.duration, (audio.currentTime || 0) + 30);
+        }
+      });
+    }
+
+    const seekSlider = document.getElementById("audioSeekSlider");
+    if (seekSlider) {
+      seekSlider.addEventListener("input", () => {
+        const audio = getAudioEl();
+        if (audio) audio.currentTime = Number(seekSlider.value) || 0;
+      });
+    }
+
+    const sleepBtn = document.getElementById("sleepTimerBtn");
+    if (sleepBtn) {
+      sleepBtn.addEventListener("click", cycleSleepTimer);
+    }
+
     root.querySelectorAll(".speed-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
         const rate = Number(btn.getAttribute("data-speed")) || 1;
@@ -1341,6 +1914,8 @@
         document.querySelectorAll(".speed-btn").forEach((b) => {
           b.classList.toggle("active", Number(b.getAttribute("data-speed")) === rate);
         });
+        const audio = getAudioEl();
+        if (audio) audio.playbackRate = rate;
         if (ytPlayer && typeof ytPlayer.setPlaybackRate === "function") {
           try { ytPlayer.setPlaybackRate(rate); } catch (e) {}
         }
@@ -1633,6 +2208,7 @@
   document.addEventListener("DOMContentLoaded", () => {
     applyAppearance();
     initGlobalEvents();
+    initGlobalPodcastEngine();
     initModalsAndPwa();
     if (window.location.protocol !== "file:") ensureYouTubeApiScript();
     renderCurrentView();

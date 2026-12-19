@@ -3,12 +3,13 @@
  * 快取核心介面與資料庫，讓 iPhone 與安卓平板啟動更快速、支援安裝至主畫面
  */
 
-const CACHE_NAME = "dharma-platform-pwa-v6";
+const CACHE_NAME = "dharma-platform-pwa-v7";
 const ASSETS = [
   "./",
   "./index.html",
   "./styles.css",
   "./data.js",
+  "./podcast-data.js",
   "./app.js",
   "./manifest.webmanifest",
   "./icons/icon-192.png",

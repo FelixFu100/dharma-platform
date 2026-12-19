@@ -1,0 +1,2713 @@
+/**
+ * 法海津梁｜原生純音檔 Podcast 資料庫
+ * 全數擷取自官方公開 Podcast RSS (Anchor/SoundOn/Firstory)
+ * 使用 HTML5 <audio> 直接串流 MP3/M4A，支援 iPhone／安卓關螢幕鎖屏與背景播放！
+ */
+window.DHARMA_PODCASTS = [
+  {
+    "id": "pod-chichern-zhushan",
+    "title": "🎧【純音檔播客】《禪心修慧》面對困境的智慧（繼程法師著・竺山禪院）",
+    "masterId": "chi-chern",
+    "sutraId": "life-buddhism",
+    "sect": "chan",
+    "ddmHall": true,
+    "type": "podcast",
+    "isPodcast": true,
+    "level": "關螢幕可聽・通勤首選",
+    "year": "竺山禪院官方 Podcast",
+    "featured": true,
+    "rssUrl": "https://anchor.fm/s/1113b2a9c/podcast/rss",
+    "description": "繼程法師著作改編官方純音檔播客！探討面對困境的智慧、信仰的力量、轉負面為正面與盡心盡力，支援鎖屏與背景連續播放。",
+    "episodes": [
+      {
+        "title": "《禅心修慧》EP 1 第一辑：面对困境的智慧 - 转被动为主动 | 继程法师著",
+        "audioUrl": "https://anchor.fm/s/1113b2a9c/podcast/play/118746901/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-3-20%2F422455183-44100-2-e57b1f4a167d4.m4a",
+        "duration": "00:17:23"
+      },
+      {
+        "title": "《禅心修慧》EP 2 第一辑：面对困境的智慧 - 口中留德，德留后世 | 继程法师著",
+        "audioUrl": "https://anchor.fm/s/1113b2a9c/podcast/play/121003295/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-5-4%2F425506347-44100-2-1b919b56c4634.m4a",
+        "duration": "00:08:39"
+      },
+      {
+        "title": "《禅心修慧》EP 3 第一辑：面对困境的智慧 - 转负面为正面 | 继程法师著",
+        "audioUrl": "https://anchor.fm/s/1113b2a9c/podcast/play/122508530/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-6-7%2F427520122-44100-2-36154b8c9a505.m4a",
+        "duration": "00:12:54"
+      },
+      {
+        "title": "《禅心修慧》EP4 第一辑：面对困境的智慧 - 谁也别想活着离开 | 继程法师著",
+        "audioUrl": "https://anchor.fm/s/1113b2a9c/podcast/play/123916905/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-7-8%2F429451636-44100-2-1f74dd31bb0c7.m4a",
+        "duration": "00:14:19"
+      },
+      {
+        "title": "《禅心修慧》EP 5 第一辑：面对困境的智慧 - 愿消三障诸烦恼 | 继程法师著",
+        "audioUrl": "https://anchor.fm/s/1113b2a9c/podcast/play/125384750/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-8-8%2F431426491-44100-2-71aa775a34f2.m4a",
+        "duration": "00:13:33"
+      },
+      {
+        "title": "《禅心修慧》EP 6 第一辑：面对困境的智慧 ‑ 信仰的力量 | 继程法师著",
+        "audioUrl": "https://anchor.fm/s/1113b2a9c/podcast/play/126334874/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-8-26%2F432702332-44100-2-3ad08abfaa86a.m4a",
+        "duration": "00:12:04"
+      },
+      {
+        "title": "《禅心修慧》EP 7 第一辑：面对困境的智慧 ‑ 尽心尽力 | 继程法师著",
+        "audioUrl": "https://anchor.fm/s/1113b2a9c/podcast/play/129080359/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-10-9%2F1687b92e-4d15-5b7f-5745-20813a3cb966.mp3",
+        "duration": "00:15:15"
+      }
+    ],
+    "episodeCount": 7
+  },
+  {
+    "id": "pod-shengyen-diamond",
+    "title": "🎧【純音檔播客】聖嚴法師《金剛經》講記（官方經典學院・全17集）",
+    "masterId": "shengyen",
+    "sutraId": "prajna",
+    "sect": "chan",
+    "ddmHall": true,
+    "type": "podcast",
+    "isPodcast": true,
+    "level": "關螢幕可聽・師父親聲",
+    "year": "法鼓山・聖嚴法師經典學院 Podcast",
+    "featured": true,
+    "rssUrl": "https://feeds.soundon.fm/podcasts/5440c9b1-f88c-4d30-b493-8a1f3a941d35.xml",
+    "description": "聖嚴師父親聲講述《金剛經》官方純音檔！通勤、散步、運動時可關閉螢幕連續收聽，自動記住上次播放秒數。",
+    "episodes": [
+      {
+        "title": "《金剛經》生活系列 第一集 (8之1)",
+        "audioUrl": "https://track.fstry.me/p/rxznhs7w/rss.soundon.fm/rssf/5440c9b1-f88c-4d30-b493-8a1f3a941d35/feedurl/f0569f87-ca53-476b-9c57-6d20cdc97d23/rssFileVip.mp3?timestamp=1688525141448",
+        "duration": "46:23"
+      },
+      {
+        "title": "《金剛經》生活系列 第二集 (8之2)",
+        "audioUrl": "https://track.fstry.me/p/rxznhs7w/rss.soundon.fm/rssf/5440c9b1-f88c-4d30-b493-8a1f3a941d35/feedurl/74244f71-7c92-4aab-a943-a3d244864e29/rssFileVip.mp3?timestamp=1688525132703",
+        "duration": "56:01"
+      },
+      {
+        "title": "《金剛經》生活系列 第三集 (8之3)",
+        "audioUrl": "https://track.fstry.me/p/rxznhs7w/rss.soundon.fm/rssf/5440c9b1-f88c-4d30-b493-8a1f3a941d35/feedurl/f359b793-2a17-4836-9803-a0150939a122/rssFileVip.mp3?timestamp=1688525128947",
+        "duration": "48:04"
+      },
+      {
+        "title": "《金剛經》生活系列 第四集 (8之4)",
+        "audioUrl": "https://track.fstry.me/p/rxznhs7w/rss.soundon.fm/rssf/5440c9b1-f88c-4d30-b493-8a1f3a941d35/feedurl/be884cf5-dfa6-435f-accd-df7bf3ab3799/rssFileVip.mp3?timestamp=1688525147023",
+        "duration": "53:29"
+      },
+      {
+        "title": "《金剛經》生活系列 第五集 (8之5)",
+        "audioUrl": "https://track.fstry.me/p/rxznhs7w/rss.soundon.fm/rssf/5440c9b1-f88c-4d30-b493-8a1f3a941d35/feedurl/6379415e-0844-4bee-b31f-e7b1423559e1/rssFileVip.mp3?timestamp=1688525132921",
+        "duration": "48:10"
+      },
+      {
+        "title": "《金剛經》生活系列 第六集 (8之6)",
+        "audioUrl": "https://track.fstry.me/p/rxznhs7w/rss.soundon.fm/rssf/5440c9b1-f88c-4d30-b493-8a1f3a941d35/feedurl/53d76100-610e-4c8c-b758-6a437e863c79/rssFileVip.mp3?timestamp=1688525144752",
+        "duration": "50:07"
+      },
+      {
+        "title": "《金剛經》生活系列 第七集 (8之7)",
+        "audioUrl": "https://track.fstry.me/p/rxznhs7w/rss.soundon.fm/rssf/5440c9b1-f88c-4d30-b493-8a1f3a941d35/feedurl/d4d8cfe9-6b97-43a6-876d-9eba5442b96a/rssFileVip.mp3?timestamp=1688525143755",
+        "duration": "44:12"
+      },
+      {
+        "title": "《金剛經》生活系列 第八集(8之8)",
+        "audioUrl": "https://track.fstry.me/p/rxznhs7w/rss.soundon.fm/rssf/5440c9b1-f88c-4d30-b493-8a1f3a941d35/feedurl/c5f06927-4303-44b5-be7f-e132674ec9fb/rssFileVip.mp3?timestamp=1688525146065",
+        "duration": "42:43"
+      },
+      {
+        "title": "《金剛經》如是說 第一集 (9之1)",
+        "audioUrl": "https://track.fstry.me/p/rxznhs7w/rss.soundon.fm/rssf/5440c9b1-f88c-4d30-b493-8a1f3a941d35/feedurl/e05613ba-e17c-4951-92b7-8bd7caae8394/rssFileVip.mp3?timestamp=1688525136377",
+        "duration": "14:44"
+      },
+      {
+        "title": "《金剛經》如是說 第二集 (9之2)",
+        "audioUrl": "https://track.fstry.me/p/rxznhs7w/rss.soundon.fm/rssf/5440c9b1-f88c-4d30-b493-8a1f3a941d35/feedurl/f5b4f19b-41ff-4e0d-9f71-aa0be655d0f1/rssFileVip.mp3?timestamp=1688525141185",
+        "duration": "12:07"
+      },
+      {
+        "title": "《金剛經》如是說 第三集 (9之3)",
+        "audioUrl": "https://track.fstry.me/p/rxznhs7w/rss.soundon.fm/rssf/5440c9b1-f88c-4d30-b493-8a1f3a941d35/feedurl/5b43cd5f-ef25-4f8c-b030-3698839be376/rssFileVip.mp3?timestamp=1688525139897",
+        "duration": "23:11"
+      },
+      {
+        "title": "《金剛經》如是說 第四集 (9之4)",
+        "audioUrl": "https://track.fstry.me/p/rxznhs7w/rss.soundon.fm/rssf/5440c9b1-f88c-4d30-b493-8a1f3a941d35/feedurl/15325b87-ac0e-4264-8622-c250652f8011/rssFileVip.mp3?timestamp=1688525145128",
+        "duration": "21:51"
+      },
+      {
+        "title": "《金剛經》如是說 第五集 (9之5)",
+        "audioUrl": "https://track.fstry.me/p/rxznhs7w/rss.soundon.fm/rssf/5440c9b1-f88c-4d30-b493-8a1f3a941d35/feedurl/824a6e78-b86e-4481-9644-e46773ed5c3e/rssFileVip.mp3?timestamp=1688525127821",
+        "duration": "21:02"
+      },
+      {
+        "title": "《金剛經》如是說 第六集 (9之6)",
+        "audioUrl": "https://track.fstry.me/p/rxznhs7w/rss.soundon.fm/rssf/5440c9b1-f88c-4d30-b493-8a1f3a941d35/feedurl/4c5ab8b8-26c3-4e46-99a7-0b4f48faa304/rssFileVip.mp3?timestamp=1688525136187",
+        "duration": "13:32"
+      },
+      {
+        "title": "《金剛經》如是說 第七集 (9之7)",
+        "audioUrl": "https://track.fstry.me/p/rxznhs7w/rss.soundon.fm/rssf/5440c9b1-f88c-4d30-b493-8a1f3a941d35/feedurl/34c18459-2a0b-49ea-a685-bc36c87d5d48/rssFileVip.mp3?timestamp=1688525148432",
+        "duration": "18:16"
+      },
+      {
+        "title": "《金剛經》如是說 第八集 (9之8)",
+        "audioUrl": "https://track.fstry.me/p/rxznhs7w/rss.soundon.fm/rssf/5440c9b1-f88c-4d30-b493-8a1f3a941d35/feedurl/96dc540f-1ad5-4b29-9108-89a1086b9d47/rssFileVip.mp3?timestamp=1688525125913",
+        "duration": "18:01"
+      },
+      {
+        "title": "《金剛經》如是說 第九集 (9之9)",
+        "audioUrl": "https://track.fstry.me/p/rxznhs7w/rss.soundon.fm/rssf/5440c9b1-f88c-4d30-b493-8a1f3a941d35/feedurl/086d7b34-445d-4907-b827-1632aff4f865/rssFileVip.mp3?timestamp=1688525140168",
+        "duration": "15:40"
+      }
+    ],
+    "episodeCount": 17
+  },
+  {
+    "id": "pod-shengyen-heart",
+    "title": "🎧【純音檔播客】聖嚴法師《心經》講記（官方經典學院・全12集）",
+    "masterId": "shengyen",
+    "sutraId": "prajna",
+    "sect": "chan",
+    "ddmHall": true,
+    "type": "podcast",
+    "isPodcast": true,
+    "level": "關螢幕可聽・師父親聲",
+    "year": "法鼓山・聖嚴法師經典學院 Podcast",
+    "featured": true,
+    "rssUrl": "https://feeds.soundon.fm/podcasts/5440c9b1-f88c-4d30-b493-8a1f3a941d35.xml",
+    "description": "聖嚴師父親聲講解《心經》12 集官方純音檔，深入淺出照見五蘊皆空，支援鎖屏背景連續播客播放。",
+    "episodes": [
+      {
+        "title": "《心經》生活系列  第一集 (3之1)",
+        "audioUrl": "https://track.fstry.me/p/rxznhs7w/rss.soundon.fm/rssf/5440c9b1-f88c-4d30-b493-8a1f3a941d35/feedurl/f6b18101-22eb-4fa6-a2e4-c670547916b5/rssFileVip.mp3?timestamp=1688525128336",
+        "duration": "48:27"
+      },
+      {
+        "title": "《心經》生活系列  第二集 (3之2)",
+        "audioUrl": "https://track.fstry.me/p/rxznhs7w/rss.soundon.fm/rssf/5440c9b1-f88c-4d30-b493-8a1f3a941d35/feedurl/c7a91da5-9155-4fae-a766-5f564ec1df3c/rssFileVip.mp3?timestamp=1688525141243",
+        "duration": "52:27"
+      },
+      {
+        "title": "《心經》生活系列  第三集 (3之3)",
+        "audioUrl": "https://track.fstry.me/p/rxznhs7w/rss.soundon.fm/rssf/5440c9b1-f88c-4d30-b493-8a1f3a941d35/feedurl/5831a8ba-8d01-41fb-9dfa-2543c12bef25/rssFileVip.mp3?timestamp=1688525132198",
+        "duration": "48:24"
+      },
+      {
+        "title": "《心經》觀自在  第一集 (9之1)",
+        "audioUrl": "https://track.fstry.me/p/rxznhs7w/rss.soundon.fm/rssf/5440c9b1-f88c-4d30-b493-8a1f3a941d35/feedurl/39a34b51-c7dd-4186-972a-a7b04440b0f8/rssFileVip.mp3?timestamp=1688525140370",
+        "duration": "17:57"
+      },
+      {
+        "title": "《心經》觀自在  第二集 (9之2)",
+        "audioUrl": "https://track.fstry.me/p/rxznhs7w/rss.soundon.fm/rssf/5440c9b1-f88c-4d30-b493-8a1f3a941d35/feedurl/7e551a2f-65b2-4aa9-a093-7b3562bf3a4e/rssFileVip.mp3?timestamp=1688525142062",
+        "duration": "14:07"
+      },
+      {
+        "title": "《心經》觀自在  第三集 (9之3)",
+        "audioUrl": "https://track.fstry.me/p/rxznhs7w/rss.soundon.fm/rssf/5440c9b1-f88c-4d30-b493-8a1f3a941d35/feedurl/3f5d9292-e19b-4aaf-889b-6b9aa1113d8d/rssFileVip.mp3?timestamp=1688525147844",
+        "duration": "21:21"
+      },
+      {
+        "title": "《心經》觀自在  第四集 (9之4)",
+        "audioUrl": "https://track.fstry.me/p/rxznhs7w/rss.soundon.fm/rssf/5440c9b1-f88c-4d30-b493-8a1f3a941d35/feedurl/cea2713d-d60d-4502-80c2-2ea8fdaac6d8/rssFileVip.mp3?timestamp=1688525143930",
+        "duration": "15:53"
+      },
+      {
+        "title": "《心經》觀自在  第五集 (9之5)",
+        "audioUrl": "https://track.fstry.me/p/rxznhs7w/rss.soundon.fm/rssf/5440c9b1-f88c-4d30-b493-8a1f3a941d35/feedurl/cb10e3be-d185-4fa0-ab93-05dc0eb29fe9/rssFileVip.mp3?timestamp=1688525133893",
+        "duration": "09:37"
+      },
+      {
+        "title": "《心經》觀自在  第六集 (9之6)",
+        "audioUrl": "https://track.fstry.me/p/rxznhs7w/rss.soundon.fm/rssf/5440c9b1-f88c-4d30-b493-8a1f3a941d35/feedurl/42617239-012f-42c8-a4cc-62fdacdae837/rssFileVip.mp3?timestamp=1688525127464",
+        "duration": "17:35"
+      },
+      {
+        "title": "《心經》觀自在  第七集 (9之7)",
+        "audioUrl": "https://track.fstry.me/p/rxznhs7w/rss.soundon.fm/rssf/5440c9b1-f88c-4d30-b493-8a1f3a941d35/feedurl/da71309f-4fb7-402b-9f2d-c0ec3cbb98e6/rssFileVip.mp3?timestamp=1688525140240",
+        "duration": "22:28"
+      },
+      {
+        "title": "《心經》觀自在  第八集 (9之8)",
+        "audioUrl": "https://track.fstry.me/p/rxznhs7w/rss.soundon.fm/rssf/5440c9b1-f88c-4d30-b493-8a1f3a941d35/feedurl/50899992-3062-48b0-9ee6-d8281d834161/rssFileVip.mp3?timestamp=1688525148369",
+        "duration": "25:01"
+      },
+      {
+        "title": "《心經》觀自在  第九集 (9之9)",
+        "audioUrl": "https://track.fstry.me/p/rxznhs7w/rss.soundon.fm/rssf/5440c9b1-f88c-4d30-b493-8a1f3a941d35/feedurl/fb3b12df-bbe8-44e6-a25d-6d810354fd39/rssFileVip.mp3?timestamp=1688525127917",
+        "duration": "10:32"
+      }
+    ],
+    "episodeCount": 12
+  },
+  {
+    "id": "pod-shengyen-zhengdaoge",
+    "title": "🎧【純音檔播客】聖嚴法師《永嘉大師證道歌》（官方經典學院・全36集）",
+    "masterId": "shengyen",
+    "sutraId": "chan-patriarchs",
+    "sect": "chan",
+    "ddmHall": true,
+    "type": "podcast",
+    "isPodcast": true,
+    "level": "關螢幕可聽・禪宗名著",
+    "year": "法鼓山・聖嚴法師經典學院 Podcast",
+    "featured": true,
+    "rssUrl": "https://feeds.soundon.fm/podcasts/5440c9b1-f88c-4d30-b493-8a1f3a941d35.xml",
+    "description": "聖嚴法師親講禪宗千古名著《永嘉大師證道歌》全 36 集純音檔，最適合通勤運動時沉浸祖師悟道心境。",
+    "episodes": [
+      {
+        "title": "《永嘉大師證道歌》第一集 (36之1)",
+        "audioUrl": "https://track.fstry.me/p/rxznhs7w/rss.soundon.fm/rssf/5440c9b1-f88c-4d30-b493-8a1f3a941d35/feedurl/871bc67e-8c77-45c2-961d-846a09a4bdb3/rssFileVip.mp3?timestamp=1688525140308",
+        "duration": "22:29"
+      },
+      {
+        "title": "《永嘉大師證道歌》第二集 (36之2)",
+        "audioUrl": "https://track.fstry.me/p/rxznhs7w/rss.soundon.fm/rssf/5440c9b1-f88c-4d30-b493-8a1f3a941d35/feedurl/2af78666-2e68-45ef-bc50-b2d0256f7aa1/rssFileVip.mp3?timestamp=1688525130854",
+        "duration": "16:31"
+      },
+      {
+        "title": "《永嘉大師證道歌》第三集 (36之3)",
+        "audioUrl": "https://track.fstry.me/p/rxznhs7w/rss.soundon.fm/rssf/5440c9b1-f88c-4d30-b493-8a1f3a941d35/feedurl/831e2331-25be-427b-8a2a-a67ff2b116fd/rssFileVip.mp3?timestamp=1688525146916",
+        "duration": "09:41"
+      },
+      {
+        "title": "《永嘉大師證道歌》第四集 (36之4)",
+        "audioUrl": "https://track.fstry.me/p/rxznhs7w/rss.soundon.fm/rssf/5440c9b1-f88c-4d30-b493-8a1f3a941d35/feedurl/bec181a0-67b6-46e9-84bb-e7d11ed544a0/rssFileVip.mp3?timestamp=1688525128712",
+        "duration": "15:11"
+      },
+      {
+        "title": "《永嘉大師證道歌》第五集 (36之5)",
+        "audioUrl": "https://track.fstry.me/p/rxznhs7w/rss.soundon.fm/rssf/5440c9b1-f88c-4d30-b493-8a1f3a941d35/feedurl/9a40b510-b4f5-405d-afbb-da421977b979/rssFileVip.mp3?timestamp=1688525128786",
+        "duration": "10:26"
+      },
+      {
+        "title": "《永嘉大師證道歌》第六集 (36之6)",
+        "audioUrl": "https://track.fstry.me/p/rxznhs7w/rss.soundon.fm/rssf/5440c9b1-f88c-4d30-b493-8a1f3a941d35/feedurl/8b2c614c-78b3-40e7-a5e0-8317097d3217/rssFileVip.mp3?timestamp=1688525147107",
+        "duration": "17:19"
+      },
+      {
+        "title": "《永嘉大師證道歌》第七集 (36之7)",
+        "audioUrl": "https://track.fstry.me/p/rxznhs7w/rss.soundon.fm/rssf/5440c9b1-f88c-4d30-b493-8a1f3a941d35/feedurl/c61bc8c0-2612-4a05-8410-409def211a7b/rssFileVip.mp3?timestamp=1688525144677",
+        "duration": "18:28"
+      },
+      {
+        "title": "《永嘉大師證道歌》第八集 (36之8)",
+        "audioUrl": "https://track.fstry.me/p/rxznhs7w/rss.soundon.fm/rssf/5440c9b1-f88c-4d30-b493-8a1f3a941d35/feedurl/8b3b10ae-523e-4759-96c1-ad47ff47b89a/rssFileVip.mp3?timestamp=1688525134125",
+        "duration": "19:38"
+      },
+      {
+        "title": "《永嘉大師證道歌》第九集 (36之9)",
+        "audioUrl": "https://track.fstry.me/p/rxznhs7w/rss.soundon.fm/rssf/5440c9b1-f88c-4d30-b493-8a1f3a941d35/feedurl/c1bc7e48-7b3f-4f06-81b9-82ac6edd3184/rssFileVip.mp3?timestamp=1688525131141",
+        "duration": "07:48"
+      },
+      {
+        "title": "《永嘉大師證道歌》第十集 (36之10)",
+        "audioUrl": "https://track.fstry.me/p/rxznhs7w/rss.soundon.fm/rssf/5440c9b1-f88c-4d30-b493-8a1f3a941d35/feedurl/aee10eb2-c7d6-4ce8-bf8e-e99930ae99df/rssFileVip.mp3?timestamp=1688525126510",
+        "duration": "16:00"
+      },
+      {
+        "title": "《永嘉大師證道歌》第十一集 (36之11)",
+        "audioUrl": "https://track.fstry.me/p/rxznhs7w/rss.soundon.fm/rssf/5440c9b1-f88c-4d30-b493-8a1f3a941d35/feedurl/a8487bbf-53ad-415a-b26c-0fd2caa9e817/rssFileVip.mp3?timestamp=1688525130299",
+        "duration": "10:56"
+      },
+      {
+        "title": "《永嘉大師證道歌》第十二集 (36之12)",
+        "audioUrl": "https://track.fstry.me/p/rxznhs7w/rss.soundon.fm/rssf/5440c9b1-f88c-4d30-b493-8a1f3a941d35/feedurl/9f5f50d0-8de3-44d4-a796-b1f0cd6dec23/rssFileVip.mp3?timestamp=1688525131682",
+        "duration": "19:53"
+      },
+      {
+        "title": "《永嘉大師證道歌》第十三集 (36之13)",
+        "audioUrl": "https://track.fstry.me/p/rxznhs7w/rss.soundon.fm/rssf/5440c9b1-f88c-4d30-b493-8a1f3a941d35/feedurl/e44b9e17-adc1-45ab-9071-2893e4d67586/rssFileVip.mp3?timestamp=1688525133335",
+        "duration": "15:44"
+      },
+      {
+        "title": "《永嘉大師證道歌》第十四集 (36之14)",
+        "audioUrl": "https://track.fstry.me/p/rxznhs7w/rss.soundon.fm/rssf/5440c9b1-f88c-4d30-b493-8a1f3a941d35/feedurl/805ead2f-241d-47dd-a8d9-e102e2bd9403/rssFileVip.mp3?timestamp=1688525134552",
+        "duration": "15:09"
+      },
+      {
+        "title": "《永嘉大師證道歌》第十五集 (36之15)",
+        "audioUrl": "https://track.fstry.me/p/rxznhs7w/rss.soundon.fm/rssf/5440c9b1-f88c-4d30-b493-8a1f3a941d35/feedurl/0891fe83-287c-4a99-bf53-22ff09bcc6a3/rssFileVip.mp3?timestamp=1688525130954",
+        "duration": "07:11"
+      },
+      {
+        "title": "《永嘉大師證道歌》第十六集 (36之16)",
+        "audioUrl": "https://track.fstry.me/p/rxznhs7w/rss.soundon.fm/rssf/5440c9b1-f88c-4d30-b493-8a1f3a941d35/feedurl/5e6e6199-1b5e-4657-9d48-c1948e31ae90/rssFileVip.mp3?timestamp=1688525147655",
+        "duration": "13:51"
+      },
+      {
+        "title": "《永嘉大師證道歌》第十七集 (36之17)",
+        "audioUrl": "https://track.fstry.me/p/rxznhs7w/rss.soundon.fm/rssf/5440c9b1-f88c-4d30-b493-8a1f3a941d35/feedurl/ee85f8ba-1263-4c62-9301-706f0cdfe74f/rssFileVip.mp3?timestamp=1688525135350",
+        "duration": "14:05"
+      },
+      {
+        "title": "《永嘉大師證道歌》第十八集 (36之18)",
+        "audioUrl": "https://track.fstry.me/p/rxznhs7w/rss.soundon.fm/rssf/5440c9b1-f88c-4d30-b493-8a1f3a941d35/feedurl/c1078eeb-e97b-4cb7-b8e5-be79bc230dac/rssFileVip.mp3?timestamp=1688525128444",
+        "duration": "17:25"
+      },
+      {
+        "title": "《永嘉大師證道歌》第十九集 (36之19)",
+        "audioUrl": "https://track.fstry.me/p/rxznhs7w/rss.soundon.fm/rssf/5440c9b1-f88c-4d30-b493-8a1f3a941d35/feedurl/6136629f-6de1-46d2-8143-25f65e403ad7/rssFileVip.mp3?timestamp=1688525145725",
+        "duration": "08:15"
+      },
+      {
+        "title": "《永嘉大師證道歌》第二十集 (36之20)",
+        "audioUrl": "https://track.fstry.me/p/rxznhs7w/rss.soundon.fm/rssf/5440c9b1-f88c-4d30-b493-8a1f3a941d35/feedurl/f8910460-d7be-4a9c-8931-bfe5da3d5c47/rssFileVip.mp3?timestamp=1688525140513",
+        "duration": "17:27"
+      },
+      {
+        "title": "《永嘉大師證道歌》第二十一集 (36之21)",
+        "audioUrl": "https://track.fstry.me/p/rxznhs7w/rss.soundon.fm/rssf/5440c9b1-f88c-4d30-b493-8a1f3a941d35/feedurl/12c192e6-dae2-4599-b201-dd93398533b4/rssFileVip.mp3?timestamp=1688525146352",
+        "duration": "18:52"
+      },
+      {
+        "title": "《永嘉大師證道歌》第二十二集 (36之22)",
+        "audioUrl": "https://track.fstry.me/p/rxznhs7w/rss.soundon.fm/rssf/5440c9b1-f88c-4d30-b493-8a1f3a941d35/feedurl/a7221fbf-99ce-4105-8519-627fb69214b7/rssFileVip.mp3?timestamp=1688525136272",
+        "duration": "10:31"
+      },
+      {
+        "title": "《永嘉大師證道歌》第二十三集 (36之23)",
+        "audioUrl": "https://track.fstry.me/p/rxznhs7w/rss.soundon.fm/rssf/5440c9b1-f88c-4d30-b493-8a1f3a941d35/feedurl/530af652-5c07-4f3e-a4f1-deef79a28f73/rssFileVip.mp3?timestamp=1688525127277",
+        "duration": "29:45"
+      },
+      {
+        "title": "《永嘉大師證道歌》第二十四集 (36之24)",
+        "audioUrl": "https://track.fstry.me/p/rxznhs7w/rss.soundon.fm/rssf/5440c9b1-f88c-4d30-b493-8a1f3a941d35/feedurl/cd3e2e35-dbfa-4e48-8654-2759a7efdd7c/rssFileVip.mp3?timestamp=1688525146826",
+        "duration": "22:32"
+      },
+      {
+        "title": "《永嘉大師證道歌》第二十五集 (36之25)",
+        "audioUrl": "https://track.fstry.me/p/rxznhs7w/rss.soundon.fm/rssf/5440c9b1-f88c-4d30-b493-8a1f3a941d35/feedurl/f67f0087-6633-4c99-8430-ce24e54e34e9/rssFileVip.mp3?timestamp=1688525135207",
+        "duration": "30:47"
+      },
+      {
+        "title": "《永嘉大師證道歌》第二十六集 (36之26)",
+        "audioUrl": "https://track.fstry.me/p/rxznhs7w/rss.soundon.fm/rssf/5440c9b1-f88c-4d30-b493-8a1f3a941d35/feedurl/b3b1ace4-a387-42b5-b6e8-fd4382df16d7/rssFileVip.mp3?timestamp=1688525132124",
+        "duration": "18:34"
+      },
+      {
+        "title": "《永嘉大師證道歌》第二十七集 (36之27)",
+        "audioUrl": "https://track.fstry.me/p/rxznhs7w/rss.soundon.fm/rssf/5440c9b1-f88c-4d30-b493-8a1f3a941d35/feedurl/1ec32013-da79-4759-bc1b-d86465daa5eb/rssFileVip.mp3?timestamp=1688525138678",
+        "duration": "22:20"
+      },
+      {
+        "title": "《永嘉大師證道歌》第二十八集 (36之28)",
+        "audioUrl": "https://track.fstry.me/p/rxznhs7w/rss.soundon.fm/rssf/5440c9b1-f88c-4d30-b493-8a1f3a941d35/feedurl/98866002-6d22-4e5e-a406-11b9a33866ad/rssFileVip.mp3?timestamp=1688525133154",
+        "duration": "23:15"
+      },
+      {
+        "title": "《永嘉大師證道歌》第二十九集 (36之29)",
+        "audioUrl": "https://track.fstry.me/p/rxznhs7w/rss.soundon.fm/rssf/5440c9b1-f88c-4d30-b493-8a1f3a941d35/feedurl/4ac3f725-c263-4e3d-9ea4-b616a550e93d/rssFileVip.mp3?timestamp=1688525129104",
+        "duration": "26:26"
+      },
+      {
+        "title": "《永嘉大師證道歌》第三十集 (36之30)",
+        "audioUrl": "https://track.fstry.me/p/rxznhs7w/rss.soundon.fm/rssf/5440c9b1-f88c-4d30-b493-8a1f3a941d35/feedurl/44d94ad6-ef87-487b-b5c0-4822f3d1e70c/rssFileVip.mp3?timestamp=1688525144039",
+        "duration": "26:21"
+      },
+      {
+        "title": "《永嘉大師證道歌》第三十一集 (36之31)",
+        "audioUrl": "https://track.fstry.me/p/rxznhs7w/rss.soundon.fm/rssf/5440c9b1-f88c-4d30-b493-8a1f3a941d35/feedurl/4881a773-8be3-4ac0-8eb1-859259378560/rssFileVip.mp3?timestamp=1688525142442",
+        "duration": "24:46"
+      },
+      {
+        "title": "《永嘉大師證道歌》第三十二集 (36之32)",
+        "audioUrl": "https://track.fstry.me/p/rxznhs7w/rss.soundon.fm/rssf/5440c9b1-f88c-4d30-b493-8a1f3a941d35/feedurl/d97f08d8-ad6c-477f-a0f4-25d2cfff35d1/rssFileVip.mp3?timestamp=1688525129807",
+        "duration": "23:34"
+      },
+      {
+        "title": "《永嘉大師證道歌》第三十三集 (36之33)",
+        "audioUrl": "https://track.fstry.me/p/rxznhs7w/rss.soundon.fm/rssf/5440c9b1-f88c-4d30-b493-8a1f3a941d35/feedurl/9515b185-33ad-458e-a148-194e9e8f23a7/rssFileVip.mp3?timestamp=1688525139095",
+        "duration": "32:57"
+      },
+      {
+        "title": "《永嘉大師證道歌》第三十四集 (36之34)",
+        "audioUrl": "https://track.fstry.me/p/rxznhs7w/rss.soundon.fm/rssf/5440c9b1-f88c-4d30-b493-8a1f3a941d35/feedurl/045a0700-ba31-491d-ae86-9af4da85e662/rssFileVip.mp3?timestamp=1688525144519",
+        "duration": "28:23"
+      },
+      {
+        "title": "《永嘉大師證道歌》第三十五集 (36之35)",
+        "audioUrl": "https://track.fstry.me/p/rxznhs7w/rss.soundon.fm/rssf/5440c9b1-f88c-4d30-b493-8a1f3a941d35/feedurl/d4f737a0-53ca-401a-b765-580ae4b1557c/rssFileVip.mp3?timestamp=1688525146550",
+        "duration": "14:29"
+      },
+      {
+        "title": "《永嘉大師證道歌》第三十六集 (36之36)",
+        "audioUrl": "https://track.fstry.me/p/rxznhs7w/rss.soundon.fm/rssf/5440c9b1-f88c-4d30-b493-8a1f3a941d35/feedurl/af431653-7dea-46e8-8a3a-20e3d240b940/rssFileVip.mp3?timestamp=1688525139608",
+        "duration": "24:51"
+      }
+    ],
+    "episodeCount": 36
+  },
+  {
+    "id": "pod-shengyen-yuanjue",
+    "title": "🎧【純音檔播客】聖嚴法師《大方廣圓覺經》（官方經典學院・全76集）",
+    "masterId": "shengyen",
+    "sutraId": "huayan-yuanjue",
+    "sect": "chan",
+    "ddmHall": true,
+    "type": "podcast",
+    "isPodcast": true,
+    "level": "關螢幕可聽・禪宗大經",
+    "year": "法鼓山・聖嚴法師經典學院 Podcast",
+    "featured": true,
+    "rssUrl": "https://feeds.soundon.fm/podcasts/5440c9b1-f88c-4d30-b493-8a1f3a941d35.xml",
+    "description": "聖嚴法師完整 76 集《圓覺經》純音檔講記，直指離幻即覺與禪宗三觀修證，支援關螢幕斷點續聽。",
+    "episodes": [
+      {
+        "title": "《大方廣圓覺經》第一集 (76之1)",
+        "audioUrl": "https://track.fstry.me/p/rxznhs7w/rss.soundon.fm/rssf/5440c9b1-f88c-4d30-b493-8a1f3a941d35/feedurl/057a44aa-5c8b-4b44-984f-8f4da67548d0/rssFileVip.mp3?timestamp=1704161581107",
+        "duration": "23:59"
+      },
+      {
+        "title": "《大方廣圓覺經》第二集 (76之2)",
+        "audioUrl": "https://track.fstry.me/p/rxznhs7w/rss.soundon.fm/rssf/5440c9b1-f88c-4d30-b493-8a1f3a941d35/feedurl/44df2e47-8312-426c-9ad7-2bd49db35ac2/rssFileVip.mp3?timestamp=1704161581184",
+        "duration": "19:14"
+      },
+      {
+        "title": "《大方廣圓覺經》第三集 (76之3)",
+        "audioUrl": "https://track.fstry.me/p/rxznhs7w/rss.soundon.fm/rssf/5440c9b1-f88c-4d30-b493-8a1f3a941d35/feedurl/17c1d011-ec5e-42fa-ad4c-62930f8067ab/rssFileVip.mp3?timestamp=1704766376477",
+        "duration": "13:40"
+      },
+      {
+        "title": "《大方廣圓覺經》第四集 (76之4)",
+        "audioUrl": "https://track.fstry.me/p/rxznhs7w/rss.soundon.fm/rssf/5440c9b1-f88c-4d30-b493-8a1f3a941d35/feedurl/ea0e87bd-4390-439b-b403-1a98c9fe33f4/rssFileVip.mp3?timestamp=1704766376569",
+        "duration": "11:38"
+      },
+      {
+        "title": "《大方廣圓覺經》第五集 (76之5)",
+        "audioUrl": "https://track.fstry.me/p/rxznhs7w/rss.soundon.fm/rssf/5440c9b1-f88c-4d30-b493-8a1f3a941d35/feedurl/a89c3e69-d7ef-4911-bb03-83cf4efd5ae1/rssFileVip.mp3?timestamp=1705371192765",
+        "duration": "09:40"
+      },
+      {
+        "title": "《大方廣圓覺經》第六集 (76之6)",
+        "audioUrl": "https://track.fstry.me/p/rxznhs7w/rss.soundon.fm/rssf/5440c9b1-f88c-4d30-b493-8a1f3a941d35/feedurl/5246ee08-8d3e-409f-ae33-c47ef6164cd2/rssFileVip.mp3?timestamp=1705371192868",
+        "duration": "18:13"
+      },
+      {
+        "title": "《大方廣圓覺經》第七集 (76之7)",
+        "audioUrl": "https://track.fstry.me/p/rxznhs7w/rss.soundon.fm/rssf/5440c9b1-f88c-4d30-b493-8a1f3a941d35/feedurl/54eae910-0baa-4291-afb1-ad950f27aefa/rssFileVip.mp3?timestamp=1705976013633",
+        "duration": "24:54"
+      },
+      {
+        "title": "《大方廣圓覺經》第八集 (76之8)",
+        "audioUrl": "https://track.fstry.me/p/rxznhs7w/rss.soundon.fm/rssf/5440c9b1-f88c-4d30-b493-8a1f3a941d35/feedurl/2d07326c-4535-474b-b32e-441140c8bd30/rssFileVip.mp3?timestamp=1705976013529",
+        "duration": "20:46"
+      },
+      {
+        "title": "《大方廣圓覺經》第九集 (76之9)",
+        "audioUrl": "https://track.fstry.me/p/rxznhs7w/rss.soundon.fm/rssf/5440c9b1-f88c-4d30-b493-8a1f3a941d35/feedurl/167e7d94-d8f3-4a07-b858-06d9e8d2aace/rssFileVip.mp3?timestamp=1706580839500",
+        "duration": "25:44"
+      },
+      {
+        "title": "《大方廣圓覺經》第十集 (76之10)",
+        "audioUrl": "https://track.fstry.me/p/rxznhs7w/rss.soundon.fm/rssf/5440c9b1-f88c-4d30-b493-8a1f3a941d35/feedurl/8f3d6152-4401-4b7b-abcc-7107d8eb0b69/rssFileVip.mp3?timestamp=1706580839577",
+        "duration": "23:14"
+      },
+      {
+        "title": "《大方廣圓覺經》第十一集 (76之11)",
+        "audioUrl": "https://track.fstry.me/p/rxznhs7w/rss.soundon.fm/rssf/5440c9b1-f88c-4d30-b493-8a1f3a941d35/feedurl/37f4fd76-0ad6-4d4b-b4b0-542d4a5e811c/rssFileVip.mp3?timestamp=1707185682263",
+        "duration": "23:38"
+      },
+      {
+        "title": "《大方廣圓覺經》第十二集 (76之12)",
+        "audioUrl": "https://track.fstry.me/p/rxznhs7w/rss.soundon.fm/rssf/5440c9b1-f88c-4d30-b493-8a1f3a941d35/feedurl/dc9896bb-c475-4177-a59f-942c3913b20b/rssFileVip.mp3?timestamp=1707185682175",
+        "duration": "12:28"
+      },
+      {
+        "title": "《大方廣圓覺經》第十三集 (76之13)",
+        "audioUrl": "https://track.fstry.me/p/rxznhs7w/rss.soundon.fm/rssf/5440c9b1-f88c-4d30-b493-8a1f3a941d35/feedurl/99342005-eca9-4e6b-b511-05156a680894/rssFileVip.mp3?timestamp=1707790520910",
+        "duration": "12:41"
+      },
+      {
+        "title": "《大方廣圓覺經》第十四集 (76之14)",
+        "audioUrl": "https://track.fstry.me/p/rxznhs7w/rss.soundon.fm/rssf/5440c9b1-f88c-4d30-b493-8a1f3a941d35/feedurl/20c8cc67-4eb2-4e97-becc-e4dc45fd324f/rssFileVip.mp3?timestamp=1707790520812",
+        "duration": "22:26"
+      },
+      {
+        "title": "《大方廣圓覺經》第十五集 (76之15)",
+        "audioUrl": "https://track.fstry.me/p/rxznhs7w/rss.soundon.fm/rssf/5440c9b1-f88c-4d30-b493-8a1f3a941d35/feedurl/c610635c-32d6-4ea7-8597-8cf7c6cd4664/rssFileVip.mp3?timestamp=1708395298635",
+        "duration": "18:43"
+      },
+      {
+        "title": "《大方廣圓覺經》第十六集 (76之16)",
+        "audioUrl": "https://track.fstry.me/p/rxznhs7w/rss.soundon.fm/rssf/5440c9b1-f88c-4d30-b493-8a1f3a941d35/feedurl/0fc13a5b-b703-42df-b1e8-7b9b22cd0989/rssFileVip.mp3?timestamp=1708395298534",
+        "duration": "12:31"
+      },
+      {
+        "title": "《大方廣圓覺經》第十七集 (76之17)",
+        "audioUrl": "https://track.fstry.me/p/rxznhs7w/rss.soundon.fm/rssf/5440c9b1-f88c-4d30-b493-8a1f3a941d35/feedurl/4a509c33-6cd8-4514-96b9-6f8b3950789a/rssFileVip.mp3?timestamp=1709000113750",
+        "duration": "22:56"
+      },
+      {
+        "title": "《大方廣圓覺經》第十八集 (76之18)",
+        "audioUrl": "https://track.fstry.me/p/rxznhs7w/rss.soundon.fm/rssf/5440c9b1-f88c-4d30-b493-8a1f3a941d35/feedurl/a2c74a46-1dcf-4fe4-851e-245b08c60296/rssFileVip.mp3?timestamp=1709000113822",
+        "duration": "12:54"
+      },
+      {
+        "title": "《大方廣圓覺經》第十九集 (76之19)",
+        "audioUrl": "https://track.fstry.me/p/rxznhs7w/rss.soundon.fm/rssf/5440c9b1-f88c-4d30-b493-8a1f3a941d35/feedurl/d12bb928-0808-4a63-8c78-f0f6b03f4574/rssFileVip.mp3?timestamp=1709612127298",
+        "duration": "18:19"
+      },
+      {
+        "title": "《大方廣圓覺經》第二十集 (76之20)",
+        "audioUrl": "https://track.fstry.me/p/rxznhs7w/rss.soundon.fm/rssf/5440c9b1-f88c-4d30-b493-8a1f3a941d35/feedurl/2e48a860-7c6b-43b0-ba91-1b9db08ebbca/rssFileVip.mp3?timestamp=1709612127215",
+        "duration": "13:00"
+      },
+      {
+        "title": "《大方廣圓覺經》第二十一集 (76之21)",
+        "audioUrl": "https://track.fstry.me/p/rxznhs7w/rss.soundon.fm/rssf/5440c9b1-f88c-4d30-b493-8a1f3a941d35/feedurl/9aefedf3-3b27-4a24-ad1b-650ef31d8122/rssFileVip.mp3?timestamp=1710216929514",
+        "duration": "18:56"
+      },
+      {
+        "title": "《大方廣圓覺經》第二十二集 (76之22)",
+        "audioUrl": "https://track.fstry.me/p/rxznhs7w/rss.soundon.fm/rssf/5440c9b1-f88c-4d30-b493-8a1f3a941d35/feedurl/e108963f-966f-4d96-8927-bd80b7188787/rssFileVip.mp3?timestamp=1710216929441",
+        "duration": "17:07"
+      },
+      {
+        "title": "《大方廣圓覺經》第二十三集 (76之23)",
+        "audioUrl": "https://track.fstry.me/p/rxznhs7w/rss.soundon.fm/rssf/5440c9b1-f88c-4d30-b493-8a1f3a941d35/feedurl/00a20f20-a7b4-4ece-89dd-7038ab009c10/rssFileVip.mp3?timestamp=1710814492335",
+        "duration": "27:46"
+      },
+      {
+        "title": "《大方廣圓覺經》第二十四集 (76之24)",
+        "audioUrl": "https://track.fstry.me/p/rxznhs7w/rss.soundon.fm/rssf/5440c9b1-f88c-4d30-b493-8a1f3a941d35/feedurl/0cc904e6-66b8-47e5-99df-877db0fab7e0/rssFileVip.mp3?timestamp=1710814492461",
+        "duration": "12:12"
+      },
+      {
+        "title": "《大方廣圓覺經》第二十五集 (76之25)",
+        "audioUrl": "https://track.fstry.me/p/rxznhs7w/rss.soundon.fm/rssf/5440c9b1-f88c-4d30-b493-8a1f3a941d35/feedurl/540a3516-ded1-4df3-8c7f-6c469840a3cc/rssFileVip.mp3?timestamp=1711419335043",
+        "duration": "17:59"
+      },
+      {
+        "title": "《大方廣圓覺經》第二十六集 (76之26)",
+        "audioUrl": "https://track.fstry.me/p/rxznhs7w/rss.soundon.fm/rssf/5440c9b1-f88c-4d30-b493-8a1f3a941d35/feedurl/44834795-326e-41e6-b354-b23a54023bea/rssFileVip.mp3?timestamp=1711419334919",
+        "duration": "12:31"
+      },
+      {
+        "title": "《大方廣圓覺經》第二十七集 (76之27)",
+        "audioUrl": "https://track.fstry.me/p/rxznhs7w/rss.soundon.fm/rssf/5440c9b1-f88c-4d30-b493-8a1f3a941d35/feedurl/0f8ecf5d-adbd-422a-86b9-7412b7d16400/rssFileVip.mp3?timestamp=1712024086884",
+        "duration": "10:27"
+      },
+      {
+        "title": "《大方廣圓覺經》第二十八集 (76之28)",
+        "audioUrl": "https://track.fstry.me/p/rxznhs7w/rss.soundon.fm/rssf/5440c9b1-f88c-4d30-b493-8a1f3a941d35/feedurl/eee80e1b-bf5e-41a8-807c-5fa524dce05d/rssFileVip.mp3?timestamp=1712026408464",
+        "duration": "18:27"
+      },
+      {
+        "title": "《大方廣圓覺經》第二十九集 (76之29)",
+        "audioUrl": "https://track.fstry.me/p/rxznhs7w/rss.soundon.fm/rssf/5440c9b1-f88c-4d30-b493-8a1f3a941d35/feedurl/04e7759f-8237-45ec-a671-e089623d708c/rssFileVip.mp3?timestamp=1712628042378",
+        "duration": "23:17"
+      },
+      {
+        "title": "《大方廣圓覺經》第三十集 (76之30)",
+        "audioUrl": "https://track.fstry.me/p/rxznhs7w/rss.soundon.fm/rssf/5440c9b1-f88c-4d30-b493-8a1f3a941d35/feedurl/9587ed50-e98d-4fb5-8ab2-357579fc22e9/rssFileVip.mp3?timestamp=1712628122119",
+        "duration": "19:38"
+      },
+      {
+        "title": "《大方廣圓覺經》第三十一集 (76之31)",
+        "audioUrl": "https://track.fstry.me/p/rxznhs7w/rss.soundon.fm/rssf/5440c9b1-f88c-4d30-b493-8a1f3a941d35/feedurl/a5cf3f74-59cf-4130-8a18-1a03c2194c70/rssFileVip.mp3?timestamp=1713232869892",
+        "duration": "05:46"
+      },
+      {
+        "title": "《大方廣圓覺經》第三十二集 (76之32)",
+        "audioUrl": "https://track.fstry.me/p/rxznhs7w/rss.soundon.fm/rssf/5440c9b1-f88c-4d30-b493-8a1f3a941d35/feedurl/13364e72-7bfc-4bbb-aea5-2430829e0b07/rssFileVip.mp3?timestamp=1713232969157",
+        "duration": "21:17"
+      },
+      {
+        "title": "《大方廣圓覺經》第三十三集 (76之33)",
+        "audioUrl": "https://track.fstry.me/p/rxznhs7w/rss.soundon.fm/rssf/5440c9b1-f88c-4d30-b493-8a1f3a941d35/feedurl/edd9585b-6c20-4f0e-8366-91dcc06f0da8/rssFileVip.mp3?timestamp=1713837648942",
+        "duration": "17:08"
+      },
+      {
+        "title": "《大方廣圓覺經》第三十四集 (76之34)",
+        "audioUrl": "https://track.fstry.me/p/rxznhs7w/rss.soundon.fm/rssf/5440c9b1-f88c-4d30-b493-8a1f3a941d35/feedurl/cbd1cce7-d8c7-4134-bd03-fe64873f97b2/rssFileVip.mp3?timestamp=1713837780446",
+        "duration": "22:00"
+      },
+      {
+        "title": "《大方廣圓覺經》第三十五集 (76之35)",
+        "audioUrl": "https://track.fstry.me/p/rxznhs7w/rss.soundon.fm/rssf/5440c9b1-f88c-4d30-b493-8a1f3a941d35/feedurl/72221ed9-0691-4f51-b090-e04fff691b63/rssFileVip.mp3?timestamp=1714442440467",
+        "duration": "23:18"
+      },
+      {
+        "title": "《大方廣圓覺經》第三十六集 (76之36)",
+        "audioUrl": "https://track.fstry.me/p/rxznhs7w/rss.soundon.fm/rssf/5440c9b1-f88c-4d30-b493-8a1f3a941d35/feedurl/fdc33964-deac-4190-ab10-16e8f1c5bf94/rssFileVip.mp3?timestamp=1714442615992",
+        "duration": "18:48"
+      },
+      {
+        "title": "《大方廣圓覺經》第三十七集 (76之37)",
+        "audioUrl": "https://track.fstry.me/p/rxznhs7w/rss.soundon.fm/rssf/5440c9b1-f88c-4d30-b493-8a1f3a941d35/feedurl/99e8eaaa-c02b-4486-b469-436bdb7c77bc/rssFileVip.mp3?timestamp=1715047204163",
+        "duration": "17:42"
+      },
+      {
+        "title": "《大方廣圓覺經》第三十八集 (76之38)",
+        "audioUrl": "https://track.fstry.me/p/rxznhs7w/rss.soundon.fm/rssf/5440c9b1-f88c-4d30-b493-8a1f3a941d35/feedurl/16ce584b-a65f-4133-bb19-ac65339792d5/rssFileVip.mp3?timestamp=1715047379671",
+        "duration": "12:26"
+      },
+      {
+        "title": "《大方廣圓覺經》第三十九集 (76之39)",
+        "audioUrl": "https://track.fstry.me/p/rxznhs7w/rss.soundon.fm/rssf/5440c9b1-f88c-4d30-b493-8a1f3a941d35/feedurl/376bd62c-97f9-415d-9093-446a8219172d/rssFileVip.mp3?timestamp=1715652044677",
+        "duration": "21:31"
+      },
+      {
+        "title": "《大方廣圓覺經》第四十集 (76之40)",
+        "audioUrl": "https://track.fstry.me/p/rxznhs7w/rss.soundon.fm/rssf/5440c9b1-f88c-4d30-b493-8a1f3a941d35/feedurl/acb17d3d-684b-4b70-819a-b5c1d252ccce/rssFileVip.mp3?timestamp=1715652188710",
+        "duration": "16:22"
+      },
+      {
+        "title": "《大方廣圓覺經》第四十一集 (76之41)",
+        "audioUrl": "https://track.fstry.me/p/rxznhs7w/rss.soundon.fm/rssf/5440c9b1-f88c-4d30-b493-8a1f3a941d35/feedurl/80737663-a7c0-45db-b2b9-0236f07e9400/rssFileVip.mp3?timestamp=1716256820540",
+        "duration": "16:13"
+      },
+      {
+        "title": "《大方廣圓覺經》第四十二集 (76之42)",
+        "audioUrl": "https://track.fstry.me/p/rxznhs7w/rss.soundon.fm/rssf/5440c9b1-f88c-4d30-b493-8a1f3a941d35/feedurl/2e703ca5-96de-48bf-a5bd-739d58228c2e/rssFileVip.mp3?timestamp=1716256949782",
+        "duration": "10:08"
+      },
+      {
+        "title": "《大方廣圓覺經》第四十三集 (76之43)",
+        "audioUrl": "https://track.fstry.me/p/rxznhs7w/rss.soundon.fm/rssf/5440c9b1-f88c-4d30-b493-8a1f3a941d35/feedurl/22365af6-9859-4802-87bf-c1da652c139b/rssFileVip.mp3?timestamp=1716861639883",
+        "duration": "16:44"
+      },
+      {
+        "title": "《大方廣圓覺經》第四十四集 (76之44)",
+        "audioUrl": "https://track.fstry.me/p/rxznhs7w/rss.soundon.fm/rssf/5440c9b1-f88c-4d30-b493-8a1f3a941d35/feedurl/49247733-e455-4e78-8581-839ba642a75d/rssFileVip.mp3?timestamp=1716862112471",
+        "duration": "11:15"
+      },
+      {
+        "title": "《大方廣圓覺經》第四十五集 (76之45)",
+        "audioUrl": "https://track.fstry.me/p/rxznhs7w/rss.soundon.fm/rssf/5440c9b1-f88c-4d30-b493-8a1f3a941d35/feedurl/04a32aab-55ff-4349-9a03-8e5a69fdf452/rssFileVip.mp3?timestamp=1717466470487",
+        "duration": "13:24"
+      },
+      {
+        "title": "《大方廣圓覺經》第四十六集 (76之46)",
+        "audioUrl": "https://track.fstry.me/p/rxznhs7w/rss.soundon.fm/rssf/5440c9b1-f88c-4d30-b493-8a1f3a941d35/feedurl/a40d1a48-9e39-49f4-bdf2-eb3e96750255/rssFileVip.mp3?timestamp=1717466939684",
+        "duration": "27:29"
+      },
+      {
+        "title": "《大方廣圓覺經》第四十七集 (76之47)",
+        "audioUrl": "https://track.fstry.me/p/rxznhs7w/rss.soundon.fm/rssf/5440c9b1-f88c-4d30-b493-8a1f3a941d35/feedurl/50368bea-57db-4448-802c-524c5dc90a31/rssFileVip.mp3?timestamp=1718071353460",
+        "duration": "24:42"
+      },
+      {
+        "title": "《大方廣圓覺經》第四十八集 (76之48)",
+        "audioUrl": "https://track.fstry.me/p/rxznhs7w/rss.soundon.fm/rssf/5440c9b1-f88c-4d30-b493-8a1f3a941d35/feedurl/dab3166b-5afd-4771-b35e-5f03188d8f12/rssFileVip.mp3?timestamp=1718071412426",
+        "duration": "13:34"
+      },
+      {
+        "title": "《大方廣圓覺經》第四十九集 (76之49)",
+        "audioUrl": "https://track.fstry.me/p/rxznhs7w/rss.soundon.fm/rssf/5440c9b1-f88c-4d30-b493-8a1f3a941d35/feedurl/17284e18-fefa-4f66-89a9-b603b605379a/rssFileVip.mp3?timestamp=1718676073525",
+        "duration": "15:51"
+      },
+      {
+        "title": "《大方廣圓覺經》第五十集 (76之50)",
+        "audioUrl": "https://track.fstry.me/p/rxznhs7w/rss.soundon.fm/rssf/5440c9b1-f88c-4d30-b493-8a1f3a941d35/feedurl/849b10eb-a657-498e-9078-ce7d8e45d11e/rssFileVip.mp3?timestamp=1718676154491",
+        "duration": "20:08"
+      },
+      {
+        "title": "《大方廣圓覺經》第五十一集 (76之51)",
+        "audioUrl": "https://track.fstry.me/p/rxznhs7w/rss.soundon.fm/rssf/5440c9b1-f88c-4d30-b493-8a1f3a941d35/feedurl/97842be0-933f-401a-8949-405af1ab8f39/rssFileVip.mp3?timestamp=1719280938053",
+        "duration": "13:21"
+      },
+      {
+        "title": "《大方廣圓覺經》第五十二集 (76之52)",
+        "audioUrl": "https://track.fstry.me/p/rxznhs7w/rss.soundon.fm/rssf/5440c9b1-f88c-4d30-b493-8a1f3a941d35/feedurl/d1025d3a-4c23-4c2c-bd43-2c6d9341fabf/rssFileVip.mp3?timestamp=1719281020368",
+        "duration": "13:24"
+      },
+      {
+        "title": "《大方廣圓覺經》第五十三集 (76之53)",
+        "audioUrl": "https://track.fstry.me/p/rxznhs7w/rss.soundon.fm/rssf/5440c9b1-f88c-4d30-b493-8a1f3a941d35/feedurl/3650680b-aca7-4c51-8dd6-421707d88f1d/rssFileVip.mp3?timestamp=1751015868784",
+        "duration": "20:34"
+      },
+      {
+        "title": "《大方廣圓覺經》第五十四集 (76之54)",
+        "audioUrl": "https://track.fstry.me/p/rxznhs7w/rss.soundon.fm/rssf/5440c9b1-f88c-4d30-b493-8a1f3a941d35/feedurl/16b0c96c-30a9-4587-892a-12423d7d8857/rssFileVip.mp3?timestamp=1751873793255",
+        "duration": "20:43"
+      },
+      {
+        "title": "《大方廣圓覺經》第五十五集 (76之55)",
+        "audioUrl": "https://track.fstry.me/p/rxznhs7w/rss.soundon.fm/rssf/5440c9b1-f88c-4d30-b493-8a1f3a941d35/feedurl/d3bac624-1f6c-44b9-8716-1a2c6d3591d1/rssFileVip.mp3?timestamp=1751015949046",
+        "duration": "19:02"
+      },
+      {
+        "title": "《大方廣圓覺經》第五十六集 (76之56)",
+        "audioUrl": "https://track.fstry.me/p/rxznhs7w/rss.soundon.fm/rssf/5440c9b1-f88c-4d30-b493-8a1f3a941d35/feedurl/f3e10eee-3887-4114-b79c-a278176cb644/rssFileVip.mp3?timestamp=1751018444075",
+        "duration": "16:31"
+      },
+      {
+        "title": "《大方廣圓覺經》第五十七集 (76之57)",
+        "audioUrl": "https://track.fstry.me/p/rxznhs7w/rss.soundon.fm/rssf/5440c9b1-f88c-4d30-b493-8a1f3a941d35/feedurl/6ffb87b1-cb4a-4db9-bc99-b5313ee6f8c8/rssFileVip.mp3?timestamp=1721095328515",
+        "duration": "11:45"
+      },
+      {
+        "title": "《大方廣圓覺經》第五十八集 (76之58)",
+        "audioUrl": "https://track.fstry.me/p/rxznhs7w/rss.soundon.fm/rssf/5440c9b1-f88c-4d30-b493-8a1f3a941d35/feedurl/6bc6d8d0-7442-44b7-9c14-7d77cbde1174/rssFileVip.mp3?timestamp=1721095415808",
+        "duration": "21:49"
+      },
+      {
+        "title": "《大方廣圓覺經》第五十九集 (76之59)",
+        "audioUrl": "https://track.fstry.me/p/rxznhs7w/rss.soundon.fm/rssf/5440c9b1-f88c-4d30-b493-8a1f3a941d35/feedurl/24e0f694-bda3-48b8-9e15-035fd193dfa3/rssFileVip.mp3?timestamp=1721700146145",
+        "duration": "21:00"
+      },
+      {
+        "title": "《大方廣圓覺經》第六十集 (76之60)",
+        "audioUrl": "https://track.fstry.me/p/rxznhs7w/rss.soundon.fm/rssf/5440c9b1-f88c-4d30-b493-8a1f3a941d35/feedurl/41aaf34d-e5a6-43c0-ac5a-514e09dd5a32/rssFileVip.mp3?timestamp=1721700205174",
+        "duration": "15:25"
+      },
+      {
+        "title": "《大方廣圓覺經》第六十一集 (76之61)",
+        "audioUrl": "https://track.fstry.me/p/rxznhs7w/rss.soundon.fm/rssf/5440c9b1-f88c-4d30-b493-8a1f3a941d35/feedurl/9db25215-8934-4feb-819c-43e4770ed5ae/rssFileVip.mp3?timestamp=1722305644870",
+        "duration": "15:43"
+      },
+      {
+        "title": "《大方廣圓覺經》第六十二集 (76之62)",
+        "audioUrl": "https://track.fstry.me/p/rxznhs7w/rss.soundon.fm/rssf/5440c9b1-f88c-4d30-b493-8a1f3a941d35/feedurl/aa2e77a4-ea80-4ef9-9d6f-2799fa50f75f/rssFileVip.mp3?timestamp=1722305738928",
+        "duration": "21:23"
+      },
+      {
+        "title": "《大方廣圓覺經》第六十三集 (76之63)",
+        "audioUrl": "https://track.fstry.me/p/rxznhs7w/rss.soundon.fm/rssf/5440c9b1-f88c-4d30-b493-8a1f3a941d35/feedurl/c4406a33-745f-47bd-8980-52c1affb736f/rssFileVip.mp3?timestamp=1722909828056",
+        "duration": "19:20"
+      },
+      {
+        "title": "《大方廣圓覺經》第六十四集 (76之64)",
+        "audioUrl": "https://track.fstry.me/p/rxznhs7w/rss.soundon.fm/rssf/5440c9b1-f88c-4d30-b493-8a1f3a941d35/feedurl/e6db96f2-51a4-402f-a8e6-4bccaeaacaaa/rssFileVip.mp3?timestamp=1722909973552",
+        "duration": "18:08"
+      },
+      {
+        "title": "《大方廣圓覺經》第六十五集 (76之65)",
+        "audioUrl": "https://track.fstry.me/p/rxznhs7w/rss.soundon.fm/rssf/5440c9b1-f88c-4d30-b493-8a1f3a941d35/feedurl/b99f92f9-0b82-4406-afd0-22fc9725304e/rssFileVip.mp3?timestamp=1723514813424",
+        "duration": "19:09"
+      },
+      {
+        "title": "《大方廣圓覺經》第六十六集 (76之66)",
+        "audioUrl": "https://track.fstry.me/p/rxznhs7w/rss.soundon.fm/rssf/5440c9b1-f88c-4d30-b493-8a1f3a941d35/feedurl/03e49ef1-d670-4b46-a79c-6bf21cbbd7f3/rssFileVip.mp3?timestamp=1723514859315",
+        "duration": "10:38"
+      },
+      {
+        "title": "《大方廣圓覺經》第六十七集 (76之67)",
+        "audioUrl": "https://track.fstry.me/p/rxznhs7w/rss.soundon.fm/rssf/5440c9b1-f88c-4d30-b493-8a1f3a941d35/feedurl/07f3b1ad-3f0e-4427-b996-199acf76d31f/rssFileVip.mp3?timestamp=1724119501169",
+        "duration": "11:16"
+      },
+      {
+        "title": "《大方廣圓覺經》第六十八集 (76之68)",
+        "audioUrl": "https://track.fstry.me/p/rxznhs7w/rss.soundon.fm/rssf/5440c9b1-f88c-4d30-b493-8a1f3a941d35/feedurl/0716291e-6ef0-4b22-9b40-ff50049f7090/rssFileVip.mp3?timestamp=1724119587253",
+        "duration": "24:34"
+      },
+      {
+        "title": "《大方廣圓覺經》第六十九集 (76之69)",
+        "audioUrl": "https://track.fstry.me/p/rxznhs7w/rss.soundon.fm/rssf/5440c9b1-f88c-4d30-b493-8a1f3a941d35/feedurl/c2e5abd3-36c1-4f64-af8d-3ea7b41b60f0/rssFileVip.mp3?timestamp=1724724115912",
+        "duration": "17:02"
+      },
+      {
+        "title": "《大方廣圓覺經》第七十集 (76之70)",
+        "audioUrl": "https://track.fstry.me/p/rxznhs7w/rss.soundon.fm/rssf/5440c9b1-f88c-4d30-b493-8a1f3a941d35/feedurl/39cc1985-2f1e-4025-9482-24b0ee25d1f9/rssFileVip.mp3?timestamp=1724724217664",
+        "duration": "20:26"
+      },
+      {
+        "title": "《大方廣圓覺經》第七十一集 (76之71)",
+        "audioUrl": "https://track.fstry.me/p/rxznhs7w/rss.soundon.fm/rssf/5440c9b1-f88c-4d30-b493-8a1f3a941d35/feedurl/f2cc4e49-24e2-4782-99d6-666644be5165/rssFileVip.mp3?timestamp=1725328843627",
+        "duration": "16:19"
+      },
+      {
+        "title": "《大方廣圓覺經》第七十二集 (76之72)",
+        "audioUrl": "https://track.fstry.me/p/rxznhs7w/rss.soundon.fm/rssf/5440c9b1-f88c-4d30-b493-8a1f3a941d35/feedurl/07b76c5b-0f79-40fb-a3bc-511ef2c021db/rssFileVip.mp3?timestamp=1725328998528",
+        "duration": "12:52"
+      },
+      {
+        "title": "《大方廣圓覺經》第七十三集 (76之73)",
+        "audioUrl": "https://track.fstry.me/p/rxznhs7w/rss.soundon.fm/rssf/5440c9b1-f88c-4d30-b493-8a1f3a941d35/feedurl/c19d2ffe-7b0e-44ab-aa65-d9667ad261d7/rssFileVip.mp3?timestamp=1725933874914",
+        "duration": "15:56"
+      },
+      {
+        "title": "《大方廣圓覺經》第七十四集 (76之74)",
+        "audioUrl": "https://track.fstry.me/p/rxznhs7w/rss.soundon.fm/rssf/5440c9b1-f88c-4d30-b493-8a1f3a941d35/feedurl/ff37c052-31cc-4c33-8bbe-d89e4f7a20d9/rssFileVip.mp3?timestamp=1725933950121",
+        "duration": "13:52"
+      },
+      {
+        "title": "《大方廣圓覺經》第七十五集 (76之75)",
+        "audioUrl": "https://track.fstry.me/p/rxznhs7w/rss.soundon.fm/rssf/5440c9b1-f88c-4d30-b493-8a1f3a941d35/feedurl/5354ed4d-2561-42b3-8af7-0a7f69102a67/rssFileVip.mp3?timestamp=1726538440172",
+        "duration": "20:59"
+      },
+      {
+        "title": "《大方廣圓覺經》第七十六集 (76之76)",
+        "audioUrl": "https://track.fstry.me/p/rxznhs7w/rss.soundon.fm/rssf/5440c9b1-f88c-4d30-b493-8a1f3a941d35/feedurl/83c07b98-5e09-460b-b820-790ee71b905a/rssFileVip.mp3?timestamp=1726538713497",
+        "duration": "15:17"
+      }
+    ],
+    "episodeCount": 76
+  },
+  {
+    "id": "pod-shengyen-lotus",
+    "title": "🎧【純音檔播客】聖嚴法師《妙法蓮華經》講記（官方經典學院・全55集）",
+    "masterId": "shengyen",
+    "sutraId": "mahayana-sutras",
+    "sect": "chan",
+    "ddmHall": true,
+    "type": "podcast",
+    "isPodcast": true,
+    "level": "關螢幕可聽・大乘經王",
+    "year": "法鼓山・聖嚴法師經典學院 Podcast",
+    "featured": true,
+    "rssUrl": "https://feeds.soundon.fm/podcasts/5440c9b1-f88c-4d30-b493-8a1f3a941d35.xml",
+    "description": "完整收錄聖嚴法師《妙法蓮華經》與《法華經》55 集官方純音檔講記。",
+    "episodes": [
+      {
+        "title": "《妙法蓮華經》第一集 (30之1)",
+        "audioUrl": "https://track.fstry.me/p/rxznhs7w/rss.soundon.fm/rssf/5440c9b1-f88c-4d30-b493-8a1f3a941d35/feedurl/0d59fd32-7b7b-428f-b24f-ddfe9ab4c942/rssFileVip.mp3?timestamp=1688525146174",
+        "duration": "41:19"
+      },
+      {
+        "title": "《妙法蓮華經》第二集 (30之2)",
+        "audioUrl": "https://track.fstry.me/p/rxznhs7w/rss.soundon.fm/rssf/5440c9b1-f88c-4d30-b493-8a1f3a941d35/feedurl/8db058ff-2e7f-49b2-82b0-fdebf10de14c/rssFileVip.mp3?timestamp=1688525144855",
+        "duration": "44:31"
+      },
+      {
+        "title": "《妙法蓮華經》第三集 (30之3)",
+        "audioUrl": "https://track.fstry.me/p/rxznhs7w/rss.soundon.fm/rssf/5440c9b1-f88c-4d30-b493-8a1f3a941d35/feedurl/e9f7d501-ca06-4e79-b7b4-696e9d058ef6/rssFileVip.mp3?timestamp=1688525145562",
+        "duration": "42:18"
+      },
+      {
+        "title": "《妙法蓮華經》第四集 (30之4)",
+        "audioUrl": "https://track.fstry.me/p/rxznhs7w/rss.soundon.fm/rssf/5440c9b1-f88c-4d30-b493-8a1f3a941d35/feedurl/bb0046dd-6e9b-4756-a432-ab787ea9ea9f/rssFileVip.mp3?timestamp=1688525128531",
+        "duration": "41:08"
+      },
+      {
+        "title": "《妙法蓮華經》第五集 (30之5)",
+        "audioUrl": "https://track.fstry.me/p/rxznhs7w/rss.soundon.fm/rssf/5440c9b1-f88c-4d30-b493-8a1f3a941d35/feedurl/ba20094b-82d0-44f8-900f-e8d2852a11ab/rssFileVip.mp3?timestamp=1688525143579",
+        "duration": "47:41"
+      },
+      {
+        "title": "《妙法蓮華經》第六集 (30之6)",
+        "audioUrl": "https://track.fstry.me/p/rxznhs7w/rss.soundon.fm/rssf/5440c9b1-f88c-4d30-b493-8a1f3a941d35/feedurl/3c02551d-0a0b-4c88-9881-7d659ff79869/rssFileVip.mp3?timestamp=1688525130145",
+        "duration": "50:48"
+      },
+      {
+        "title": "《妙法蓮華經》第七集 (30之7)",
+        "audioUrl": "https://track.fstry.me/p/rxznhs7w/rss.soundon.fm/rssf/5440c9b1-f88c-4d30-b493-8a1f3a941d35/feedurl/3c9d1f95-e4b4-4f75-9fbc-eb37e5f174b6/rssFileVip.mp3?timestamp=1688525141738",
+        "duration": "39:07"
+      },
+      {
+        "title": "《妙法蓮華經》第八集 (30之8)",
+        "audioUrl": "https://track.fstry.me/p/rxznhs7w/rss.soundon.fm/rssf/5440c9b1-f88c-4d30-b493-8a1f3a941d35/feedurl/57e46b8c-186a-4b73-a633-16c19d149153/rssFileVip.mp3?timestamp=1688525145054",
+        "duration": "41:58"
+      },
+      {
+        "title": "《妙法蓮華經》第九集 (30之9)",
+        "audioUrl": "https://track.fstry.me/p/rxznhs7w/rss.soundon.fm/rssf/5440c9b1-f88c-4d30-b493-8a1f3a941d35/feedurl/6ccabaed-f6c2-49d2-86af-86b814fbf62c/rssFileVip.mp3?timestamp=1688525130688",
+        "duration": "49:16"
+      },
+      {
+        "title": "《妙法蓮華經》第十集 (30之10)",
+        "audioUrl": "https://track.fstry.me/p/rxznhs7w/rss.soundon.fm/rssf/5440c9b1-f88c-4d30-b493-8a1f3a941d35/feedurl/2bb59afd-bf7a-4ee8-a789-519353a0b153/rssFileVip.mp3?timestamp=1688525126711",
+        "duration": "38:55"
+      },
+      {
+        "title": "《妙法蓮華經》第十一集 (30之11)",
+        "audioUrl": "https://track.fstry.me/p/rxznhs7w/rss.soundon.fm/rssf/5440c9b1-f88c-4d30-b493-8a1f3a941d35/feedurl/0187c5ca-3876-4730-bb1f-600917f7527b/rssFileVip.mp3?timestamp=1688525131035",
+        "duration": "38:37"
+      },
+      {
+        "title": "《妙法蓮華經》第十二集 (30之12)",
+        "audioUrl": "https://track.fstry.me/p/rxznhs7w/rss.soundon.fm/rssf/5440c9b1-f88c-4d30-b493-8a1f3a941d35/feedurl/740b2422-0756-4e6a-a488-cd028fcf7080/rssFileVip.mp3?timestamp=1688525141815",
+        "duration": "47:31"
+      },
+      {
+        "title": "《妙法蓮華經》第十三集 (30之13)",
+        "audioUrl": "https://track.fstry.me/p/rxznhs7w/rss.soundon.fm/rssf/5440c9b1-f88c-4d30-b493-8a1f3a941d35/feedurl/acf0677f-7088-418a-beef-449d5924d970/rssFileVip.mp3?timestamp=1688525128176",
+        "duration": "37:12"
+      },
+      {
+        "title": "《妙法蓮華經》第十四集 (30之14)",
+        "audioUrl": "https://track.fstry.me/p/rxznhs7w/rss.soundon.fm/rssf/5440c9b1-f88c-4d30-b493-8a1f3a941d35/feedurl/2746ceb8-f963-49f7-9e9a-b001e76169eb/rssFileVip.mp3?timestamp=1688525134760",
+        "duration": "38:14"
+      },
+      {
+        "title": "《妙法蓮華經》第十五集 (30之15)",
+        "audioUrl": "https://track.fstry.me/p/rxznhs7w/rss.soundon.fm/rssf/5440c9b1-f88c-4d30-b493-8a1f3a941d35/feedurl/bdaef330-49a9-4838-8996-8132dcc4a572/rssFileVip.mp3?timestamp=1688525140698",
+        "duration": "42:10"
+      },
+      {
+        "title": "《妙法蓮華經》第十六集 (30之16)",
+        "audioUrl": "https://track.fstry.me/p/rxznhs7w/rss.soundon.fm/rssf/5440c9b1-f88c-4d30-b493-8a1f3a941d35/feedurl/b834934a-b6d3-477b-a906-a53bdbbb4772/rssFileVip.mp3?timestamp=1688525137518",
+        "duration": "51:00"
+      },
+      {
+        "title": "《妙法蓮華經》第十七集 (30之17)",
+        "audioUrl": "https://track.fstry.me/p/rxznhs7w/rss.soundon.fm/rssf/5440c9b1-f88c-4d30-b493-8a1f3a941d35/feedurl/db98cfba-c268-4a0f-b070-396dc48f7cc4/rssFileVip.mp3?timestamp=1688525145965",
+        "duration": "40:48"
+      },
+      {
+        "title": "《妙法蓮華經》第十八集 (30之18)",
+        "audioUrl": "https://track.fstry.me/p/rxznhs7w/rss.soundon.fm/rssf/5440c9b1-f88c-4d30-b493-8a1f3a941d35/feedurl/81af5a9d-8be9-490a-b5b3-7aab26b33ab2/rssFileVip.mp3?timestamp=1688525134482",
+        "duration": "49:20"
+      },
+      {
+        "title": "《妙法蓮華經》第十九集 (30之19)",
+        "audioUrl": "https://track.fstry.me/p/rxznhs7w/rss.soundon.fm/rssf/5440c9b1-f88c-4d30-b493-8a1f3a941d35/feedurl/461d3ed4-19bc-4d2b-9adb-f5b1784c0afd/rssFileVip.mp3?timestamp=1688525131439",
+        "duration": "44:05"
+      },
+      {
+        "title": "《妙法蓮華經》第二十集 (30之20)",
+        "audioUrl": "https://track.fstry.me/p/rxznhs7w/rss.soundon.fm/rssf/5440c9b1-f88c-4d30-b493-8a1f3a941d35/feedurl/2088fd46-6982-4958-ad80-1a0361295d9d/rssFileVip.mp3?timestamp=1688525140102",
+        "duration": "31:25"
+      },
+      {
+        "title": "《妙法蓮華經》第二十一集 (30之21)",
+        "audioUrl": "https://track.fstry.me/p/rxznhs7w/rss.soundon.fm/rssf/5440c9b1-f88c-4d30-b493-8a1f3a941d35/feedurl/c988c197-bb0a-43a9-956e-e534cb12206d/rssFileVip.mp3?timestamp=1688525145373",
+        "duration": "38:59"
+      },
+      {
+        "title": "《妙法蓮華經》第二十二集 (30之22)",
+        "audioUrl": "https://track.fstry.me/p/rxznhs7w/rss.soundon.fm/rssf/5440c9b1-f88c-4d30-b493-8a1f3a941d35/feedurl/d49fc4ae-f5bc-4bc2-aa1a-4941022974d6/rssFileVip.mp3?timestamp=1688525148218",
+        "duration": "39:25"
+      },
+      {
+        "title": "《妙法蓮華經》第二十三集 (30之23)",
+        "audioUrl": "https://track.fstry.me/p/rxznhs7w/rss.soundon.fm/rssf/5440c9b1-f88c-4d30-b493-8a1f3a941d35/feedurl/048235fb-f3ab-4f1e-9e8a-395f28f38863/rssFileVip.mp3?timestamp=1688525142358",
+        "duration": "33:13"
+      },
+      {
+        "title": "《妙法蓮華經》第二十四集 (30之24)",
+        "audioUrl": "https://track.fstry.me/p/rxznhs7w/rss.soundon.fm/rssf/5440c9b1-f88c-4d30-b493-8a1f3a941d35/feedurl/4e8631fb-1069-42d9-8326-cc0805298303/rssFileVip.mp3?timestamp=1688525132497",
+        "duration": "41:37"
+      },
+      {
+        "title": "《妙法蓮華經》第二十五集 (30之25)",
+        "audioUrl": "https://track.fstry.me/p/rxznhs7w/rss.soundon.fm/rssf/5440c9b1-f88c-4d30-b493-8a1f3a941d35/feedurl/7c004e24-c729-4b2a-b415-ecb5274614ba/rssFileVip.mp3?timestamp=1688525147931",
+        "duration": "43:14"
+      },
+      {
+        "title": "《妙法蓮華經》第二十六集 (30之26)",
+        "audioUrl": "https://track.fstry.me/p/rxznhs7w/rss.soundon.fm/rssf/5440c9b1-f88c-4d30-b493-8a1f3a941d35/feedurl/4bbd376c-765f-4fc8-aa20-751aa3427d3c/rssFileVip.mp3?timestamp=1688525148741",
+        "duration": "30:17"
+      },
+      {
+        "title": "《妙法蓮華經》第二十七集 (30之27)",
+        "audioUrl": "https://track.fstry.me/p/rxznhs7w/rss.soundon.fm/rssf/5440c9b1-f88c-4d30-b493-8a1f3a941d35/feedurl/828c3bc3-e5cf-4d70-b38b-ca54f744285d/rssFileVip.mp3?timestamp=1688525137766",
+        "duration": "36:56"
+      },
+      {
+        "title": "《妙法蓮華經》第二十八集 (30之28)",
+        "audioUrl": "https://track.fstry.me/p/rxznhs7w/rss.soundon.fm/rssf/5440c9b1-f88c-4d30-b493-8a1f3a941d35/feedurl/730081b4-ecc7-4e57-adf8-eb599c577114/rssFileVip.mp3?timestamp=1688525126120",
+        "duration": "38:21"
+      },
+      {
+        "title": "《妙法蓮華經》第二十九集 (30之29)",
+        "audioUrl": "https://track.fstry.me/p/rxznhs7w/rss.soundon.fm/rssf/5440c9b1-f88c-4d30-b493-8a1f3a941d35/feedurl/8001b91f-b741-4a55-b4a1-938600836fab/rssFileVip.mp3?timestamp=1688525142760",
+        "duration": "33:58"
+      },
+      {
+        "title": "《妙法蓮華經》第三十集 (30之30)",
+        "audioUrl": "https://track.fstry.me/p/rxznhs7w/rss.soundon.fm/rssf/5440c9b1-f88c-4d30-b493-8a1f3a941d35/feedurl/ccd74731-860a-4af5-904c-52002c02fb15/rssFileVip.mp3?timestamp=1688525148950",
+        "duration": "35:23"
+      },
+      {
+        "title": "《法華經》的人生智慧  第一集 (12之1)",
+        "audioUrl": "https://track.fstry.me/p/rxznhs7w/rss.soundon.fm/rssf/5440c9b1-f88c-4d30-b493-8a1f3a941d35/feedurl/8ef66a5f-ea3a-4545-a292-1573b4041f67/rssFileVip.mp3?timestamp=1688525140442",
+        "duration": "21:49"
+      },
+      {
+        "title": "《法華經》的人生智慧  第二集 (12之2)",
+        "audioUrl": "https://track.fstry.me/p/rxznhs7w/rss.soundon.fm/rssf/5440c9b1-f88c-4d30-b493-8a1f3a941d35/feedurl/ce37c802-8112-4cda-aed4-b02efb8c0dc9/rssFileVip.mp3?timestamp=1688525128103",
+        "duration": "16:45"
+      },
+      {
+        "title": "《法華經》的人生智慧  第三集 (12之3)",
+        "audioUrl": "https://track.fstry.me/p/rxznhs7w/rss.soundon.fm/rssf/5440c9b1-f88c-4d30-b493-8a1f3a941d35/feedurl/4e52a283-f9ac-4235-9aa4-c9bd0adee9dd/rssFileVip.mp3?timestamp=1688525139234",
+        "duration": "11:13"
+      },
+      {
+        "title": "《法華經》的人生智慧  第四集 (12之4)",
+        "audioUrl": "https://track.fstry.me/p/rxznhs7w/rss.soundon.fm/rssf/5440c9b1-f88c-4d30-b493-8a1f3a941d35/feedurl/4edf9b63-1b94-4910-8a47-48db48ca68ed/rssFileVip.mp3?timestamp=1688525129232",
+        "duration": "16:15"
+      },
+      {
+        "title": "《法華經》的人生智慧  第五集 (12之5)",
+        "audioUrl": "https://track.fstry.me/p/rxznhs7w/rss.soundon.fm/rssf/5440c9b1-f88c-4d30-b493-8a1f3a941d35/feedurl/89aa354d-e789-4af2-af8a-491b2c0eb717/rssFileVip.mp3?timestamp=1688525148589",
+        "duration": "13:11"
+      },
+      {
+        "title": "《法華經》的人生智慧  第六集 (12之6)",
+        "audioUrl": "https://track.fstry.me/p/rxznhs7w/rss.soundon.fm/rssf/5440c9b1-f88c-4d30-b493-8a1f3a941d35/feedurl/9169bdf6-3422-4455-936e-9cad9d77a329/rssFileVip.mp3?timestamp=1688525132632",
+        "duration": "21:38"
+      },
+      {
+        "title": "《法華經》的人生智慧  第七集 (12之7)",
+        "audioUrl": "https://track.fstry.me/p/rxznhs7w/rss.soundon.fm/rssf/5440c9b1-f88c-4d30-b493-8a1f3a941d35/feedurl/d4c8720b-7574-4ba8-977d-156b6db19c61/rssFileVip.mp3?timestamp=1688525139324",
+        "duration": "24:14"
+      },
+      {
+        "title": "《法華經》的人生智慧  第八集 (12之8)",
+        "audioUrl": "https://track.fstry.me/p/rxznhs7w/rss.soundon.fm/rssf/5440c9b1-f88c-4d30-b493-8a1f3a941d35/feedurl/bd34ac4f-a459-4569-80b4-c3c81620cd00/rssFileVip.mp3?timestamp=1688525146450",
+        "duration": "12:10"
+      },
+      {
+        "title": "《法華經》的人生智慧  第九集 (12之9)",
+        "audioUrl": "https://track.fstry.me/p/rxznhs7w/rss.soundon.fm/rssf/5440c9b1-f88c-4d30-b493-8a1f3a941d35/feedurl/2481720f-184d-493c-91f4-1ecaf57d20cd/rssFileVip.mp3?timestamp=1688525146720",
+        "duration": "24:28"
+      },
+      {
+        "title": "《法華經》的人生智慧  第十集 (12之10)",
+        "audioUrl": "https://track.fstry.me/p/rxznhs7w/rss.soundon.fm/rssf/5440c9b1-f88c-4d30-b493-8a1f3a941d35/feedurl/9010943b-5dfe-426e-8a26-d2fd42bbc0af/rssFileVip.mp3?timestamp=1688525126213",
+        "duration": "16:29"
+      },
+      {
+        "title": "《法華經》的人生智慧  第十一集 (12之11)",
+        "audioUrl": "https://track.fstry.me/p/rxznhs7w/rss.soundon.fm/rssf/5440c9b1-f88c-4d30-b493-8a1f3a941d35/feedurl/10643baa-7d82-4fd8-bb9a-927419aa4702/rssFileVip.mp3?timestamp=1688525136886",
+        "duration": "13:14"
+      },
+      {
+        "title": "《法華經》的人生智慧  第十二集 (12之12)",
+        "audioUrl": "https://track.fstry.me/p/rxznhs7w/rss.soundon.fm/rssf/5440c9b1-f88c-4d30-b493-8a1f3a941d35/feedurl/6e370558-92f5-4ae7-a7c1-6d96b831e511/rssFileVip.mp3?timestamp=1688525134847",
+        "duration": "18:58"
+      },
+      {
+        "title": "《法華經》的淨土思想  第一集 (13之1)",
+        "audioUrl": "https://track.fstry.me/p/rxznhs7w/rss.soundon.fm/rssf/5440c9b1-f88c-4d30-b493-8a1f3a941d35/feedurl/e933913a-2ee8-4c7e-b3a3-48995c68157d/rssFileVip.mp3?timestamp=1688525126022",
+        "duration": "17:59"
+      },
+      {
+        "title": "《法華經》的淨土思想  第二集 (13之2)",
+        "audioUrl": "https://track.fstry.me/p/rxznhs7w/rss.soundon.fm/rssf/5440c9b1-f88c-4d30-b493-8a1f3a941d35/feedurl/cd90de2d-2339-4d5b-b4f4-caf1b2e723b9/rssFileVip.mp3?timestamp=1688525141310",
+        "duration": "24:49"
+      },
+      {
+        "title": "《法華經》的淨土思想  第三集 (13之3)",
+        "audioUrl": "https://track.fstry.me/p/rxznhs7w/rss.soundon.fm/rssf/5440c9b1-f88c-4d30-b493-8a1f3a941d35/feedurl/3e82f58e-3e52-4702-b086-19f215fd5048/rssFileVip.mp3?timestamp=1688525127367",
+        "duration": "11:03"
+      },
+      {
+        "title": "《法華經》的淨土思想  第四集 (13之4)",
+        "audioUrl": "https://track.fstry.me/p/rxznhs7w/rss.soundon.fm/rssf/5440c9b1-f88c-4d30-b493-8a1f3a941d35/feedurl/d67dad0d-37bc-436e-b0d6-9cdc777a6eb3/rssFileVip.mp3?timestamp=1688525126403",
+        "duration": "11:31"
+      },
+      {
+        "title": "《法華經》的淨土思想  第五集 (13之5)",
+        "audioUrl": "https://track.fstry.me/p/rxznhs7w/rss.soundon.fm/rssf/5440c9b1-f88c-4d30-b493-8a1f3a941d35/feedurl/45388eba-01fa-4a05-9af6-ef60290288ff/rssFileVip.mp3?timestamp=1688525133495",
+        "duration": "23:17"
+      },
+      {
+        "title": "《法華經》的淨土思想  第六集 (13之6)",
+        "audioUrl": "https://track.fstry.me/p/rxznhs7w/rss.soundon.fm/rssf/5440c9b1-f88c-4d30-b493-8a1f3a941d35/feedurl/59facf37-8fb3-41e6-9ed1-48b41f80371d/rssFileVip.mp3?timestamp=1688525146635",
+        "duration": "21:05"
+      },
+      {
+        "title": "《法華經》的淨土思想  第七集 (13之7)",
+        "audioUrl": "https://track.fstry.me/p/rxznhs7w/rss.soundon.fm/rssf/5440c9b1-f88c-4d30-b493-8a1f3a941d35/feedurl/9261c2cb-e4f9-4537-81ed-be8a7d52c5a2/rssFileVip.mp3?timestamp=1688525127102",
+        "duration": "09:31"
+      },
+      {
+        "title": "《法華經》的淨土思想  第八集 (13之8)",
+        "audioUrl": "https://track.fstry.me/p/rxznhs7w/rss.soundon.fm/rssf/5440c9b1-f88c-4d30-b493-8a1f3a941d35/feedurl/d2948ca3-380e-4624-9582-38718847d7d5/rssFileVip.mp3?timestamp=1688525134328",
+        "duration": "08:22"
+      },
+      {
+        "title": "《法華經》的淨土思想  第九集 (13之9)",
+        "audioUrl": "https://track.fstry.me/p/rxznhs7w/rss.soundon.fm/rssf/5440c9b1-f88c-4d30-b493-8a1f3a941d35/feedurl/076101ae-8cce-466a-911a-563a3332a751/rssFileVip.mp3?timestamp=1688525142290",
+        "duration": "12:04"
+      },
+      {
+        "title": "《法華經》的淨土思想  第十集 (13之10)",
+        "audioUrl": "https://track.fstry.me/p/rxznhs7w/rss.soundon.fm/rssf/5440c9b1-f88c-4d30-b493-8a1f3a941d35/feedurl/7e402527-4776-46eb-ab5e-ab615fd00976/rssFileVip.mp3?timestamp=1688525126306",
+        "duration": "23:21"
+      },
+      {
+        "title": "《法華經》的淨土思想  第十一集 (13之11)",
+        "audioUrl": "https://track.fstry.me/p/rxznhs7w/rss.soundon.fm/rssf/5440c9b1-f88c-4d30-b493-8a1f3a941d35/feedurl/31748a2e-8b43-4b63-b23e-b8758b78e234/rssFileVip.mp3?timestamp=1688525140571",
+        "duration": "20:05"
+      },
+      {
+        "title": "《法華經》的淨土思想  第十二集 (13之12)",
+        "audioUrl": "https://track.fstry.me/p/rxznhs7w/rss.soundon.fm/rssf/5440c9b1-f88c-4d30-b493-8a1f3a941d35/feedurl/2e3a9475-14e0-4303-ae3a-0e81b2cc37b4/rssFileVip.mp3?timestamp=1688525139828",
+        "duration": "19:40"
+      },
+      {
+        "title": "《法華經》的淨土思想  第十三集 (13之13)",
+        "audioUrl": "https://track.fstry.me/p/rxznhs7w/rss.soundon.fm/rssf/5440c9b1-f88c-4d30-b493-8a1f3a941d35/feedurl/059a8c59-4600-48f0-8665-40efafd99b00/rssFileVip.mp3?timestamp=1688525126615",
+        "duration": "21:03"
+      }
+    ],
+    "episodeCount": 55
+  },
+  {
+    "id": "pod-shengyen-vimalakirti",
+    "title": "🎧【純音檔播客】聖嚴法師《維摩經》講記（官方經典學院・全12集）",
+    "masterId": "shengyen",
+    "sutraId": "mahayana-sutras",
+    "sect": "chan",
+    "ddmHall": true,
+    "type": "podcast",
+    "isPodcast": true,
+    "level": "關螢幕可聽・修行在紅塵",
+    "year": "法鼓山・聖嚴法師經典學院 Podcast",
+    "featured": false,
+    "rssUrl": "https://feeds.soundon.fm/podcasts/5440c9b1-f88c-4d30-b493-8a1f3a941d35.xml",
+    "description": "聖嚴師父親講《維摩經》12 集官方純音檔，將佛法化作紅塵中的自在修行。",
+    "episodes": [
+      {
+        "title": "《維摩經》生活  第一集(12之1)",
+        "audioUrl": "https://track.fstry.me/p/rxznhs7w/rss.soundon.fm/rssf/5440c9b1-f88c-4d30-b493-8a1f3a941d35/feedurl/71d70bc2-f42a-4413-a507-57203ec78a44/rssFileVip.mp3?timestamp=1688525130060",
+        "duration": "40:32"
+      },
+      {
+        "title": "《維摩經》生活  第二集(12之2)",
+        "audioUrl": "https://track.fstry.me/p/rxznhs7w/rss.soundon.fm/rssf/5440c9b1-f88c-4d30-b493-8a1f3a941d35/feedurl/87cd53a7-ff26-4fca-a066-ca2e16cb0c9e/rssFileVip.mp3?timestamp=1688525131256",
+        "duration": "45:42"
+      },
+      {
+        "title": "《維摩經》生活  第三集 (12之3)",
+        "audioUrl": "https://track.fstry.me/p/rxznhs7w/rss.soundon.fm/rssf/5440c9b1-f88c-4d30-b493-8a1f3a941d35/feedurl/9ca78b61-9334-41cb-81b3-0f06911c4f92/rssFileVip.mp3?timestamp=1688525140764",
+        "duration": "54:59"
+      },
+      {
+        "title": "《維摩經》生活  第四集 (12之4)",
+        "audioUrl": "https://track.fstry.me/p/rxznhs7w/rss.soundon.fm/rssf/5440c9b1-f88c-4d30-b493-8a1f3a941d35/feedurl/b46ea4ec-83d7-439c-8682-3c02282085c9/rssFileVip.mp3?timestamp=1688525135141",
+        "duration": "1:02:24"
+      },
+      {
+        "title": "《維摩經》生活  第五集 (12之5)",
+        "audioUrl": "https://track.fstry.me/p/rxznhs7w/rss.soundon.fm/rssf/5440c9b1-f88c-4d30-b493-8a1f3a941d35/feedurl/ecc1a785-dd13-450d-b85f-2baabefef570/rssFileVip.mp3?timestamp=1688525141048",
+        "duration": "43:20"
+      },
+      {
+        "title": "《維摩經》生活  第六集(12之6)",
+        "audioUrl": "https://track.fstry.me/p/rxznhs7w/rss.soundon.fm/rssf/5440c9b1-f88c-4d30-b493-8a1f3a941d35/feedurl/c036f9e9-6946-4b06-8f94-93d1f414b187/rssFileVip.mp3?timestamp=1688525144319",
+        "duration": "38:41"
+      },
+      {
+        "title": "《維摩經》生活  第七集(12之7)",
+        "audioUrl": "https://track.fstry.me/p/rxznhs7w/rss.soundon.fm/rssf/5440c9b1-f88c-4d30-b493-8a1f3a941d35/feedurl/ab6202dd-c049-4937-bd97-802dac464ea4/rssFileVip.mp3?timestamp=1688525139162",
+        "duration": "45:58"
+      },
+      {
+        "title": "《維摩經》生活  第八集(12之8)",
+        "audioUrl": "https://track.fstry.me/p/rxznhs7w/rss.soundon.fm/rssf/5440c9b1-f88c-4d30-b493-8a1f3a941d35/feedurl/3cded266-2d0a-41dd-97e7-bc8022b2bfd7/rssFileVip.mp3?timestamp=1688525140975",
+        "duration": "49:38"
+      },
+      {
+        "title": "《維摩經》生活  第九集(12之9)",
+        "audioUrl": "https://track.fstry.me/p/rxznhs7w/rss.soundon.fm/rssf/5440c9b1-f88c-4d30-b493-8a1f3a941d35/feedurl/466dc6b2-ddbc-4aaa-9bce-461a43cb5d90/rssFileVip.mp3?timestamp=1688525126808",
+        "duration": "42:28"
+      },
+      {
+        "title": "《維摩經》生活  第十集(12之10)",
+        "audioUrl": "https://track.fstry.me/p/rxznhs7w/rss.soundon.fm/rssf/5440c9b1-f88c-4d30-b493-8a1f3a941d35/feedurl/684f351c-f104-47fe-8fa0-7a96cf341ada/rssFileVip.mp3?timestamp=1688525133255",
+        "duration": "48:04"
+      },
+      {
+        "title": "《維摩經》生活  第十一集(12之11)",
+        "audioUrl": "https://track.fstry.me/p/rxznhs7w/rss.soundon.fm/rssf/5440c9b1-f88c-4d30-b493-8a1f3a941d35/feedurl/1ca91d31-b07f-40bc-818a-ee3de7cc2db4/rssFileVip.mp3?timestamp=1688525147754",
+        "duration": "42:56"
+      },
+      {
+        "title": "《維摩經》生活  第十二集(12之12)",
+        "audioUrl": "https://track.fstry.me/p/rxznhs7w/rss.soundon.fm/rssf/5440c9b1-f88c-4d30-b493-8a1f3a941d35/feedurl/4a3e14df-7263-418a-b554-dab4499ba1c7/rssFileVip.mp3?timestamp=1688525129307",
+        "duration": "45:11"
+      }
+    ],
+    "episodeCount": 12
+  },
+  {
+    "id": "pod-shengyen-pureland-sutras",
+    "title": "🎧【純音檔播客】聖嚴法師《無量壽經》與《阿彌陀經》講記（官方全15集）",
+    "masterId": "shengyen",
+    "sutraId": "pureland-teachings",
+    "sect": "dual",
+    "ddmHall": true,
+    "type": "podcast",
+    "isPodcast": true,
+    "level": "關螢幕可聽・禪淨雙融",
+    "year": "法鼓山・聖嚴法師經典學院 Podcast",
+    "featured": true,
+    "rssUrl": "https://feeds.soundon.fm/podcasts/5440c9b1-f88c-4d30-b493-8a1f3a941d35.xml",
+    "description": "一次收錄聖嚴師父親講《無量壽經》（9 集）與《佛說阿彌陀經》（6 集）官方純音檔。",
+    "episodes": [
+      {
+        "title": "《佛說阿彌陀經》第一集 (6之1)",
+        "audioUrl": "https://track.fstry.me/p/rxznhs7w/rss.soundon.fm/rssf/5440c9b1-f88c-4d30-b493-8a1f3a941d35/feedurl/71983b68-87b5-4e56-aef9-fa588757d602/rssFileVip.mp3?timestamp=1688525148674",
+        "duration": "23:00"
+      },
+      {
+        "title": "《佛說阿彌陀經》第二集 (6之2)",
+        "audioUrl": "https://track.fstry.me/p/rxznhs7w/rss.soundon.fm/rssf/5440c9b1-f88c-4d30-b493-8a1f3a941d35/feedurl/94e4ea86-c222-4e71-95b2-73e0ebbcec30/rssFileVip.mp3?timestamp=1688525144420",
+        "duration": "21:51"
+      },
+      {
+        "title": "《佛說阿彌陀經》第三集 (6之3)",
+        "audioUrl": "https://track.fstry.me/p/rxznhs7w/rss.soundon.fm/rssf/5440c9b1-f88c-4d30-b493-8a1f3a941d35/feedurl/e99c6e37-4cf6-4056-9b51-0d466cfa2fe2/rssFileVip.mp3?timestamp=1688525142217",
+        "duration": "31:50"
+      },
+      {
+        "title": "《佛說阿彌陀經》第四集 (6之4)",
+        "audioUrl": "https://track.fstry.me/p/rxznhs7w/rss.soundon.fm/rssf/5440c9b1-f88c-4d30-b493-8a1f3a941d35/feedurl/181a984c-6a86-44ec-9f23-0748d59bad0c/rssFileVip.mp3?timestamp=1688525140832",
+        "duration": "17:17"
+      },
+      {
+        "title": "《佛說阿彌陀經》第五集 (6之5)",
+        "audioUrl": "https://track.fstry.me/p/rxznhs7w/rss.soundon.fm/rssf/5440c9b1-f88c-4d30-b493-8a1f3a941d35/feedurl/38176ed5-2525-4ccf-a382-5cb779e0f125/rssFileVip.mp3?timestamp=1688525142522",
+        "duration": "14:03"
+      },
+      {
+        "title": "《佛說阿彌陀經》第六集 (6之6)",
+        "audioUrl": "https://track.fstry.me/p/rxznhs7w/rss.soundon.fm/rssf/5440c9b1-f88c-4d30-b493-8a1f3a941d35/feedurl/78f35172-a000-4ab7-819f-fa124b11afdb/rssFileVip.mp3?timestamp=1688525135425",
+        "duration": "15:08"
+      },
+      {
+        "title": "《無量壽經》第一集 (9之1)",
+        "audioUrl": "https://track.fstry.me/p/rxznhs7w/rss.soundon.fm/rssf/5440c9b1-f88c-4d30-b493-8a1f3a941d35/feedurl/f55e164d-53f3-416f-849e-51edcc4e7d5a/rssFileVip.mp3?timestamp=1688525146264",
+        "duration": "23:12"
+      },
+      {
+        "title": "《無量壽經》第二集 (9之2)",
+        "audioUrl": "https://track.fstry.me/p/rxznhs7w/rss.soundon.fm/rssf/5440c9b1-f88c-4d30-b493-8a1f3a941d35/feedurl/594dcc14-c83d-4adb-87a7-f28a76dfbd08/rssFileVip.mp3?timestamp=1688525140030",
+        "duration": "17:15"
+      },
+      {
+        "title": "《無量壽經》第三集 (9之3)",
+        "audioUrl": "https://track.fstry.me/p/rxznhs7w/rss.soundon.fm/rssf/5440c9b1-f88c-4d30-b493-8a1f3a941d35/feedurl/bb73baf9-b660-4439-ae17-137978306eb5/rssFileVip.mp3?timestamp=1688525127190",
+        "duration": "16:11"
+      },
+      {
+        "title": "《無量壽經》第四集 (9之4)",
+        "audioUrl": "https://track.fstry.me/p/rxznhs7w/rss.soundon.fm/rssf/5440c9b1-f88c-4d30-b493-8a1f3a941d35/feedurl/df51336e-aac3-40b3-b32f-cf40c65adbef/rssFileVip.mp3?timestamp=1688525130552",
+        "duration": "17:25"
+      },
+      {
+        "title": "《無量壽經》第五集 (9之5)",
+        "audioUrl": "https://track.fstry.me/p/rxznhs7w/rss.soundon.fm/rssf/5440c9b1-f88c-4d30-b493-8a1f3a941d35/feedurl/3132bb89-7db1-4336-9f42-24ffb1235536/rssFileVip.mp3?timestamp=1688525139963",
+        "duration": "10:44"
+      },
+      {
+        "title": "《無量壽經》第六集 (9之6)",
+        "audioUrl": "https://track.fstry.me/p/rxznhs7w/rss.soundon.fm/rssf/5440c9b1-f88c-4d30-b493-8a1f3a941d35/feedurl/292148d5-b668-4b5c-9096-fc65c9c1adb8/rssFileVip.mp3?timestamp=1688525133411",
+        "duration": "23:31"
+      },
+      {
+        "title": "《無量壽經》第七集 (9之7)",
+        "audioUrl": "https://track.fstry.me/p/rxznhs7w/rss.soundon.fm/rssf/5440c9b1-f88c-4d30-b493-8a1f3a941d35/feedurl/ccc829cd-86d0-4faf-aac3-8ce44e2f895d/rssFileVip.mp3?timestamp=1688525127667",
+        "duration": "21:13"
+      },
+      {
+        "title": "《無量壽經》第八集 (9之8)",
+        "audioUrl": "https://track.fstry.me/p/rxznhs7w/rss.soundon.fm/rssf/5440c9b1-f88c-4d30-b493-8a1f3a941d35/feedurl/593332c6-467f-495a-8bbc-8b5fbe94e995/rssFileVip.mp3?timestamp=1688525134403",
+        "duration": "14:17"
+      },
+      {
+        "title": "《無量壽經》第九集 (9之9)",
+        "audioUrl": "https://track.fstry.me/p/rxznhs7w/rss.soundon.fm/rssf/5440c9b1-f88c-4d30-b493-8a1f3a941d35/feedurl/9a9a20b5-cc71-4732-bd17-4a24844e046f/rssFileVip.mp3?timestamp=1688525138167",
+        "duration": "19:45"
+      }
+    ],
+    "episodeCount": 15
+  },
+  {
+    "id": "pod-shengyen-ksitigarbha",
+    "title": "🎧【純音檔播客】聖嚴法師《地藏菩薩本願經》（官方經典學院・全18集）",
+    "masterId": "shengyen",
+    "sutraId": "bodhisattva-vows",
+    "sect": "dual",
+    "ddmHall": true,
+    "type": "podcast",
+    "isPodcast": true,
+    "level": "關螢幕可聽・師父親聲",
+    "year": "法鼓山・聖嚴法師經典學院 Podcast",
+    "featured": false,
+    "rssUrl": "https://feeds.soundon.fm/podcasts/5440c9b1-f88c-4d30-b493-8a1f3a941d35.xml",
+    "description": "聖嚴師父親講《地藏菩薩本願經》18 集官方純音檔，闡述孝道、懺悔與菩薩大願。",
+    "episodes": [
+      {
+        "title": "《地藏菩薩本願經》第一集 (18之1)",
+        "audioUrl": "https://track.fstry.me/p/rxznhs7w/rss.soundon.fm/rssf/5440c9b1-f88c-4d30-b493-8a1f3a941d35/feedurl/681ae466-16f0-46e4-8aa4-ee5c9005b7f0/rssFileVip.mp3?timestamp=1688525137893",
+        "duration": "10:04"
+      },
+      {
+        "title": "《地藏菩薩本願經》第二集 (18之2)",
+        "audioUrl": "https://track.fstry.me/p/rxznhs7w/rss.soundon.fm/rssf/5440c9b1-f88c-4d30-b493-8a1f3a941d35/feedurl/255b15ed-d247-4835-b7e6-a7dd0be28464/rssFileVip.mp3?timestamp=1688525126899",
+        "duration": "12:57"
+      },
+      {
+        "title": "《地藏菩薩本願經》第三集 (18之3)",
+        "audioUrl": "https://track.fstry.me/p/rxznhs7w/rss.soundon.fm/rssf/5440c9b1-f88c-4d30-b493-8a1f3a941d35/feedurl/1dca62e5-a5b2-477e-a2db-b9f7ee1a6af3/rssFileVip.mp3?timestamp=1688525144129",
+        "duration": "09:18"
+      },
+      {
+        "title": "《地藏菩薩本願經》第四集 (18之4)",
+        "audioUrl": "https://track.fstry.me/p/rxznhs7w/rss.soundon.fm/rssf/5440c9b1-f88c-4d30-b493-8a1f3a941d35/feedurl/f475a8c8-e46f-4e98-99de-90f0c7879113/rssFileVip.mp3?timestamp=1688525134685",
+        "duration": "12:03"
+      },
+      {
+        "title": "《地藏菩薩本願經》第五集 (18之5)",
+        "audioUrl": "https://track.fstry.me/p/rxznhs7w/rss.soundon.fm/rssf/5440c9b1-f88c-4d30-b493-8a1f3a941d35/feedurl/2174856e-286d-480c-b57b-85389abd713c/rssFileVip.mp3?timestamp=1688525135278",
+        "duration": "09:17"
+      },
+      {
+        "title": "《地藏菩薩本願經》第六集 (18之6)",
+        "audioUrl": "https://track.fstry.me/p/rxznhs7w/rss.soundon.fm/rssf/5440c9b1-f88c-4d30-b493-8a1f3a941d35/feedurl/073a6cde-0af7-4dff-bfdd-683947d2984f/rssFileVip.mp3?timestamp=1688525132773",
+        "duration": "07:51"
+      },
+      {
+        "title": "《地藏菩薩本願經》第七集 (18之7)",
+        "audioUrl": "https://track.fstry.me/p/rxznhs7w/rss.soundon.fm/rssf/5440c9b1-f88c-4d30-b493-8a1f3a941d35/feedurl/baac7d90-28eb-4b5f-abc5-96e2daa369bf/rssFileVip.mp3?timestamp=1688525142859",
+        "duration": "10:56"
+      },
+      {
+        "title": "《地藏菩薩本願經》第八集 (18之8)",
+        "audioUrl": "https://track.fstry.me/p/rxznhs7w/rss.soundon.fm/rssf/5440c9b1-f88c-4d30-b493-8a1f3a941d35/feedurl/5ed49b51-ba2d-4064-ab41-67dafbec9de2/rssFileVip.mp3?timestamp=1688525131519",
+        "duration": "07:00"
+      },
+      {
+        "title": "《地藏菩薩本願經》第九集 (18之9)",
+        "audioUrl": "https://track.fstry.me/p/rxznhs7w/rss.soundon.fm/rssf/5440c9b1-f88c-4d30-b493-8a1f3a941d35/feedurl/82443331-f91f-458a-8b34-fbb69e2c8a40/rssFileVip.mp3?timestamp=1688525145298",
+        "duration": "10:21"
+      },
+      {
+        "title": "《地藏菩薩本願經》第十集 (18之10)",
+        "audioUrl": "https://track.fstry.me/p/rxznhs7w/rss.soundon.fm/rssf/5440c9b1-f88c-4d30-b493-8a1f3a941d35/feedurl/5046c615-7c30-44e6-b5a7-bfb7f11702e4/rssFileVip.mp3?timestamp=1688525145881",
+        "duration": "10:17"
+      },
+      {
+        "title": "《地藏菩薩本願經》第十一集 (18之11)",
+        "audioUrl": "https://track.fstry.me/p/rxznhs7w/rss.soundon.fm/rssf/5440c9b1-f88c-4d30-b493-8a1f3a941d35/feedurl/0e2fede2-e95c-4172-9b00-8ae1bc5aeee3/rssFileVip.mp3?timestamp=1688525140908",
+        "duration": "11:25"
+      },
+      {
+        "title": "《地藏菩薩本願經》第十二集 (18之12)",
+        "audioUrl": "https://track.fstry.me/p/rxznhs7w/rss.soundon.fm/rssf/5440c9b1-f88c-4d30-b493-8a1f3a941d35/feedurl/bb5bc9ca-887d-4a0a-9d17-a7274af4e54c/rssFileVip.mp3?timestamp=1688525128864",
+        "duration": "14:13"
+      },
+      {
+        "title": "《地藏菩薩本願經》第十三集 (18之13)",
+        "audioUrl": "https://track.fstry.me/p/rxznhs7w/rss.soundon.fm/rssf/5440c9b1-f88c-4d30-b493-8a1f3a941d35/feedurl/0ce4d029-9106-4c63-9b5f-a84ced02b5b7/rssFileVip.mp3?timestamp=1688525132269",
+        "duration": "13:20"
+      },
+      {
+        "title": "《地藏菩薩本願經》第十四集 (18之14)",
+        "audioUrl": "https://track.fstry.me/p/rxznhs7w/rss.soundon.fm/rssf/5440c9b1-f88c-4d30-b493-8a1f3a941d35/feedurl/bc3aa6fa-cf55-48e0-b726-fb6962e38aca/rssFileVip.mp3?timestamp=1688525133816",
+        "duration": "10:49"
+      },
+      {
+        "title": "《地藏菩薩本願經》第十五集 (18之15)",
+        "audioUrl": "https://track.fstry.me/p/rxznhs7w/rss.soundon.fm/rssf/5440c9b1-f88c-4d30-b493-8a1f3a941d35/feedurl/4ad3702d-ab52-4a5a-b2c0-087f36eb0dd2/rssFileVip.mp3?timestamp=1688525129387",
+        "duration": "09:36"
+      },
+      {
+        "title": "《地藏菩薩本願經》第十六集 (18之16)",
+        "audioUrl": "https://track.fstry.me/p/rxznhs7w/rss.soundon.fm/rssf/5440c9b1-f88c-4d30-b493-8a1f3a941d35/feedurl/dcb09450-10c7-463b-a758-88654926ffe6/rssFileVip.mp3?timestamp=1688525145219",
+        "duration": "10:48"
+      },
+      {
+        "title": "《地藏菩薩本願經》第十七集 (18之17)",
+        "audioUrl": "https://track.fstry.me/p/rxznhs7w/rss.soundon.fm/rssf/5440c9b1-f88c-4d30-b493-8a1f3a941d35/feedurl/322fb210-3158-4fbd-955c-ee9f66e7adbe/rssFileVip.mp3?timestamp=1688525145803",
+        "duration": "11:23"
+      },
+      {
+        "title": "《地藏菩薩本願經》第十八集 (18之18)",
+        "audioUrl": "https://track.fstry.me/p/rxznhs7w/rss.soundon.fm/rssf/5440c9b1-f88c-4d30-b493-8a1f3a941d35/feedurl/0099978b-f246-4859-b654-f6c5a77a3ff6/rssFileVip.mp3?timestamp=1688525147563",
+        "duration": "06:06"
+      }
+    ],
+    "episodeCount": 18
+  },
+  {
+    "id": "pod-shengyen-chan-life",
+    "title": "🎧【純音檔有聲書】聖嚴法師《禪的生活》與《動靜皆自在》（官方全42集）",
+    "masterId": "shengyen",
+    "sutraId": "chan-mozhao-huatou",
+    "sect": "chan",
+    "ddmHall": true,
+    "type": "podcast",
+    "isPodcast": true,
+    "level": "關螢幕可聽・日常禪修",
+    "year": "法鼓山・聖嚴法師的有聲書 Podcast",
+    "featured": true,
+    "rssUrl": "https://feeds.soundon.fm/podcasts/cf8b0ee4-7d73-4849-8abb-b1cdc30f3524.xml",
+    "description": "專業播音清晰朗讀聖嚴師父經典禪修著作《禪的生活》（25 集）與《動靜皆自在》（17 集），散步運動必聽！",
+    "episodes": [
+      {
+        "title": "《禪的生活》第一集 (25之1)",
+        "audioUrl": "https://track.fstry.me/p/3g93h9dx/rss.soundon.fm/rssf/cf8b0ee4-7d73-4849-8abb-b1cdc30f3524/feedurl/9b00b29f-37a2-4c0e-a6bc-99ed0658dc82/rssFileVip.mp3?timestamp=1687904256869",
+        "duration": "44:44"
+      },
+      {
+        "title": "《禪的生活》第二集 (25之2)",
+        "audioUrl": "https://track.fstry.me/p/3g93h9dx/rss.soundon.fm/rssf/cf8b0ee4-7d73-4849-8abb-b1cdc30f3524/feedurl/fd87fbd5-7490-411f-95cb-87c4c07b20de/rssFileVip.mp3?timestamp=1687904265731",
+        "duration": "26:48"
+      },
+      {
+        "title": "《禪的生活》第三集 (25之3)",
+        "audioUrl": "https://track.fstry.me/p/3g93h9dx/rss.soundon.fm/rssf/cf8b0ee4-7d73-4849-8abb-b1cdc30f3524/feedurl/556beee8-78b0-4ea4-8e68-42f05ceeb1b9/rssFileVip.mp3?timestamp=1687904271047",
+        "duration": "25:01"
+      },
+      {
+        "title": "《禪的生活》第四集 (25之4)",
+        "audioUrl": "https://track.fstry.me/p/3g93h9dx/rss.soundon.fm/rssf/cf8b0ee4-7d73-4849-8abb-b1cdc30f3524/feedurl/a7bb9399-1c98-4cb7-b8d8-e29aece29791/rssFileVip.mp3?timestamp=1687904253047",
+        "duration": "22:14"
+      },
+      {
+        "title": "《禪的生活》第五集 (25之5)",
+        "audioUrl": "https://track.fstry.me/p/3g93h9dx/rss.soundon.fm/rssf/cf8b0ee4-7d73-4849-8abb-b1cdc30f3524/feedurl/feac6a30-c871-45ae-a5a9-f4b6a45bbd87/rssFileVip.mp3?timestamp=1687904262830",
+        "duration": "24:30"
+      },
+      {
+        "title": "《禪的生活》第六集 (25之6)",
+        "audioUrl": "https://track.fstry.me/p/3g93h9dx/rss.soundon.fm/rssf/cf8b0ee4-7d73-4849-8abb-b1cdc30f3524/feedurl/2899b687-002a-425a-874b-e4e43da9ee7c/rssFileVip.mp3?timestamp=1687904263911",
+        "duration": "21:53"
+      },
+      {
+        "title": "《禪的生活》第七集 (25之7)",
+        "audioUrl": "https://track.fstry.me/p/3g93h9dx/rss.soundon.fm/rssf/cf8b0ee4-7d73-4849-8abb-b1cdc30f3524/feedurl/b0ad6a8d-d9ed-43d1-b49d-2e90a41a4de0/rssFileVip.mp3?timestamp=1687904271916",
+        "duration": "22:44"
+      },
+      {
+        "title": "《禪的生活》第八集 (25之8)",
+        "audioUrl": "https://track.fstry.me/p/3g93h9dx/rss.soundon.fm/rssf/cf8b0ee4-7d73-4849-8abb-b1cdc30f3524/feedurl/6ce92408-4299-493a-992a-d7a463cc3524/rssFileVip.mp3?timestamp=1687904252842",
+        "duration": "26:34"
+      },
+      {
+        "title": "《禪的生活》第九集 (25之9)",
+        "audioUrl": "https://track.fstry.me/p/3g93h9dx/rss.soundon.fm/rssf/cf8b0ee4-7d73-4849-8abb-b1cdc30f3524/feedurl/2d3453c9-becf-4f41-a33d-81de995e5409/rssFileVip.mp3?timestamp=1687904256417",
+        "duration": "30:45"
+      },
+      {
+        "title": "《禪的生活》第十集 (25之10)",
+        "audioUrl": "https://track.fstry.me/p/3g93h9dx/rss.soundon.fm/rssf/cf8b0ee4-7d73-4849-8abb-b1cdc30f3524/feedurl/931d0b9c-d338-4de6-8ea4-92921690d4dc/rssFileVip.mp3?timestamp=1687904257461",
+        "duration": "25:22"
+      },
+      {
+        "title": "《禪的生活》第十一集 (25之11)",
+        "audioUrl": "https://track.fstry.me/p/3g93h9dx/rss.soundon.fm/rssf/cf8b0ee4-7d73-4849-8abb-b1cdc30f3524/feedurl/bc9e3131-8f74-4796-b55a-229fcb149ebe/rssFileVip.mp3?timestamp=1687904252905",
+        "duration": "26:51"
+      },
+      {
+        "title": "《禪的生活》第十二集 (25之12)",
+        "audioUrl": "https://track.fstry.me/p/3g93h9dx/rss.soundon.fm/rssf/cf8b0ee4-7d73-4849-8abb-b1cdc30f3524/feedurl/ba32afa0-704c-49d5-8425-90b5c1fccdab/rssFileVip.mp3?timestamp=1687904260711",
+        "duration": "27:40"
+      },
+      {
+        "title": "《禪的生活》第十三集 (25之13)",
+        "audioUrl": "https://track.fstry.me/p/3g93h9dx/rss.soundon.fm/rssf/cf8b0ee4-7d73-4849-8abb-b1cdc30f3524/feedurl/82fc2459-7a62-47e1-af61-b1cb457cf89e/rssFileVip.mp3?timestamp=1687904266431",
+        "duration": "25:57"
+      },
+      {
+        "title": "《禪的生活》第十四集 (25之14)",
+        "audioUrl": "https://track.fstry.me/p/3g93h9dx/rss.soundon.fm/rssf/cf8b0ee4-7d73-4849-8abb-b1cdc30f3524/feedurl/67fc1a26-733b-4c78-a95a-ec42bd5f45e6/rssFileVip.mp3?timestamp=1687904272441",
+        "duration": "16:54"
+      },
+      {
+        "title": "《禪的生活》第十五集 (25之15)",
+        "audioUrl": "https://track.fstry.me/p/3g93h9dx/rss.soundon.fm/rssf/cf8b0ee4-7d73-4849-8abb-b1cdc30f3524/feedurl/b03ba4d5-8c37-4abd-a92f-e5b7b76b6545/rssFileVip.mp3?timestamp=1687904260236",
+        "duration": "22:18"
+      },
+      {
+        "title": "《禪的生活》第十六集 (25之16)",
+        "audioUrl": "https://track.fstry.me/p/3g93h9dx/rss.soundon.fm/rssf/cf8b0ee4-7d73-4849-8abb-b1cdc30f3524/feedurl/9e475398-8714-4941-b94b-191926b393f5/rssFileVip.mp3?timestamp=1687904272303",
+        "duration": "17:30"
+      },
+      {
+        "title": "《禪的生活》第十七集 (25之17)",
+        "audioUrl": "https://track.fstry.me/p/3g93h9dx/rss.soundon.fm/rssf/cf8b0ee4-7d73-4849-8abb-b1cdc30f3524/feedurl/1f223f15-d13a-4f26-8ce3-30481869b66c/rssFileVip.mp3?timestamp=1687904270768",
+        "duration": "22:05"
+      },
+      {
+        "title": "《禪的生活》第十八集 (25之18)",
+        "audioUrl": "https://track.fstry.me/p/3g93h9dx/rss.soundon.fm/rssf/cf8b0ee4-7d73-4849-8abb-b1cdc30f3524/feedurl/5c1b72ce-3a08-4672-b8ec-54198ff9f8c9/rssFileVip.mp3?timestamp=1687904256650",
+        "duration": "23:53"
+      },
+      {
+        "title": "《禪的生活》第十九集 (25之19)",
+        "audioUrl": "https://track.fstry.me/p/3g93h9dx/rss.soundon.fm/rssf/cf8b0ee4-7d73-4849-8abb-b1cdc30f3524/feedurl/eb38b4f5-3c2f-4a53-8bc0-6ee1679540d3/rssFileVip.mp3?timestamp=1687904264387",
+        "duration": "27:36"
+      },
+      {
+        "title": "《禪的生活》第二十集 (25之20)",
+        "audioUrl": "https://track.fstry.me/p/3g93h9dx/rss.soundon.fm/rssf/cf8b0ee4-7d73-4849-8abb-b1cdc30f3524/feedurl/5dea58d3-ffca-4eb2-8d4c-d5025138e845/rssFileVip.mp3?timestamp=1687904256567",
+        "duration": "30:05"
+      },
+      {
+        "title": "《禪的生活》第二十一集 (25之21)",
+        "audioUrl": "https://track.fstry.me/p/3g93h9dx/rss.soundon.fm/rssf/cf8b0ee4-7d73-4849-8abb-b1cdc30f3524/feedurl/55ec3ad8-5cc3-42cf-bc85-82b41bf482ac/rssFileVip.mp3?timestamp=1687904263194",
+        "duration": "25:12"
+      },
+      {
+        "title": "《禪的生活》第二十二集 (25之22)",
+        "audioUrl": "https://track.fstry.me/p/3g93h9dx/rss.soundon.fm/rssf/cf8b0ee4-7d73-4849-8abb-b1cdc30f3524/feedurl/752a3378-d1c8-43e2-8df0-39914dd6061a/rssFileVip.mp3?timestamp=1687904268615",
+        "duration": "15:50"
+      },
+      {
+        "title": "《禪的生活》第二十三集 (25之23)",
+        "audioUrl": "https://track.fstry.me/p/3g93h9dx/rss.soundon.fm/rssf/cf8b0ee4-7d73-4849-8abb-b1cdc30f3524/feedurl/a02774c8-8a79-4228-bae9-b15dff060658/rssFileVip.mp3?timestamp=1687904258779",
+        "duration": "59:43"
+      },
+      {
+        "title": "《禪的生活》第二十四集 (25之24)",
+        "audioUrl": "https://track.fstry.me/p/3g93h9dx/rss.soundon.fm/rssf/cf8b0ee4-7d73-4849-8abb-b1cdc30f3524/feedurl/fb5d0411-aee0-4ddd-b5fe-1868b402ca00/rssFileVip.mp3?timestamp=1687904267704",
+        "duration": "1:07:37"
+      },
+      {
+        "title": "《禪的生活》第二十五集 (25之25)",
+        "audioUrl": "https://track.fstry.me/p/3g93h9dx/rss.soundon.fm/rssf/cf8b0ee4-7d73-4849-8abb-b1cdc30f3524/feedurl/a11cc64e-3c67-47b6-bd07-590e853e0dda/rssFileVip.mp3?timestamp=1687904258414",
+        "duration": "19:27"
+      },
+      {
+        "title": "《動靜皆自在》第一集 (17之1)",
+        "audioUrl": "https://track.fstry.me/p/3g93h9dx/rss.soundon.fm/rssf/cf8b0ee4-7d73-4849-8abb-b1cdc30f3524/feedurl/a08fd917-889f-455f-9091-c65ba4fa6cff/rssFileVip.mp3?timestamp=1703039404126",
+        "duration": "35:58"
+      },
+      {
+        "title": "《動靜皆自在》第二集 (17之2)",
+        "audioUrl": "https://track.fstry.me/p/3g93h9dx/rss.soundon.fm/rssf/cf8b0ee4-7d73-4849-8abb-b1cdc30f3524/feedurl/649b97d9-9bf8-4790-a4d5-371d8f8e074a/rssFileVip.mp3?timestamp=1703298610649",
+        "duration": "16:56"
+      },
+      {
+        "title": "《動靜皆自在》第三集 (17之3)",
+        "audioUrl": "https://track.fstry.me/p/3g93h9dx/rss.soundon.fm/rssf/cf8b0ee4-7d73-4849-8abb-b1cdc30f3524/feedurl/26870d79-cea6-4626-b0c9-19622ca07a9f/rssFileVip.mp3?timestamp=1703557823680",
+        "duration": "19:31"
+      },
+      {
+        "title": "《動靜皆自在》第四集 (17之4)",
+        "audioUrl": "https://track.fstry.me/p/3g93h9dx/rss.soundon.fm/rssf/cf8b0ee4-7d73-4849-8abb-b1cdc30f3524/feedurl/0d137285-3a80-40f8-a31f-5245de0a214f/rssFileVip.mp3?timestamp=1703817022349",
+        "duration": "25:13"
+      },
+      {
+        "title": "《動靜皆自在》第五集 (17之5)",
+        "audioUrl": "https://track.fstry.me/p/3g93h9dx/rss.soundon.fm/rssf/cf8b0ee4-7d73-4849-8abb-b1cdc30f3524/feedurl/6ad74ff2-77f8-459a-a5d7-5ebf12695572/rssFileVip.mp3?timestamp=1704078388606",
+        "duration": "25:44"
+      },
+      {
+        "title": "《動靜皆自在》第六集 (17之6)",
+        "audioUrl": "https://track.fstry.me/p/3g93h9dx/rss.soundon.fm/rssf/cf8b0ee4-7d73-4849-8abb-b1cdc30f3524/feedurl/ebc00b9a-01bc-46ce-ba0f-7081301264dd/rssFileVip.mp3?timestamp=1704335407546",
+        "duration": "29:46"
+      },
+      {
+        "title": "《動靜皆自在》第七集 (17之7)",
+        "audioUrl": "https://track.fstry.me/p/3g93h9dx/rss.soundon.fm/rssf/cf8b0ee4-7d73-4849-8abb-b1cdc30f3524/feedurl/53bdaae8-e01e-45c7-9142-6c75c2e9e8b8/rssFileVip.mp3?timestamp=1704594623785",
+        "duration": "15:39"
+      },
+      {
+        "title": "《動靜皆自在》第八集 (17之8)",
+        "audioUrl": "https://track.fstry.me/p/3g93h9dx/rss.soundon.fm/rssf/cf8b0ee4-7d73-4849-8abb-b1cdc30f3524/feedurl/8fd6c4ca-11cb-4193-aabc-211983ed4e10/rssFileVip.mp3?timestamp=1704853835731",
+        "duration": "28:28"
+      },
+      {
+        "title": "《動靜皆自在》第九集 (17之9)",
+        "audioUrl": "https://track.fstry.me/p/3g93h9dx/rss.soundon.fm/rssf/cf8b0ee4-7d73-4849-8abb-b1cdc30f3524/feedurl/8349cdd6-f2b8-47b0-b420-749031c68de8/rssFileVip.mp3?timestamp=1705113028156",
+        "duration": "22:37"
+      },
+      {
+        "title": "《動靜皆自在》第十集 (17之10)",
+        "audioUrl": "https://track.fstry.me/p/3g93h9dx/rss.soundon.fm/rssf/cf8b0ee4-7d73-4849-8abb-b1cdc30f3524/feedurl/8d13d7f6-da99-40b0-abc7-887765ed8181/rssFileVip.mp3?timestamp=1705372256923",
+        "duration": "20:54"
+      },
+      {
+        "title": "《動靜皆自在》第十一集 (17之11)",
+        "audioUrl": "https://track.fstry.me/p/3g93h9dx/rss.soundon.fm/rssf/cf8b0ee4-7d73-4849-8abb-b1cdc30f3524/feedurl/a11e56a6-3180-4661-92e6-a4a4ff663731/rssFileVip.mp3?timestamp=1705631492454",
+        "duration": "25:30"
+      },
+      {
+        "title": "《動靜皆自在》第十二集 (17之12)",
+        "audioUrl": "https://track.fstry.me/p/3g93h9dx/rss.soundon.fm/rssf/cf8b0ee4-7d73-4849-8abb-b1cdc30f3524/feedurl/701fc4b6-cc21-4d08-9079-01a5b8b63f58/rssFileVip.mp3?timestamp=1705890699696",
+        "duration": "17:59"
+      },
+      {
+        "title": "《動靜皆自在》第十三集 (17之13)",
+        "audioUrl": "https://track.fstry.me/p/3g93h9dx/rss.soundon.fm/rssf/cf8b0ee4-7d73-4849-8abb-b1cdc30f3524/feedurl/a5c932ff-198d-4cd5-ac7a-0509be005e71/rssFileVip.mp3?timestamp=1706149910344",
+        "duration": "26:36"
+      },
+      {
+        "title": "《動靜皆自在》第十四集 (17之14)",
+        "audioUrl": "https://track.fstry.me/p/3g93h9dx/rss.soundon.fm/rssf/cf8b0ee4-7d73-4849-8abb-b1cdc30f3524/feedurl/fa5d6d6f-ceb3-4e61-b4cf-83bd6d2b0cef/rssFileVip.mp3?timestamp=1706409122510",
+        "duration": "16:15"
+      },
+      {
+        "title": "《動靜皆自在》第十五集 (17之15)",
+        "audioUrl": "https://track.fstry.me/p/3g93h9dx/rss.soundon.fm/rssf/cf8b0ee4-7d73-4849-8abb-b1cdc30f3524/feedurl/464448eb-8c5f-471a-95f6-b3d0c8754a3d/rssFileVip.mp3?timestamp=1706668358483",
+        "duration": "27:36"
+      },
+      {
+        "title": "《動靜皆自在》第十六集 (17之16)",
+        "audioUrl": "https://track.fstry.me/p/3g93h9dx/rss.soundon.fm/rssf/cf8b0ee4-7d73-4849-8abb-b1cdc30f3524/feedurl/1a9a14de-2acf-474f-aff7-a3bdd86d50d8/rssFileVip.mp3?timestamp=1706927595120",
+        "duration": "19:38"
+      },
+      {
+        "title": "《動靜皆自在》第十七集 (17之17)",
+        "audioUrl": "https://track.fstry.me/p/3g93h9dx/rss.soundon.fm/rssf/cf8b0ee4-7d73-4849-8abb-b1cdc30f3524/feedurl/945a7999-802d-497b-b80c-ff061d753343/rssFileVip.mp3?timestamp=1707186833822",
+        "duration": "35:00"
+      }
+    ],
+    "episodeCount": 42
+  },
+  {
+    "id": "pod-shengyen-chan-wu",
+    "title": "🎧【純音檔有聲書】聖嚴法師《禪與悟》與《禪的世界》（官方全48集）",
+    "masterId": "shengyen",
+    "sutraId": "chan-mozhao-huatou",
+    "sect": "chan",
+    "ddmHall": true,
+    "type": "podcast",
+    "isPodcast": true,
+    "level": "關螢幕可聽・有聲書",
+    "year": "法鼓山・聖嚴法師的有聲書 Podcast",
+    "featured": false,
+    "rssUrl": "https://feeds.soundon.fm/podcasts/cf8b0ee4-7d73-4849-8abb-b1cdc30f3524.xml",
+    "description": "收錄《禪與悟》（26 集）與《禪的世界》（22 集）官方有聲書純音檔，隨聽隨悟。",
+    "episodes": [
+      {
+        "title": "《禪與悟》第一集 (26之1)",
+        "audioUrl": "https://track.fstry.me/p/3g93h9dx/rss.soundon.fm/rssf/cf8b0ee4-7d73-4849-8abb-b1cdc30f3524/feedurl/20d477cc-f225-42de-894e-748a82109e79/rssFileVip.mp3?timestamp=1719392880632",
+        "duration": "25:37"
+      },
+      {
+        "title": "《禪與悟》第二集 (26之2)",
+        "audioUrl": "https://track.fstry.me/p/3g93h9dx/rss.soundon.fm/rssf/cf8b0ee4-7d73-4849-8abb-b1cdc30f3524/feedurl/b2c86792-2b6e-41fb-a664-90b176d249bf/rssFileVip.mp3?timestamp=1719628497909",
+        "duration": "39:18"
+      },
+      {
+        "title": "《禪與悟》第三集 (26之3)",
+        "audioUrl": "https://track.fstry.me/p/3g93h9dx/rss.soundon.fm/rssf/cf8b0ee4-7d73-4849-8abb-b1cdc30f3524/feedurl/dc7aacf6-1955-4bdc-876a-4076cb251471/rssFileVip.mp3?timestamp=1719888225581",
+        "duration": "38:28"
+      },
+      {
+        "title": "《禪與悟》第四集 (26之4)",
+        "audioUrl": "https://track.fstry.me/p/3g93h9dx/rss.soundon.fm/rssf/cf8b0ee4-7d73-4849-8abb-b1cdc30f3524/feedurl/efd47f97-7cef-47ec-be64-4fc5b1f8ca89/rssFileVip.mp3?timestamp=1720147083471",
+        "duration": "30:52"
+      },
+      {
+        "title": "《禪與悟》第五集 (26之5)",
+        "audioUrl": "https://track.fstry.me/p/3g93h9dx/rss.soundon.fm/rssf/cf8b0ee4-7d73-4849-8abb-b1cdc30f3524/feedurl/9847a734-266e-468e-b04f-6b44bdbf9dd3/rssFileVip.mp3?timestamp=1720405857502",
+        "duration": "21:41"
+      },
+      {
+        "title": "《禪與悟》第六集 (26之6)",
+        "audioUrl": "https://track.fstry.me/p/3g93h9dx/rss.soundon.fm/rssf/cf8b0ee4-7d73-4849-8abb-b1cdc30f3524/feedurl/ab2a79b7-ba92-46fa-9134-13e2b9b6287a/rssFileVip.mp3?timestamp=1720664983059",
+        "duration": "31:24"
+      },
+      {
+        "title": "《禪與悟》第七集 (26之7)",
+        "audioUrl": "https://track.fstry.me/p/3g93h9dx/rss.soundon.fm/rssf/cf8b0ee4-7d73-4849-8abb-b1cdc30f3524/feedurl/f035bf9c-1467-49cb-9574-0aa6ef1bf740/rssFileVip.mp3?timestamp=1720924184098",
+        "duration": "24:00"
+      },
+      {
+        "title": "《禪與悟》第八集 (26之8)",
+        "audioUrl": "https://track.fstry.me/p/3g93h9dx/rss.soundon.fm/rssf/cf8b0ee4-7d73-4849-8abb-b1cdc30f3524/feedurl/7b67d732-7e65-4e26-a3b2-32a69d69f468/rssFileVip.mp3?timestamp=1721183398871",
+        "duration": "32:38"
+      },
+      {
+        "title": "《禪與悟》第九集 (26之9)",
+        "audioUrl": "https://track.fstry.me/p/3g93h9dx/rss.soundon.fm/rssf/cf8b0ee4-7d73-4849-8abb-b1cdc30f3524/feedurl/e629c4b5-37bf-4ad0-84c9-5f2bd2df2e40/rssFileVip.mp3?timestamp=1721442599930",
+        "duration": "32:53"
+      },
+      {
+        "title": "《禪與悟》第十集 (26之10)",
+        "audioUrl": "https://track.fstry.me/p/3g93h9dx/rss.soundon.fm/rssf/cf8b0ee4-7d73-4849-8abb-b1cdc30f3524/feedurl/0a6c76aa-e02d-4cc7-ba3c-edfea63a3ae9/rssFileVip.mp3?timestamp=1721701832533",
+        "duration": "21:56"
+      },
+      {
+        "title": "《禪與悟》第十一集 (26之11)",
+        "audioUrl": "https://track.fstry.me/p/3g93h9dx/rss.soundon.fm/rssf/cf8b0ee4-7d73-4849-8abb-b1cdc30f3524/feedurl/06cdda40-31d5-4ac2-8b3d-9dc77c42aecb/rssFileVip.mp3?timestamp=1721961054214",
+        "duration": "25:47"
+      },
+      {
+        "title": "《禪與悟》第十二集 (26之12)",
+        "audioUrl": "https://track.fstry.me/p/3g93h9dx/rss.soundon.fm/rssf/cf8b0ee4-7d73-4849-8abb-b1cdc30f3524/feedurl/59f81a09-434d-4970-81d8-a8040bac6bc4/rssFileVip.mp3?timestamp=1722220386454",
+        "duration": "24:32"
+      },
+      {
+        "title": "《禪與悟》第十三集 (26之13)",
+        "audioUrl": "https://track.fstry.me/p/3g93h9dx/rss.soundon.fm/rssf/cf8b0ee4-7d73-4849-8abb-b1cdc30f3524/feedurl/e66c3196-38d6-44d9-a8c7-dcbe082e44f7/rssFileVip.mp3?timestamp=1722479601820",
+        "duration": "45:05"
+      },
+      {
+        "title": "《禪與悟》第十四集 (26之14)",
+        "audioUrl": "https://track.fstry.me/p/3g93h9dx/rss.soundon.fm/rssf/cf8b0ee4-7d73-4849-8abb-b1cdc30f3524/feedurl/92c14192-eda9-4c47-b017-1caecb05f9c7/rssFileVip.mp3?timestamp=1722738669017",
+        "duration": "15:57"
+      },
+      {
+        "title": "《禪與悟》第十五集 (26之15)",
+        "audioUrl": "https://track.fstry.me/p/3g93h9dx/rss.soundon.fm/rssf/cf8b0ee4-7d73-4849-8abb-b1cdc30f3524/feedurl/153c0711-b3c9-4b91-8e97-97c07fddae90/rssFileVip.mp3?timestamp=1722998489747",
+        "duration": "25:50"
+      },
+      {
+        "title": "《禪與悟》第十六集 (26之16)",
+        "audioUrl": "https://track.fstry.me/p/3g93h9dx/rss.soundon.fm/rssf/cf8b0ee4-7d73-4849-8abb-b1cdc30f3524/feedurl/0ef6bf4b-1c6c-45d4-848d-38f4d18c1e5a/rssFileVip.mp3?timestamp=1723264482306",
+        "duration": "21:24"
+      },
+      {
+        "title": "《禪與悟》第十七集 (26之17)",
+        "audioUrl": "https://track.fstry.me/p/3g93h9dx/rss.soundon.fm/rssf/cf8b0ee4-7d73-4849-8abb-b1cdc30f3524/feedurl/ca8b2f44-25bd-4789-97fd-31c389f32fa7/rssFileVip.mp3?timestamp=1723523559675",
+        "duration": "17:36"
+      },
+      {
+        "title": "《禪與悟》第十八集 (26之18)",
+        "audioUrl": "https://track.fstry.me/p/3g93h9dx/rss.soundon.fm/rssf/cf8b0ee4-7d73-4849-8abb-b1cdc30f3524/feedurl/bc56f191-b3d0-40eb-b32b-e899657338e1/rssFileVip.mp3?timestamp=1723782777785",
+        "duration": "21:39"
+      },
+      {
+        "title": "《禪與悟》第十九集 (26之19)",
+        "audioUrl": "https://track.fstry.me/p/3g93h9dx/rss.soundon.fm/rssf/cf8b0ee4-7d73-4849-8abb-b1cdc30f3524/feedurl/0206d823-0206-4c3f-815c-fd80357e8726/rssFileVip.mp3?timestamp=1724033680437",
+        "duration": "09:09"
+      },
+      {
+        "title": "《禪與悟》第二十集 (26之20)",
+        "audioUrl": "https://track.fstry.me/p/3g93h9dx/rss.soundon.fm/rssf/cf8b0ee4-7d73-4849-8abb-b1cdc30f3524/feedurl/ea8df9da-774e-498b-b50e-0f36edd31505/rssFileVip.mp3?timestamp=1724292853621",
+        "duration": "25:24"
+      },
+      {
+        "title": "《禪與悟》第二十一集 (26之21)",
+        "audioUrl": "https://track.fstry.me/p/3g93h9dx/rss.soundon.fm/rssf/cf8b0ee4-7d73-4849-8abb-b1cdc30f3524/feedurl/b2383e1b-c5fc-4756-927e-6966c3180d19/rssFileVip.mp3?timestamp=1724552067247",
+        "duration": "58:41"
+      },
+      {
+        "title": "《禪與悟》第二十二集 (26之22)",
+        "audioUrl": "https://track.fstry.me/p/3g93h9dx/rss.soundon.fm/rssf/cf8b0ee4-7d73-4849-8abb-b1cdc30f3524/feedurl/78193e84-515a-4368-8b78-8a709d001b55/rssFileVip.mp3?timestamp=1724811934723",
+        "duration": "17:26"
+      },
+      {
+        "title": "《禪與悟》第二十三集 (26之23)",
+        "audioUrl": "https://track.fstry.me/p/3g93h9dx/rss.soundon.fm/rssf/cf8b0ee4-7d73-4849-8abb-b1cdc30f3524/feedurl/f019725b-a571-40e8-93d0-9c7296a9fdd0/rssFileVip.mp3?timestamp=1725070164419",
+        "duration": "31:01"
+      },
+      {
+        "title": "《禪與悟》第二十四集 (26之24)",
+        "audioUrl": "https://track.fstry.me/p/3g93h9dx/rss.soundon.fm/rssf/cf8b0ee4-7d73-4849-8abb-b1cdc30f3524/feedurl/7ce89dd5-7ab9-4d85-a034-39d202f23611/rssFileVip.mp3?timestamp=1725329903091",
+        "duration": "22:36"
+      },
+      {
+        "title": "《禪與悟》第二十五集 (26之25)",
+        "audioUrl": "https://track.fstry.me/p/3g93h9dx/rss.soundon.fm/rssf/cf8b0ee4-7d73-4849-8abb-b1cdc30f3524/feedurl/f8744f91-ee3f-474e-9c04-f88df94b4b36/rssFileVip.mp3?timestamp=1725590476642",
+        "duration": "49:39"
+      },
+      {
+        "title": "《禪與悟》第二十六集 (26之26)",
+        "audioUrl": "https://track.fstry.me/p/3g93h9dx/rss.soundon.fm/rssf/cf8b0ee4-7d73-4849-8abb-b1cdc30f3524/feedurl/cc3980b1-7650-4c65-8421-bca8e60f5dbb/rssFileVip.mp3?timestamp=1725849489610",
+        "duration": "1:00:06"
+      },
+      {
+        "title": "《禪的世界》第一集 (22之1)",
+        "audioUrl": "https://track.fstry.me/p/3g93h9dx/rss.soundon.fm/rssf/cf8b0ee4-7d73-4849-8abb-b1cdc30f3524/feedurl/a8ea9dcd-da43-4cd5-bc08-a6a8c4930477/rssFileVip.mp3?timestamp=1687904268327",
+        "duration": "26:49"
+      },
+      {
+        "title": "《禪的世界》第二集 (22之2)",
+        "audioUrl": "https://track.fstry.me/p/3g93h9dx/rss.soundon.fm/rssf/cf8b0ee4-7d73-4849-8abb-b1cdc30f3524/feedurl/525671b3-6405-46b1-9cf8-213ad056a039/rssFileVip.mp3?timestamp=1687904257094",
+        "duration": "26:31"
+      },
+      {
+        "title": "《禪的世界》第三集 (22之3)",
+        "audioUrl": "https://track.fstry.me/p/3g93h9dx/rss.soundon.fm/rssf/cf8b0ee4-7d73-4849-8abb-b1cdc30f3524/feedurl/8afd1387-9381-44af-b50f-8b19342ee0a4/rssFileVip.mp3?timestamp=1687904268035",
+        "duration": "29:20"
+      },
+      {
+        "title": "《禪的世界》第四集 (22之4)",
+        "audioUrl": "https://track.fstry.me/p/3g93h9dx/rss.soundon.fm/rssf/cf8b0ee4-7d73-4849-8abb-b1cdc30f3524/feedurl/4188659d-8203-49df-b69f-4af45f031e6c/rssFileVip.mp3?timestamp=1687904266936",
+        "duration": "23:27"
+      },
+      {
+        "title": "《禪的世界》第五集 (22之5)",
+        "audioUrl": "https://track.fstry.me/p/3g93h9dx/rss.soundon.fm/rssf/cf8b0ee4-7d73-4849-8abb-b1cdc30f3524/feedurl/8d9f786f-c5a3-4ce6-ae5e-0fab20dcdd71/rssFileVip.mp3?timestamp=1687904274933",
+        "duration": "28:21"
+      },
+      {
+        "title": "《禪的世界》第六集 (22之6)",
+        "audioUrl": "https://track.fstry.me/p/3g93h9dx/rss.soundon.fm/rssf/cf8b0ee4-7d73-4849-8abb-b1cdc30f3524/feedurl/e37238ff-d3f3-4e9f-8c98-ddc510e2b7e1/rssFileVip.mp3?timestamp=1687904267430",
+        "duration": "26:40"
+      },
+      {
+        "title": "《禪的世界》第七集 (22之7)",
+        "audioUrl": "https://track.fstry.me/p/3g93h9dx/rss.soundon.fm/rssf/cf8b0ee4-7d73-4849-8abb-b1cdc30f3524/feedurl/b76b50fa-a56a-4b64-8e4a-52d01c950613/rssFileVip.mp3?timestamp=1687904271323",
+        "duration": "23:41"
+      },
+      {
+        "title": "《禪的世界》第八集 (22之8)",
+        "audioUrl": "https://track.fstry.me/p/3g93h9dx/rss.soundon.fm/rssf/cf8b0ee4-7d73-4849-8abb-b1cdc30f3524/feedurl/18002793-49f7-41a3-84e0-ef938acabb58/rssFileVip.mp3?timestamp=1687904266228",
+        "duration": "26:09"
+      },
+      {
+        "title": "《禪的世界》第九集 (22之9)",
+        "audioUrl": "https://track.fstry.me/p/3g93h9dx/rss.soundon.fm/rssf/cf8b0ee4-7d73-4849-8abb-b1cdc30f3524/feedurl/014a33b0-a07e-495e-bd57-1d8daf3fb13c/rssFileVip.mp3?timestamp=1687904273223",
+        "duration": "40:47"
+      },
+      {
+        "title": "《禪的世界》第十集 (22之10)",
+        "audioUrl": "https://track.fstry.me/p/3g93h9dx/rss.soundon.fm/rssf/cf8b0ee4-7d73-4849-8abb-b1cdc30f3524/feedurl/67b863b3-e2b3-4876-9ab8-8098540c3f90/rssFileVip.mp3?timestamp=1687904270983",
+        "duration": "22:35"
+      },
+      {
+        "title": "《禪的世界》第十一集 (22之11)",
+        "audioUrl": "https://track.fstry.me/p/3g93h9dx/rss.soundon.fm/rssf/cf8b0ee4-7d73-4849-8abb-b1cdc30f3524/feedurl/00aef4d3-bf05-418b-ad60-ced069e748cb/rssFileVip.mp3?timestamp=1687904258918",
+        "duration": "26:47"
+      },
+      {
+        "title": "《禪的世界》第十二集 (22之12)",
+        "audioUrl": "https://track.fstry.me/p/3g93h9dx/rss.soundon.fm/rssf/cf8b0ee4-7d73-4849-8abb-b1cdc30f3524/feedurl/ad45b300-c026-40f3-8363-5bee72638d43/rssFileVip.mp3?timestamp=1687904267074",
+        "duration": "42:03"
+      },
+      {
+        "title": "《禪的世界》第十三集 (22之13)",
+        "audioUrl": "https://track.fstry.me/p/3g93h9dx/rss.soundon.fm/rssf/cf8b0ee4-7d73-4849-8abb-b1cdc30f3524/feedurl/dcb851a2-2d87-4cf1-9f4e-cd24f04f4eb1/rssFileVip.mp3?timestamp=1687904269698",
+        "duration": "27:20"
+      },
+      {
+        "title": "《禪的世界》第十四集 (22之14)",
+        "audioUrl": "https://track.fstry.me/p/3g93h9dx/rss.soundon.fm/rssf/cf8b0ee4-7d73-4849-8abb-b1cdc30f3524/feedurl/a468f74a-520c-4cec-89c8-681eaa5c2921/rssFileVip.mp3?timestamp=1687904257972",
+        "duration": "1:04:25"
+      },
+      {
+        "title": "《禪的世界》第十五集 (22之15)",
+        "audioUrl": "https://track.fstry.me/p/3g93h9dx/rss.soundon.fm/rssf/cf8b0ee4-7d73-4849-8abb-b1cdc30f3524/feedurl/aa5a56fe-16d8-4569-a196-c36c6042a9e3/rssFileVip.mp3?timestamp=1687904271113",
+        "duration": "54:51"
+      },
+      {
+        "title": "《禪的世界》第十六集 (22之16)",
+        "audioUrl": "https://track.fstry.me/p/3g93h9dx/rss.soundon.fm/rssf/cf8b0ee4-7d73-4849-8abb-b1cdc30f3524/feedurl/1e9da5cf-6588-452e-9b44-161a88ccf0a7/rssFileVip.mp3?timestamp=1687904252011",
+        "duration": "38:00"
+      },
+      {
+        "title": "《禪的世界》第十七集 (22之17)",
+        "audioUrl": "https://track.fstry.me/p/3g93h9dx/rss.soundon.fm/rssf/cf8b0ee4-7d73-4849-8abb-b1cdc30f3524/feedurl/61fece00-bdc0-41f0-bd1c-1ec7c0f6124d/rssFileVip.mp3?timestamp=1687904262054",
+        "duration": "34:16"
+      },
+      {
+        "title": "《禪的世界》第十八集 (22之18)",
+        "audioUrl": "https://track.fstry.me/p/3g93h9dx/rss.soundon.fm/rssf/cf8b0ee4-7d73-4849-8abb-b1cdc30f3524/feedurl/ba0ea130-bd5d-4e82-9844-2f929ac269ae/rssFileVip.mp3?timestamp=1687904263607",
+        "duration": "22:59"
+      },
+      {
+        "title": "《禪的世界》第十九集 (22之19)",
+        "audioUrl": "https://track.fstry.me/p/3g93h9dx/rss.soundon.fm/rssf/cf8b0ee4-7d73-4849-8abb-b1cdc30f3524/feedurl/5790cdcf-11e5-4e8a-8844-386eaee54948/rssFileVip.mp3?timestamp=1687904272791",
+        "duration": "24:09"
+      },
+      {
+        "title": "《禪的世界》第二十集 (22之20)",
+        "audioUrl": "https://track.fstry.me/p/3g93h9dx/rss.soundon.fm/rssf/cf8b0ee4-7d73-4849-8abb-b1cdc30f3524/feedurl/acdba71b-efa8-441d-97a2-b96b6b739f25/rssFileVip.mp3?timestamp=1687904253584",
+        "duration": "29:08"
+      },
+      {
+        "title": "《禪的世界》第二十一集 (22之21)",
+        "audioUrl": "https://track.fstry.me/p/3g93h9dx/rss.soundon.fm/rssf/cf8b0ee4-7d73-4849-8abb-b1cdc30f3524/feedurl/998f886d-9ed6-40b5-9efd-0bd00c720bf5/rssFileVip.mp3?timestamp=1687904261489",
+        "duration": "39:32"
+      },
+      {
+        "title": "《禪的世界》第二十二集 (22之22)",
+        "audioUrl": "https://track.fstry.me/p/3g93h9dx/rss.soundon.fm/rssf/cf8b0ee4-7d73-4849-8abb-b1cdc30f3524/feedurl/b1be0093-a796-4942-8a98-e6da21f56168/rssFileVip.mp3?timestamp=1687904254849",
+        "duration": "27:22"
+      }
+    ],
+    "episodeCount": 48
+  },
+  {
+    "id": "pod-shengyen-teach-pureland",
+    "title": "🎧【純音檔有聲書】《聖嚴法師教淨土法門》（官方全25集）",
+    "masterId": "shengyen",
+    "sutraId": "pureland-teachings",
+    "sect": "dual",
+    "ddmHall": true,
+    "type": "podcast",
+    "isPodcast": true,
+    "level": "關螢幕可聽・禪淨雙融",
+    "year": "法鼓山・聖嚴法師的有聲書 Podcast",
+    "featured": false,
+    "rssUrl": "https://feeds.soundon.fm/podcasts/cf8b0ee4-7d73-4849-8abb-b1cdc30f3524.xml",
+    "description": "完整 25 集有聲書純音檔，由聖嚴師父教您如何在生活中修持念佛與人間淨土。",
+    "episodes": [
+      {
+        "title": "《聖嚴法師教淨土法門》第一集 (25之1)",
+        "audioUrl": "https://track.fstry.me/p/3g93h9dx/rss.soundon.fm/rssf/cf8b0ee4-7d73-4849-8abb-b1cdc30f3524/feedurl/d06bf0b4-d8ea-4c12-b069-dde4309f20a2/rssFileVip.mp3?timestamp=1726115639198",
+        "duration": "17:22"
+      },
+      {
+        "title": "《聖嚴法師教淨土法門》第二集 (25之2)",
+        "audioUrl": "https://track.fstry.me/p/3g93h9dx/rss.soundon.fm/rssf/cf8b0ee4-7d73-4849-8abb-b1cdc30f3524/feedurl/42004194-01fd-45d8-beaf-78f87432b801/rssFileVip.mp3?timestamp=1726368375414",
+        "duration": "20:20"
+      },
+      {
+        "title": "《聖嚴法師教淨土法門》第三集 (25之3)",
+        "audioUrl": "https://track.fstry.me/p/3g93h9dx/rss.soundon.fm/rssf/cf8b0ee4-7d73-4849-8abb-b1cdc30f3524/feedurl/b014c44d-44bf-467e-a435-9701d309045c/rssFileVip.mp3?timestamp=1726625399482",
+        "duration": "21:08"
+      },
+      {
+        "title": "《聖嚴法師教淨土法門》第四集 (25之4)",
+        "audioUrl": "https://track.fstry.me/p/3g93h9dx/rss.soundon.fm/rssf/cf8b0ee4-7d73-4849-8abb-b1cdc30f3524/feedurl/7bd1144d-b57e-4405-ad13-c2514178638c/rssFileVip.mp3?timestamp=1726887078736",
+        "duration": "22:35"
+      },
+      {
+        "title": "《聖嚴法師教淨土法門》第五集 (25之5)",
+        "audioUrl": "https://track.fstry.me/p/3g93h9dx/rss.soundon.fm/rssf/cf8b0ee4-7d73-4849-8abb-b1cdc30f3524/feedurl/78ed7b0f-3b2a-4003-8851-86082439f2e0/rssFileVip.mp3?timestamp=1727147010448",
+        "duration": "15:07"
+      },
+      {
+        "title": "《聖嚴法師教淨土法門》第六集 (25之6)",
+        "audioUrl": "https://track.fstry.me/p/3g93h9dx/rss.soundon.fm/rssf/cf8b0ee4-7d73-4849-8abb-b1cdc30f3524/feedurl/6e1b35a4-fd92-474a-bc37-0643041a020d/rssFileVip.mp3?timestamp=1727403733039",
+        "duration": "33:25"
+      },
+      {
+        "title": "《聖嚴法師教淨土法門》第七集 (25之7)",
+        "audioUrl": "https://track.fstry.me/p/3g93h9dx/rss.soundon.fm/rssf/cf8b0ee4-7d73-4849-8abb-b1cdc30f3524/feedurl/e3b0130c-b4a1-49f3-af78-d4c59ea8bf11/rssFileVip.mp3?timestamp=1727672080554",
+        "duration": "17:20"
+      },
+      {
+        "title": "《聖嚴法師教淨土法門》第八集 (25之8)",
+        "audioUrl": "https://track.fstry.me/p/3g93h9dx/rss.soundon.fm/rssf/cf8b0ee4-7d73-4849-8abb-b1cdc30f3524/feedurl/467bfed2-5b12-4889-8f9e-da436d74b37b/rssFileVip.mp3?timestamp=1727924018550",
+        "duration": "17:47"
+      },
+      {
+        "title": "《聖嚴法師教淨土法門》第九集 (25之9)",
+        "audioUrl": "https://track.fstry.me/p/3g93h9dx/rss.soundon.fm/rssf/cf8b0ee4-7d73-4849-8abb-b1cdc30f3524/feedurl/a87a7d21-412c-4dd3-a188-3879caf8ccaf/rssFileVip.mp3?timestamp=1728185743111",
+        "duration": "25:00"
+      },
+      {
+        "title": "《聖嚴法師教淨土法門》第十集 (25之10)",
+        "audioUrl": "https://track.fstry.me/p/3g93h9dx/rss.soundon.fm/rssf/cf8b0ee4-7d73-4849-8abb-b1cdc30f3524/feedurl/d0b15f8f-643a-46e2-8378-13ca17a2e89d/rssFileVip.mp3?timestamp=1728451059609",
+        "duration": "22:38"
+      },
+      {
+        "title": "《聖嚴法師教淨土法門》第十一集 (25之11)",
+        "audioUrl": "https://track.fstry.me/p/3g93h9dx/rss.soundon.fm/rssf/cf8b0ee4-7d73-4849-8abb-b1cdc30f3524/feedurl/9926e9fc-45a4-4871-849c-f29885becf60/rssFileVip.mp3?timestamp=1728717885113",
+        "duration": "15:21"
+      },
+      {
+        "title": "《聖嚴法師教淨土法門》第十二集 (25之12)",
+        "audioUrl": "https://track.fstry.me/p/3g93h9dx/rss.soundon.fm/rssf/cf8b0ee4-7d73-4849-8abb-b1cdc30f3524/feedurl/379cdc58-fdc6-48f2-808d-fa9df5d13e78/rssFileVip.mp3?timestamp=1728958057403",
+        "duration": "32:06"
+      },
+      {
+        "title": "《聖嚴法師教淨土法門》第十三集 (25之13)",
+        "audioUrl": "https://track.fstry.me/p/3g93h9dx/rss.soundon.fm/rssf/cf8b0ee4-7d73-4849-8abb-b1cdc30f3524/feedurl/d2a02e1e-6df9-421e-b3ec-3d457ab0aab5/rssFileVip.mp3?timestamp=1729233177251",
+        "duration": "23:08"
+      },
+      {
+        "title": "《聖嚴法師教淨土法門》第十四集 (25之14)",
+        "audioUrl": "https://track.fstry.me/p/3g93h9dx/rss.soundon.fm/rssf/cf8b0ee4-7d73-4849-8abb-b1cdc30f3524/feedurl/496b83b7-89c2-4681-8d52-5dda87b3e879/rssFileVip.mp3?timestamp=1729477822529",
+        "duration": "1:08:47"
+      },
+      {
+        "title": "《聖嚴法師教淨土法門》第十五集 (25之15)",
+        "audioUrl": "https://track.fstry.me/p/3g93h9dx/rss.soundon.fm/rssf/cf8b0ee4-7d73-4849-8abb-b1cdc30f3524/feedurl/498b805f-ccaa-47c3-9499-8ba695248e27/rssFileVip.mp3?timestamp=1729737032803",
+        "duration": "25:46"
+      },
+      {
+        "title": "《聖嚴法師教淨土法門》第十六集 (25之16)",
+        "audioUrl": "https://track.fstry.me/p/3g93h9dx/rss.soundon.fm/rssf/cf8b0ee4-7d73-4849-8abb-b1cdc30f3524/feedurl/2a946f87-a9ad-4e81-9bde-a77f8deeefe1/rssFileVip.mp3?timestamp=1729996193200",
+        "duration": "40:23"
+      },
+      {
+        "title": "《聖嚴法師教淨土法門》第十七集 (25之17)",
+        "audioUrl": "https://track.fstry.me/p/3g93h9dx/rss.soundon.fm/rssf/cf8b0ee4-7d73-4849-8abb-b1cdc30f3524/feedurl/45007b3c-667d-4850-8973-7b13a463fd29/rssFileVip.mp3?timestamp=1730255367875",
+        "duration": "35:23"
+      },
+      {
+        "title": "《聖嚴法師教淨土法門》第十八集 (25之18)",
+        "audioUrl": "https://track.fstry.me/p/3g93h9dx/rss.soundon.fm/rssf/cf8b0ee4-7d73-4849-8abb-b1cdc30f3524/feedurl/d9048a82-85fd-4cf9-a107-ac74c60d12be/rssFileVip.mp3?timestamp=1730514568308",
+        "duration": "27:43"
+      },
+      {
+        "title": "《聖嚴法師教淨土法門》第十九集 (25之19)",
+        "audioUrl": "https://track.fstry.me/p/3g93h9dx/rss.soundon.fm/rssf/cf8b0ee4-7d73-4849-8abb-b1cdc30f3524/feedurl/ad1881fd-969b-4fbb-bc92-0339aada3cf7/rssFileVip.mp3?timestamp=1730773789117",
+        "duration": "33:31"
+      },
+      {
+        "title": "《聖嚴法師教淨土法門》第二十集 (25之20)",
+        "audioUrl": "https://track.fstry.me/p/3g93h9dx/rss.soundon.fm/rssf/cf8b0ee4-7d73-4849-8abb-b1cdc30f3524/feedurl/b387d700-3eb5-4467-b951-bc6a7223b506/rssFileVip.mp3?timestamp=1732537755577",
+        "duration": "30:47"
+      },
+      {
+        "title": "《聖嚴法師教淨土法門》第二十一集 (25之21)",
+        "audioUrl": "https://track.fstry.me/p/3g93h9dx/rss.soundon.fm/rssf/cf8b0ee4-7d73-4849-8abb-b1cdc30f3524/feedurl/ae521488-5ab4-4eb9-96c5-e8ac9b3f1e8d/rssFileVip.mp3?timestamp=1732537756181",
+        "duration": "29:44"
+      },
+      {
+        "title": "《聖嚴法師教淨土法門》第二十二集 (25之22)",
+        "audioUrl": "https://track.fstry.me/p/3g93h9dx/rss.soundon.fm/rssf/cf8b0ee4-7d73-4849-8abb-b1cdc30f3524/feedurl/73628149-c1ca-4f3c-8576-f05284e84830/rssFileVip.mp3?timestamp=1732537756482",
+        "duration": "59:02"
+      },
+      {
+        "title": "《聖嚴法師教淨土法門》第二十三集 (25之23)",
+        "audioUrl": "https://track.fstry.me/p/3g93h9dx/rss.soundon.fm/rssf/cf8b0ee4-7d73-4849-8abb-b1cdc30f3524/feedurl/2b6aab5c-abe0-4ae0-8069-b525bc3cf582/rssFileVip.mp3?timestamp=1732537755258",
+        "duration": "1:26:42"
+      },
+      {
+        "title": "《聖嚴法師教淨土法門》第二十四集 (25之24)",
+        "audioUrl": "https://track.fstry.me/p/3g93h9dx/rss.soundon.fm/rssf/cf8b0ee4-7d73-4849-8abb-b1cdc30f3524/feedurl/2ca23705-b7eb-4e99-88cf-3a9e279d104b/rssFileVip.mp3?timestamp=1732537755885",
+        "duration": "31:48"
+      },
+      {
+        "title": "《聖嚴法師教淨土法門》第二十五集 (25之25)",
+        "audioUrl": "https://track.fstry.me/p/3g93h9dx/rss.soundon.fm/rssf/cf8b0ee4-7d73-4849-8abb-b1cdc30f3524/feedurl/de61afa1-3985-484b-b394-c8fe335e75b1/rssFileVip.mp3?timestamp=1732537756788",
+        "duration": "43:32"
+      }
+    ],
+    "episodeCount": 25
+  },
+  {
+    "id": "pod-shengyen-qa-intro",
+    "title": "🎧【純音檔播客】聖嚴法師《答客問》與《正信的佛教》（官方全31集）",
+    "masterId": "shengyen",
+    "sutraId": "life-buddhism",
+    "sect": "chan",
+    "ddmHall": true,
+    "type": "podcast",
+    "isPodcast": true,
+    "level": "關螢幕可聽・初學必聽",
+    "year": "法鼓山官方 Podcast",
+    "featured": true,
+    "rssUrl": "https://feeds.soundon.fm/podcasts/c9a1b7ae-37c4-49e6-8340-92a856c5f040.xml",
+    "description": "整合《聖嚴法師答客問》（14 集）與《正信的佛教》有聲書（17 集），解答所有學佛日常疑問。",
+    "episodes": [
+      {
+        "title": "EP1－看破紅塵才學佛？/學佛就要放棄享受？/皈依三寶的意思 /幾歲才可以皈依？",
+        "audioUrl": "https://rss.soundon.fm/rssf/c9a1b7ae-37c4-49e6-8340-92a856c5f040/feedurl/71c4ac4b-3de8-43bd-9fb2-4b5210d597ef/rssFileVip.mp3?timestamp=1655293556089",
+        "duration": "40:33"
+      },
+      {
+        "title": "EP2－學佛後就要放下興趣嗜好？/出離心會阻礙人類社會進步？/佛教徒的賺錢觀/佛教徒的感情生活/何謂明師?",
+        "audioUrl": "https://rss.soundon.fm/rssf/c9a1b7ae-37c4-49e6-8340-92a856c5f040/feedurl/c6fb2766-eed8-4ef5-8b03-1c9af871850f/rssFileVip.mp3?timestamp=1655293576510",
+        "duration": "48:19"
+      },
+      {
+        "title": "EP3－信佛有所求是功利？/學佛做好事還會有所求？/佛教對神通異能的看法",
+        "audioUrl": "https://rss.soundon.fm/rssf/c9a1b7ae-37c4-49e6-8340-92a856c5f040/feedurl/41548080-2384-452a-a090-3178caee9295/rssFileVip.mp3?timestamp=1655293555390",
+        "duration": "26:18"
+      },
+      {
+        "title": "EP4 - 要如何把佛法融合在生活中？",
+        "audioUrl": "https://rss.soundon.fm/rssf/c9a1b7ae-37c4-49e6-8340-92a856c5f040/feedurl/e6a7d337-6fb5-42d0-abe0-4d15332dac39/rssFileVip.mp3?timestamp=1655293542008",
+        "duration": "10:54"
+      },
+      {
+        "title": "EP5 - 佛教徒要如何拿捏名利追求跟修行的尺度? /何謂修行? / 修行有哪些原則?",
+        "audioUrl": "https://rss.soundon.fm/rssf/c9a1b7ae-37c4-49e6-8340-92a856c5f040/feedurl/1295fae2-b895-472b-9392-a2224002c6bc/rssFileVip.mp3?timestamp=1655293538517",
+        "duration": "11:19"
+      },
+      {
+        "title": "EP6 - 在家居士如何作定課? / 在家拜佛要設置佛堂或是佛像嗎?",
+        "audioUrl": "https://rss.soundon.fm/rssf/c9a1b7ae-37c4-49e6-8340-92a856c5f040/feedurl/4cbe113d-884f-46c1-89d3-d0fae91d4c8f/rssFileVip.mp3?timestamp=1655293538778",
+        "duration": "16:50"
+      },
+      {
+        "title": "EP7 - 佛教徒比較重視理論，基督教比較重視實際?",
+        "audioUrl": "https://rss.soundon.fm/rssf/c9a1b7ae-37c4-49e6-8340-92a856c5f040/feedurl/eee5debe-4770-49a9-aa24-b16de14cef2b/rssFileVip.mp3?timestamp=1655293539258",
+        "duration": "06:43"
+      },
+      {
+        "title": "EP8 - 在家居士如何設佛堂？／在家學佛如何課誦？",
+        "audioUrl": "https://rss.soundon.fm/rssf/c9a1b7ae-37c4-49e6-8340-92a856c5f040/feedurl/faf332ad-da76-49d2-800a-23ad4ac3482f/rssFileVip.mp3?timestamp=1655293559550",
+        "duration": "27:53"
+      },
+      {
+        "title": "EP9 - 佛教徒一定要吃素？",
+        "audioUrl": "https://rss.soundon.fm/rssf/c9a1b7ae-37c4-49e6-8340-92a856c5f040/feedurl/0d2edf24-833a-4aa2-856d-f46d210efe60/rssFileVip.mp3?timestamp=1655293538753",
+        "duration": "14:10"
+      },
+      {
+        "title": "EP10 - 佛教徒該如何舉行喪葬儀式？/ 如何為亡者做佛事？/ 請別人代為念佛或代做佛事, 自己會受益嗎？",
+        "audioUrl": "https://rss.soundon.fm/rssf/c9a1b7ae-37c4-49e6-8340-92a856c5f040/feedurl/dc75cb82-378e-4b6d-b6e2-0c060f2c5ce2/rssFileVip.mp3?timestamp=1655293552864",
+        "duration": "22:39"
+      },
+      {
+        "title": "EP11 - 如何分辨佛教寺廟？/ 安太歲、點平安燈或是點光明燈，各有什麼不同的意義？",
+        "audioUrl": "https://rss.soundon.fm/rssf/c9a1b7ae-37c4-49e6-8340-92a856c5f040/feedurl/958be078-a2bc-4e6c-9e2d-48f8db517d6d/rssFileVip.mp3?timestamp=1655293546134",
+        "duration": "19:08"
+      },
+      {
+        "title": "EP12 - 民間的普渡活動跟佛教的盂蘭盆法會有何不同?",
+        "audioUrl": "https://rss.soundon.fm/rssf/c9a1b7ae-37c4-49e6-8340-92a856c5f040/feedurl/5637713f-5473-48e7-82bb-3bc34e39ee36/rssFileVip.mp3?timestamp=1655293538096",
+        "duration": "10:01"
+      },
+      {
+        "title": "EP13 - 佛教對於命相風水的看法",
+        "audioUrl": "https://rss.soundon.fm/rssf/c9a1b7ae-37c4-49e6-8340-92a856c5f040/feedurl/bfd16aad-c407-4efa-9f36-cbc59b04aa81/rssFileVip.mp3?timestamp=1655293543765",
+        "duration": "11:12"
+      },
+      {
+        "title": "EP14 - 佛教如何看待天災人禍？",
+        "audioUrl": "https://rss.soundon.fm/rssf/c9a1b7ae-37c4-49e6-8340-92a856c5f040/feedurl/61e6ede6-1f00-4480-8e27-5ab7364c6f6f/rssFileVip.mp3?timestamp=1655293377058",
+        "duration": "10:34"
+      },
+      {
+        "title": "《正信的佛教》第一集 (17之1)",
+        "audioUrl": "https://track.fstry.me/p/3g93h9dx/rss.soundon.fm/rssf/cf8b0ee4-7d73-4849-8abb-b1cdc30f3524/feedurl/fe9b90bc-ff39-42ae-a513-ea94ffc76a83/rssFileVip.mp3?timestamp=1687904255000",
+        "duration": "25:53"
+      },
+      {
+        "title": "《正信的佛教》第二集 (17之2)",
+        "audioUrl": "https://track.fstry.me/p/3g93h9dx/rss.soundon.fm/rssf/cf8b0ee4-7d73-4849-8abb-b1cdc30f3524/feedurl/f3b59e15-2794-4d0f-b58a-c438c171f4d8/rssFileVip.mp3?timestamp=1687904256250",
+        "duration": "28:04"
+      },
+      {
+        "title": "《正信的佛教》第三集 (17之3)",
+        "audioUrl": "https://track.fstry.me/p/3g93h9dx/rss.soundon.fm/rssf/cf8b0ee4-7d73-4849-8abb-b1cdc30f3524/feedurl/59e186f8-88ba-48ec-9dd6-a7f9663e7be6/rssFileVip.mp3?timestamp=1687904267837",
+        "duration": "27:57"
+      },
+      {
+        "title": "《正信的佛教》第四集 (17之4)",
+        "audioUrl": "https://track.fstry.me/p/3g93h9dx/rss.soundon.fm/rssf/cf8b0ee4-7d73-4849-8abb-b1cdc30f3524/feedurl/b4dae2a2-c4ec-420e-9d88-ec7813905d2c/rssFileVip.mp3?timestamp=1687904256797",
+        "duration": "30:05"
+      },
+      {
+        "title": "《正信的佛教》第五集 (17之5)",
+        "audioUrl": "https://track.fstry.me/p/3g93h9dx/rss.soundon.fm/rssf/cf8b0ee4-7d73-4849-8abb-b1cdc30f3524/feedurl/e30d9227-4d9e-4fe8-ace1-7965a6cb5f90/rssFileVip.mp3?timestamp=1687904259213",
+        "duration": "34:48"
+      },
+      {
+        "title": "《正信的佛教》第六集 (17之6)",
+        "audioUrl": "https://track.fstry.me/p/3g93h9dx/rss.soundon.fm/rssf/cf8b0ee4-7d73-4849-8abb-b1cdc30f3524/feedurl/38236e40-13a2-4919-8c78-a06612ae1259/rssFileVip.mp3?timestamp=1687904269631",
+        "duration": "27:45"
+      },
+      {
+        "title": "《正信的佛教》第七集 (17之7)",
+        "audioUrl": "https://track.fstry.me/p/3g93h9dx/rss.soundon.fm/rssf/cf8b0ee4-7d73-4849-8abb-b1cdc30f3524/feedurl/643586ba-bf40-4774-8014-998e38df0633/rssFileVip.mp3?timestamp=1687904272148",
+        "duration": "27:40"
+      },
+      {
+        "title": "《正信的佛教》第八集 (17之8)",
+        "audioUrl": "https://track.fstry.me/p/3g93h9dx/rss.soundon.fm/rssf/cf8b0ee4-7d73-4849-8abb-b1cdc30f3524/feedurl/c67a4fca-ca58-4c4c-a503-a9556a643267/rssFileVip.mp3?timestamp=1687904265310",
+        "duration": "25:46"
+      },
+      {
+        "title": "《正信的佛教》第九集 (17之9)",
+        "audioUrl": "https://track.fstry.me/p/3g93h9dx/rss.soundon.fm/rssf/cf8b0ee4-7d73-4849-8abb-b1cdc30f3524/feedurl/8b5365c3-9a1c-4453-bfd8-98f3b57fe133/rssFileVip.mp3?timestamp=1687904274594",
+        "duration": "32:30"
+      },
+      {
+        "title": "《正信的佛教》第十集 (17之10)",
+        "audioUrl": "https://track.fstry.me/p/3g93h9dx/rss.soundon.fm/rssf/cf8b0ee4-7d73-4849-8abb-b1cdc30f3524/feedurl/c6c31e67-9b45-49a6-811e-5fd1af14d5a0/rssFileVip.mp3?timestamp=1687904273752",
+        "duration": "23:59"
+      },
+      {
+        "title": "《正信的佛教》第十一集 (17之11)",
+        "audioUrl": "https://track.fstry.me/p/3g93h9dx/rss.soundon.fm/rssf/cf8b0ee4-7d73-4849-8abb-b1cdc30f3524/feedurl/b22fb094-8385-4a68-bc90-9748dce798c3/rssFileVip.mp3?timestamp=1687904254124",
+        "duration": "27:11"
+      },
+      {
+        "title": "《正信的佛教》第十二集 (17之12)",
+        "audioUrl": "https://track.fstry.me/p/3g93h9dx/rss.soundon.fm/rssf/cf8b0ee4-7d73-4849-8abb-b1cdc30f3524/feedurl/09ceeeb1-8c24-4031-a22d-15fca9c9bfa8/rssFileVip.mp3?timestamp=1687904268693",
+        "duration": "26:05"
+      },
+      {
+        "title": "《正信的佛教》第十三集 (17之13)",
+        "audioUrl": "https://track.fstry.me/p/3g93h9dx/rss.soundon.fm/rssf/cf8b0ee4-7d73-4849-8abb-b1cdc30f3524/feedurl/3ad4cc2e-0e8b-449b-b710-a6fbdfc72559/rssFileVip.mp3?timestamp=1687904258545",
+        "duration": "34:39"
+      },
+      {
+        "title": "《正信的佛教》第十四集 (17之14)",
+        "audioUrl": "https://track.fstry.me/p/3g93h9dx/rss.soundon.fm/rssf/cf8b0ee4-7d73-4849-8abb-b1cdc30f3524/feedurl/2993cd71-4b6b-455d-9d96-46533289b2b2/rssFileVip.mp3?timestamp=1687904261280",
+        "duration": "23:25"
+      },
+      {
+        "title": "《正信的佛教》第十五集 (17之15)",
+        "audioUrl": "https://track.fstry.me/p/3g93h9dx/rss.soundon.fm/rssf/cf8b0ee4-7d73-4849-8abb-b1cdc30f3524/feedurl/549b2a8a-4936-4083-92eb-4b5c51d35c9c/rssFileVip.mp3?timestamp=1687904275567",
+        "duration": "31:22"
+      },
+      {
+        "title": "《正信的佛教》第十六集 (17之16)",
+        "audioUrl": "https://track.fstry.me/p/3g93h9dx/rss.soundon.fm/rssf/cf8b0ee4-7d73-4849-8abb-b1cdc30f3524/feedurl/29ae7242-c6eb-4ed3-a3b6-fe68804cd655/rssFileVip.mp3?timestamp=1687904272073",
+        "duration": "25:51"
+      },
+      {
+        "title": "《正信的佛教》第十七集 (17之17)",
+        "audioUrl": "https://track.fstry.me/p/3g93h9dx/rss.soundon.fm/rssf/cf8b0ee4-7d73-4849-8abb-b1cdc30f3524/feedurl/741f14c4-eec6-4c08-b7da-631badd0531e/rssFileVip.mp3?timestamp=1687904262330",
+        "duration": "32:34"
+      }
+    ],
+    "episodeCount": 31
+  },
+  {
+    "id": "pod-ddm-chanbuchan",
+    "title": "🎧【純音檔播客】法鼓山《心裡有軌：禪，不纏》日常禪修問答（精選30集）",
+    "masterId": "ddm-sangha",
+    "sutraId": "chan-mozhao-huatou",
+    "sect": "chan",
+    "ddmHall": true,
+    "type": "podcast",
+    "isPodcast": true,
+    "level": "關螢幕可聽・輕鬆對談",
+    "year": "法鼓山・心裡有軌官方 Podcast",
+    "featured": true,
+    "rssUrl": "https://feeds.soundon.fm/podcasts/b0ee1496-91db-4cb3-a225-674628bdd0c0.xml",
+    "description": "法鼓山人氣官方 Podcast《禪，不纏》精選 30 集純音檔，輕鬆對話解答禪修與生活煩惱，極適合通勤聆聽！",
+    "episodes": [
+      {
+        "title": "【禪，不纏｜EP270】禪宗故事／慧空聖嚴．我們的師父",
+        "audioUrl": "https://rss.soundon.fm/rssf/b0ee1496-91db-4cb3-a225-674628bdd0c0/feedurl/1d58b08c-e7c8-48fa-9868-c06439525648/rssFileVip.mp3?timestamp=1790705126757",
+        "duration": "49:53"
+      },
+      {
+        "title": "【禪，不纏｜EP269】禪宗故事／慧空聖嚴．中華禪法鼓宗",
+        "audioUrl": "https://rss.soundon.fm/rssf/b0ee1496-91db-4cb3-a225-674628bdd0c0/feedurl/a2466aa9-5b94-4df2-8860-cd9c9d474d04/rssFileVip.mp3?timestamp=1790100302964",
+        "duration": "31:47"
+      },
+      {
+        "title": "【禪，不纏｜EP268】禪宗故事／慧空聖嚴．法鼓山的創辦人",
+        "audioUrl": "https://rss.soundon.fm/rssf/b0ee1496-91db-4cb3-a225-674628bdd0c0/feedurl/5c7290b4-fa1a-4d97-836f-f94c16ba679e/rssFileVip.mp3?timestamp=1789585421540",
+        "duration": "47:31"
+      },
+      {
+        "title": "【禪，不纏｜EP267】禪宗故事／太虛唯心．人間佛教的倡導者",
+        "audioUrl": "https://rss.soundon.fm/rssf/b0ee1496-91db-4cb3-a225-674628bdd0c0/feedurl/5a4ce178-4f56-4758-850b-82f3bd6f5f51/rssFileVip.mp3?timestamp=1788890768138",
+        "duration": "26:08"
+      },
+      {
+        "title": "【禪，不纏｜EP266】禪宗故事／來果妙樹．打造第一禪宗專門道場",
+        "audioUrl": "https://rss.soundon.fm/rssf/b0ee1496-91db-4cb3-a225-674628bdd0c0/feedurl/8db3438d-78db-41ec-bc42-7fbbf8983396/rssFileVip.mp3?timestamp=1788289510144",
+        "duration": "28:21"
+      },
+      {
+        "title": "【禪，不纏｜EP265】禪宗故事／虛雲德清．近代禪宗最偉大的高僧",
+        "audioUrl": "https://rss.soundon.fm/rssf/b0ee1496-91db-4cb3-a225-674628bdd0c0/feedurl/c4c3bcc5-3e4d-4486-a6ee-d81bb3c4f246/rssFileVip.mp3?timestamp=1787684595403",
+        "duration": "29:09"
+      },
+      {
+        "title": "【禪，不纏｜EP264】禪宗故事／玉林通琇．清初的紫衣國師",
+        "audioUrl": "https://rss.soundon.fm/rssf/b0ee1496-91db-4cb3-a225-674628bdd0c0/feedurl/98e1892e-6a5c-4753-9657-9d777a188e35/rssFileVip.mp3?timestamp=1787079929583",
+        "duration": "36:07"
+      },
+      {
+        "title": "【禪，不纏｜EP263】禪宗故事／無異元來．歷歷分明",
+        "audioUrl": "https://rss.soundon.fm/rssf/b0ee1496-91db-4cb3-a225-674628bdd0c0/feedurl/77c7fb39-da91-4a08-a282-8708c46a5b60/rssFileVip.mp3?timestamp=1786475204756",
+        "duration": "45:09"
+      },
+      {
+        "title": "【禪，不纏｜EP262】禪宗故事／湛然圓澄．明末曹洞法脈傳承",
+        "audioUrl": "https://rss.soundon.fm/rssf/b0ee1496-91db-4cb3-a225-674628bdd0c0/feedurl/5653ea53-3449-40b0-9876-5a838db3b2e9/rssFileVip.mp3?timestamp=1786302206868",
+        "duration": "25:02"
+      },
+      {
+        "title": "【禪，不纏｜EP261】禪宗故事／憨山德清．興南華祖庭",
+        "audioUrl": "https://rss.soundon.fm/rssf/b0ee1496-91db-4cb3-a225-674628bdd0c0/feedurl/058e07ca-2f04-4ff8-b785-9b6dd10c939a/rssFileVip.mp3?timestamp=1785265492930",
+        "duration": "30:41"
+      },
+      {
+        "title": "【禪，不纏｜EP260】禪宗故事／紫柏真可．刻大藏經方冊",
+        "audioUrl": "https://rss.soundon.fm/rssf/b0ee1496-91db-4cb3-a225-674628bdd0c0/feedurl/152e19fb-9026-4547-a667-fb6107fa95cc/rssFileVip.mp3?timestamp=1784660033350",
+        "duration": "23:27"
+      },
+      {
+        "title": "【禪，不纏｜EP259】禪宗故事／雲棲袾宏．參究念佛",
+        "audioUrl": "https://rss.soundon.fm/rssf/b0ee1496-91db-4cb3-a225-674628bdd0c0/feedurl/645352b8-201b-435e-ad8c-a47b4dd38470/rssFileVip.mp3?timestamp=1784069994337",
+        "duration": "29:20"
+      },
+      {
+        "title": "【禪，不纏｜EP257】禪宗故事／雲谷法會．大法草昧力振其道",
+        "audioUrl": "https://rss.soundon.fm/rssf/b0ee1496-91db-4cb3-a225-674628bdd0c0/feedurl/e91ff723-a029-4594-be4a-8754955a44b9/rssFileVip.mp3?timestamp=1782845899470",
+        "duration": "21:26"
+      },
+      {
+        "title": "【禪，不纏｜EP256】禪宗故事／中峰明本．《三時繫念》的編撰者",
+        "audioUrl": "https://rss.soundon.fm/rssf/b0ee1496-91db-4cb3-a225-674628bdd0c0/feedurl/10f300d2-0718-4aeb-9a44-8c29f5222d91/rssFileVip.mp3?timestamp=1782241348691",
+        "duration": "21:37"
+      },
+      {
+        "title": "【禪，不纏｜EP255】禪宗故事／鐵牛持定．鐵牛無力懶耕田",
+        "audioUrl": "https://rss.soundon.fm/rssf/b0ee1496-91db-4cb3-a225-674628bdd0c0/feedurl/dd7f569b-fbb6-466c-a1b4-1ca4b05c170e/rssFileVip.mp3?timestamp=1781636404665",
+        "duration": "18:21"
+      },
+      {
+        "title": "【禪，不纏｜EP254】禪宗故事／高峰原妙．主在什麼處",
+        "audioUrl": "https://rss.soundon.fm/rssf/b0ee1496-91db-4cb3-a225-674628bdd0c0/feedurl/4e66ca91-85be-4192-b16d-c7398b7f2bad/rssFileVip.mp3?timestamp=1781031795333",
+        "duration": "30:55"
+      },
+      {
+        "title": "【禪，不纏｜EP253】禪宗故事／薦福悟本．接地氣的禪師",
+        "audioUrl": "https://rss.soundon.fm/rssf/b0ee1496-91db-4cb3-a225-674628bdd0c0/feedurl/de18f125-70d6-486d-98ba-6ef7d9097d45/rssFileVip.mp3?timestamp=1780427533868",
+        "duration": "21:30"
+      },
+      {
+        "title": "【禪，不纏｜EP252】禪宗故事／開善道謙．長沙送信",
+        "audioUrl": "https://rss.soundon.fm/rssf/b0ee1496-91db-4cb3-a225-674628bdd0c0/feedurl/8c126a9f-5a00-4a7e-aad4-7428ef70bd09/rssFileVip.mp3?timestamp=1779822317310",
+        "duration": "18:02"
+      },
+      {
+        "title": "【禪，不纏｜EP251】禪宗故事／懶庵鼎需．趙州東壁挂葫蘆",
+        "audioUrl": "https://rss.soundon.fm/rssf/b0ee1496-91db-4cb3-a225-674628bdd0c0/feedurl/45ed8b56-67ac-40b2-acfa-ce7ab0575bb9/rssFileVip.mp3?timestamp=1779217649409",
+        "duration": "16:29"
+      },
+      {
+        "title": "【禪，不纏｜EP250】禪宗故事／晦庵彌光．光狀元",
+        "audioUrl": "https://rss.soundon.fm/rssf/b0ee1496-91db-4cb3-a225-674628bdd0c0/feedurl/c6ec9b0b-7d75-44bf-9fea-92f7080bd9ca/rssFileVip.mp3?timestamp=1778887607017",
+        "duration": "20:31"
+      },
+      {
+        "title": "【禪，不纏｜EP249】禪宗故事／大慧宗杲．話頭禪",
+        "audioUrl": "https://rss.soundon.fm/rssf/b0ee1496-91db-4cb3-a225-674628bdd0c0/feedurl/9caadb0e-4499-4dfb-bcac-953405116860/rssFileVip.mp3?timestamp=1778023634398",
+        "duration": "31:39"
+      },
+      {
+        "title": "【禪，不纏｜EP248】禪宗故事／大慧宗杲．握竹篦以驗學者",
+        "audioUrl": "https://rss.soundon.fm/rssf/b0ee1496-91db-4cb3-a225-674628bdd0c0/feedurl/90a526e9-f7f5-4cc8-acb9-3f5b15f2df6c/rssFileVip.mp3?timestamp=1777418652346",
+        "duration": "38:51"
+      },
+      {
+        "title": "【禪，不纏｜EP247】禪宗故事／南堂元靜．悟於臨濟三頓棒",
+        "audioUrl": "https://rss.soundon.fm/rssf/b0ee1496-91db-4cb3-a225-674628bdd0c0/feedurl/54069072-faea-47fc-9b83-8a2b4a07f612/rssFileVip.mp3?timestamp=1776814687355",
+        "duration": "18:55"
+      },
+      {
+        "title": "【禪，不纏｜EP246】禪宗故事／克勤圜悟．佛果禪師",
+        "audioUrl": "https://rss.soundon.fm/rssf/b0ee1496-91db-4cb3-a225-674628bdd0c0/feedurl/5005cac4-7e57-40ab-87c4-229d282f6a6c/rssFileVip.mp3?timestamp=1776209652012",
+        "duration": "26:26"
+      },
+      {
+        "title": "【禪，不纏｜EP245】禪宗故事／清遠佛眼．撥爐悟道",
+        "audioUrl": "https://rss.soundon.fm/rssf/b0ee1496-91db-4cb3-a225-674628bdd0c0/feedurl/96b865cc-79f1-4b99-ba95-14bb07882b47/rssFileVip.mp3?timestamp=1775604870163",
+        "duration": "28:04"
+      },
+      {
+        "title": "【禪，不纏｜EP244】禪宗故事／天童宏智正覺．開創默照禪法",
+        "audioUrl": "https://rss.soundon.fm/rssf/b0ee1496-91db-4cb3-a225-674628bdd0c0/feedurl/53f811c5-a0c3-4ad3-9faf-c30aaedb8a92/rssFileVip.mp3?timestamp=1775086314419",
+        "duration": "35:18"
+      },
+      {
+        "title": "【禪，不纏｜EP243】禪宗故事／黃龍祖心．出家失而復明",
+        "audioUrl": "https://rss.soundon.fm/rssf/b0ee1496-91db-4cb3-a225-674628bdd0c0/feedurl/e7c0b8b2-4130-41a9-9e8d-8c8483e6463a/rssFileVip.mp3?timestamp=1774394352657",
+        "duration": "27:02"
+      },
+      {
+        "title": "【禪，不纏｜EP242】禪宗故事／楊岐方會．汾陽晚參",
+        "audioUrl": "https://rss.soundon.fm/rssf/b0ee1496-91db-4cb3-a225-674628bdd0c0/feedurl/dacbfe34-4b9f-438c-8961-52038b5fefc5/rssFileVip.mp3?timestamp=1773988342987",
+        "duration": "20:48"
+      },
+      {
+        "title": "【禪，不纏｜EP241】禪宗故事／楊岐方會．臨濟楊岐派開創者",
+        "audioUrl": "https://rss.soundon.fm/rssf/b0ee1496-91db-4cb3-a225-674628bdd0c0/feedurl/a3dbb961-8c31-4326-aaa4-44393ce035a6/rssFileVip.mp3?timestamp=1773184097775",
+        "duration": "21:49"
+      },
+      {
+        "title": "【禪，不纏｜EP240】禪宗故事／黃龍慧南．放過臨濟",
+        "audioUrl": "https://rss.soundon.fm/rssf/b0ee1496-91db-4cb3-a225-674628bdd0c0/feedurl/44ee3b91-58f1-4564-9428-4e3067efa024/rssFileVip.mp3?timestamp=1772577537663",
+        "duration": "26:33"
+      }
+    ],
+    "episodeCount": 30
+  },
+  {
+    "id": "pod-jianhui-zhiguan",
+    "title": "🎧【純音檔播客】見輝法師《秒懂止觀禪修》＆《楞嚴精進禪七》（官方全47集）",
+    "masterId": "jian-hui",
+    "sutraId": "chan-mozhao-huatou",
+    "sect": "chan",
+    "type": "podcast",
+    "isPodcast": true,
+    "level": "關螢幕可聽・止觀禪七",
+    "year": "見輝法師・禪門修證旨要 Podcast",
+    "featured": true,
+    "rssUrl": "https://feed.firstory.me/rss/user/cl6be8u7p01wu01w24syp8u2f",
+    "description": "見輝法師官方純音檔播客：整合《秒懂止觀禪修》（25 集）與《楞嚴精進禪七》開示（22 集），支援鎖屏背景收聽。",
+    "episodes": [
+      {
+        "title": "【秒懂止觀禪修】04 數息觀 六妙門 參禪的先決條件 秒懂佛經系列 見輝法師",
+        "audioUrl": "https://m.cdn.firstory.me/track/cl6be8u7p01wu01w24syp8u2f/cm9pen6ji0ppy01w6elhogrce/https%3A%2F%2Fd3mww1g1pfq2pt.cloudfront.net%2FRecord%2Fcl6be8u7p01wu01w24syp8u2f%2Fcm9pen6ji0ppz01w6h1jnfiy6.mp3?v=1745140373433",
+        "duration": "29:17"
+      },
+      {
+        "title": "【秒懂止觀禪修】02 數息觀 數息的目的與方法 秒懂佛經系列 見輝法師",
+        "audioUrl": "https://m.cdn.firstory.me/track/cl6be8u7p01wu01w24syp8u2f/cm9pen6ji0caw01tt2drx3mwc/https%3A%2F%2Fd3mww1g1pfq2pt.cloudfront.net%2FRecord%2Fcl6be8u7p01wu01w24syp8u2f%2Fcm9pen6ji0cax01ttdz867acu.mp3?v=1745140286968",
+        "duration": "27:20"
+      },
+      {
+        "title": "【秒懂止觀禪修】01 禪修的意義及基本要領 秒懂佛經系列 見輝法師",
+        "audioUrl": "https://m.cdn.firstory.me/track/cl6be8u7p01wu01w24syp8u2f/cm9pen6j60e8k01wgeo8je3e7/https%3A%2F%2Fd3mww1g1pfq2pt.cloudfront.net%2FRecord%2Fcl6be8u7p01wu01w24syp8u2f%2Fcm9pen6j70e8l01wgg8f3eabv.mp3?v=1745139901412",
+        "duration": "33:20"
+      },
+      {
+        "title": "【秒懂止觀禪修】03 數息觀 六妙門-數隨止觀還淨 秒懂佛經系列 見輝法師",
+        "audioUrl": "https://m.cdn.firstory.me/track/cl6be8u7p01wu01w24syp8u2f/cm9pen6k607lo01v0h21bdizw/https%3A%2F%2Fd3mww1g1pfq2pt.cloudfront.net%2FRecord%2Fcl6be8u7p01wu01w24syp8u2f%2Fcm9pen6k707lp01v08qdy2l5c.mp3?v=1745140335607",
+        "duration": "29:06"
+      },
+      {
+        "title": "【秒懂止觀禪修】05 參禪要旨 參禪的先決條件 用功入門方法 見輝法師",
+        "audioUrl": "https://m.cdn.firstory.me/track/cl6be8u7p01wu01w24syp8u2f/cm9pen6jp0cay01ttdno4bu3f/https%3A%2F%2Fd3mww1g1pfq2pt.cloudfront.net%2FRecord%2Fcl6be8u7p01wu01w24syp8u2f%2Fcm9pen6jp0caz01tt02k0d3j1.mp3?v=1745140424021",
+        "duration": "29:11"
+      },
+      {
+        "title": "【秒懂止觀禪修】07 改善關係的秘方-慈悲觀-七周緣慈 見輝法師",
+        "audioUrl": "https://m.cdn.firstory.me/track/cl6be8u7p01wu01w24syp8u2f/cm9pen6jh0vl601tleba32jp3/https%3A%2F%2Fd3mww1g1pfq2pt.cloudfront.net%2FRecord%2Fcl6be8u7p01wu01w24syp8u2f%2Fcm9pen6jh0vl701tlf30c1ica.mp3?v=1745140530530",
+        "duration": "30:41"
+      },
+      {
+        "title": "【秒懂止觀禪修】06 參禪要旨  用功入門方法 星徹法師",
+        "audioUrl": "https://m.cdn.firstory.me/track/cl6be8u7p01wu01w24syp8u2f/cm9pen6jb0q9d01tu7q145a9h/https%3A%2F%2Fd3mww1g1pfq2pt.cloudfront.net%2FRecord%2Fcl6be8u7p01wu01w24syp8u2f%2Fcm9pen6jb0q9e01tug55vd817.mp3?v=1745140475142",
+        "duration": "39:16"
+      },
+      {
+        "title": "【秒懂止觀禪修】08 擴大心量的祕方 慈悲觀-四無量心 見輝法師",
+        "audioUrl": "https://m.cdn.firstory.me/track/cl6be8u7p01wu01w24syp8u2f/cm9pen6ix0e2401vj0uzsdcwr/https%3A%2F%2Fd3mww1g1pfq2pt.cloudfront.net%2FRecord%2Fcl6be8u7p01wu01w24syp8u2f%2Fcm9pen6ix0e2501vj1mih35gu.mp3?v=1745140578695",
+        "duration": "33:16"
+      },
+      {
+        "title": "【秒懂止觀禪修】09 二十五方便 秒懂佛經系列 見輝法師",
+        "audioUrl": "https://m.cdn.firstory.me/track/cl6be8u7p01wu01w24syp8u2f/cm9pen6k00pq001w6ca2rehvp/https%3A%2F%2Fd3mww1g1pfq2pt.cloudfront.net%2FRecord%2Fcl6be8u7p01wu01w24syp8u2f%2Fcm9pen6k00pq101w67j38fx6w.mp3?v=1745140624531",
+        "duration": "34:36"
+      },
+      {
+        "title": "【秒懂止觀禪修】10 九住心 秒懂佛經系列 見輝法師",
+        "audioUrl": "https://m.cdn.firstory.me/track/cl6be8u7p01wu01w24syp8u2f/cmbdn9bfa0w4101ze91jvdpva/https%3A%2F%2Fd3mww1g1pfq2pt.cloudfront.net%2FRecord%2Fcl6be8u7p01wu01w24syp8u2f%2Fcmbdn9bfa0w4201ze9foc7kuo.mp3?v=1753115658193",
+        "duration": "28:25"
+      },
+      {
+        "title": "【秒懂止觀禪修】11 六即佛 秒懂佛經系列 見輝法師",
+        "audioUrl": "https://m.cdn.firstory.me/track/cl6be8u7p01wu01w24syp8u2f/cmbdn9eag0jec01xwbsza2i8g/https%3A%2F%2Fd3mww1g1pfq2pt.cloudfront.net%2FRecord%2Fcl6be8u7p01wu01w24syp8u2f%2Fcmbdn9eag0jed01xwa7rde96c.mp3?v=1748781484794",
+        "duration": "30:33"
+      },
+      {
+        "title": "【秒懂止觀禪修】12 六即佛 秒懂佛經系列 見輝法師",
+        "audioUrl": "https://m.cdn.firstory.me/track/cl6be8u7p01wu01w24syp8u2f/cmbdn9h0f0hcz01xxbacr1hpu/https%3A%2F%2Fd3mww1g1pfq2pt.cloudfront.net%2FRecord%2Fcl6be8u7p01wu01w24syp8u2f%2Fcmbdn9h0f0hd001xxcsnjdzuh.mp3?v=1748781508160",
+        "duration": "33:23"
+      },
+      {
+        "title": "【秒懂止觀禪修】13 十牛圖 秒懂佛經系列 見輝法師",
+        "audioUrl": "https://m.cdn.firstory.me/track/cl6be8u7p01wu01w24syp8u2f/cmbdn9jsq1gzy01xz40v28l5p/https%3A%2F%2Fd3mww1g1pfq2pt.cloudfront.net%2FRecord%2Fcl6be8u7p01wu01w24syp8u2f%2Fcmbdn9jsq1gzz01xz0nfb91nz.mp3?v=1748781532738",
+        "duration": "31:42"
+      },
+      {
+        "title": "【秒懂止觀禪修】14 十牛圖 秒懂佛經系列 見輝法師",
+        "audioUrl": "https://m.cdn.firstory.me/track/cl6be8u7p01wu01w24syp8u2f/cmbdn9mt41by601y34p9b7i4a/https%3A%2F%2Fd3mww1g1pfq2pt.cloudfront.net%2FRecord%2Fcl6be8u7p01wu01w24syp8u2f%2Fcmbdn9mt41by701y3507th951.mp3?v=1748781552294",
+        "duration": "28:04"
+      },
+      {
+        "title": "【秒懂止觀禪修】15 十牛圖3 秒懂佛經系列 星煦法師",
+        "audioUrl": "https://m.cdn.firstory.me/track/cl6be8u7p01wu01w24syp8u2f/cmcmlngl605or01vo5far60dq/https%3A%2F%2Fd3mww1g1pfq2pt.cloudfront.net%2FRecord%2Fcl6be8u7p01wu01w24syp8u2f%2Fcmcmlngl605os01vo60da28h6.mp3?v=1751499777690",
+        "duration": "31:09"
+      },
+      {
+        "title": "【秒懂止觀禪修】16 十牛圖4 秒懂佛經系列 星慕法師",
+        "audioUrl": "https://m.cdn.firstory.me/track/cl6be8u7p01wu01w24syp8u2f/cmcmlnjcz0fvz01w10j266bml/https%3A%2F%2Fd3mww1g1pfq2pt.cloudfront.net%2FRecord%2Fcl6be8u7p01wu01w24syp8u2f%2Fcmcmlnjcz0fw001w11ghgfk86.mp3?v=1751499800577",
+        "duration": "36:19"
+      },
+      {
+        "title": "【秒懂止觀禪修】17 走火入魔--五十陰魔--色陰 秒懂佛經系列 見輝法師",
+        "audioUrl": "https://m.cdn.firstory.me/track/cl6be8u7p01wu01w24syp8u2f/cmcmlnm4j044i01xe6dm8bztp/https%3A%2F%2Fd3mww1g1pfq2pt.cloudfront.net%2FRecord%2Fcl6be8u7p01wu01w24syp8u2f%2Fcmcmlnm4j044j01xe34w900r5.mp3?v=1751499820888",
+        "duration": "30:28"
+      },
+      {
+        "title": "【秒懂止觀禪修】18 走火入魔 五十陰魔 受陰 見輝法師",
+        "audioUrl": "https://m.cdn.firstory.me/track/cl6be8u7p01wu01w24syp8u2f/cmcmlnp660g2s01wheals8mjl/https%3A%2F%2Fd3mww1g1pfq2pt.cloudfront.net%2FRecord%2Fcl6be8u7p01wu01w24syp8u2f%2Fcmcmlnp660g2t01whe8ri470r.mp3?v=1751499846285",
+        "duration": "32:05"
+      },
+      {
+        "title": "【秒懂止觀禪修】19 走火入魔--五十陰魔--想陰 見輝法師",
+        "audioUrl": "https://m.cdn.firstory.me/track/cl6be8u7p01wu01w24syp8u2f/cmdwaapsz003r01vo9ccu0b36/https%3A%2F%2Fd3mww1g1pfq2pt.cloudfront.net%2FRecord%2Fcl6be8u7p01wu01w24syp8u2f%2Fcmdwaapsz003s01vo7amy6qqy.mp3?v=1754262085496",
+        "duration": "26:36"
+      },
+      {
+        "title": "【秒懂止觀禪修】20 走火入魔--五十陰魔--行陰 見輝法師",
+        "audioUrl": "https://m.cdn.firstory.me/track/cl6be8u7p01wu01w24syp8u2f/cmdwaash601xb01u9bmh91zyf/https%3A%2F%2Fd3mww1g1pfq2pt.cloudfront.net%2FRecord%2Fcl6be8u7p01wu01w24syp8u2f%2Fcmdwaash601xc01u97j6g5fzr.mp3?v=1754262123641",
+        "duration": "33:13"
+      },
+      {
+        "title": "【秒懂止觀禪修】21 走火入魔--五十陰魔--識陰 見輝法師",
+        "audioUrl": "https://m.cdn.firstory.me/track/cl6be8u7p01wu01w24syp8u2f/cmdwaav5v00ao01wa66pgaff2/https%3A%2F%2Fd3mww1g1pfq2pt.cloudfront.net%2FRecord%2Fcl6be8u7p01wu01w24syp8u2f%2Fcmdwaav5v00ap01wa38kfcfve.mp3?v=1754262145160",
+        "duration": "26:46"
+      },
+      {
+        "title": "【秒懂止觀禪修】22 禪那界說 禪的類別 見輝法師",
+        "audioUrl": "https://m.cdn.firstory.me/track/cl6be8u7p01wu01w24syp8u2f/cmf0bd4x2008z01tp9lzm98t1/https%3A%2F%2Fd3mww1g1pfq2pt.cloudfront.net%2FRecord%2Fcl6be8u7p01wu01w24syp8u2f%2Fcmf0bd4x2009001tpgrex92wb.mp3?v=1756682670691",
+        "duration": "29:56"
+      },
+      {
+        "title": "【秒懂止觀禪修】23 始終心要01 見輝法師",
+        "audioUrl": "https://m.cdn.firstory.me/track/cl6be8u7p01wu01w24syp8u2f/cmf0bd7l303o201sta3cz7n0d/https%3A%2F%2Fd3mww1g1pfq2pt.cloudfront.net%2FRecord%2Fcl6be8u7p01wu01w24syp8u2f%2Fcmf0bd7l303o301st4qu37mwy.mp3?v=1756682724321",
+        "duration": "31:50"
+      },
+      {
+        "title": "【秒懂止觀禪修】24 達摩二入四行觀 見輝法師",
+        "audioUrl": "https://m.cdn.firstory.me/track/cl6be8u7p01wu01w24syp8u2f/cmf0bdaae03mq01s3gcjwfybx/https%3A%2F%2Fd3mww1g1pfq2pt.cloudfront.net%2FRecord%2Fcl6be8u7p01wu01w24syp8u2f%2Fcmf0bdaae03mr01s358nv783w.mp3?v=1756682758304",
+        "duration": "28:17"
+      },
+      {
+        "title": "【秒懂止觀禪修】25 四諦十六行相 苦諦集諦四相 見輝法師",
+        "audioUrl": "https://m.cdn.firstory.me/track/cl6be8u7p01wu01w24syp8u2f/cmf0bdcz1009201tp4fzeh4lu/https%3A%2F%2Fd3mww1g1pfq2pt.cloudfront.net%2FRecord%2Fcl6be8u7p01wu01w24syp8u2f%2Fcmf0bdcz1009301tpg9am0i3y.mp3?v=1756682803540",
+        "duration": "32:54"
+      },
+      {
+        "title": "2021楞嚴精進禪七-1.禪七意義及目的",
+        "audioUrl": "https://m.cdn.firstory.me/track/cl6be8u7p01wu01w24syp8u2f/clephh41j003501vw8znqhef9/https%3A%2F%2Fd3mww1g1pfq2pt.cloudfront.net%2FRecord%2Fcl6be8u7p01wu01w24syp8u2f%2Fclephh41j003601vw8fn68dxe.mp3?v=1677663459912",
+        "duration": "1:25:42"
+      },
+      {
+        "title": "2021楞嚴精進禪七-2.數息觀",
+        "audioUrl": "https://m.cdn.firstory.me/track/cl6be8u7p01wu01w24syp8u2f/clephjmkb003701vwgibcfrvt/https%3A%2F%2Fd3mww1g1pfq2pt.cloudfront.net%2FRecord%2Fcl6be8u7p01wu01w24syp8u2f%2Fclephjmkc003801vw3z0z6zy2.mp3?v=1677666358061",
+        "duration": "1:03:58"
+      },
+      {
+        "title": "2021楞嚴精進禪七-3.數息觀(2)十牛圖 六妙門",
+        "audioUrl": "https://m.cdn.firstory.me/track/cl6be8u7p01wu01w24syp8u2f/clephln8c001901uaffas6of8/https%3A%2F%2Fd3mww1g1pfq2pt.cloudfront.net%2FRecord%2Fcl6be8u7p01wu01w24syp8u2f%2Fclephln8c001a01ua8k3re0qs.mp3?v=1677663922568",
+        "duration": "59:10"
+      },
+      {
+        "title": "2021楞嚴精進禪七-4.修行的境界",
+        "audioUrl": "https://m.cdn.firstory.me/track/cl6be8u7p01wu01w24syp8u2f/clephu95x003d01vw7wulhrbu/https%3A%2F%2Fd3mww1g1pfq2pt.cloudfront.net%2FRecord%2Fcl6be8u7p01wu01w24syp8u2f%2Fclephu95x003e01vwaygzbgcx.mp3?v=1677664092417",
+        "duration": "1:30:45"
+      },
+      {
+        "title": "2021楞嚴精進禪七-5.參話頭(1)",
+        "audioUrl": "https://m.cdn.firstory.me/track/cl6be8u7p01wu01w24syp8u2f/clephxu54003m01vwd05rcokd/https%3A%2F%2Fd3mww1g1pfq2pt.cloudfront.net%2FRecord%2Fcl6be8u7p01wu01w24syp8u2f%2Fclephxu54003n01vw1r7u9r8x.mp3?v=1677664280589",
+        "duration": "1:56:33"
+      },
+      {
+        "title": "2021楞嚴精進禪七-6.參話頭(2) 離心意識",
+        "audioUrl": "https://m.cdn.firstory.me/track/cl6be8u7p01wu01w24syp8u2f/clexr7znp00h701vw5wu76fy6/https%3A%2F%2Fd3mww1g1pfq2pt.cloudfront.net%2FRecord%2Fcl6be8u7p01wu01w24syp8u2f%2Fclexr7znp00h801vw4efgct3t.mp3?v=1678163571234",
+        "duration": "1:34:25"
+      },
+      {
+        "title": "2021楞嚴精進禪七-7.走火入魔",
+        "audioUrl": "https://m.cdn.firstory.me/track/cl6be8u7p01wu01w24syp8u2f/clexra3tg00hg01vw1opf27al/https%3A%2F%2Fd3mww1g1pfq2pt.cloudfront.net%2FRecord%2Fcl6be8u7p01wu01w24syp8u2f%2Fclexra3tg00hh01vw302895wy.mp3?v=1678163660638",
+        "duration": "1:30:50"
+      },
+      {
+        "title": "2021楞嚴精進禪七-8.耳根圓通法門(1)",
+        "audioUrl": "https://m.cdn.firstory.me/track/cl6be8u7p01wu01w24syp8u2f/clexrg1tt00hz01vw596pbqrz/https%3A%2F%2Fd3mww1g1pfq2pt.cloudfront.net%2FRecord%2Fcl6be8u7p01wu01w24syp8u2f%2Fclexrg1tt00i001vwbii09mbo.mp3?v=1678163936811",
+        "duration": "1:26:43"
+      },
+      {
+        "title": "2021楞嚴精進禪七-9.參話頭(3)",
+        "audioUrl": "https://m.cdn.firstory.me/track/cl6be8u7p01wu01w24syp8u2f/clexriffd00hq01uaa2aufelq/https%3A%2F%2Fd3mww1g1pfq2pt.cloudfront.net%2FRecord%2Fcl6be8u7p01wu01w24syp8u2f%2Fclexriffd00hr01ua2s3qfo72.mp3?v=1678164058685",
+        "duration": "1:45:52"
+      },
+      {
+        "title": "2021楞嚴精進禪七-10.耳根圓通法門(2)",
+        "audioUrl": "https://m.cdn.firstory.me/track/cl6be8u7p01wu01w24syp8u2f/clexrke9000hs01uaa0ra6zri/https%3A%2F%2Fd3mww1g1pfq2pt.cloudfront.net%2FRecord%2Fcl6be8u7p01wu01w24syp8u2f%2Fclexrke9000ht01uaagy5bj8k.mp3?v=1678164131510",
+        "duration": "1:12:33"
+      },
+      {
+        "title": "2021楞嚴精進禪七-11.中道實相觀",
+        "audioUrl": "https://m.cdn.firstory.me/track/cl6be8u7p01wu01w24syp8u2f/clf375luu039w01vwd0m8e1eq/https%3A%2F%2Fd3mww1g1pfq2pt.cloudfront.net%2FRecord%2Fcl6be8u7p01wu01w24syp8u2f%2Fclf375luu039x01vwetrzapso.mp3?v=1678492645547",
+        "duration": "1:16:13"
+      },
+      {
+        "title": "2021楞嚴精進禪七-12.第七識成因及破法",
+        "audioUrl": "https://m.cdn.firstory.me/track/cl6be8u7p01wu01w24syp8u2f/clf378hd6029101ua6jp8d1br/https%3A%2F%2Fd3mww1g1pfq2pt.cloudfront.net%2FRecord%2Fcl6be8u7p01wu01w24syp8u2f%2Fclf378hd6029201ua11n99qxz.mp3?v=1678492801669",
+        "duration": "1:44:25"
+      },
+      {
+        "title": "2021楞嚴精進禪七-13.放下與提起",
+        "audioUrl": "https://m.cdn.firstory.me/track/cl6be8u7p01wu01w24syp8u2f/clf3aw11m029x01ua1045h2ps/https%3A%2F%2Fd3mww1g1pfq2pt.cloudfront.net%2FRecord%2Fcl6be8u7p01wu01w24syp8u2f%2Fclf3aw11m029y01uabt4d9s6r.mp3?v=1678679926386",
+        "duration": "2:42:16"
+      },
+      {
+        "title": "2023楞嚴精進禪七-01 起七前心態準備及注意事項",
+        "audioUrl": "https://m.cdn.firstory.me/track/cl6be8u7p01wu01w24syp8u2f/clf94loi1000901tqdr3b3dzm/https%3A%2F%2Fd3mww1g1pfq2pt.cloudfront.net%2FRecord%2Fcl6be8u7p01wu01w24syp8u2f%2Fclf94loi1000a01tq37ordwtc.mp3?v=1679101849548",
+        "duration": "1:01:30"
+      },
+      {
+        "title": "2023楞嚴精進禪七-02 參禪目的 – 明心見性",
+        "audioUrl": "https://m.cdn.firstory.me/track/cl6be8u7p01wu01w24syp8u2f/clfd9wucc00jq01twdt1n23cv/https%3A%2F%2Fd3mww1g1pfq2pt.cloudfront.net%2FRecord%2Fcl6be8u7p01wu01w24syp8u2f%2Fclfd9wucc00jr01twatms0iry.mp3?v=1679102031262",
+        "duration": "1:24:24"
+      },
+      {
+        "title": "2023楞嚴精進禪七-03 為什麼會輪迴 如何翻轉輪迴",
+        "audioUrl": "https://m.cdn.firstory.me/track/cl6be8u7p01wu01w24syp8u2f/clfda0pyg00ig01v03rls6fxn/https%3A%2F%2Fd3mww1g1pfq2pt.cloudfront.net%2FRecord%2Fcl6be8u7p01wu01w24syp8u2f%2Fclfda0pyg00ih01v0eywzb8as.mp3?v=1679102124305",
+        "duration": "1:23:17"
+      },
+      {
+        "title": "2023楞嚴精進禪七-04 十牛圖 – 尋牛 見跡 入流",
+        "audioUrl": "https://m.cdn.firstory.me/track/cl6be8u7p01wu01w24syp8u2f/clfdaajfw00il01v08f9x6onu/https%3A%2F%2Fd3mww1g1pfq2pt.cloudfront.net%2FRecord%2Fcl6be8u7p01wu01w24syp8u2f%2Fclfdaajfw00im01v04u1j4sw4.mp3?v=1679102582817",
+        "duration": "1:13:57"
+      },
+      {
+        "title": "2023楞嚴精進禪七-05 觀世音菩薩耳根圓通",
+        "audioUrl": "https://m.cdn.firstory.me/track/cl6be8u7p01wu01w24syp8u2f/clfdaegmh00jx01tweoqffgx0/https%3A%2F%2Fd3mww1g1pfq2pt.cloudfront.net%2FRecord%2Fcl6be8u7p01wu01w24syp8u2f%2Fclfdaegmh00jy01twa4ei8zew.mp3?v=1679103185875",
+        "duration": "1:50:54"
+      },
+      {
+        "title": "2023楞嚴精進禪七-06 如何轉識成智 楞嚴經二種根本",
+        "audioUrl": "https://m.cdn.firstory.me/track/cl6be8u7p01wu01w24syp8u2f/clfdag0dj00jz01twdwia6spx/https%3A%2F%2Fd3mww1g1pfq2pt.cloudfront.net%2FRecord%2Fcl6be8u7p01wu01w24syp8u2f%2Fclfdag0dk00k001twhifb98cu.mp3?v=1679102979587",
+        "duration": "1:10:08"
+      },
+      {
+        "title": "2023楞嚴精進禪七-07 十牛圖修行歷程：見跡、見牛、得牛、牧牛，如何參話頭",
+        "audioUrl": "https://m.cdn.firstory.me/track/cl6be8u7p01wu01w24syp8u2f/clfdat8x100it01v02jygb8gw/https%3A%2F%2Fd3mww1g1pfq2pt.cloudfront.net%2FRecord%2Fcl6be8u7p01wu01w24syp8u2f%2Fclfdat8x100iu01v06dsy5ctl.mp3?v=1679103542234",
+        "duration": "1:25:01"
+      },
+      {
+        "title": "2023楞嚴精進禪七-08 虛雲老和尚開悟公案 第七識與第六識的作用",
+        "audioUrl": "https://m.cdn.firstory.me/track/cl6be8u7p01wu01w24syp8u2f/clfdauy3f00iw01v05ybf1wik/https%3A%2F%2Fd3mww1g1pfq2pt.cloudfront.net%2FRecord%2Fcl6be8u7p01wu01w24syp8u2f%2Fclfdauy3f00ix01v023kifvnb.mp3?v=1679103776021",
+        "duration": "1:14:39"
+      },
+      {
+        "title": "2023楞嚴精進禪七-09永嘉大師四料簡 憨山大師出家因緣 理即佛 名字即佛 觀行即佛 三法印",
+        "audioUrl": "https://m.cdn.firstory.me/track/cl6be8u7p01wu01w24syp8u2f/clfdawkxe00iy01v05y3c78iq/https%3A%2F%2Fd3mww1g1pfq2pt.cloudfront.net%2FRecord%2Fcl6be8u7p01wu01w24syp8u2f%2Fclfdawkxf00iz01v0guyv0tez.mp3?v=1679103828892",
+        "duration": "1:34:48"
+      }
+    ],
+    "episodeCount": 47
+  },
+  {
+    "id": "pod-jianhui-chant",
+    "title": "🎧【純音檔播客】見輝法師讀誦經典（金剛經・心經・普門品・楞嚴經｜13集）",
+    "masterId": "jian-hui",
+    "sutraId": "prajna",
+    "sect": "chan",
+    "type": "podcast",
+    "isPodcast": true,
+    "level": "關螢幕可聽・讀經純音",
+    "year": "見輝法師讀誦經典 Podcast",
+    "featured": false,
+    "rssUrl": "https://feed.firstory.me/rss/user/ckoed02l2f0zl089911lck2cx",
+    "description": "收錄見輝法師恭誦《金剛經》、《心經》、《觀世音菩薩普門品》與《大佛頂首楞嚴經》十卷純音檔，可關螢幕隨身聽經。",
+    "episodes": [
+      {
+        "title": "《般若波羅蜜多心經》見輝法師讀誦",
+        "audioUrl": "https://m.cdn.firstory.me/track/ckoed02l2f0zl089911lck2cx/ckoed6yquf75x0828mlhhm9kw/https%3A%2F%2Fd3mww1g1pfq2pt.cloudfront.net%2FRecord%2Fckoed02l2f0zl089911lck2cx%2F1620394730620.mp3?v=1620394743386",
+        "duration": "02:19"
+      },
+      {
+        "title": "《金剛般若波羅蜜經》見輝法師恭誦",
+        "audioUrl": "https://m.cdn.firstory.me/track/ckoed02l2f0zl089911lck2cx/ckoed9o6an6jx08298l7x12tp/https%3A%2F%2Fd3mww1g1pfq2pt.cloudfront.net%2FRecord%2Fckoed02l2f0zl089911lck2cx%2F1620394864768.mp3?v=1620394870622",
+        "duration": "38:51"
+      },
+      {
+        "title": "《大佛頂首楞嚴經》卷01 圓道禪院 見輝法師 恭誦",
+        "audioUrl": "https://m.cdn.firstory.me/track/ckoed02l2f0zl089911lck2cx/cl6agrt9b017h01w2gd5e9te5/https%3A%2F%2Fd3mww1g1pfq2pt.cloudfront.net%2FRecord%2Fckoed02l2f0zl089911lck2cx%2Fcl6agrt9b017i01w2gjw02p4x.mp3?v=1659341014161",
+        "duration": "41:16"
+      },
+      {
+        "title": "《大佛頂首楞嚴經》卷02 圓道禪院 見輝法師 恭誦",
+        "audioUrl": "https://m.cdn.firstory.me/track/ckoed02l2f0zl089911lck2cx/cl6agtmu203xr01sbhzufa28r/https%3A%2F%2Fd3mww1g1pfq2pt.cloudfront.net%2FRecord%2Fckoed02l2f0zl089911lck2cx%2Fcl6agtmu203xs01sbbt358hlc.mp3?v=1659341134392",
+        "duration": "57:39"
+      },
+      {
+        "title": "《大佛頂首楞嚴經》卷03 圓道禪院 見輝法師 恭誦",
+        "audioUrl": "https://m.cdn.firstory.me/track/ckoed02l2f0zl089911lck2cx/cl6agurbo03xt01sb5otceb0x/https%3A%2F%2Fd3mww1g1pfq2pt.cloudfront.net%2FRecord%2Fckoed02l2f0zl089911lck2cx%2Fcl6agurbo03xu01sb3qybf11z.mp3?v=1659341168194",
+        "duration": "56:22"
+      },
+      {
+        "title": "《大佛頂首楞嚴經》卷04 圓道禪院 見輝法師 恭誦",
+        "audioUrl": "https://m.cdn.firstory.me/track/ckoed02l2f0zl089911lck2cx/cl6agvwmo017m01w2glzv6igv/https%3A%2F%2Fd3mww1g1pfq2pt.cloudfront.net%2FRecord%2Fckoed02l2f0zl089911lck2cx%2Fcl6agvwmo017n01w21iodgfad.mp3?v=1659341237615",
+        "duration": "55:16"
+      },
+      {
+        "title": "《大佛頂首楞嚴經》卷05 圓道禪院 見輝法師 恭誦",
+        "audioUrl": "https://m.cdn.firstory.me/track/ckoed02l2f0zl089911lck2cx/cl6agx92u03xv01sb5679dwtu/https%3A%2F%2Fd3mww1g1pfq2pt.cloudfront.net%2FRecord%2Fckoed02l2f0zl089911lck2cx%2Fcl6agx92u03xw01sbaph0hci5.mp3?v=1659341281324",
+        "duration": "47:33"
+      },
+      {
+        "title": "《大佛頂首楞嚴經》卷06 圓道禪院 見輝法師 恭誦",
+        "audioUrl": "https://m.cdn.firstory.me/track/ckoed02l2f0zl089911lck2cx/cl6agy6ob017o01w2fu4scpzm/https%3A%2F%2Fd3mww1g1pfq2pt.cloudfront.net%2FRecord%2Fckoed02l2f0zl089911lck2cx%2Fcl6agy6ob017p01w25ucqd00b.mp3?v=1659341339211",
+        "duration": "50:16"
+      },
+      {
+        "title": "《大佛頂首楞嚴經》卷07 圓道禪院 見輝法師 恭誦",
+        "audioUrl": "https://m.cdn.firstory.me/track/ckoed02l2f0zl089911lck2cx/cl6agz5cf03xz01sb6hx59tid/https%3A%2F%2Fd3mww1g1pfq2pt.cloudfront.net%2FRecord%2Fckoed02l2f0zl089911lck2cx%2Fcl6agz5cf03y001sb9n009zj6.mp3?v=1659341384045",
+        "duration": "54:28"
+      },
+      {
+        "title": "《大佛頂首楞嚴經》卷08 圓道禪院 見輝法師 恭誦",
+        "audioUrl": "https://m.cdn.firstory.me/track/ckoed02l2f0zl089911lck2cx/cl6ah05ef03y301sbb30n94yy/https%3A%2F%2Fd3mww1g1pfq2pt.cloudfront.net%2FRecord%2Fckoed02l2f0zl089911lck2cx%2Fcl6ah05ef03y401sbfk1n7i5u.mp3?v=1659341423389",
+        "duration": "52:02"
+      },
+      {
+        "title": "《大佛頂首楞嚴經》卷09 圓道禪院 見輝法師 恭誦",
+        "audioUrl": "https://m.cdn.firstory.me/track/ckoed02l2f0zl089911lck2cx/cl6ah18g4017q01w2gf2balfc/https%3A%2F%2Fd3mww1g1pfq2pt.cloudfront.net%2FRecord%2Fckoed02l2f0zl089911lck2cx%2Fcl6ah18g4017r01w25d5me4bl.mp3?v=1659341527441",
+        "duration": "1:05:31"
+      },
+      {
+        "title": "《大佛頂首楞嚴經》卷10 圓道禪院 見輝法師 恭誦",
+        "audioUrl": "https://m.cdn.firstory.me/track/ckoed02l2f0zl089911lck2cx/cl6ah29dw03y901sb604kazna/https%3A%2F%2Fd3mww1g1pfq2pt.cloudfront.net%2FRecord%2Fckoed02l2f0zl089911lck2cx%2Fcl6ah29dw03ya01sbeyb81p3c.mp3?v=1659341552203",
+        "duration": "46:31"
+      },
+      {
+        "title": "《觀世音菩薩普門品》見輝法師恭誦",
+        "audioUrl": "https://m.cdn.firstory.me/track/ckoed02l2f0zl089911lck2cx/clfkt81zp012101tlg8x051tc/https%3A%2F%2Fd3mww1g1pfq2pt.cloudfront.net%2FRecord%2Fckoed02l2f0zl089911lck2cx%2Fclfkt81zp012201tl62x26pej.mp3?v=1679557604009",
+        "duration": "13:40"
+      }
+    ],
+    "episodeCount": 13
+  }
+];

@@ -207,10 +207,27 @@
     </div>
   </div>
 
+  <!-- 全域原生純音檔播客引擎（跨頁面持續背景播放、支援 iPhone／安卓關螢幕鎖屏控制） -->
+  <audio id="globalPodcastAudio" preload="metadata" playsinline></audio>
+
+  <!-- 迷你背景播放條（切回其他分頁瀏覽時，純音播客依然不中斷） -->
+  <div id="miniAudioBar" class="mini-audio-bar" style="display:none;" role="region" aria-label="背景純音播放器">
+    <button type="button" id="miniOpenPlayerBtn" class="mini-audio-info">
+      <span class="mini-audio-badge">🎧 播客播放中</span>
+      <span id="miniAudioTitle" class="mini-audio-title"></span>
+    </button>
+    <div class="mini-audio-actions">
+      <button type="button" id="miniPlayPauseBtn" class="mini-ctrl-btn" aria-label="播放或暫停">⏸</button>
+      <button type="button" id="miniNextBtn" class="mini-ctrl-btn" aria-label="下一集">⏭</button>
+      <button type="button" id="miniCloseBtn" class="mini-ctrl-btn mini-close" aria-label="停止並關閉">✕</button>
+    </div>
+  </div>
+
   <!-- 輕量提示 -->
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
   <script src="data.js"></script>
+  <script src="podcast-data.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
