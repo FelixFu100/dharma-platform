@@ -30,9 +30,9 @@
 
   const DICT = {
     "zh-Hant": {
-      pageTitle: "法海津梁｜寬心入禪・證悟歸淨",
+      pageTitle: "法海津梁｜寬心聞妙法・證果登彼岸",
       brandTitle: "法海津梁",
-      brandSubtitle: "寬心入禪・證悟歸淨",
+      brandSubtitle: "寬心聞妙法・證果登彼岸",
       navLectures: "法師講經",
       navPractice: "日常修持",
       navStudy: "我的收藏",
@@ -88,7 +88,7 @@
       groupFgs: "佛光山",
       groupOther: "淨土・經論",
       footerOriginTitle: "關於「法海津梁」與禪淨雙修初心",
-      footerOriginSub: "寬心入禪・證悟歸淨｜禪淨雙修法門專精平台",
+      footerOriginSub: "寬心聞妙法・證果登彼岸｜禪淨雙修法門專精平台",
       footerOriginP1: "<strong>法海</strong>，喻佛法深廣如大海——「佛法大海，信為能入，智為能度」；<strong>津梁</strong>，指渡口與橋樑，古德常以「入道之津梁」讚譽能引路契入佛法核心的總集。",
       footerOriginP2: "本頻道以<strong>禪淨雙修法門</strong>為主軸——融合禪宗「明心見性、當下覺察」與淨土宗「信願持名、安住彌陀」之圓融修持，將散落於各處的漢傳大德經典講座與日常念佛、持咒、早晚課彙整於同一清淨介面，願成為您在浩瀚法海中聞思修持的一座橋樑，每次打開皆能安穩銜接、循序深入。",
       footerOriginSign: "—— 寬證合十敬輯，願以此功德，普及於一切。",
