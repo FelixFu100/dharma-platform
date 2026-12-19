@@ -377,9 +377,11 @@
 
     const tiles = [
       { id: "nianfo", cls: "tile-nianfo", icon: "📿", title: "念佛修持", sub: "四字阿彌陀佛・六字南無阿彌陀佛" },
-      { id: "shurangama-mantra", cls: "tile-mantra", icon: "🔔", title: "楞嚴神咒", sub: "佛光山梵唄版・法鼓山早課版" },
-      { id: "puja", cls: "tile-puja", icon: "🕯️", title: "共修法會", sub: "阿彌陀經・金剛經・藥師經・大悲懺" },
-      { id: "ddm-meditation", cls: "tile-meditation", icon: "🧘", title: "法鼓山禪修", sub: "八式動禪・放鬆引導・靜坐步驟" }
+      { id: "shurangama-mantra", cls: "tile-mantra", icon: "🔔", title: "楞嚴咒・大悲咒", sub: "法鼓山／佛光山雙版本" },
+      { id: "morning-evening", cls: "tile-morning", icon: "🌅", title: "早課・晚課", sub: "法鼓山早晚課・佛光山早晚課" },
+      { id: "puja", cls: "tile-puja", icon: "🕯️", title: "共修・八十八佛", sub: "八十八佛大懺悔文・彌陀・金剛・藥師" },
+      { id: "ddm-meditation", cls: "tile-meditation", icon: "🧘", title: "法鼓山禪修", sub: "八式動禪・放鬆引導・靜坐步驟" },
+      { id: "zen-music", cls: "tile-music", icon: "🎵", title: "頌缽・禪修音樂", sub: "西藏頌缽・靜心學習輕音樂" }
     ];
 
     const selectedGroups =
@@ -409,11 +411,11 @@
         <div class="practice-hero-head">
           <div>
             <h2>🙏 日常修持共修（早晚課・自我修持）</h2>
-            <p class="practice-hero-sub">點下方大按鈕直接選擇念佛、楞嚴咒、共修法會或法鼓山禪修</p>
+            <p class="practice-hero-sub">點下方大按鈕直接選擇念佛、持咒、早晚課、八十八佛共修、法鼓山禪修或靜心背景音樂</p>
           </div>
           ${
             appState.practiceSubFilter !== "all"
-              ? `<button type="button" class="btn-secondary" id="showAllPracticeBtn">顯示全部 4 項</button>`
+              ? `<button type="button" class="btn-secondary" id="showAllPracticeBtn">顯示全部 6 項</button>`
               : ""
           }
         </div>
@@ -474,9 +476,11 @@
         <span class="top-practice-label">🙏 日常修持共修</span>
         <div class="top-practice-pills">
           <button type="button" class="quick-prac-btn" data-jump-practice="nianfo">📿 念佛</button>
-          <button type="button" class="quick-prac-btn" data-jump-practice="shurangama-mantra">🔔 楞嚴咒</button>
-          <button type="button" class="quick-prac-btn" data-jump-practice="puja">🕯️ 共修法會</button>
+          <button type="button" class="quick-prac-btn" data-jump-practice="shurangama-mantra">🔔 楞嚴咒・大悲咒</button>
+          <button type="button" class="quick-prac-btn" data-jump-practice="morning-evening">🌅 早晚課</button>
+          <button type="button" class="quick-prac-btn" data-jump-practice="puja">🕯️ 共修・八十八佛</button>
           <button type="button" class="quick-prac-btn" data-jump-practice="ddm-meditation">🧘 法鼓山禪修</button>
+          <button type="button" class="quick-prac-btn" data-jump-practice="zen-music">🎵 頌缽禪樂</button>
         </div>
       </section>
 

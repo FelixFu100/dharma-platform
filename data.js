@@ -1,7 +1,7 @@
 /**
  * 法海津梁｜漢傳佛教影音藏經閣 — 核心資料庫
- * 涵蓋禪宗（法鼓山聖嚴法師、法鼓講堂法師群、見輝法師、中台、佛光山）、淨土宗、禪淨雙修大德講經
- * 以及日常修持共修專區（四字／六字念佛、佛光山／法鼓山楞嚴咒、共修法會、法鼓山帶領禪修）
+ * 涵蓋禪宗（法鼓山聖嚴法師、法鼓講堂法師群、見輝法師、佛光山）、淨土宗、禪淨雙修大德講經
+ * 以及日常修持共修專區（念佛、楞嚴咒、漢傳大悲咒、早晚課、八十八佛、共修法會、法鼓山禪修、頌缽禪樂）
  */
 
 window.DHARMA_DATA = {
@@ -18,7 +18,7 @@ window.DHARMA_DATA = {
       name: "禪宗",
       shortName: "禪宗",
       badgeClass: "sect-chan",
-      description: "直指人心，見性成佛——含法鼓山聖嚴法師、法鼓講堂諸位法師、見輝法師、中台、佛光山等禪門法寶"
+      description: "直指人心，見性成佛——含法鼓山聖嚴法師、法鼓講堂諸位法師、見輝法師、佛光山等禪門法寶"
     },
     {
       id: "pureland",
@@ -41,25 +41,37 @@ window.DHARMA_DATA = {
       id: "nianfo",
       icon: "📿",
       title: "念佛修持（阿彌陀佛・四字／六字聖號）",
-      subtitle: "精選法鼓山、佛光山與淨土宗莊嚴梵唄，提供 10 分鐘、44 分鐘、1 小時、2 小時至 5 小時長時念佛音檔，方便早晚定課或居家念佛共修。"
+      subtitle: "精選法鼓山、佛光山與淨土宗莊嚴梵唄，提供 10 分鐘、44 分鐘、1 小時、2 小時至 5 小時長時念佛音檔。"
     },
     {
       id: "shurangama-mantra",
       icon: "🔔",
-      title: "大佛頂首楞嚴神咒（佛光山版本・法鼓山版本）",
-      subtitle: "收錄佛光山梵唄讚頌團與法鼓山僧團早課完整《楞嚴咒》持誦版本，攝心清淨、破除昏沉障礙。"
+      title: "持咒修持（楞嚴咒・漢傳大悲咒｜法鼓山／佛光山）",
+      subtitle: "收錄佛光山梵唄與法鼓山僧團《大佛頂首楞嚴神咒》及漢傳《大悲咒》持誦版本。"
+    },
+    {
+      id: "morning-evening",
+      icon: "🌅",
+      title: "早課・晚課（法鼓山・佛光山雙版本）",
+      subtitle: "居家早晚定課一鍵共修：法鼓山大悲早課／阿彌陀經晚課／禮佛大懺悔文晚課，與佛光山楞嚴咒／普門品早課、阿彌陀經／藥師佛晚課。"
     },
     {
       id: "puja",
       icon: "🕯️",
-      title: "線上共修法會（阿彌陀經・金剛經・藥師經・大悲懺・普門品・地藏經）",
-      subtitle: "集結法鼓山、佛光山與文殊講堂線上共修儀軌與梵唄讀誦，居家打開手機、平板或電腦即可同步跟誦共修。"
+      title: "線上共修與八十八佛大懺悔文（阿彌陀經・金剛經・藥師經・大悲懺）",
+      subtitle: "集結法鼓山、佛光山《八十八佛大懺悔文》及各部經典線上共修法會，居家打開手機、平板或電腦即可同步跟誦。"
     },
     {
       id: "ddm-meditation",
       icon: "🧘",
       title: "法鼓山帶領禪修（八式動禪・放鬆引導・靜坐步驟）",
       subtitle: "法鼓山官方傳燈院與 DDMTV 帶領之立姿／坐姿八式動禪、心呼吸練習、四分鐘放鬆與完整上座止靜下座指引。"
+    },
+    {
+      id: "zen-music",
+      icon: "🎵",
+      title: "禪修與學習背景音樂（頌缽・禪修輕音樂）",
+      subtitle: "精選無干擾純西藏頌缽與靜心古箏禪樂，適合靜坐禪修、抄經閱讀、專心學習或睡前放鬆助眠。"
     }
   ],
 
@@ -306,19 +318,6 @@ window.DHARMA_DATA = {
 
     // ================== 其他禪宗、淨土宗、禪淨雙修領袖級大德 ==================
     {
-      id: "hsuan-hua",
-      name: "宣化上人",
-      title: "美國萬佛聖城創辦人",
-      era: "1918–1995",
-      sect: "dual",
-      lineage: "溈仰宗第九代祖師・嗣法虛雲老和尚",
-      monastery: "美國加州萬佛聖城",
-      seal: "宣化",
-      bio: "近代禪門大德，承接虛雲老和尚溈仰宗法脈，畢生持戒精嚴、日中一食、夜不倒單，並將漢傳大乘經典（《楞嚴經》、《法華經》、《金剛經》、《地藏經》）弘傳西方世界。",
-      officialChannelUrl: "https://www.youtube.com/results?search_query=%E5%AE%A3%E5%8C%96%E4%B8%8A%E4%BA%BA+%E6%B7%BA%E9%87%8B+%E6%92%AD%E6%94%BE%E6%B8%85%E5%96%AE",
-      officialChannelName: "法界佛教總會／萬佛聖城開示"
-    },
-    {
       id: "hui-lu",
       name: "慧律法師",
       title: "高雄文殊講堂創辦人",
@@ -356,19 +355,6 @@ window.DHARMA_DATA = {
       bio: "中國淨土宗發源地廬山東林寺方丈，早年任教高校，出家後專宏淨土三經、印光大師文鈔與淨土諸祖疏鈔。言辭典雅莊重，悲智雙運，致力於還原純粹正信的淨土法門。",
       officialChannelUrl: "https://www.youtube.com/results?search_query=%E5%A4%A7%E5%AE%89%E6%B3%95%E5%B8%AB+%E6%9D%B1%E6%9E%97%E5%AF%BA",
       officialChannelName: "廬山東林寺弘法影音"
-    },
-    {
-      id: "wei-chueh",
-      name: "惟覺老和尚",
-      title: "中台禪寺開山祖師",
-      era: "1928–2016",
-      sect: "chan",
-      lineage: "臨濟宗法脈・中台禪宗道場",
-      monastery: "台灣埔里中台禪寺",
-      seal: "惟覺",
-      bio: "開創中台禪寺，以「佛法五化」弘揚禪宗心法，特別重視禪七實修與「覺察、覺照、覺悟」的中道實相觀，引領現代人於日常動靜中安住當下這一念心。",
-      officialChannelUrl: "https://www.youtube.com/results?search_query=%E6%83%9F%E8%A6%BA%E8%80%81%E5%92%8C%E5%B0%9A+%E7%A6%AA%E4%B8%83%E9%96%8B%E7%A4%BA",
-      officialChannelName: "中台禪寺開示集錦"
     },
     {
       id: "hsing-yun",
@@ -659,6 +645,150 @@ window.DHARMA_DATA = {
         "官方 8 集逐式拆解，清楚掌握呼吸配合與放鬆技巧"
       ],
       youtubeSearchQuery: "2015 法鼓八式動禪立姿 播放清單"
+    },
+    {
+      id: "practice-dabeizhou-ddm",
+      title: "【漢傳大悲咒】法鼓山版本（DDMTV 念誦／法鼓山僧團精進大悲咒）",
+      masterId: "ddm-sangha",
+      sutraId: "daily-practice",
+      sect: "chan",
+      ddmHall: true,
+      practiceGroup: "shurangama-mantra",
+      type: "collection",
+      episodeCount: 2,
+      level: "每日持咒",
+      year: "法鼓山 DDMTV・法鼓山僧團",
+      featured: true,
+      description: "收錄法鼓山清淨攝心的漢傳《大悲咒》兩大常用版本：8 分半簡明念誦版與 28 分鐘精進持誦版，慈悲安詳。",
+      episodes: [
+        { title: "法鼓山 DDMTV〈大悲咒〉念誦", videoId: "NFWMSwfr4to", duration: "08:28", channel: "DDMTV法鼓山網路電視台" },
+        { title: "法鼓山僧團《精進大悲咒》", videoId: "jSmQS_7B1jE", duration: "28:00", channel: "法鼓山僧團" }
+      ],
+      youtubeSearchQuery: "大悲咒 法鼓山"
+    },
+    {
+      id: "practice-dabeizhou-fgs",
+      title: "【漢傳大悲咒】佛光山梵唄版本（108遍 1小時／大慈悲完整版）",
+      masterId: "hsing-yun",
+      sutraId: "daily-practice",
+      sect: "dual",
+      practiceGroup: "shurangama-mantra",
+      type: "collection",
+      episodeCount: 2,
+      level: "每日持咒",
+      year: "佛光山梵唄讚頌團",
+      featured: true,
+      description: "佛光山梵唄讚頌團莊嚴唱誦漢傳《大悲咒》，包含 108 遍 1 小時精進版與大慈悲完整版，適合長期持咒祈福懺悔。",
+      episodes: [
+        { title: "佛光山梵唄〈大悲咒〉108遍（1小時版）", videoId: "0NzMrGry6RY", duration: "1:05:56", channel: "佛光山梵唄讚頌團-如是我聞" },
+        { title: "佛光山梵唄《大悲咒》撼動天地的大慈悲", videoId: "KpyqTmlG4aU", duration: "1:05:38", channel: "佛光山梵唄讚頌團" }
+      ],
+      youtubeSearchQuery: "大悲咒 佛光山"
+    },
+    {
+      id: "practice-morning-evening-ddm",
+      title: "【早課・晚課】法鼓山早晚課完整合集（大悲早課・阿彌陀經晚課・禮佛大懺悔文）",
+      masterId: "ddm-sangha",
+      sutraId: "daily-practice",
+      sect: "dual",
+      ddmHall: true,
+      practiceGroup: "morning-evening",
+      type: "collection",
+      episodeCount: 4,
+      level: "每日早晚課",
+      year: "法鼓山 DDMTV・法鼓山僧團",
+      featured: true,
+      description: "完整收錄法鼓山叢林早晚課：有字幕大悲咒十小咒早課、2018 大悲早課、佛說阿彌陀經晚課與禮佛大懺悔文晚課，居家每日跟隨僧團如法修持。",
+      episodes: [
+        { title: "法鼓山早課：大悲咒十小咒早課（有字幕版）", videoId: "A80SNDxLXvg", duration: "34:47", channel: "法鼓山僧團 / DDMCeremony" },
+        { title: "法鼓山早課：大悲早課（2018 官方版）", videoId: "bSkt3zjnE7U", duration: "34:41", channel: "DDMTV法鼓山網路電視台" },
+        { title: "法鼓山晚課：佛說阿彌陀經晚課（2018 官方版）", videoId: "2BqNVut7d34", duration: "28:47", channel: "DDMTV法鼓山網路電視台" },
+        { title: "法鼓山晚課：禮佛大懺悔文晚課（2018 官方版）", videoId: "nCrTyh4PQko", duration: "31:14", channel: "DDMTV法鼓山網路電視台" }
+      ],
+      youtubeSearchQuery: "法鼓山 早課 晚課"
+    },
+    {
+      id: "practice-morning-evening-fgs",
+      title: "【早課・晚課】佛光山早晚課完整合集（楞嚴咒・普門品早課／阿彌陀經・藥師佛晚課）",
+      masterId: "hsing-yun",
+      sutraId: "daily-practice",
+      sect: "dual",
+      practiceGroup: "morning-evening",
+      type: "collection",
+      episodeCount: 4,
+      level: "每日早晚課",
+      year: "佛光山梵唄讚頌團-如是我聞",
+      featured: true,
+      description: "佛光山梵唄讚頌團經典早晚課合集：早課《大佛頂首楞嚴神咒》與《觀世音菩薩普門品》，晚課《佛說阿彌陀經》與《南無消災延壽藥師佛》。",
+      episodes: [
+        { title: "佛光山早課：《大佛頂首楞嚴神咒》", videoId: "G_j8ShD7jgQ", duration: "28:40", channel: "佛光山梵唄讚頌團-如是我聞" },
+        { title: "佛光山早課：《觀世音菩薩普門品》", videoId: "tukLNS8vUYU", duration: "25:51", channel: "佛光山梵唄讚頌團-如是我聞" },
+        { title: "佛光山晚課：《佛說阿彌陀經》", videoId: "56ORxkfgi8U", duration: "30:31", channel: "佛光山梵唄讚頌團-如是我聞" },
+        { title: "佛光山晚課：《南無消災延壽藥師佛》", videoId: "Dqa4NEJzfno", duration: "25:46", channel: "佛光山梵唄讚頌團-如是我聞" }
+      ],
+      youtubeSearchQuery: "佛光山 早課 晚課"
+    },
+    {
+      id: "practice-88buddhas",
+      title: "【懺悔共修】《八十八佛大懺悔文》（法鼓山・佛光山雙版本）",
+      masterId: "ddm-sangha",
+      sutraId: "daily-practice",
+      sect: "dual",
+      ddmHall: true,
+      practiceGroup: "puja",
+      type: "collection",
+      episodeCount: 4,
+      level: "禮佛懺悔",
+      year: "法鼓山 DDMTV／香港道場・佛光山梵唄",
+      featured: true,
+      description: "集結法鼓山（禮佛大懺悔文晚課 31 分、香港道場 49 分）與佛光山（早晚課 27 分、完整禮拜版 58 分）四種《八十八佛大懺悔文》莊嚴唱誦，至誠禮佛消災滅罪。",
+      episodes: [
+        { title: "法鼓山《禮佛大懺悔文》晚課（2018 官方版）", videoId: "nCrTyh4PQko", duration: "31:14", channel: "DDMTV法鼓山網路電視台" },
+        { title: "法鼓山香港道場《禮佛大懺悔文》", videoId: "BFNYTOY5HLk", duration: "49:00", channel: "法鼓山香港道場" },
+        { title: "佛光山早晚課《八十八佛大懺悔文》", videoId: "LDffkmSgUm8", duration: "27:25", channel: "佛光山梵唄讚頌團-如是我聞" },
+        { title: "佛光山梵唄《八十八佛大懺悔文》完整禮拜版", videoId: "0uWah4f9bok", duration: "58:00", channel: "佛光山梵唄讚頌團-如是我聞" }
+      ],
+      youtubeSearchQuery: "八十八佛大懺悔文 法鼓山 佛光山"
+    },
+    {
+      id: "practice-music-singing-bowl",
+      title: "【背景音樂】純西藏頌缽靜心冥想合集（30分鐘・1小時・2小時無廣告）",
+      masterId: "ddm-sangha",
+      sutraId: "daily-practice",
+      sect: "chan",
+      practiceGroup: "zen-music",
+      type: "collection",
+      episodeCount: 3,
+      level: "靜坐助眠",
+      year: "頌缽靜心背景音樂",
+      featured: true,
+      description: "沉靜純粹的西藏頌缽共鳴音頻，適合靜坐禪修、專心學習、讀經抄經或睡前放鬆身心、安定思緒。",
+      episodes: [
+        { title: "頌缽療癒靜心伴侶（30分鐘打坐冥想）", videoId: "eDgI2H5x61Q", duration: "29:37", channel: "SoundTherapyWellness" },
+        { title: "頌缽紓壓靜心音樂（1小時版）", videoId: "tVDAEipGMPw", duration: "1:00:00", channel: "Eydis Meditation" },
+        { title: "純西藏頌缽靜心助眠（2小時無廣告版）", videoId: "MRQsx1-_1jc", duration: "2:06:01", channel: "DHARMA SOUL" }
+      ],
+      youtubeSearchQuery: "頌缽 禪修 冥想 音樂"
+    },
+    {
+      id: "practice-music-zen-light",
+      title: "【背景音樂】禪修與學習靜心輕音樂（古箏・品茶・心靈環保）",
+      masterId: "ddm-sangha",
+      sutraId: "daily-practice",
+      sect: "chan",
+      practiceGroup: "zen-music",
+      type: "collection",
+      episodeCount: 3,
+      level: "學習靜心",
+      year: "禪意輕音樂合集",
+      featured: true,
+      description: "柔和典雅的中國傳統禪意輕音樂與古箏獨奏，提供 45 分鐘、1 小時與 2 小時無廣告版本，陪伴您靜心閱讀、抄經與日常禪修。",
+      episodes: [
+        { title: "靜心・冥想・心靈環保禪樂（1小時版）", videoId: "0Mo41pmVX2Q", duration: "1:00:52", channel: "音樂禪 Musical Zen" },
+        { title: "養生靜心・品茶書法禪修輕音樂（45分鐘）", videoId: "NpCu0cNhYy4", duration: "45:32", channel: "穿越古今 Across Time" },
+        { title: "古箏冥想・禪意輕音樂（2小時無廣告版）", videoId: "s8-pqA0t_qA", duration: "2:00:45", channel: "詩歌新韻" }
+      ],
+      youtubeSearchQuery: "禪修 輕音樂 靜心 讀書"
     },
 
     // =========================================================================
@@ -1566,45 +1696,8 @@ window.DHARMA_DATA = {
     },
 
     // =========================================================================
-    // 宣化上人・慧律法師・淨界法師・大安法師・惟覺老和尚・星雲大師・慧淨法師・夢參老和尚
+    // 慧律法師・淨界法師・大安法師・星雲大師・慧淨法師・夢參老和尚
     // =========================================================================
-    {
-      id: "hsuanhua-shurangama",
-      title: "《大佛頂首楞嚴經淺釋》（1968三藩市講堂全集）",
-      masterId: "hsuan-hua",
-      sutraId: "shurangama",
-      sect: "dual",
-      type: "playlist",
-      playlistId: "PLkg6HpSCyjIrcT6KZvTVjry2SEKEvV5oe",
-      episodeCount: 107,
-      level: "經典大部",
-      year: "1968年美國三藩市佛教講堂",
-      featured: true,
-      description: "宣化上人開創美國楞嚴暑假講修班之不朽法寶！上人以直指人心、嚴持戒律的禪門家風逐句淺釋《楞嚴經》，是修學楞嚴大定與辨明五十陰魔的無上指南。",
-      highlights: [
-        "「楞嚴經在，佛法就在」——上人一生最重視之根本大經",
-        "直白樸實卻字字珠璣，含攝七處徵心、楞嚴咒與五十陰魔"
-      ],
-      youtubeSearchQuery: "宣化上人 大佛頂首楞嚴經淺釋 播放清單"
-    },
-    {
-      id: "hsuanhua-ksitigarbha",
-      title: "《地藏菩薩本願經淺釋》（4K高清影音優化版）",
-      masterId: "hsuan-hua",
-      sutraId: "ksitigarbha",
-      sect: "dual",
-      type: "playlist",
-      playlistId: "PLpJd3xvoJYHdb4It8HrhqFg8ds0obaP8J",
-      episodeCount: 36,
-      level: "入門必聽",
-      year: "法界佛教總會影音優化版",
-      featured: false,
-      description: "經過現代音頻降噪與高畫質字幕優化之宣化上人《地藏經淺釋》系列，深入闡釋地藏菩薩大悲願力、三世因果與修行戒定慧之要領。",
-      highlights: [
-        "高清音畫優化，適合手機、平板與電腦舒心聞法"
-      ],
-      youtubeSearchQuery: "宣化上人 地藏菩薩本願經淺釋 播放清單"
-    },
     {
       id: "huilu-shurangama",
       title: "《大佛頂首楞嚴經》完整講記合集",
@@ -1772,25 +1865,6 @@ window.DHARMA_DATA = {
         "深入明代四大註疏之一《圓中鈔》，難得一見的系統講記"
       ],
       youtubeSearchQuery: "大安法師 阿彌陀經 圓中鈔 53講"
-    },
-    {
-      id: "weichueh-chanqi",
-      title: "惟覺老和尚禪七與佛法開示合集（含〈覺與迷〉）",
-      masterId: "wei-chueh",
-      sutraId: "treatises",
-      sect: "chan",
-      type: "playlist",
-      playlistId: "PL_Xv67l7LDTj857nQ2X7k_cE8eW15e5vX",
-      videoId: "Kt8wNYtN72M",
-      episodeCount: 30,
-      level: "實修禪法",
-      year: "中台禪寺禪七法會開示",
-      featured: true,
-      description: "收錄中台禪寺開山祖師惟覺老和尚珍貴的禪七主七開示與中道思想專題（含經典名篇〈覺與迷〉），直指「師父說法、諸位聽法這念心」的當下安住工夫。",
-      highlights: [
-        "直白而極具力量的禪七現場開示原音重現"
-      ],
-      youtubeSearchQuery: "惟覺老和尚 禪七開示 播放清單"
     },
     {
       id: "hsingyun-classics-hub",
