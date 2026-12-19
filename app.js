@@ -18,8 +18,8 @@
   };
 
   const appState = {
-    view: "home",                 // 'home' | 'lectures' | 'study' | 'player'
-    previousBrowseView: "home",
+    view: "lectures",             // 預設開啟「法師講經」：'lectures' | 'home' | 'study' | 'player'
+    previousBrowseView: "lectures",
     practiceSubFilter: "all",     // 'all' | 'nianfo' | 'shurangama-mantra' | 'puja' | 'ddm-meditation'
     lectureSubView: "sutras",     // 'sutras' | 'masters'
     sectFilter: "all",            // 'all' | 'chan' | 'pureland' | 'dual'
@@ -470,6 +470,18 @@
     const filtered = getFilteredLectures();
 
     const topControls = `
+      <section class="top-practice-strip" aria-label="日常修持共修快捷列">
+        <span class="top-practice-label">🙏 日常修持共修</span>
+        <div class="top-practice-pills">
+          <button type="button" class="quick-prac-btn" data-jump-practice="nianfo">📿 念佛</button>
+          <button type="button" class="quick-prac-btn" data-jump-practice="shurangama-mantra">🔔 楞嚴咒</button>
+          <button type="button" class="quick-prac-btn" data-jump-practice="puja">🕯️ 共修法會</button>
+          <button type="button" class="quick-prac-btn" data-jump-practice="ddm-meditation">🧘 法鼓山禪修</button>
+        </div>
+      </section>
+
+      ${renderResumeStrip()}
+
       <div class="section-bar" style="margin-top:0;">
         <h3>📖 法師講經開示</h3>
         <div class="segment-switch" role="tablist">
@@ -1167,6 +1179,16 @@
       btn.addEventListener("click", (e) => toggleFavorite(btn.getAttribute("data-fav-id"), e));
     });
 
+    // 講經頁最上方「日常修持共修」一鍵直達按鈕
+    root.querySelectorAll("[data-jump-practice]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        appState.practiceSubFilter = btn.getAttribute("data-jump-practice") || "all";
+        appState.view = "home";
+        renderCurrentView();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    });
+
     // 首頁日常修持 4 大按鈕
     root.querySelectorAll("[data-practice-tile]").forEach((tile) => {
       tile.addEventListener("click", () => {
@@ -1535,8 +1557,7 @@
 
   function initGlobalEvents() {
     document.getElementById("brandHome").addEventListener("click", () => {
-      appState.view = "home";
-      appState.practiceSubFilter = "all";
+      appState.view = "lectures";
       renderCurrentView();
       window.scrollTo({ top: 0, behavior: "smooth" });
     });
