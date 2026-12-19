@@ -460,9 +460,14 @@
     return `
       <section class="modern-hero" aria-label="法海津梁導覽總覽">
         <div>
-          <span class="hero-eyebrow">法海津梁・清淨聞思</span>
-          <h2 class="hero-heading">${escapeHtml(getTimeGreeting())}</h2>
-          <p class="hero-sub">彙整漢傳諸大德經典講記、無廣告純音播客與日常共修定課。</p>
+          <div class="hero-brand-row">
+            <img src="./icons/brand-emblem.png?v=14" alt="法海津梁專屬識別徽章" class="hero-brand-emblem" width="76" height="76" />
+            <div class="hero-brand-copy">
+              <span class="hero-eyebrow">法海津梁・清淨聞思</span>
+              <h2 class="hero-heading">${escapeHtml(getTimeGreeting())}</h2>
+              <p class="hero-sub">彙整漢傳諸大德經典講記、無廣告純音播客與日常共修定課。</p>
+            </div>
+          </div>
           ${resumeHtml}
         </div>
         <div class="hero-dial-panel">
