@@ -609,6 +609,19 @@ window.DHARMA_DATA = {
       bio: "加拿大大悲菩提寺妙淨法師與常住法師弘法頻道，收錄優美佛教咒語唱誦、清淨佛樂，以及持咒念佛、大悲經與佛法實修次第開示。",
       officialChannelUrl: "https://www.youtube.com/@GCBPTemple",
       officialChannelName: "加拿大大悲菩提寺官方頻道"
+    },
+    {
+      id: "yin-guang",
+      name: "印光大師（淨宗十三祖）",
+      title: "淨土宗第十三代祖師・《印光大師文鈔》",
+      era: "1862–1940",
+      sect: "pureland",
+      lineage: "淨土宗十三祖・當代淨宗泰斗",
+      monastery: "蘇州靈巖山寺",
+      seal: "印光",
+      bio: "近代淨土宗第十三代祖師，一生以「敦倫盡分、閑邪存誠、老實念佛、求生淨土」教化世人，《印光大師文鈔》為禪淨雙修與淨土行者必讀寶典。",
+      officialChannelUrl: "",
+      officialChannelName: "印光大師文鈔有聲流通"
     }
   ],
 
@@ -1055,7 +1068,7 @@ window.DHARMA_DATA = {
     },
     {
       id: "practice-music-singing-bowl",
-      title: "【背景音樂】純西藏頌缽靜心冥想合集（30分鐘・1小時・2小時無廣告）",
+      title: "【背景音樂】純西藏頌缽靜心冥想合集（30分鐘・1小時・2小時版）",
       masterId: "zen-music",
       sutraId: "chan-mozhao-huatou",
       sect: "chan",
@@ -1069,7 +1082,7 @@ window.DHARMA_DATA = {
       episodes: [
         { title: "頌缽療癒靜心伴侶（30分鐘打坐冥想）", videoId: "eDgI2H5x61Q", duration: "29:37", channel: "SoundTherapyWellness" },
         { title: "頌缽紓壓靜心音樂（1小時版）", videoId: "tVDAEipGMPw", duration: "1:00:00", channel: "Eydis Meditation" },
-        { title: "純西藏頌缽靜心助眠（2小時無廣告版）", videoId: "MRQsx1-_1jc", duration: "2:06:01", channel: "DHARMA SOUL" }
+        { title: "純西藏頌缽靜心助眠（2小時長版）", videoId: "MRQsx1-_1jc", duration: "2:06:01", channel: "DHARMA SOUL" }
       ],
       youtubeSearchQuery: "頌缽 禪修 冥想 音樂"
     },
@@ -1085,11 +1098,11 @@ window.DHARMA_DATA = {
       level: "學習靜心",
       year: "禪意輕音樂合集",
       featured: true,
-      description: "柔和典雅的中國傳統禪意輕音樂與古箏獨奏，提供 45 分鐘、1 小時與 2 小時無廣告版本，陪伴您靜心閱讀、抄經與日常禪修。",
+      description: "柔和典雅的中國傳統禪意輕音樂與古箏獨奏，提供 45 分鐘、1 小時與 2 小時長版，陪伴您靜心閱讀、抄經與日常禪修。",
       episodes: [
         { title: "靜心・冥想・心靈環保禪樂（1小時版）", videoId: "0Mo41pmVX2Q", duration: "1:00:52", channel: "音樂禪 Musical Zen" },
         { title: "養生靜心・品茶書法禪修輕音樂（45分鐘）", videoId: "NpCu0cNhYy4", duration: "45:32", channel: "穿越古今 Across Time" },
-        { title: "古箏冥想・禪意輕音樂（2小時無廣告版）", videoId: "s8-pqA0t_qA", duration: "2:00:45", channel: "詩歌新韻" }
+        { title: "古箏冥想・禪意輕音樂（2小時長版）", videoId: "s8-pqA0t_qA", duration: "2:00:45", channel: "詩歌新韻" }
       ],
       youtubeSearchQuery: "禪修 輕音樂 靜心 讀書"
     },

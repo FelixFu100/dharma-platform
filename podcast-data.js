@@ -3842,5 +3842,802 @@ window.DHARMA_PODCASTS = [
         "duration": "1:12:51"
       }
     ]
+  },
+  {
+    "id": "pod-mengcan-amitabha",
+    "title": "【純音播客】夢參老和尚《佛說阿彌陀經》原聲講記（全8集）",
+    "masterId": "meng-can",
+    "sutraId": "pureland-teachings",
+    "sect": "pureland",
+    "type": "podcast",
+    "isPodcast": true,
+    "level": "淨土要典",
+    "year": "五台山原聲典藏",
+    "featured": true,
+    "rssUrl": "https://feed.firstory.me/rss/user/ckcl80gw02xap0918tqstglj0",
+    "description": "夢參老和尚原聲宣講《佛說阿彌陀經》，語氣親切平實，直指信願持名與臨終正念要旨。",
+    "episodes": [
+      {
+        "title": "夢參老和尚《佛說阿彌陀經》(1/8)",
+        "audioUrl": "https://backend.endpoints.firstory-709db.cloud.goog/play.m4a?url=https%3A%2F%2Fstorage.googleapis.com%2Ffirstory-709db.appspot.com%2FRecord%2Fckcl80gw02xap0918tqstglj0%2F1595189296249.m4a",
+        "duration": "46:24"
+      },
+      {
+        "title": "夢參老和尚《佛說阿彌陀經》(2/8)",
+        "audioUrl": "https://backend.endpoints.firstory-709db.cloud.goog/play.m4a?url=https%3A%2F%2Fstorage.googleapis.com%2Ffirstory-709db.appspot.com%2FRecord%2Fckcl80gw02xap0918tqstglj0%2F1595629603813.m4a",
+        "duration": "46:16"
+      },
+      {
+        "title": "夢參老和尚《佛說阿彌陀經》(3/8)",
+        "audioUrl": "https://backend.endpoints.firstory-709db.cloud.goog/play.m4a?url=https%3A%2F%2Fstorage.googleapis.com%2Ffirstory-709db.appspot.com%2FRecord%2Fckcl80gw02xap0918tqstglj0%2F1595669679571.m4a",
+        "duration": "46:09"
+      },
+      {
+        "title": "夢參老和尚《佛說阿彌陀經》（4/8）",
+        "audioUrl": "https://backend.endpoints.firstory-709db.cloud.goog/play.m4a?url=https%3A%2F%2Fstorage.googleapis.com%2Ffirstory-709db.appspot.com%2FRecord%2Fckcl80gw02xap0918tqstglj0%2F1595710108924.m4a",
+        "duration": "60:58"
+      },
+      {
+        "title": "夢參老和尚《佛說阿彌陀經》（5/8）",
+        "audioUrl": "https://backend.endpoints.firstory-709db.cloud.goog/play.m4a?url=https%3A%2F%2Fstorage.googleapis.com%2Ffirstory-709db.appspot.com%2FRecord%2Fckcl80gw02xap0918tqstglj0%2F1596058605683.m4a",
+        "duration": "47:47"
+      },
+      {
+        "title": "夢參老和尚《佛說阿彌陀經》(6/8)",
+        "audioUrl": "https://backend.endpoints.firstory-709db.cloud.goog/play.m4a?url=https%3A%2F%2Fstorage.googleapis.com%2Ffirstory-709db.appspot.com%2FRecord%2Fckcl80gw02xap0918tqstglj0%2F1596139982124.m4a",
+        "duration": "49:17"
+      },
+      {
+        "title": "夢參老和尚《佛說阿彌陀經》(7/8)",
+        "audioUrl": "https://backend.endpoints.firstory-709db.cloud.goog/play.m4a?url=https%3A%2F%2Fstorage.googleapis.com%2Ffirstory-709db.appspot.com%2FRecord%2Fckcl80gw02xap0918tqstglj0%2F1596315132797.m4a",
+        "duration": "47:51"
+      },
+      {
+        "title": "夢參老和尚《佛說阿彌陀經》(8/8)",
+        "audioUrl": "https://backend.endpoints.firstory-709db.cloud.goog/play.m4a?url=https%3A%2F%2Fstorage.googleapis.com%2Ffirstory-709db.appspot.com%2FRecord%2Fckcl80gw02xap0918tqstglj0%2F1596661684293.m4a",
+        "duration": "64:46"
+      }
+    ],
+    "episodeCount": 8
+  },
+  {
+    "id": "pod-mengcan-puxian",
+    "title": "【純音播客】夢參老和尚《普賢行願品》原聲講記（全5集）",
+    "masterId": "meng-can",
+    "sutraId": "bodhisattva-vows",
+    "sect": "dual",
+    "type": "podcast",
+    "isPodcast": true,
+    "level": "十大願王",
+    "year": "五台山原聲典藏",
+    "featured": false,
+    "rssUrl": "https://feed.firstory.me/rss/user/ckcl80gw02xap0918tqstglj0",
+    "description": "夢參老和尚原聲講解《華嚴經・普賢行願品》，以十大願王導歸極樂，圓融華嚴與淨土。",
+    "episodes": [
+      {
+        "title": "夢參老和尚《普賢行願品》(1/5)",
+        "audioUrl": "https://backend.endpoints.firstory-709db.cloud.goog/play.m4a?url=https%3A%2F%2Fstorage.googleapis.com%2Ffirstory-709db.appspot.com%2FRecord%2Fckcl80gw02xap0918tqstglj0%2F1594689337734.m4a",
+        "duration": "39:23"
+      },
+      {
+        "title": "夢參老和尚《普賢行願品》(2/5)",
+        "audioUrl": "https://backend.endpoints.firstory-709db.cloud.goog/play.m4a?url=https%3A%2F%2Fstorage.googleapis.com%2Ffirstory-709db.appspot.com%2FRecord%2Fckcl80gw02xap0918tqstglj0%2F1594758993818.m4a",
+        "duration": "37:01"
+      },
+      {
+        "title": "夢參老和尚《普賢行願品》(3/5)",
+        "audioUrl": "https://backend.endpoints.firstory-709db.cloud.goog/play.m4a?url=https%3A%2F%2Fstorage.googleapis.com%2Ffirstory-709db.appspot.com%2FRecord%2Fckcl80gw02xap0918tqstglj0%2F1594931223775.m4a",
+        "duration": "39:19"
+      },
+      {
+        "title": "夢參老和尚《普賢行願品》(4/5)",
+        "audioUrl": "https://backend.endpoints.firstory-709db.cloud.goog/play.m4a?url=https%3A%2F%2Fstorage.googleapis.com%2Ffirstory-709db.appspot.com%2FRecord%2Fckcl80gw02xap0918tqstglj0%2F1594931491841.m4a",
+        "duration": "42:01"
+      },
+      {
+        "title": "夢參老和尚《普賢行願品》(5/5)",
+        "audioUrl": "https://backend.endpoints.firstory-709db.cloud.goog/play.m4a?url=https%3A%2F%2Fstorage.googleapis.com%2Ffirstory-709db.appspot.com%2FRecord%2Fckcl80gw02xap0918tqstglj0%2F1594932167210.m4a",
+        "duration": "57:18"
+      }
+    ],
+    "episodeCount": 5
+  },
+  {
+    "id": "pod-yinguang-wenchao",
+    "title": "【純音有聲書】《印光大師文鈔全集擷錄》淨宗祖師法語（全44集）",
+    "masterId": "yin-guang",
+    "sutraId": "pureland-teachings",
+    "sect": "pureland",
+    "type": "podcast",
+    "isPodcast": true,
+    "level": "淨宗祖師",
+    "year": "蓮萼標名有聲流通",
+    "featured": true,
+    "rssUrl": "https://anchor.fm/s/112d1aef8/podcast/rss",
+    "description": "釋源恆法師擷錄、景從居士恭誦《印光大師全集》精華法語，闡明老實念佛與敦倫盡分之道。",
+    "episodes": [
+      {
+        "title": "第01集｜《印光大师全集撷录》｜景从居士恭诵",
+        "audioUrl": "https://anchor.fm/s/112d1aef8/podcast/play/120406090/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-4-22%2Fb707e058-03af-e849-984f-7f5b34587f8d.m4a",
+        "duration": "00:34:28"
+      },
+      {
+        "title": "第02集｜《印光大师全集撷录》｜景从居士恭诵",
+        "audioUrl": "https://anchor.fm/s/112d1aef8/podcast/play/120406345/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-4-22%2F4fa72b81-774d-e253-d20a-6e09c3a269ee.mp3",
+        "duration": "00:30:37"
+      },
+      {
+        "title": "第03集｜《印光大师全集撷录》｜景从居士恭诵",
+        "audioUrl": "https://anchor.fm/s/112d1aef8/podcast/play/120406512/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-4-22%2F6b1da60a-3f8e-ae3b-64da-d2b8cd296e2a.mp3",
+        "duration": "00:31:49"
+      },
+      {
+        "title": "第04集｜《印光大师全集撷录》｜景从居士恭诵",
+        "audioUrl": "https://anchor.fm/s/112d1aef8/podcast/play/120406562/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-4-22%2F5c0a11f3-f0be-d9ea-0a30-523bcd6cd15f.m4a",
+        "duration": "00:31:11"
+      },
+      {
+        "title": "第05集｜《印光大师全集撷录》｜景从居士恭诵",
+        "audioUrl": "https://anchor.fm/s/112d1aef8/podcast/play/120406629/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-4-22%2F87d0bceb-e3ae-22b2-fcde-0ab93dae25dd.mp3",
+        "duration": "00:32:26"
+      },
+      {
+        "title": "第06集｜《印光大师全集撷录》｜景从居士恭诵",
+        "audioUrl": "https://anchor.fm/s/112d1aef8/podcast/play/120406663/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-4-22%2F64a385bd-ea54-3250-3e84-9a3c952f5ed4.mp3",
+        "duration": "00:35:22"
+      },
+      {
+        "title": "第07集｜《印光大师全集撷录》｜景从居士恭诵",
+        "audioUrl": "https://anchor.fm/s/112d1aef8/podcast/play/120413917/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-4-23%2Fbfd23b78-4b14-8009-dbaa-8fe6da06c2dc.mp3",
+        "duration": "00:37:18"
+      },
+      {
+        "title": "第08集｜《印光大师全集撷录》｜景从居士恭诵",
+        "audioUrl": "https://anchor.fm/s/112d1aef8/podcast/play/120413937/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-4-23%2F1815cefb-f4ea-da7b-4ee7-9c699072bf1d.m4a",
+        "duration": "00:30:00"
+      },
+      {
+        "title": "第09集｜《印光大师全集撷录》｜景从居士恭诵",
+        "audioUrl": "https://anchor.fm/s/112d1aef8/podcast/play/120414038/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-4-23%2F53bd18d9-dd03-83c0-f348-af6633109f43.mp3",
+        "duration": "00:31:39"
+      },
+      {
+        "title": "第10集｜《印光大师全集撷录》｜景从居士恭诵",
+        "audioUrl": "https://anchor.fm/s/112d1aef8/podcast/play/120414060/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-4-23%2F1554a391-fdd8-ff6d-901c-4b8cf7933d4a.mp3",
+        "duration": "00:34:27"
+      },
+      {
+        "title": "第11集｜《印光大师全集撷录》｜景从居士恭诵",
+        "audioUrl": "https://anchor.fm/s/112d1aef8/podcast/play/120414097/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-4-23%2Fc63e3db1-8f21-4cad-cc2e-57a8793e24c2.mp3",
+        "duration": "00:32:36"
+      },
+      {
+        "title": "第12集｜《印光大师全集撷录》｜景从居士恭诵",
+        "audioUrl": "https://anchor.fm/s/112d1aef8/podcast/play/120414112/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-4-23%2F7d0eb5c9-f0fb-378f-89f0-f0b4e9ba8c59.mp3",
+        "duration": "00:40:07"
+      },
+      {
+        "title": "第13集｜《印光大师全集撷录》·净土决疑论｜景从居士恭诵",
+        "audioUrl": "https://anchor.fm/s/112d1aef8/podcast/play/120414138/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-4-23%2Fb95ff4c5-980c-9d72-21c1-810c6ff1c5a5.mp3",
+        "duration": "00:15:38"
+      },
+      {
+        "title": "第14集｜《印光大师全集撷录》·宗教不宜混滥论｜景从居士恭诵",
+        "audioUrl": "https://anchor.fm/s/112d1aef8/podcast/play/120414166/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-4-23%2F264367ca-ae47-2010-23b8-e108ac97dd4b.mp3",
+        "duration": "00:17:49"
+      },
+      {
+        "title": "第15集｜《印光大师全集撷录》｜景从居士恭诵",
+        "audioUrl": "https://anchor.fm/s/112d1aef8/podcast/play/120414179/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-4-23%2F59fcbe8e-4699-78b1-35ce-6e1f99d4cbf1.mp3",
+        "duration": "00:25:15"
+      },
+      {
+        "title": "第16集｜《印光大师全集撷录》｜景从居士恭诵",
+        "audioUrl": "https://anchor.fm/s/112d1aef8/podcast/play/120414194/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-4-23%2F99a79acf-9afe-91d8-dfb9-3e81f5190834.mp3",
+        "duration": "00:15:03"
+      },
+      {
+        "title": "第17集｜《印光大师全集撷录》｜景从居士恭诵",
+        "audioUrl": "https://anchor.fm/s/112d1aef8/podcast/play/120414211/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-4-23%2F74d893ad-c6e5-48a9-024e-84a339af2287.mp3",
+        "duration": "00:35:31"
+      },
+      {
+        "title": "第18集｜《印光大师全集撷录》｜景从居士恭诵",
+        "audioUrl": "https://anchor.fm/s/112d1aef8/podcast/play/120414228/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-4-23%2Fd2cc2f5c-3cbe-8f04-f5a9-b629b3b4b416.mp3",
+        "duration": "00:33:05"
+      },
+      {
+        "title": "第19集｜《印光大师全集撷录》｜景从居士恭诵",
+        "audioUrl": "https://anchor.fm/s/112d1aef8/podcast/play/120414247/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-4-23%2Fd00801c8-3063-fee2-7d51-8d6a14122cbc.mp3",
+        "duration": "00:31:08"
+      },
+      {
+        "title": "第20集｜《印光大师全集撷录》｜景从居士恭诵",
+        "audioUrl": "https://anchor.fm/s/112d1aef8/podcast/play/120414263/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-4-23%2F79a6352c-3555-46a5-9409-6cebcd0a6085.mp3",
+        "duration": "00:26:06"
+      },
+      {
+        "title": "第21集｜《印光大师全集撷录》｜景从居士恭诵",
+        "audioUrl": "https://anchor.fm/s/112d1aef8/podcast/play/120414285/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-4-23%2F32f3a2f4-254b-a746-ab7e-3d0403021d30.mp3",
+        "duration": "00:20:43"
+      },
+      {
+        "title": "第22集｜《印光大师全集撷录》｜景从居士恭诵",
+        "audioUrl": "https://anchor.fm/s/112d1aef8/podcast/play/120414293/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-4-23%2F34d8a5ae-3c3e-26b9-e8ea-ef82e93c7b8f.mp3",
+        "duration": "00:12:52"
+      },
+      {
+        "title": "第23集｜《印光大师全集撷录》｜景从居士恭诵",
+        "audioUrl": "https://anchor.fm/s/112d1aef8/podcast/play/120414317/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-4-23%2F65a613f8-a8e7-be2c-46f0-ab054eaf0056.m4a",
+        "duration": "00:23:06"
+      },
+      {
+        "title": "第24集｜《印光大师全集撷录》｜景从居士恭诵",
+        "audioUrl": "https://anchor.fm/s/112d1aef8/podcast/play/120414334/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-4-23%2Fdf906cf3-8c17-07ec-ede9-d9910e7b32c9.mp3",
+        "duration": "00:29:45"
+      },
+      {
+        "title": "第25集｜《印光大师全集撷录》｜景从居士恭诵",
+        "audioUrl": "https://anchor.fm/s/112d1aef8/podcast/play/120414354/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-4-23%2F1bfd5192-3f64-dd6b-d034-752b360023e9.mp3",
+        "duration": "00:32:17"
+      },
+      {
+        "title": "第26集｜《印光大师全集撷录》｜景从居士恭诵",
+        "audioUrl": "https://anchor.fm/s/112d1aef8/podcast/play/120414377/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-4-23%2Fcf52fb8c-eea2-1846-cea3-35842f264b4f.mp3",
+        "duration": "00:33:19"
+      },
+      {
+        "title": "第27集｜《印光大师全集撷录》｜景从居士恭诵",
+        "audioUrl": "https://anchor.fm/s/112d1aef8/podcast/play/120414407/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-4-23%2Fcba52b91-168e-2524-0139-9d96cc10154e.mp3",
+        "duration": "00:30:02"
+      },
+      {
+        "title": "第28集｜《印光大师全集撷录》｜景从居士恭诵",
+        "audioUrl": "https://anchor.fm/s/112d1aef8/podcast/play/120414420/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-4-23%2Fddc69d12-b067-5dac-6ef5-9846b0824212.mp3",
+        "duration": "00:32:57"
+      },
+      {
+        "title": "第29集｜《印光大师全集撷录》·一函遍复｜景从居士恭诵",
+        "audioUrl": "https://anchor.fm/s/112d1aef8/podcast/play/120414455/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-4-23%2Fbc4c7578-283b-6d88-f6ea-9f2333b34847.mp3",
+        "duration": "00:35:57"
+      },
+      {
+        "title": "第30集｜《印光大师全集撷录》｜景从居士恭诵",
+        "audioUrl": "https://anchor.fm/s/112d1aef8/podcast/play/120414843/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-4-23%2F5f6456c5-1cf9-9a05-21ba-1d94e0166af9.mp3",
+        "duration": "00:35:36"
+      },
+      {
+        "title": "第31集｜《印光大师全集撷录》｜景从居士恭诵",
+        "audioUrl": "https://anchor.fm/s/112d1aef8/podcast/play/120414864/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-4-23%2Fac3dc14d-d10d-e3fd-7b17-6fcdb73c9c3e.mp3",
+        "duration": "00:34:25"
+      },
+      {
+        "title": "第32集｜《印光大师全集撷录》｜景从居士恭诵",
+        "audioUrl": "https://anchor.fm/s/112d1aef8/podcast/play/120414891/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-4-23%2F6e59db21-f757-8d32-0bda-9254b84b6b49.mp3",
+        "duration": "00:32:39"
+      },
+      {
+        "title": "第33集｜《印光大师全集撷录》｜景从居士恭诵",
+        "audioUrl": "https://anchor.fm/s/112d1aef8/podcast/play/120414912/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-4-23%2F342c0578-29ea-2291-3e33-373b9017389a.m4a",
+        "duration": "00:34:29"
+      },
+      {
+        "title": "第34集｜《印光大师全集撷录》｜景从居士恭诵",
+        "audioUrl": "https://anchor.fm/s/112d1aef8/podcast/play/120414942/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-4-23%2F4f6b428f-851a-0275-0b81-3eced65481c7.m4a",
+        "duration": "00:33:51"
+      },
+      {
+        "title": "第35集｜《印光大师全集撷录》｜景从居士恭诵",
+        "audioUrl": "https://anchor.fm/s/112d1aef8/podcast/play/120414961/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-4-23%2F94f289ed-9a6c-4dc0-4da6-17e7bc60fe40.m4a",
+        "duration": "00:34:00"
+      },
+      {
+        "title": "第36集｜《印光大师全集撷录》｜景从居士恭诵",
+        "audioUrl": "https://anchor.fm/s/112d1aef8/podcast/play/120414993/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-4-23%2Fad7a961d-d5d5-fcc9-1b53-728272cd476e.m4a",
+        "duration": "00:36:30"
+      },
+      {
+        "title": "第37集｜《印光大师全集撷录》｜景从居士恭诵",
+        "audioUrl": "https://anchor.fm/s/112d1aef8/podcast/play/120415018/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-4-23%2Fceec37e2-a00b-9a48-cb6b-acf25716f09f.mp3",
+        "duration": "00:30:39"
+      },
+      {
+        "title": "第38集｜《印光大师全集撷录》｜景从居士恭诵",
+        "audioUrl": "https://anchor.fm/s/112d1aef8/podcast/play/120415032/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-4-23%2Faab59787-aeec-aa03-c10e-d41552ecee95.mp3",
+        "duration": "00:41:21"
+      },
+      {
+        "title": "第39集｜《印光大师全集撷录》｜景从居士恭诵",
+        "audioUrl": "https://anchor.fm/s/112d1aef8/podcast/play/120415044/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-4-23%2Fc033221b-d2f3-bb22-5910-59f13a81925b.mp3",
+        "duration": "00:32:00"
+      },
+      {
+        "title": "第40集｜《印光大师全集撷录》｜景从居士恭诵",
+        "audioUrl": "https://anchor.fm/s/112d1aef8/podcast/play/120415065/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-4-23%2F07b1af86-72ed-e556-7854-999ba7e995a2.mp3",
+        "duration": "00:37:07"
+      },
+      {
+        "title": "第41集｜《印光大师全集撷录》｜景从居士恭诵",
+        "audioUrl": "https://anchor.fm/s/112d1aef8/podcast/play/120415093/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-4-23%2F24906adb-31b5-1fed-f5c8-fbceb9b295ae.mp3",
+        "duration": "00:10:24"
+      },
+      {
+        "title": "第42集｜《印光大师全集撷录》｜景从居士恭诵",
+        "audioUrl": "https://anchor.fm/s/112d1aef8/podcast/play/120415107/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-4-23%2Fdae9feac-3be4-8d4f-3a18-344b806ee1bb.mp3",
+        "duration": "00:16:23"
+      },
+      {
+        "title": "第43集｜《印光大师全集撷录》｜景从居士恭诵",
+        "audioUrl": "https://anchor.fm/s/112d1aef8/podcast/play/120415127/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-4-23%2F60d55c31-019c-9e01-6156-49e48ea86954.mp3",
+        "duration": "00:31:43"
+      },
+      {
+        "title": "第44集｜《印光大师全集撷录》｜景从居士恭诵",
+        "audioUrl": "https://anchor.fm/s/112d1aef8/podcast/play/120415146/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-4-23%2F928b2524-611d-71dc-1f2b-696bcc39b58f.mp3",
+        "duration": "00:25:49"
+      }
+    ],
+    "episodeCount": 44
+  },
+  {
+    "id": "pod-jingjie-amitabha-yaojie",
+    "title": "【純音播客】淨界法師《佛說阿彌陀經要解》講記（全38集）",
+    "masterId": "jing-jie",
+    "sutraId": "pureland-teachings",
+    "sect": "pureland",
+    "type": "podcast",
+    "isPodcast": true,
+    "level": "蕅益要解",
+    "year": "淨土教觀學苑",
+    "featured": true,
+    "rssUrl": "https://anchor.fm/s/62a55778/podcast/rss",
+    "description": "淨界法師於淨律學佛院完整宣講蕅益大師《阿彌陀經要解》，結合天台教觀深入淨土心要。",
+    "episodes": [
+      {
+        "title": "155佛說阿彌陀經要解(淨律學佛院)1/38淨土教觀學苑 淨界法師",
+        "audioUrl": "https://anchor.fm/s/62a55778/podcast/play/47885474/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fproduction%2F2022-1-16%2F248267883-24000-1-008ab4585b327.mp3",
+        "duration": "00:43:03"
+      },
+      {
+        "title": "156佛說阿彌陀經要解(淨律學佛院)2/38淨土教觀學苑 淨界法師",
+        "audioUrl": "https://anchor.fm/s/62a55778/podcast/play/47885537/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fproduction%2F2022-1-16%2F248267901-24000-1-d1ddf55bc1d61.mp3",
+        "duration": "00:45:52"
+      },
+      {
+        "title": "157佛說阿彌陀經要解(淨律學佛院)3/38淨土教觀學苑 淨界法師",
+        "audioUrl": "https://anchor.fm/s/62a55778/podcast/play/47918017/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fproduction%2F2022-1-19%2F249262801-24000-1-ee159701e2f3e.mp3",
+        "duration": "00:46:37"
+      },
+      {
+        "title": "158佛說阿彌陀經要解(淨律學佛院)4/38淨土教觀學苑 淨界法師",
+        "audioUrl": "https://anchor.fm/s/62a55778/podcast/play/47918060/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fproduction%2F2022-1-16%2F248267904-24000-1-0980d695c3145.mp3",
+        "duration": "00:46:39"
+      },
+      {
+        "title": "159佛說阿彌陀經要解(淨律學佛院)5/38淨土教觀學苑 淨界法師",
+        "audioUrl": "https://anchor.fm/s/62a55778/podcast/play/47918082/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fproduction%2F2022-1-16%2F248267934-24000-1-da246a3e91075.mp3",
+        "duration": "00:46:42"
+      },
+      {
+        "title": "160佛說阿彌陀經要解(淨律學佛院)6/38淨土教觀學苑 淨界法師",
+        "audioUrl": "https://anchor.fm/s/62a55778/podcast/play/47918126/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fproduction%2F2022-1-20%2F249391238-24000-1-c2bac6948b1b2.mp3",
+        "duration": "00:46:01"
+      },
+      {
+        "title": "161佛說阿彌陀經要解(淨律學佛院)7/38淨土教觀學苑 淨界法師",
+        "audioUrl": "https://anchor.fm/s/62a55778/podcast/play/47977074/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fproduction%2F2022-1-20%2F249391486-24000-1-10ecaf6f45e1a.mp3",
+        "duration": "00:46:53"
+      },
+      {
+        "title": "162佛說阿彌陀經要解(淨律學佛院)8/38淨土教觀學苑 淨界法師",
+        "audioUrl": "https://anchor.fm/s/62a55778/podcast/play/47978233/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fproduction%2F2022-1-15%2F248263026-24000-1-89676c2750deb.mp3",
+        "duration": "00:46:05"
+      },
+      {
+        "title": "163佛說阿彌陀經要解(淨律學佛院)9/38淨土教觀學苑 淨界法師",
+        "audioUrl": "https://anchor.fm/s/62a55778/podcast/play/47978285/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fproduction%2F2022-1-15%2F248262594-24000-1-221472a2a6a2.mp3",
+        "duration": "00:46:45"
+      },
+      {
+        "title": "164佛說阿彌陀經要解(淨律學佛院)10/38淨土教觀學苑 淨界法師",
+        "audioUrl": "https://anchor.fm/s/62a55778/podcast/play/48285840/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2022-1-27%2F250790455-44100-2-3bdcd5ff9c0ac.m4a",
+        "duration": "00:46:22"
+      },
+      {
+        "title": "165佛說阿彌陀經要解(淨律學佛院)11/38淨土教觀學苑 淨界法師",
+        "audioUrl": "https://anchor.fm/s/62a55778/podcast/play/48285874/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2022-1-27%2F250790525-44100-2-97086df38758e.m4a",
+        "duration": "00:46:49"
+      },
+      {
+        "title": "166佛說阿彌陀經要解(淨律學佛院)12/38淨土教觀學苑 淨界法師",
+        "audioUrl": "https://anchor.fm/s/62a55778/podcast/play/48285892/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2022-1-27%2F250790534-44100-2-dfefd6f4115e4.m4a",
+        "duration": "00:46:43"
+      },
+      {
+        "title": "167佛說阿彌陀經要解(淨律學佛院)13/38淨土教觀學苑 淨界法師",
+        "audioUrl": "https://anchor.fm/s/62a55778/podcast/play/48285910/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2022-1-27%2F250790547-44100-2-942662f1090b9.m4a",
+        "duration": "00:46:33"
+      },
+      {
+        "title": "168佛說阿彌陀經要解(淨律學佛院)14/38淨土教觀學苑 淨界法師",
+        "audioUrl": "https://anchor.fm/s/62a55778/podcast/play/48286018/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2022-1-27%2F250790991-44100-2-31cd5227a8239.m4a",
+        "duration": "00:46:30"
+      },
+      {
+        "title": "169佛說阿彌陀經要解(淨律學佛院)15/38淨土教觀學苑 淨界法師",
+        "audioUrl": "https://anchor.fm/s/62a55778/podcast/play/48286067/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2022-1-27%2F250790542-44100-2-54e38ed690497.m4a",
+        "duration": "00:46:55"
+      },
+      {
+        "title": "170佛說阿彌陀經要解(淨律學佛院)16/38淨土教觀學苑 淨界法師",
+        "audioUrl": "https://anchor.fm/s/62a55778/podcast/play/48331624/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fproduction%2F2022-1-15%2F248262621-24000-1-ae157660a65b.mp3",
+        "duration": "00:46:30"
+      },
+      {
+        "title": "171佛說阿彌陀經要解(淨律學佛院)17/38淨土教觀學苑 淨界法師",
+        "audioUrl": "https://anchor.fm/s/62a55778/podcast/play/48332101/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fproduction%2F2022-1-15%2F248262953-24000-1-a2924c019f22d.mp3",
+        "duration": "00:46:12"
+      },
+      {
+        "title": "172佛說阿彌陀經要解(淨律學佛院)18/38淨土教觀學苑 淨界法師",
+        "audioUrl": "https://anchor.fm/s/62a55778/podcast/play/48332170/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fproduction%2F2022-1-16%2F248271015-24000-1-4ee1848146751.mp3",
+        "duration": "00:46:26"
+      },
+      {
+        "title": "173佛說阿彌陀經要解(淨律學佛院)19/38淨土教觀學苑 淨界法師",
+        "audioUrl": "https://anchor.fm/s/62a55778/podcast/play/48332322/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fproduction%2F2022-1-16%2F248271013-24000-1-c285e5ef27bcd.mp3",
+        "duration": "00:46:28"
+      },
+      {
+        "title": "174佛說阿彌陀經要解(淨律學佛院)20/38淨土教觀學苑 淨界法師",
+        "audioUrl": "https://anchor.fm/s/62a55778/podcast/play/48332350/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2022-1-27%2F250791125-44100-2-c11328f236405.m4a",
+        "duration": "00:46:41"
+      },
+      {
+        "title": "175佛說阿彌陀經要解(淨律學佛院)21/38淨土教觀學苑 淨界法師",
+        "audioUrl": "https://anchor.fm/s/62a55778/podcast/play/48332389/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fproduction%2F2022-1-16%2F248271017-24000-1-8e110ca0e425c.mp3",
+        "duration": "00:46:29"
+      },
+      {
+        "title": "176佛說阿彌陀經要解(淨律學佛院)22/38淨土教觀學苑 淨界法師",
+        "audioUrl": "https://anchor.fm/s/62a55778/podcast/play/48332452/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fproduction%2F2022-1-16%2F248271016-24000-1-1734a254b2f47.mp3",
+        "duration": "00:46:02"
+      },
+      {
+        "title": "177佛說阿彌陀經要解(淨律學佛院)23/38淨土教觀學苑 淨界法師",
+        "audioUrl": "https://anchor.fm/s/62a55778/podcast/play/48333252/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fproduction%2F2022-1-15%2F248262624-24000-1-80429730236aa.mp3",
+        "duration": "00:45:03"
+      },
+      {
+        "title": "178佛說阿彌陀經要解(淨律學佛院)24/38淨土教觀學苑 淨界法師",
+        "audioUrl": "https://anchor.fm/s/62a55778/podcast/play/48333341/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fproduction%2F2022-1-15%2F248262623-24000-1-09e204ea916f9.mp3",
+        "duration": "00:46:13"
+      },
+      {
+        "title": "179佛說阿彌陀經要解(淨律學佛院)25/38淨土教觀學苑 淨界法師",
+        "audioUrl": "https://anchor.fm/s/62a55778/podcast/play/48333375/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2022-1-27%2F250791796-44100-2-5cd98ae95a959.m4a",
+        "duration": "00:46:23"
+      },
+      {
+        "title": "180佛說阿彌陀經要解(淨律學佛院)26/38淨土教觀學苑 淨界法師",
+        "audioUrl": "https://anchor.fm/s/62a55778/podcast/play/48333451/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2022-1-27%2F250791731-44100-2-41b3624d25168.m4a",
+        "duration": "00:46:27"
+      },
+      {
+        "title": "181佛說阿彌陀經要解(淨律學佛院)27/38淨土教觀學苑 淨界法師",
+        "audioUrl": "https://anchor.fm/s/62a55778/podcast/play/48333478/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2022-1-27%2F250791715-44100-2-5df393f1f06d3.m4a",
+        "duration": "00:46:27"
+      },
+      {
+        "title": "182佛說阿彌陀經要解(淨律學佛院)28/38淨土教觀學苑 淨界法師",
+        "audioUrl": "https://anchor.fm/s/62a55778/podcast/play/48333509/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2022-1-27%2F250791716-44100-2-a2df97578b1c8.m4a",
+        "duration": "00:46:10"
+      },
+      {
+        "title": "183佛說阿彌陀經要解(淨律學佛院)29/38淨土教觀學苑 淨界法師",
+        "audioUrl": "https://anchor.fm/s/62a55778/podcast/play/48333538/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2022-1-27%2F250791234-44100-2-29ae73eb9666c.m4a",
+        "duration": "00:46:01"
+      },
+      {
+        "title": "184佛說阿彌陀經要解(淨律學佛院)30/38淨土教觀學苑 淨界法師",
+        "audioUrl": "https://anchor.fm/s/62a55778/podcast/play/48333601/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fproduction%2F2022-1-15%2F248262616-24000-1-4febde1b94dac.mp3",
+        "duration": "00:46:30"
+      },
+      {
+        "title": "185佛說阿彌陀經要解(淨律學佛院)31/38淨土教觀學苑 淨界法師",
+        "audioUrl": "https://anchor.fm/s/62a55778/podcast/play/48333662/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fproduction%2F2022-1-15%2F248263011-24000-1-9c13ee99d8233.mp3",
+        "duration": "00:46:16"
+      },
+      {
+        "title": "186佛說阿彌陀經要解(淨律學佛院)32/38淨土教觀學苑 淨界法師",
+        "audioUrl": "https://anchor.fm/s/62a55778/podcast/play/48333713/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fproduction%2F2022-1-15%2F248263019-24000-1-9f6db3f4c905d.mp3",
+        "duration": "00:46:16"
+      },
+      {
+        "title": "187佛說阿彌陀經要解(淨律學佛院)33/38淨土教觀學苑 淨界法師",
+        "audioUrl": "https://anchor.fm/s/62a55778/podcast/play/48333797/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2022-1-27%2F250791742-44100-2-48874af1452a4.m4a",
+        "duration": "00:46:47"
+      },
+      {
+        "title": "188佛說阿彌陀經要解(淨律學佛院)34/38淨土教觀學苑 淨界法師",
+        "audioUrl": "https://anchor.fm/s/62a55778/podcast/play/48333830/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2022-1-27%2F250791224-44100-2-18923c323a6da.m4a",
+        "duration": "00:46:38"
+      },
+      {
+        "title": "189佛說阿彌陀經要解(淨律學佛院)35/38淨土教觀學苑 淨界法師",
+        "audioUrl": "https://anchor.fm/s/62a55778/podcast/play/48333860/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fproduction%2F2022-1-16%2F248271018-24000-1-96a9b664188de.mp3",
+        "duration": "00:46:41"
+      },
+      {
+        "title": "190佛說阿彌陀經要解(淨律學佛院)36/38淨土教觀學苑 淨界法師",
+        "audioUrl": "https://anchor.fm/s/62a55778/podcast/play/48333886/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2022-1-27%2F250791687-44100-2-8940e482ce099.m4a",
+        "duration": "00:46:09"
+      },
+      {
+        "title": "191佛說阿彌陀經要解(淨律學佛院)37/38淨土教觀學苑 淨界法師",
+        "audioUrl": "https://anchor.fm/s/62a55778/podcast/play/48333921/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2022-1-27%2F250791510-44100-2-678515e0ba327.m4a",
+        "duration": "00:46:38"
+      },
+      {
+        "title": "192佛說阿彌陀經要解(淨律學佛院)38/38淨土教觀學苑 淨界法師",
+        "audioUrl": "https://anchor.fm/s/62a55778/podcast/play/48333966/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fproduction%2F2022-1-16%2F248267848-24000-1-9e5a99d9a6c27.mp3",
+        "duration": "00:15:58"
+      }
+    ],
+    "episodeCount": 38
+  },
+  {
+    "id": "pod-huilu-qixinlun",
+    "title": "【純音播客】慧律法師《大乘起信論講義》（全26集）",
+    "masterId": "hui-lu",
+    "sutraId": "mahayana-sutras",
+    "sect": "dual",
+    "type": "podcast",
+    "isPodcast": true,
+    "level": "大乘寶論",
+    "year": "高雄文殊講堂",
+    "featured": false,
+    "rssUrl": "https://anchor.fm/s/62a55778/podcast/rss",
+    "description": "慧律法師系統宣講馬鳴菩薩《大乘起信論》，闡明一心開二門與真如緣起修證次第。",
+    "episodes": [
+      {
+        "title": "大乘起信論講義1/26",
+        "audioUrl": "https://anchor.fm/s/62a55778/podcast/play/40166147/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fproduction%2F2021-8-12%2F217955578-44100-2-1dcacd2d2522b.mp3",
+        "duration": "01:12:50"
+      },
+      {
+        "title": "大乘起信論講義2/26",
+        "audioUrl": "https://anchor.fm/s/62a55778/podcast/play/40166209/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fproduction%2F2021-8-12%2F217955817-44100-2-06fbb6ba7846e.mp3",
+        "duration": "01:13:39"
+      },
+      {
+        "title": "大乘起信論講義3/26",
+        "audioUrl": "https://anchor.fm/s/62a55778/podcast/play/40166245/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fproduction%2F2021-8-12%2F217955835-44100-2-8a3ececa6274b.mp3",
+        "duration": "01:13:13"
+      },
+      {
+        "title": "大乘起信論講義4/26",
+        "audioUrl": "https://anchor.fm/s/62a55778/podcast/play/40170761/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fproduction%2F2021-8-12%2F217975786-44100-2-fe0fa4f2bae05.mp3",
+        "duration": "01:13:41"
+      },
+      {
+        "title": "大乘起信論講義5/26",
+        "audioUrl": "https://anchor.fm/s/62a55778/podcast/play/40170777/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fproduction%2F2021-8-12%2F217955488-44100-2-71e28a50f90aa.mp3",
+        "duration": "01:13:18"
+      },
+      {
+        "title": "大乘起信論講義6/26",
+        "audioUrl": "https://anchor.fm/s/62a55778/podcast/play/40170793/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fproduction%2F2021-8-12%2F217955559-44100-2-6205f83a50887.mp3",
+        "duration": "01:13:39"
+      },
+      {
+        "title": "大乘起信論講義7/26",
+        "audioUrl": "https://anchor.fm/s/62a55778/podcast/play/40170825/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fproduction%2F2021-8-12%2F217955470-44100-2-1f421b7693ac.mp3",
+        "duration": "01:12:13"
+      },
+      {
+        "title": "大乘起信論講義8/26",
+        "audioUrl": "https://anchor.fm/s/62a55778/podcast/play/40170845/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fproduction%2F2021-8-12%2F217955685-44100-2-a937d9a4eff0c.mp3",
+        "duration": "01:12:45"
+      },
+      {
+        "title": "大乘起信論講義9/26",
+        "audioUrl": "https://anchor.fm/s/62a55778/podcast/play/40170849/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fproduction%2F2021-8-12%2F217955832-44100-2-61acc3d578332.mp3",
+        "duration": "01:13:24"
+      },
+      {
+        "title": "大乘起信論講義10/26",
+        "audioUrl": "https://anchor.fm/s/62a55778/podcast/play/40170871/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fproduction%2F2021-8-12%2F217955947-44100-2-1a1322bb63bb4.mp3",
+        "duration": "01:13:25"
+      },
+      {
+        "title": "大乘起信論講義11/26",
+        "audioUrl": "https://anchor.fm/s/62a55778/podcast/play/40170873/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fproduction%2F2021-8-12%2F217955952-44100-2-74d473c881754.mp3",
+        "duration": "01:13:39"
+      },
+      {
+        "title": "大乘起信論講義12/26",
+        "audioUrl": "https://anchor.fm/s/62a55778/podcast/play/40170881/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fproduction%2F2021-8-12%2F217955698-44100-2-001e1dde7b421.mp3",
+        "duration": "01:13:38"
+      },
+      {
+        "title": "大乘起信論講義13/26",
+        "audioUrl": "https://anchor.fm/s/62a55778/podcast/play/40170895/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fproduction%2F2021-8-12%2F217955825-44100-2-bc75b805ae9f.mp3",
+        "duration": "01:02:24"
+      },
+      {
+        "title": "大乘起信論講義14/26",
+        "audioUrl": "https://anchor.fm/s/62a55778/podcast/play/40170907/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fproduction%2F2021-8-12%2F217955941-44100-2-921280880d32e.mp3",
+        "duration": "01:02:31"
+      },
+      {
+        "title": "大乘起信論講義15/26",
+        "audioUrl": "https://anchor.fm/s/62a55778/podcast/play/40170923/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fproduction%2F2021-8-12%2F217955661-44100-2-182119f900eb5.mp3",
+        "duration": "01:01:15"
+      },
+      {
+        "title": "大乘起信論講義16/26",
+        "audioUrl": "https://anchor.fm/s/62a55778/podcast/play/40170937/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fproduction%2F2021-8-12%2F217955684-44100-2-e8f15c81b1caf.mp3",
+        "duration": "01:13:38"
+      },
+      {
+        "title": "大乘起信論講義17/26",
+        "audioUrl": "https://anchor.fm/s/62a55778/podcast/play/40170950/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fproduction%2F2021-8-12%2F217955937-44100-2-d624f067694bb.mp3",
+        "duration": "01:13:33"
+      },
+      {
+        "title": "大乘起信論講義18/26",
+        "audioUrl": "https://anchor.fm/s/62a55778/podcast/play/40170967/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fproduction%2F2021-8-12%2F217955983-44100-2-df56fed939801.mp3",
+        "duration": "01:13:15"
+      },
+      {
+        "title": "大乘起信論講義19/26",
+        "audioUrl": "https://anchor.fm/s/62a55778/podcast/play/40170986/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fproduction%2F2021-8-12%2F217955472-44100-2-574cd69a3cf4a.mp3",
+        "duration": "01:13:41"
+      },
+      {
+        "title": "大乘起信論講義20/26",
+        "audioUrl": "https://anchor.fm/s/62a55778/podcast/play/40170998/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fproduction%2F2021-8-12%2F217955571-44100-2-b9103f50b7f2c.mp3",
+        "duration": "01:12:59"
+      },
+      {
+        "title": "大乘起信論講義21/26",
+        "audioUrl": "https://anchor.fm/s/62a55778/podcast/play/40177411/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fproduction%2F2021-8-12%2F217955809-44100-2-1e0fceb1fb93f.mp3",
+        "duration": "01:13:36"
+      },
+      {
+        "title": "大乘起信論講義22/26",
+        "audioUrl": "https://anchor.fm/s/62a55778/podcast/play/40177483/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fproduction%2F2021-8-12%2F217955469-44100-2-aa764dc8b8707.mp3",
+        "duration": "01:13:10"
+      },
+      {
+        "title": "大乘起信論講義23/26",
+        "audioUrl": "https://anchor.fm/s/62a55778/podcast/play/40177511/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fproduction%2F2021-8-12%2F217955567-44100-2-3d86c96bd3f47.mp3",
+        "duration": "01:00:54"
+      },
+      {
+        "title": "大乘起信論講義24/26",
+        "audioUrl": "https://anchor.fm/s/62a55778/podcast/play/40177529/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fproduction%2F2021-8-12%2F217955992-44100-2-69b7c079bb45d.mp3",
+        "duration": "01:00:30"
+      },
+      {
+        "title": "大乘起信論講義25/26",
+        "audioUrl": "https://anchor.fm/s/62a55778/podcast/play/40177550/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fproduction%2F2021-8-12%2F217955465-44100-2-f2967ca8cefc5.mp3",
+        "duration": "01:01:53"
+      },
+      {
+        "title": "大乘起信論講義26/26",
+        "audioUrl": "https://anchor.fm/s/62a55778/podcast/play/40177583/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fproduction%2F2021-8-12%2F217955565-44100-2-82ecdc2c47b5f.mp3",
+        "duration": "01:02:23"
+      }
+    ],
+    "episodeCount": 26
+  },
+  {
+    "id": "pod-huilu-tanjing",
+    "title": "【純音播客】慧律法師《六祖壇經》精選開示（全18集）",
+    "masterId": "hui-lu",
+    "sutraId": "chan-patriarchs",
+    "sect": "chan",
+    "type": "podcast",
+    "isPodcast": true,
+    "level": "禪宗寶典",
+    "year": "高雄文殊講堂",
+    "featured": false,
+    "rssUrl": "https://anchor.fm/s/62a55778/podcast/rss",
+    "description": "慧律法師宣講禪宗《六祖壇經》明心見性與無相頌核心要義，直指本心。",
+    "episodes": [
+      {
+        "title": "六祖壇經1/15",
+        "audioUrl": "https://anchor.fm/s/62a55778/podcast/play/40181240/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fproduction%2F2021-8-12%2F218014762-44100-2-f6c4811be345e.mp3",
+        "duration": "01:12:50"
+      },
+      {
+        "title": "六祖壇經2/15",
+        "audioUrl": "https://anchor.fm/s/62a55778/podcast/play/40181375/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fproduction%2F2021-8-12%2F218015074-44100-2-ba1dfdccb1874.mp3",
+        "duration": "01:13:38"
+      },
+      {
+        "title": "六祖壇經3/15",
+        "audioUrl": "https://anchor.fm/s/62a55778/podcast/play/40181703/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fproduction%2F2021-8-12%2F218016921-44100-2-3a9a413404c46.mp3",
+        "duration": "01:13:43"
+      },
+      {
+        "title": "六祖壇經4/15",
+        "audioUrl": "https://anchor.fm/s/62a55778/podcast/play/40181735/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fproduction%2F2021-8-12%2F218016876-44100-2-346deddafc76e.mp3",
+        "duration": "01:13:47"
+      },
+      {
+        "title": "六祖壇經5/15",
+        "audioUrl": "https://anchor.fm/s/62a55778/podcast/play/40181779/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fproduction%2F2021-8-12%2F218016802-44100-2-823c1a6833274.mp3",
+        "duration": "01:13:16"
+      },
+      {
+        "title": "六祖壇經6/15",
+        "audioUrl": "https://anchor.fm/s/62a55778/podcast/play/40181827/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fproduction%2F2021-8-12%2F218016804-44100-2-90a94a21a7915.mp3",
+        "duration": "01:13:38"
+      },
+      {
+        "title": "六祖壇經7/15",
+        "audioUrl": "https://anchor.fm/s/62a55778/podcast/play/40181863/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fproduction%2F2021-8-12%2F218016955-44100-2-cd6bbb9dd46b6.mp3",
+        "duration": "01:13:36"
+      },
+      {
+        "title": "六祖壇經8/15",
+        "audioUrl": "https://anchor.fm/s/62a55778/podcast/play/40181879/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fproduction%2F2021-8-12%2F218016914-44100-2-e555e9a935c.mp3",
+        "duration": "01:13:20"
+      },
+      {
+        "title": "六祖壇經9/15",
+        "audioUrl": "https://anchor.fm/s/62a55778/podcast/play/40181920/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fproduction%2F2021-8-12%2F218016803-44100-2-250cc59b3cc45.mp3",
+        "duration": "01:13:26"
+      },
+      {
+        "title": "六祖壇經10/15",
+        "audioUrl": "https://anchor.fm/s/62a55778/podcast/play/40181936/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fproduction%2F2021-8-12%2F218016801-44100-2-3c35293cbd8ff.mp3",
+        "duration": "01:13:29"
+      },
+      {
+        "title": "六祖壇經11/15",
+        "audioUrl": "https://anchor.fm/s/62a55778/podcast/play/40181952/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fproduction%2F2021-8-12%2F218016959-44100-2-6be00c9324403.mp3",
+        "duration": "01:13:50"
+      },
+      {
+        "title": "六祖壇經12/15",
+        "audioUrl": "https://anchor.fm/s/62a55778/podcast/play/40182143/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fproduction%2F2021-8-12%2F218018472-44100-2-da500e53aa1be.mp3",
+        "duration": "01:13:42"
+      },
+      {
+        "title": "六祖壇經13/15",
+        "audioUrl": "https://anchor.fm/s/62a55778/podcast/play/40182164/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fproduction%2F2021-8-12%2F218016931-44100-2-a3b36d847d844.mp3",
+        "duration": "01:13:48"
+      },
+      {
+        "title": "六祖壇經14/15",
+        "audioUrl": "https://anchor.fm/s/62a55778/podcast/play/40182182/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fproduction%2F2021-8-12%2F218016784-44100-2-384e06b0f1f3f.mp3",
+        "duration": "01:01:01"
+      },
+      {
+        "title": "六祖壇經15/15",
+        "audioUrl": "https://anchor.fm/s/62a55778/podcast/play/40182215/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fproduction%2F2021-8-12%2F218016896-44100-2-5c2930c0d3eb8.mp3",
+        "duration": "01:00:37"
+      },
+      {
+        "title": "六祖壇經隨緣開示1/3",
+        "audioUrl": "https://anchor.fm/s/62a55778/podcast/play/41758793/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fproduction%2F2021-9-13%2F224290944-44100-2-df48da40046ee.mp3",
+        "duration": "01:03:38"
+      },
+      {
+        "title": "六祖壇經隨緣開示2/3",
+        "audioUrl": "https://anchor.fm/s/62a55778/podcast/play/41760582/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fproduction%2F2021-9-11%2F223768228-44100-2-a506a6aae6ce5.mp3",
+        "duration": "01:03:51"
+      },
+      {
+        "title": "六祖壇經隨緣開示3/3",
+        "audioUrl": "https://anchor.fm/s/62a55778/podcast/play/41760606/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fproduction%2F2021-9-11%2F223767916-44100-2-c8614562e59ea.mp3",
+        "duration": "01:02:53"
+      }
+    ],
+    "episodeCount": 18
   }
 ];
