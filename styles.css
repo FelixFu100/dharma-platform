@@ -1686,14 +1686,49 @@ a { color: inherit; text-decoration: none; }
   transform: translateX(-50%) translateY(0);
 }
 
-/* 頁尾署名與聯繫窗口（沉靜小字） */
+/* 頁尾命名由來、署名與聯繫窗口 */
 .site-footer {
   max-width: 1080px;
   margin: 12px auto 0;
   text-align: center;
-  padding: 22px 16px 34px;
+  padding: 24px 16px 36px;
   border-top: 1px solid var(--border-subtle);
   color: var(--text-muted);
+}
+
+.footer-origin {
+  max-width: 720px;
+  margin: 0 auto 20px;
+  padding: 16px 20px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  text-align: left;
+}
+
+.footer-origin-title {
+  margin: 0 0 8px;
+  font-family: var(--font-serif);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--seal-red);
+}
+
+.footer-origin-text {
+  margin: 0 0 8px;
+  font-size: 13px;
+  line-height: 1.75;
+  color: var(--text-secondary);
+}
+
+.footer-origin-text:last-child {
+  margin-bottom: 0;
+}
+
+.footer-origin-text strong {
+  color: var(--text-primary);
+  font-weight: 600;
 }
 
 .footer-title {

@@ -480,6 +480,7 @@
 
   function renderLecturesView() {
     const allLectures = getLectureSeries();
+    const videoLectures = allLectures.filter((s) => s.type !== "podcast");
     const q = appState.searchQuery.trim().toLowerCase();
 
     const topHeader = `
@@ -515,9 +516,13 @@
       </div>
     `;
 
-    // 關鍵字即時檢索
+    // 關鍵字即時檢索（依目前分頁嚴格區分影音與純音播客）
     if (q) {
-      const matched = getAllSeries().filter((series) => {
+      const searchPool =
+        appState.lectureSubView === "podcasts"
+          ? getAllSeries().filter((s) => s.type === "podcast")
+          : getAllSeries().filter((s) => s.type !== "podcast");
+      const matched = searchPool.filter((series) => {
         const master = getMasterById(series.masterId);
         const sutra = getSutraById(series.sutraId);
         const hay = [series.title, master.name, sutra.title, sutra.shortTitle, series.year].join(" ").toLowerCase();
@@ -588,11 +593,11 @@
       `;
     }
 
-    // 分頁 A（預設）：依主題（10 大經典書目題簽，點入單一主題）
+    // 分頁 A（預設）：依主題（僅顯示影音講經，純音播客統一收錄於「純音播客」分頁）
     if (appState.lectureSubView === "sutras") {
       if (appState.selectedTopicId) {
         const sutra = getSutraById(appState.selectedTopicId);
-        const items = allLectures.filter((s) => s.sutraId === appState.selectedTopicId);
+        const items = videoLectures.filter((s) => s.sutraId === appState.selectedTopicId);
         return `
           ${topHeader}
           <div class="drill-header">
@@ -608,7 +613,7 @@
 
       const tilesHtml = window.DHARMA_DATA.sutras
         .map((s) => {
-          const cnt = allLectures.filter((item) => item.sutraId === s.id).length;
+          const cnt = videoLectures.filter((item) => item.sutraId === s.id).length;
           if (cnt === 0) return "";
           return `
             <button type="button" class="topic-tile-btn" data-select-topic="${escapeHtml(s.id)}">
@@ -628,10 +633,10 @@
       return `${topHeader}<div class="topic-grid">${tilesHtml}</div>`;
     }
 
-    // 分頁 B：依法師（道場篩選＋點入單一法師）
+    // 分頁 B：依法師（道場篩選＋點入單一法師，僅顯示影音講經）
     if (appState.selectedMasterId) {
       const m = getMasterById(appState.selectedMasterId);
-      const items = allLectures.filter((s) => s.masterId === appState.selectedMasterId);
+      const items = videoLectures.filter((s) => s.masterId === appState.selectedMasterId);
       return `
         ${topHeader}
         <div class="drill-header">
@@ -657,16 +662,15 @@
     const mastersHtml = window.DHARMA_DATA.masters
       .filter((m) => appState.masterGroupFilter === "all" || getMasterGroupKey(m) === appState.masterGroupFilter)
       .map((m) => {
-        const items = allLectures.filter((s) => s.masterId === m.id);
+        const items = videoLectures.filter((s) => s.masterId === m.id);
         if (items.length === 0) return "";
-        const hasPod = items.some((s) => s.type === "podcast");
         const shortRole = (m.title || "").split("・")[0].split("／")[0];
         return `
           <button type="button" class="master-dir-card" data-select-master="${escapeHtml(m.id)}">
             <div class="master-seal">${escapeHtml(m.seal)}</div>
             <div class="master-dir-info">
               <div class="master-dir-name">${escapeHtml(m.name)}</div>
-              <div class="master-dir-role">${escapeHtml(shortRole)}${hasPod ? "・附純音播客" : ""}</div>
+              <div class="master-dir-role">${escapeHtml(shortRole)}</div>
             </div>
             <span class="master-dir-count">${items.length} 部 →</span>
           </button>

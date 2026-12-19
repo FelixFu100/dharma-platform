@@ -570,6 +570,32 @@ window.DHARMA_DATA = {
       bio: "彙集當代深研大乘經論之諸位大德講記：涵蓋《阿含經》、《雜阿含經》、《中論》、《瑜伽師地論》、《楞伽經》、《大寶積經》與《大般涅槃經》。",
       officialChannelUrl: "https://www.youtube.com/results?search_query=%E4%B8%AD%E8%AB%96+%E9%9B%9C%E9%98%BF%E5%90%AB%E7%B6%93+%E7%91%9C%E4%BC%BD%E5%B8%AB%E5%9C%B0%E8%AB%96",
       officialChannelName: "漢傳經論研學影音"
+    },
+    {
+      id: "practice-sangha",
+      name: "諸山道場・清淨梵唄合集",
+      title: "跨道場念佛・持咒・早晚課與共修精選",
+      era: "諸山道場日常修持合集",
+      sect: "dual",
+      lineage: "漢傳佛教諸山道場梵唄",
+      monastery: "諸山道場公開修持頻道",
+      seal: "梵唄",
+      bio: "彙整各正信佛教道場與唱誦大德之念佛、持咒、早晚課與共修儀軌，方便日常定課修持。",
+      officialChannelUrl: "",
+      officialChannelName: "諸山道場公開修持頻道"
+    },
+    {
+      id: "zen-music",
+      name: "東方禪樂・頌缽靜心純音樂",
+      title: "古琴・古箏・西藏頌缽・冥想靜心背景純音樂",
+      era: "靜心冥想・讀經背景純音樂",
+      sect: "chan",
+      lineage: "東方禪意器樂與頌缽療癒",
+      monastery: "公開靜心純音樂頻道",
+      seal: "禪樂",
+      bio: "精選東方古琴、古箏、洞簫與西藏頌缽靜心純音樂，適合打坐、品茶、讀經與睡前放鬆使用。",
+      officialChannelUrl: "",
+      officialChannelName: "靜心純音樂頻道"
     }
   ],
 
@@ -580,7 +606,7 @@ window.DHARMA_DATA = {
     {
       id: "practice-nianfo-melodic",
       title: "【優美念佛】天籟女聲・思鄉佛號・快速循環・黃慧音柔和版",
-      masterId: "hui-jing",
+      masterId: "practice-sangha",
       sutraId: "pureland-teachings",
       sect: "pureland",
       practiceGroup: "nianfo",
@@ -605,10 +631,10 @@ window.DHARMA_DATA = {
     {
       id: "practice-nianfo-4char",
       title: "【念佛修持】四字「阿彌陀佛」聖號共修合集（法鼓山・佛光山）",
-      masterId: "ddm-sangha",
+      masterId: "practice-sangha",
       sutraId: "pureland-teachings",
       sect: "pureland",
-      ddmHall: true,
+      ddmHall: false,
       practiceGroup: "nianfo",
       type: "collection",
       episodeCount: 4,
@@ -627,7 +653,7 @@ window.DHARMA_DATA = {
     {
       id: "practice-nianfo-6char",
       title: "【念佛修持】六字「南無阿彌陀佛」聖號共修合集（法鼓山・佛光山・淨土宗）",
-      masterId: "hui-jing",
+      masterId: "practice-sangha",
       sutraId: "pureland-teachings",
       sect: "pureland",
       practiceGroup: "nianfo",
@@ -648,7 +674,7 @@ window.DHARMA_DATA = {
     {
       id: "practice-mantra-melodic",
       title: "【優美持咒】黃慧音大悲咒・藥師真言・見睹法師楞嚴咒・楞嚴咒心",
-      masterId: "hsing-yun",
+      masterId: "practice-sangha",
       sutraId: "shurangama",
       sect: "dual",
       practiceGroup: "shurangama-mantra",
@@ -794,7 +820,7 @@ window.DHARMA_DATA = {
     {
       id: "practice-88buddhas-melodic",
       title: "【優美懺悔】《八十八佛大懺悔文》佛光山法相・沙彌師父・文殊講堂版",
-      masterId: "hui-lu",
+      masterId: "practice-sangha",
       sutraId: "bodhisattva-vows",
       sect: "dual",
       practiceGroup: "puja",
@@ -814,10 +840,10 @@ window.DHARMA_DATA = {
     {
       id: "practice-88buddhas",
       title: "【懺悔共修】《八十八佛大懺悔文》（法鼓山・佛光山雙版本）",
-      masterId: "ddm-sangha",
+      masterId: "practice-sangha",
       sutraId: "bodhisattva-vows",
       sect: "dual",
-      ddmHall: true,
+      ddmHall: false,
       practiceGroup: "puja",
       type: "collection",
       episodeCount: 4,
@@ -856,10 +882,10 @@ window.DHARMA_DATA = {
     {
       id: "practice-puja-diamond",
       title: "【共修法會】《金剛經》線上共修法會與莊嚴讀誦（法鼓山・佛光山・慧律法師）",
-      masterId: "ddm-sangha",
+      masterId: "practice-sangha",
       sutraId: "prajna",
       sect: "chan",
-      ddmHall: true,
+      ddmHall: false,
       practiceGroup: "puja",
       type: "collection",
       episodeCount: 4,
@@ -878,10 +904,10 @@ window.DHARMA_DATA = {
     {
       id: "practice-puja-medicine",
       title: "【共修法會】《藥師經》線上共修與消災延壽梵唄（法鼓山・佛光山）",
-      masterId: "ddm-sangha",
+      masterId: "practice-sangha",
       sutraId: "bodhisattva-vows",
       sect: "dual",
-      ddmHall: true,
+      ddmHall: false,
       practiceGroup: "puja",
       type: "collection",
       episodeCount: 3,
@@ -997,7 +1023,7 @@ window.DHARMA_DATA = {
     {
       id: "practice-music-guqin",
       title: "【優美禪樂】古琴《禪定》・山寺古琴冬簫頌缽・東方禪意純音樂",
-      masterId: "ddm-sangha",
+      masterId: "zen-music",
       sutraId: "chan-mozhao-huatou",
       sect: "chan",
       practiceGroup: "zen-music",
@@ -1017,7 +1043,7 @@ window.DHARMA_DATA = {
     {
       id: "practice-music-singing-bowl",
       title: "【背景音樂】純西藏頌缽靜心冥想合集（30分鐘・1小時・2小時無廣告）",
-      masterId: "ddm-sangha",
+      masterId: "zen-music",
       sutraId: "chan-mozhao-huatou",
       sect: "chan",
       practiceGroup: "zen-music",
@@ -1037,7 +1063,7 @@ window.DHARMA_DATA = {
     {
       id: "practice-music-zen-light",
       title: "【背景音樂】禪修與學習靜心輕音樂（古箏・品茶・心靈環保）",
-      masterId: "ddm-sangha",
+      masterId: "zen-music",
       sutraId: "chan-mozhao-huatou",
       sect: "chan",
       practiceGroup: "zen-music",
