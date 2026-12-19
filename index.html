@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-theme="light" data-font-size="normal">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>法海津梁｜漢傳佛教影音藏經閣（禪宗・淨土宗大德開示彙整）</title>
+  <meta name="description" content="漢傳佛教 YouTube 教學影音彙整平台，系統整理禪宗與淨土宗領袖級法師開示影片，支援依經典、法師、集數選播、進度紀錄與個人聞思筆記。" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%239f352e'/%3E%3Crect x='5' y='5' width='54' height='54' rx='10' fill='none' stroke='%23fdf8f0' stroke-width='2.5' stroke-opacity='0.5'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-size='28' font-family='serif' font-weight='bold' fill='%23fdf8f0'%3E法%3C/text%3E%3C/svg%3E" />
+
+  <!-- 連網時自動載入思源宋體與思源黑體；離線時優雅降級為 Windows 10 微軟正黑體與新細明體 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- 當使用者直接以 file:// 開啟時的貼心提示橫幅 -->
+  <div id="protocolBanner" class="protocol-banner" style="display:none;" role="status">
+    <span>
+      💡 您目前是以 <strong>本機檔案 (file://)</strong> 模式開啟。因 YouTube 內嵌安全規範，部分影片可能無法直接內嵌播放；建議雙擊資料夾內的 <strong>「啟動佛教影音平台.bat」</strong>（免安裝任何軟體），即可在 Windows 10 Chrome 享受 100% 順暢內嵌選集與倍速播放！
+    </span>
+    <button type="button" id="dismissBannerBtn" class="banner-dismiss">知道了</button>
+  </div>
+
+  <!-- 頂部導覽列 -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand" id="brandHome" role="button" tabindex="0" title="返回法海津梁首頁">
+        <div class="brand-seal" aria-hidden="true">
+          <span>法</span><span>海</span>
+          <span>津</span><span>梁</span>
+        </div>
+        <div class="brand-text">
+          <h1>法海津梁</h1>
+          <p>漢傳佛教影音藏經閣｜禪宗・淨土宗</p>
+        </div>
+      </div>
+
+      <div class="search-box">
+        <span class="search-icon" aria-hidden="true">🔍</span>
+        <input
+          type="search"
+          id="globalSearch"
+          placeholder="搜尋經典（如：楞嚴經、無量壽經）、法師（如：聖嚴、淨空）或關鍵字……"
+          autocomplete="off"
+          aria-label="搜尋經典、法師或關鍵字"
+        />
+        <button type="button" id="searchClearBtn" class="search-clear" title="清除搜尋" aria-label="清除搜尋">✕</button>
+      </div>
+
+      <nav class="header-nav" aria-label="主要瀏覽模式">
+        <button type="button" class="nav-tab active" data-nav="sutras">📖 依經典</button>
+        <button type="button" class="nav-tab" data-nav="masters">🪷 依法師</button>
+        <button type="button" class="nav-tab" data-nav="all">📚 全部講座</button>
+        <button type="button" class="nav-tab" data-nav="study">✍ 我的功課</button>
+      </nav>
+
+      <div class="header-tools">
+        <button type="button" id="openCustomBtn" class="btn-primary" title="貼上任意 YouTube 影片或播放清單網址收錄至平台">
+          ＋ 收錄影片
+        </button>
+
+        <div class="font-size-group" role="group" aria-label="調整字體大小">
+          <button type="button" class="font-size-btn active" data-size="normal" title="標準字體">標準</button>
+          <button type="button" class="font-size-btn" data-size="large" title="舒適大字">舒適</button>
+          <button type="button" class="font-size-btn" data-size="xlarge" title="長輩護眼特大字">特大</button>
+        </div>
+
+        <button type="button" id="themeToggleBtn" class="btn-secondary" title="切換日光宣紙／晚課深色護眼模式">
+          ☾ 晚課深色
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 主要內容區 -->
+  <main id="appMain" class="main-container" aria-live="polite"></main>
+
+  <!-- 頁尾 -->
+  <footer class="site-footer">
+    <p style="margin:0 0 4px;">
+      法海津梁｜漢傳佛教影音藏經閣 — 所有影片來源均嵌入或連結自 YouTube 公開弘法資源，版權歸各道場與上傳機構所有。
+    </p>
+    <p style="margin:0;">
+      願以此功德，莊嚴佛淨土；上報四重恩，下濟三途苦。專為 Windows 10 Chrome 瀏覽器最佳化。
+    </p>
+  </footer>
+
+  <!-- 自訂收錄 YouTube 影片 / 播放清單彈窗 -->
+  <div id="customModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="customModalTitle">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 id="customModalTitle">＋ 收錄自訂 YouTube 講經影片／清單</h3>
+        <button type="button" id="closeCustomModalBtn" class="btn-ghost" aria-label="關閉視窗">✕</button>
+      </div>
+
+      <form id="customSeriesForm">
+        <div class="form-group">
+          <label for="customUrlInput">YouTube 影片或播放清單網址 *</label>
+          <input
+            type="url"
+            id="customUrlInput"
+            required
+            placeholder="貼上 https://www.youtube.com/playlist?list=... 或 watch?v=..."
+          />
+          <div id="urlParsePreview" class="parse-preview"></div>
+        </div>
+
+        <div class="form-group">
+          <label for="customTitleInput">講座名稱 *</label>
+          <input
+            type="text"
+            id="customTitleInput"
+            required
+            placeholder="例如：星雲大師《金剛經大義》全集、夢參老和尚《地藏經》37集"
+          />
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="customMasterSelect">主講法師</label>
+            <select id="customMasterSelect"></select>
+          </div>
+          <div class="form-group">
+            <label for="customSutraSelect">歸屬經典</label>
+            <select id="customSutraSelect"></select>
+          </div>
+        </div>
+
+        <div class="form-group" id="customMasterOtherWrap" style="display:none;">
+          <label for="customMasterOtherInput">自行輸入法師法號</label>
+          <input type="text" id="customMasterOtherInput" placeholder="例如：印順導師、廣欽老和尚、海濤法師" />
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="customSectSelect">所屬宗派</label>
+            <select id="customSectSelect">
+              <option value="chan">禪宗</option>
+              <option value="pureland">淨土宗</option>
+              <option value="dual" selected>禪淨雙修</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="customEpCountInput">預估總集數（播放清單用）</label>
+            <input type="number" id="customEpCountInput" min="1" max="1000" value="20" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="customDescInput">簡介備註（選填）</label>
+          <textarea id="customDescInput" rows="2" placeholder="可簡述講述年份、地點或推薦理由……"></textarea>
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" id="cancelCustomModalBtn" class="btn-secondary">取消</button>
+          <button type="submit" class="btn-primary">確認收錄並開啟播放</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 輕量提示吐司 -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- 純靜態載入（離線與 file:// 皆無 CORS 限制） -->
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
