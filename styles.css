@@ -2442,6 +2442,14 @@ a { color: inherit; text-decoration: none; }
   line-height: 1.3;
 }
 
+.footer-feedback {
+  margin: 10px auto 0;
+  max-width: 680px;
+  font-size: 12px;
+  line-height: 1.65;
+  color: var(--text-muted);
+}
+
 @media (max-width: 640px) {
   .brand-logo-img {
     width: 36px;

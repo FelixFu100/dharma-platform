@@ -96,6 +96,7 @@
       footerNote: "影音與純音均連結自各弘法道場公開頻道，版權歸原道場所有；本平台不蒐集個人資料，紀錄皆存於您的裝置。如有版權異議請來信聯繫，將立即配合下架。",
       footerSeal: "寬證",
       footerCredit: "發心整理與設計：寬證（Felix）　｜　聯繫窗口：<a href=\"mailto:yusiang.felix@gmail.com\">yusiang.felix@gmail.com</a>",
+      footerFeedback: "若您在使用操作上有任何優化建議，或有推薦收錄的正信佛法頻道，誠摯歡迎來信分享，讓這座法海津梁更加圓滿。",
       toastLang: "已切換為繁體中文"
     },
     "en": {
@@ -165,6 +166,7 @@
       footerNote: "All media links to public Dharma channels; copyrights belong to respective monasteries. Zero tracking—all data stays on your device. Contact us for any takedown requests.",
       footerSeal: "寬證",
       footerCredit: "Curated & Designed by Kuan-Zheng (Felix) | Contact: <a href=\"mailto:yusiang.felix@gmail.com\">yusiang.felix@gmail.com</a>",
+      footerFeedback: "Have suggestions to improve the experience or a Dharma channel you'd like to recommend? Feel free to write to us and help enrich this sanctuary.",
       toastLang: "Switched to English"
     }
   };
