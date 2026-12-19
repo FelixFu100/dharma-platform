@@ -145,11 +145,22 @@
   }
 
   function getSeriesEpisodeCount(series) {
+    if (series.type === "collection" && Array.isArray(series.episodes) && series.episodes.length > 0) {
+      return series.episodes.length;
+    }
     const prog = appState.user.progress[series.id];
     if (prog && prog.syncedCount && prog.syncedCount > 0) {
       return prog.syncedCount;
     }
     return Math.max(1, Number(series.episodeCount) || 1);
+  }
+
+  function getCollectionEpisode(series, episode) {
+    if (series.type !== "collection" || !Array.isArray(series.episodes) || series.episodes.length === 0) {
+      return null;
+    }
+    const idx = Math.min(Math.max(0, (episode || 1) - 1), series.episodes.length - 1);
+    return series.episodes[idx];
   }
 
   function getSeriesProgress(series) {
@@ -210,6 +221,12 @@
   }
 
   function buildYouTubeWatchUrl(series, episode) {
+    if (series.type === "collection") {
+      const epObj = getCollectionEpisode(series, episode);
+      if (epObj && epObj.videoId) {
+        return `https://www.youtube.com/watch?v=${encodeURIComponent(epObj.videoId)}`;
+      }
+    }
     if (series.type === "playlist" && series.playlistId) {
       const idx = Math.max(1, episode || 1);
       if (idx === 1 && series.videoId) {
@@ -337,7 +354,9 @@
     const prog = getSeriesProgress(series);
     const fav = isFavorite(series.id);
     const typeLabel =
-      series.type === "playlist"
+      series.type === "collection"
+        ? `精選 ${prog.total} 版本`
+        : series.type === "playlist"
         ? `共 ${prog.total} 集清單`
         : series.type === "video"
         ? prog.total > 1
@@ -348,6 +367,10 @@
     const ctaText =
       series.type === "channel"
         ? "開啟專區 →"
+        : series.practiceGroup
+        ? prog.lastWatchedAt
+          ? `繼續共修（第 ${prog.lastEpisode} 首）▶`
+          : "開始共修 ▶"
         : prog.lastWatchedAt
         ? `續聽第 ${prog.lastEpisode} 集 ▶`
         : "進入講堂 ▶";
@@ -449,8 +472,8 @@
       <section class="hero-banner">
         <div class="hero-copy">
           <div class="hero-kicker">漢傳佛教影音藏經閣 ・ 專為 Win10 Chrome 打造</div>
-          <h2>禪宗與淨土宗領袖級大德開示彙整</h2>
-          <p>完整收錄法鼓山聖嚴法師與法鼓講堂諸位法師（果暉、果醒、果徹、惠敏、常寬、果鏡、果舫、果毅法師），以及淨空老法師、宣化上人、慧律法師、淨界法師、大安法師、惟覺老和尚、星雲大師、慧淨法師、夢參老和尚等當代大德之 YouTube 真實講經播放清單。</p>
+          <h2>禪宗與淨土宗領袖級大德開示・日常修持共修</h2>
+          <p>完整收錄法鼓山聖嚴法師與法鼓講堂諸位法師、見輝法師、宣化上人、慧律法師、淨界法師、大安法師、惟覺老和尚、星雲大師、慧淨法師、夢參老和尚講經清單，並內建「🙏 修持共修」專區（四字／六字念佛、佛光山／法鼓山楞嚴咒、共修法會與法鼓山帶領禪修）。</p>
         </div>
         <div class="hero-stats">
           <div class="stat-pill">
@@ -675,6 +698,73 @@
       <div class="master-grid">
         ${cardsHtml}
       </div>
+    `;
+  }
+
+  function renderPracticeView() {
+    const allSeries = getAllSeries();
+    const groups = window.DHARMA_DATA.practiceGroups || [];
+
+    const quickNavHtml = `
+      <div class="practice-quick-nav">
+        ${groups
+          .map(
+            (g) => `<a href="#practice-${escapeHtml(g.id)}" class="practice-pill">${g.icon} ${escapeHtml(g.title.split("（")[0])}</a>`
+          )
+          .join("")}
+      </div>
+    `;
+
+    const sectionsHtml = groups
+      .map((g) => {
+        const items = allSeries.filter((s) => s.practiceGroup === g.id);
+        return `
+          <section class="sutra-group-card" id="practice-${escapeHtml(g.id)}">
+            <div class="sutra-group-head">
+              <div>
+                <h3>
+                  ${g.icon} ${escapeHtml(g.title)}
+                  <span class="badge badge-neutral">${items.length} 組修持合集</span>
+                </h3>
+                <p class="sutra-summary">${escapeHtml(g.subtitle)}</p>
+              </div>
+            </div>
+            <div class="cards-grid">
+              ${items.map(renderSeriesCard).join("")}
+            </div>
+          </section>
+        `;
+      })
+      .join("");
+
+    return `
+      <section class="hero-banner">
+        <div class="hero-copy">
+          <div class="hero-kicker">🙏 日常修持共修堂 ・ 早晚課與禪修實踐</div>
+          <h2>念佛・楞嚴咒・共修法會・法鼓山帶領禪修</h2>
+          <p>專為日常定課與居家修持整理，點開即播、免找影片。包含四字／六字阿彌陀佛念佛、佛光山與法鼓山《楞嚴咒》、阿彌陀經／金剛經／藥師經／大悲懺／普門品／地藏經線上共修，以及法鼓山八式動禪與靜坐引導。</p>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-pill">
+            <span class="stat-num">四字／六字</span>
+            <span class="stat-label">阿彌陀佛念佛</span>
+          </div>
+          <div class="stat-pill">
+            <span class="stat-num">佛光／法鼓</span>
+            <span class="stat-label">楞嚴神咒雙版本</span>
+          </div>
+          <div class="stat-pill">
+            <span class="stat-num">6 大法會</span>
+            <span class="stat-label">居家線上共修</span>
+          </div>
+          <div class="stat-pill">
+            <span class="stat-num">動禪／靜坐</span>
+            <span class="stat-label">法鼓山禪修帶領</span>
+          </div>
+        </div>
+      </section>
+      ${quickNavHtml}
+      ${sectionsHtml}
     `;
   }
 
@@ -922,7 +1012,7 @@
             <button type="button" class="btn-secondary" data-fav-id="${escapeHtml(series.id)}">
               ${fav ? "★ 已收藏本講座" : "☆ 收藏本講座"}
             </button>
-            <a href="${escapeHtml(watchUrl)}" target="_blank" rel="noopener noreferrer" class="btn-secondary">
+            <a id="openYoutubeLink" href="${escapeHtml(watchUrl)}" target="_blank" rel="noopener noreferrer" class="btn-secondary">
               在 YouTube 開啟 ↗
             </a>
             <a href="${escapeHtml(searchUrl)}" target="_blank" rel="noopener noreferrer" class="btn-ghost">
@@ -984,6 +1074,11 @@
                   ${
                     series.type === "channel"
                       ? `法師：${escapeHtml(master.name)}（${escapeHtml(master.title)}）`
+                      : series.type === "collection"
+                      ? (() => {
+                          const epObj = getCollectionEpisode(series, currentEp);
+                          return `正在修持：第 ${currentEp} 項 — ${escapeHtml(epObj ? epObj.title : "")}${epObj && epObj.duration ? `（${escapeHtml(epObj.duration)}）` : ""}`;
+                        })()
                       : `正在收聽：第 ${currentEp} 集${appState.liveVideoTitle ? ` — ${escapeHtml(appState.liveVideoTitle)}` : ""} ｜ 主講：${escapeHtml(master.name)}`
                   }
                 </div>
@@ -1029,7 +1124,7 @@
 
           <aside class="episode-panel">
             <div class="episode-panel-head">
-              <h3>集數選單</h3>
+              <h3>${series.type === "collection" ? "版本／曲目選單" : "集數選單"}</h3>
               <span class="badge badge-done">已完成 ${prog.doneCount} / ${totalEps}</span>
             </div>
 
@@ -1038,7 +1133,30 @@
             </div>
 
             ${
-              series.type === "playlist"
+              series.type === "collection"
+                ? `
+              <div class="collection-list">
+                ${(series.episodes || [])
+                  .map((ep, idx) => {
+                    const num = idx + 1;
+                    const done = prog.completedEpisodes.includes(num);
+                    const active = num === currentEp;
+                    return `
+                      <button type="button" class="collection-ep-item ${active ? "active" : ""} ${done ? "completed" : ""}" data-select-ep="${num}">
+                        <span class="collection-ep-num">${done ? "✓" : num}</span>
+                        <div class="collection-ep-body">
+                          <div class="collection-ep-title">${escapeHtml(ep.title)}</div>
+                          <div class="collection-ep-meta">${escapeHtml(ep.channel || "")}${ep.duration ? ` ・ ${escapeHtml(ep.duration)}` : ""}</div>
+                        </div>
+                      </button>
+                    `;
+                  })
+                  .join("")}
+              </div>
+              <div class="episode-tip">
+                🙏 <strong>修持提示：</strong>點選上方任一版本即可立即切換播放，亦可使用上方 <code>0.75x–2x</code> 調整持誦或帶領節奏。
+              </div>`
+                : series.type === "playlist"
                 ? `
               ${rangeTabsHtml ? `<div class="range-tabs">${rangeTabsHtml}</div>` : ""}
               <div class="episode-grid">
@@ -1138,7 +1256,12 @@
         }
       };
 
-      if (series.type === "playlist" && series.playlistId) {
+      if (series.type === "collection") {
+        const epObj = getCollectionEpisode(series, episode);
+        if (epObj && epObj.videoId) {
+          config.videoId = epObj.videoId;
+        }
+      } else if (series.type === "playlist" && series.playlistId) {
         config.playerVars.listType = "playlist";
         config.playerVars.list = series.playlistId;
         config.playerVars.index = epIndex0;
@@ -1162,7 +1285,12 @@
   function renderFallbackIframe(mountEl, series, episode) {
     const epIndex1 = Math.max(1, episode || 1);
     let src = "";
-    if (series.type === "playlist" && series.playlistId) {
+    if (series.type === "collection") {
+      const epObj = getCollectionEpisode(series, episode);
+      if (epObj && epObj.videoId) {
+        src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(epObj.videoId)}?rel=0&hl=zh-TW`;
+      }
+    } else if (series.type === "playlist" && series.playlistId) {
       src = `https://www.youtube-nocookie.com/embed/videoseries?list=${encodeURIComponent(series.playlistId)}&index=${epIndex1}&rel=0&hl=zh-TW`;
     } else if (series.videoId) {
       src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(series.videoId)}?rel=0&hl=zh-TW`;
@@ -1195,7 +1323,7 @@
       }
     }
 
-    if (typeof player.getVideoData === "function") {
+    if (series.type !== "collection" && typeof player.getVideoData === "function") {
       const data = player.getVideoData();
       if (data && data.title && data.title !== appState.liveVideoTitle) {
         appState.liveVideoTitle = data.title;
@@ -1214,7 +1342,7 @@
 
   function updateEpisodeGridHighlightOnly(series) {
     const prog = getSeriesProgress(series);
-    document.querySelectorAll(".ep-btn").forEach((btn) => {
+    document.querySelectorAll("[data-select-ep]").forEach((btn) => {
       const ep = Number(btn.getAttribute("data-select-ep"));
       btn.classList.toggle("active", ep === appState.activeEpisode);
       btn.classList.toggle("completed", prog.completedEpisodes.includes(ep));
@@ -1312,7 +1440,23 @@
     appState.liveVideoTitle = "";
     recordWatchProgress(series.id, clamped);
 
-    // 若 YouTube API 播放器已就緒且為播放清單，直接無縫切換集數（不重整整個視圖）
+    // 若 YouTube API 播放器已就緒，直接無縫切換集數／版本（不重整整個視圖）
+    if (
+      series.type === "collection" &&
+      ytPlayer &&
+      typeof ytPlayer.loadVideoById === "function" &&
+      window.location.protocol !== "file:"
+    ) {
+      const epObj = getCollectionEpisode(series, clamped);
+      if (epObj && epObj.videoId) {
+        try {
+          ytPlayer.loadVideoById(epObj.videoId);
+          renderCurrentView(true);
+          return;
+        } catch (e) {}
+      }
+    }
+
     if (
       series.type === "playlist" &&
       ytPlayer &&
@@ -1336,6 +1480,8 @@
     switch (appState.view) {
       case "masters":
         return renderMastersView();
+      case "practice":
+        return renderPracticeView();
       case "all":
         return renderAllSeriesView();
       case "study":
@@ -1386,8 +1532,18 @@
           toggleDoneBtn.className = isDone ? "btn-primary" : "btn-secondary";
         }
         if (nowLine) {
-          const master = getMasterById(series.masterId);
-          nowLine.textContent = `正在收聽：第 ${currentEp} 集${appState.liveVideoTitle ? ` — ${appState.liveVideoTitle}` : ""} ｜ 主講：${master.name}`;
+          if (series.type === "collection") {
+            const epObj = getCollectionEpisode(series, currentEp);
+            nowLine.textContent = `正在修持：第 ${currentEp} 項 — ${epObj ? epObj.title : ""}${epObj && epObj.duration ? `（${epObj.duration}）` : ""}`;
+          } else {
+            const master = getMasterById(series.masterId);
+            nowLine.textContent = `正在收聽：第 ${currentEp} 集${appState.liveVideoTitle ? ` — ${appState.liveVideoTitle}` : ""} ｜ 主講：${master.name}`;
+          }
+        }
+
+        const ytLink = document.getElementById("openYoutubeLink");
+        if (ytLink) {
+          ytLink.href = buildYouTubeWatchUrl(series, currentEp);
         }
 
         const favBtn = root.querySelector(`.player-breadcrumb [data-fav-id="${series.id}"]`);

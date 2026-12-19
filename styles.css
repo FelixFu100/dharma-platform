@@ -1421,6 +1421,111 @@ a {
   line-height: 1.5;
 }
 
+/* 修持共修版本清單（Collection 曲目列表） */
+.collection-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.collection-ep-item {
+  width: 100%;
+  text-align: left;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-elevated);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  transition: all 0.15s ease;
+}
+
+.collection-ep-item:hover {
+  border-color: var(--pureland-main);
+  background: var(--pureland-soft);
+}
+
+.collection-ep-item.completed {
+  background: var(--success-soft);
+  border-color: rgba(47, 111, 78, 0.35);
+}
+
+.collection-ep-item.active {
+  background: var(--seal-red);
+  border-color: var(--seal-red);
+  color: #fff;
+  box-shadow: 0 3px 10px rgba(159, 53, 46, 0.28);
+}
+
+.collection-ep-num {
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  background: var(--bg-surface-alt);
+  color: var(--text-primary);
+  font-size: 0.76rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.collection-ep-item.active .collection-ep-num {
+  background: rgba(255, 255, 255, 0.22);
+  color: #fff;
+}
+
+.collection-ep-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.collection-ep-title {
+  font-size: 0.86rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.collection-ep-meta {
+  font-size: 0.74rem;
+  color: var(--text-muted);
+  margin-top: 3px;
+}
+
+.collection-ep-item.active .collection-ep-meta {
+  color: rgba(255, 250, 240, 0.86);
+}
+
+.practice-quick-nav {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+.practice-pill {
+  border: 1px solid var(--border-strong);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  padding: 8px 16px;
+  border-radius: var(--radius-pill);
+  font-size: 0.88rem;
+  font-weight: 600;
+  box-shadow: var(--shadow-sm);
+  transition: all 0.16s;
+}
+
+.practice-pill:hover {
+  border-color: var(--seal-red);
+  color: var(--seal-red);
+  transform: translateY(-1px);
+}
+
 /* ==========================================================================
    我的功課與收藏視圖
    ========================================================================== */

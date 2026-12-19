@@ -1,7 +1,7 @@
 /**
  * 法海津梁｜漢傳佛教影音藏經閣 — 核心資料庫
- * 涵蓋禪宗（含法鼓山聖嚴法師與法鼓講堂諸位法師）、淨土宗及禪淨雙修領袖級法師之 YouTube 真實講經播放清單
- * 設計用於微軟 Windows 10 Chrome，採純前端靜態載入（零 CORS 障礙）
+ * 涵蓋禪宗（法鼓山聖嚴法師、法鼓講堂法師群、見輝法師、中台、佛光山）、淨土宗、禪淨雙修大德講經
+ * 以及日常修持共修專區（四字／六字念佛、佛光山／法鼓山楞嚴咒、共修法會、法鼓山帶領禪修）
  */
 
 window.DHARMA_DATA = {
@@ -11,21 +11,21 @@ window.DHARMA_DATA = {
       name: "全部宗派",
       shortName: "全宗",
       badgeClass: "sect-all",
-      description: "總覽漢傳佛教禪宗、淨土宗與禪淨雙修大德講經全集"
+      description: "總覽漢傳佛教禪宗、淨土宗、禪淨雙修講經與日常修持共修影音"
     },
     {
       id: "chan",
       name: "禪宗",
       shortName: "禪宗",
       badgeClass: "sect-chan",
-      description: "直指人心，見性成佛——含法鼓山聖嚴法師與法鼓講堂諸位法師、中台、佛光山等禪門法寶"
+      description: "直指人心，見性成佛——含法鼓山聖嚴法師、法鼓講堂諸位法師、見輝法師、中台、佛光山等禪門法寶"
     },
     {
       id: "pureland",
       name: "淨土宗",
       shortName: "淨土宗",
       badgeClass: "sect-pureland",
-      description: "信願持名，求生極樂——以淨土三經（《無量壽經》、《觀無量壽佛經》、《阿彌陀經》）及諸祖論著為依歸"
+      description: "信願持名，求生極樂——以淨土三經及諸祖論著、阿彌陀佛聖號念佛修持為依歸"
     },
     {
       id: "dual",
@@ -33,6 +33,33 @@ window.DHARMA_DATA = {
       shortName: "禪淨雙修",
       badgeClass: "sect-dual",
       description: "有禪有淨土，猶如戴角虎——融通禪宗明心見性與淨土信願念佛，解行並重"
+    }
+  ],
+
+  practiceGroups: [
+    {
+      id: "nianfo",
+      icon: "📿",
+      title: "念佛修持（阿彌陀佛・四字／六字聖號）",
+      subtitle: "精選法鼓山、佛光山與淨土宗莊嚴梵唄，提供 10 分鐘、44 分鐘、1 小時、2 小時至 5 小時長時念佛音檔，方便早晚定課或居家念佛共修。"
+    },
+    {
+      id: "shurangama-mantra",
+      icon: "🔔",
+      title: "大佛頂首楞嚴神咒（佛光山版本・法鼓山版本）",
+      subtitle: "收錄佛光山梵唄讚頌團與法鼓山僧團早課完整《楞嚴咒》持誦版本，攝心清淨、破除昏沉障礙。"
+    },
+    {
+      id: "puja",
+      icon: "🕯️",
+      title: "線上共修法會（阿彌陀經・金剛經・藥師經・大悲懺・普門品・地藏經）",
+      subtitle: "集結法鼓山、佛光山與文殊講堂線上共修儀軌與梵唄讀誦，居家打開 Chrome 即可同步跟誦共修。"
+    },
+    {
+      id: "ddm-meditation",
+      icon: "🧘",
+      title: "法鼓山帶領禪修（八式動禪・放鬆引導・靜坐步驟）",
+      subtitle: "法鼓山官方傳燈院與 DDMTV 帶領之立姿／坐姿八式動禪、心呼吸練習、四分鐘放鬆與完整上座止靜下座指引。"
     }
   ],
 
@@ -44,7 +71,7 @@ window.DHARMA_DATA = {
       category: "禪宗核心",
       sect: "chan",
       summary: "中國漢傳佛教唯一被尊稱為「經」的祖師語錄，記載六祖惠能大師得法傳衣與弘法開示，直顯無念、無相、無住之頓悟禪法。",
-      keywords: ["惠能大師", "明心見性", "無相頌", "頓悟", "神會禪師", "法鼓講堂"]
+      keywords: ["惠能大師", "明心見性", "無相頌", "頓悟", "見輝法師", "聖嚴法師"]
     },
     {
       id: "diamond",
@@ -53,7 +80,7 @@ window.DHARMA_DATA = {
       category: "般若禪宗",
       sect: "chan",
       summary: "禪宗五祖弘忍與六祖惠能傳法印心要典，以「應無所住而生其心」、「凡所有相皆是虛妄」破除我法二執，直契般若實相。",
-      keywords: ["應無所住", "離相布施", "般若空性", "福慧自在", "金剛經講記"]
+      keywords: ["應無所住", "離相布施", "般若空性", "金剛經寫經禪", "金剛經共修"]
     },
     {
       id: "heart",
@@ -70,8 +97,17 @@ window.DHARMA_DATA = {
       shortTitle: "楞嚴經",
       category: "開慧禪淨要典",
       sect: "dual",
-      summary: "古德云「開悟的楞嚴」，全經由七處徵心、十番顯見展開如來藏妙真如性，含攝二十五圓通（大勢至念佛圓通、觀音耳根圓通）與默照話頭禪修印證。",
-      keywords: ["七處徵心", "十番顯見", "楞嚴禪心", "楞嚴與圓覺", "默照話頭", "五十陰魔"]
+      summary: "古德云「開悟的楞嚴」，全經由七處徵心、十番顯見展開如來藏妙真如性，含攝二十五圓通、楞嚴神咒與默照話頭禪修印證。",
+      keywords: ["七處徵心", "十番顯見", "楞嚴禪心", "楞嚴百問", "秒懂楞嚴經", "楞嚴咒"]
+    },
+    {
+      id: "huayan-yuanjue",
+      title: "華嚴經・圓覺經與大乘起信論",
+      shortTitle: "華嚴・圓覺・起信論",
+      category: "圓頓大教",
+      sect: "chan",
+      summary: "收錄見輝法師《華嚴經》各卷簡說、《秒懂圓覺經》、《大乘起信論》及果醒法師《華嚴心詮與禪》、《楞嚴與圓覺》，直顯法界緣起與如來圓覺妙心。",
+      keywords: ["華嚴經", "雲端華嚴", "圓覺經", "大乘起信論", "見輝法師", "一真法界"]
     },
     {
       id: "lotus",
@@ -89,7 +125,7 @@ window.DHARMA_DATA = {
       category: "大乘經論",
       sect: "chan",
       summary: "收錄《維摩詰所說經》（修行在紅塵、心淨則佛土淨）、《八大人覺經》、《四十二章經》、《大乘稻稈經》、《普賢行願讚》與《瑜伽師地論》、《中觀》等漢傳重要經論講座。",
-      keywords: ["維摩經", "八大人覺經", "四十二章經", "大乘稻稈經", "瑜伽師地論", "中觀", "普賢行願"]
+      keywords: ["維摩經", "八大人覺經", "四十二章經", "大乘稻稈經", "瑜伽師地論", "中觀"]
     },
     {
       id: "wuliangshou",
@@ -98,7 +134,7 @@ window.DHARMA_DATA = {
       category: "淨土三經",
       sect: "pureland",
       summary: "淨土宗根本大經，詳述阿彌陀佛因地法藏比丘發四十八大願、成就西方極樂世界依正莊嚴，以及眾生發菩提心、一向專念之往生正因。",
-      keywords: ["四十八願", "極樂世界", "大經科註", "大經解", "無量壽經講記"]
+      keywords: ["四十八願", "極樂世界", "無量壽經述義", "大安法師", "聖嚴法師"]
     },
     {
       id: "amitabha",
@@ -107,7 +143,7 @@ window.DHARMA_DATA = {
       category: "淨土三經",
       sect: "pureland",
       summary: "鳩摩羅什大師譯，言簡義豐，為漢傳早晚課必誦經典。蕅益大師《彌陀要解》譽為「佛佛道同，諸佛護念」，開示信願持名、執持名號之殊勝法門。",
-      keywords: ["彌陀要解", "執持名號", "信願行", "圓中鈔", "極樂莊嚴"]
+      keywords: ["彌陀要解", "執持名號", "信願行", "圓中鈔", "阿彌陀經共修"]
     },
     {
       id: "guanwuliangshou",
@@ -120,12 +156,12 @@ window.DHARMA_DATA = {
     },
     {
       id: "ksitigarbha",
-      title: "地藏菩薩本願經",
-      shortTitle: "地藏經",
-      category: "孝道與淨業根基",
+      title: "地藏菩薩本願經與藥師經",
+      shortTitle: "地藏經・藥師經",
+      category: "消災延壽・孝道大願",
       sect: "dual",
-      summary: "佛門孝經，詳述地藏菩薩「地獄不空，誓不成佛」之大願與因果業報之理，為初學佛法培植深厚善根、懺悔業障、迴向淨土之基石。",
-      keywords: ["孝道", "因果業報", "地藏大願", "大願法門", "培福修慧"]
+      summary: "涵蓋《地藏菩薩本願經》（孝道因果、懺悔滅罪）與《藥師琉璃光如來本願功德經》（消災延壽、身心安樂）之講記與共修法會。",
+      keywords: ["地藏經", "藥師經", "大願法門", "消災延壽", "藥師經共修"]
     },
     {
       id: "treatises",
@@ -133,8 +169,17 @@ window.DHARMA_DATA = {
       shortTitle: "禪修與祖師論典",
       category: "實修與導讀",
       sect: "dual",
-      summary: "彙整法鼓講堂《法鼓全集》導讀、默照禪、話頭禪、安般禪觀、禪七開示、《聖嚴法師教淨土法門》以及智者大師《淨土十疑論》等實修要訣。",
-      keywords: ["法鼓講堂", "法鼓全集", "默照禪", "話頭禪", "次第禪觀", "淨土十疑論", "禪七開示"]
+      summary: "彙整法鼓講堂《法鼓全集》導讀、天台止觀《釋禪波羅蜜》、默照禪、話頭禪、安般禪觀、禪七開示、《聖嚴法師教淨土法門》與《淨土十疑論》等實修要訣。",
+      keywords: ["法鼓講堂", "法鼓全集", "釋禪波羅蜜", "默照禪", "話頭禪", "淨土十疑論"]
+    },
+    {
+      id: "daily-practice",
+      title: "日常修持共修（念佛・楞嚴咒・法會・禪修）",
+      shortTitle: "日常修持共修",
+      category: "早晚課與實修",
+      sect: "dual",
+      summary: "專為每日定課與身心調養整理：四字／六字阿彌陀佛念佛、佛光山／法鼓山楞嚴咒、阿彌陀經／金剛經／藥師經／大悲懺線上共修，以及法鼓山帶領動禪與靜坐。",
+      keywords: ["念佛", "四字佛號", "六字佛號", "楞嚴咒", "共修法會", "八式動禪", "帶領禪修"]
     }
   ],
 
@@ -240,33 +285,35 @@ window.DHARMA_DATA = {
     },
     {
       id: "ddm-sangha",
-      name: "法鼓講堂法師群",
-      title: "果舫法師・果毅法師・果東法師等法鼓山僧團",
-      era: "法鼓講堂系列",
+      name: "法鼓山僧團／法鼓講堂",
+      title: "果舫法師・果毅法師・常遠法師與傳燈院禪修中心",
+      era: "法鼓講堂與共修",
       sect: "dual",
       group: "ddm",
-      lineage: "中華禪法鼓宗僧團（禪淨雙融）",
-      monastery: "台灣法鼓山・法鼓講堂",
+      lineage: "中華禪法鼓宗僧團（禪淨雙融・共修帶領）",
+      monastery: "台灣法鼓山・法鼓講堂／傳燈院",
       seal: "法鼓",
-      bio: "彙集法鼓講堂由果舫法師、果毅法師、果徹法師、果鏡法師、常寬法師等僧團大德聯合主講之《法鼓全集》系統導讀與《聖嚴法師教淨土法門》專題，完整呈現法鼓山「以禪為主、禪淨雙融」的修學體系。",
+      bio: "彙集法鼓講堂《法鼓全集》系統導讀、《聖嚴法師教淨土法門》，以及法鼓山僧團與傳燈院帶領之八式動禪、靜坐引導、楞嚴早課、四字／六字念佛與大悲懺／阿彌陀經／金剛經／藥師經線上共修。",
       officialChannelUrl: "https://www.youtube.com/@ddmtv03/playlists",
       officialChannelName: "法鼓講堂官方頻道 (@ddmtv03)"
     },
 
-    // ================== 其他禪宗、淨土宗、禪淨雙修領袖級大德 ==================
+    // ================== 見輝法師（寶嚴禪寺／圓道禪院・禪宗） ==================
     {
-      id: "chin-kung",
-      name: "淨空老法師",
-      title: "華藏淨宗學會創辦人",
-      era: "1927–2022",
-      sect: "pureland",
-      lineage: "淨土宗・師承李炳南老居士",
-      monastery: "華藏淨宗學會／澳洲淨宗學院",
-      seal: "淨空",
-      bio: "講經說法逾一甲子，一生致力於宣揚淨土法門與《大乘無量壽經》，透過衛星電視與網路將《淨土大經科註》、《彌陀要解》等法音弘傳全球，啟發無數蓮友發心念佛。",
-      officialChannelUrl: "https://www.youtube.com/results?search_query=%E6%B7%A8%E7%A9%BA%E8%80%81%E6%B3%95%E5%B8%AB+%E5%AE%98%E6%96%B9",
-      officialChannelName: "華藏淨宗弘化影音"
+      id: "jian-hui",
+      name: "見輝法師",
+      title: "寶嚴禪寺開山住持／圓道禪院創辦人",
+      era: "當代禪宗大德",
+      sect: "chan",
+      lineage: "禪宗・深研楞嚴・華嚴・圓覺・天台止觀",
+      monastery: "台灣寶嚴禪寺／圓道禪院",
+      seal: "見輝",
+      bio: "當代深具影響力之禪宗弘法法師，講經風格明快生動、條理清晰且善用佛法心理學與現代實例。其「見輝法師閱藏居」完整收錄《六祖壇經通說》、《秒懂楞嚴經》、《楞嚴百問》、《金剛經》、《雲端華嚴》、《秒懂圓覺經》、《大乘起信論》與《釋禪波羅蜜》等高畫質字幕系列。",
+      officialChannelUrl: "https://www.youtube.com/results?search_query=%E8%A6%8B%E8%BC%9D%E6%B3%95%E5%B8%AB%E9%96%B1%E8%97%8F%E5%B1%85",
+      officialChannelName: "見輝法師閱藏居官方頻道"
     },
+
+    // ================== 其他禪宗、淨土宗、禪淨雙修領袖級大德 ==================
     {
       id: "hsuan-hua",
       name: "宣化上人",
@@ -334,16 +381,16 @@ window.DHARMA_DATA = {
     },
     {
       id: "hsing-yun",
-      name: "星雲大師",
-      title: "佛光山開山祖師",
+      name: "星雲大師／佛光山梵唄",
+      title: "佛光山開山祖師與佛光山梵唄讚頌團",
       era: "1927–2023",
       sect: "chan",
-      lineage: "臨濟宗第四十八代傳人",
+      lineage: "臨濟宗第四十八代傳人・人間佛教",
       monastery: "台灣高雄佛光山",
-      seal: "星雲",
-      bio: "提倡「人間佛教」，著述等身，以淺白生活化語言講述《六祖壇經》、《金剛經》、《心經》，實踐「給人信心、給人歡喜、給人希望、給人方便」之菩薩道精神。",
-      officialChannelUrl: "https://www.youtube.com/results?search_query=%E6%98%9F%E9%9B%B2%E5%A4%A7%E5%B8%AB+%E5%85%AD%E7%A5%96%E5%A3%87%E7%B6%93+%E9%87%91%E5%89%9B%E7%B6%93",
-      officialChannelName: "佛光山／人間衛視影音"
+      seal: "佛光",
+      bio: "提倡「人間佛教」，著述等身，以淺白生活化語言講述《六祖壇經》、《金剛經》、《心經》；佛光山梵唄讚頌團之《楞嚴神咒》、《金剛經》、《藥師經》與阿彌陀佛聖號唱誦亦莊嚴聞名全球。",
+      officialChannelUrl: "https://www.youtube.com/results?search_query=%E4%BD%9B%E5%85%89%E5%B1%B1%E6%A2%B5%E5%94%84+%E6%98%9F%E9%9B%B2%E5%A4%A7%E5%B8%AB",
+      officialChannelName: "佛光山／梵唄讚頌團影音"
     },
     {
       id: "hui-jing",
@@ -375,7 +422,443 @@ window.DHARMA_DATA = {
 
   series: [
     // =========================================================================
-    // 法鼓山：聖嚴法師經典講座 (@DDMTV02) — 全數官方真實播放清單
+    // 日常修持共修專區（念佛・楞嚴咒・共修法會・法鼓山帶領禪修）
+    // =========================================================================
+    {
+      id: "practice-nianfo-4char",
+      title: "【念佛修持】四字「阿彌陀佛」聖號共修合集（法鼓山・佛光山）",
+      masterId: "ddm-sangha",
+      sutraId: "daily-practice",
+      sect: "pureland",
+      ddmHall: true,
+      practiceGroup: "nianfo",
+      type: "collection",
+      episodeCount: 4,
+      level: "每日定課",
+      year: "法鼓山 DDMTV・佛光山梵唄",
+      featured: true,
+      description: "收錄法鼓山四字「阿彌陀佛」聖號 10 分鐘、60 分鐘、2 小時完整版，以及佛光山梵唄〈回家〉阿彌陀佛聖號 2 小時版，依個人時間自由點選共修。",
+      highlights: [
+        "四字佛號明快攝心，適合日常散念、經行與長時念佛",
+        "一鍵切換 10 分鐘短課、1 小時與 2 小時深修版本"
+      ],
+      episodes: [
+        { title: "法鼓山 四字「阿彌陀佛」佛號誦念（10分鐘版）", videoId: "lbHBOmmYDmY", duration: "10:20", channel: "DDMTV法鼓山網路電視台" },
+        { title: "法鼓山 四字「阿彌陀佛」佛號誦念（60分鐘版）", videoId: "XrwfLyc24a4", duration: "1:00:19", channel: "DDMTV法鼓山網路電視台" },
+        { title: "法鼓山 四字「阿彌陀佛」佛號誦念（2小時版）", videoId: "AT06ryObOeI", duration: "2:00:00", channel: "DDMTV法鼓山網路電視台" },
+        { title: "佛光山梵唄〈回家〉阿彌陀佛聖號（2小時05分）", videoId: "GNDgsaSlCGI", duration: "2:05:00", channel: "佛光山梵唄讚頌團-如是我聞" }
+      ],
+      youtubeSearchQuery: "四字阿彌陀佛 念佛 法鼓山 佛光山"
+    },
+    {
+      id: "practice-nianfo-6char",
+      title: "【念佛修持】六字「南無阿彌陀佛」聖號共修合集（法鼓山・佛光山・淨土宗）",
+      masterId: "hui-jing",
+      sutraId: "daily-practice",
+      sect: "pureland",
+      practiceGroup: "nianfo",
+      type: "collection",
+      episodeCount: 4,
+      level: "每日定課",
+      year: "法鼓山・佛光山・淨土宗台中念佛會",
+      featured: true,
+      description: "集結法鼓山香港道場、香港佛光道場（5 小時長時念佛）、佛光山心培法師自由調與淨土宗台中念佛會「南無阿彌陀佛」六字名號，聲調溫柔攝受、淨念相繼。",
+      highlights: [
+        "含 44 分鐘、22 分鐘與 5 小時不間斷長時念佛版本",
+        "適合居家佛七、靜坐念佛或睡前安神聆聽"
+      ],
+      episodes: [
+        { title: "法鼓山香港道場〈南無阿彌陀佛〉聖號", videoId: "tt-PR7Yg8bU", duration: "44:39", channel: "法鼓山香港道場" },
+        { title: "香港佛光道場 淨念相繼〈南無阿彌陀佛〉（5小時念佛版）", videoId: "-nyg9XW8a2o", duration: "5:01:00", channel: "香港佛光道場" },
+        { title: "佛光山心培法師〈南無阿彌陀佛〉自由調", videoId: "sWU87ZGRrcc", duration: "22:00", channel: "佛光山梵唄" },
+        { title: "淨土宗台中念佛會 極樂梵音「南無阿彌陀佛」六字名號", videoId: "7UeZkRGIRrM", duration: "03:44", channel: "淨土宗台中念佛會" }
+      ],
+      youtubeSearchQuery: "六字南無阿彌陀佛 念佛 法鼓山 佛光山"
+    },
+    {
+      id: "practice-lengyan-fgs",
+      title: "【楞嚴神咒】佛光山梵唄《大佛頂首楞嚴神咒》（早晚課／三遍／完整版）",
+      masterId: "hsing-yun",
+      sutraId: "daily-practice",
+      sect: "dual",
+      practiceGroup: "shurangama-mantra",
+      type: "collection",
+      episodeCount: 3,
+      level: "早課持誦",
+      year: "佛光山梵唄讚頌團",
+      featured: true,
+      description: "收錄佛光山梵唄讚頌團經典《大佛頂首楞嚴神咒》三種常用修持版本：28 分鐘早晚課版、58 分鐘三遍持誦版與 1 小時 11 分鐘莊嚴完整版。",
+      highlights: [
+        "佛光山梵唄清亮莊嚴、字正腔圓，最適合跟誦學習",
+        "內含單遍早課、三遍精進與長時持誦三種節奏"
+      ],
+      episodes: [
+        { title: "佛光山梵唄 早晚課《大佛頂首楞嚴神咒》", videoId: "G_j8ShD7jgQ", duration: "28:00", channel: "佛光山梵唄讚頌團-如是我聞" },
+        { title: "佛光山梵唄《楞嚴咒》（三遍精進版）", videoId: "bU3okf93qZs", duration: "58:00", channel: "佛光山梵唄讚頌團" },
+        { title: "佛光山梵唄〈大佛頂首楞嚴神咒〉完整版", videoId: "xMPOD_tpa-I", duration: "1:10:58", channel: "佛光山梵唄讚頌團-如是我聞" }
+      ],
+      youtubeSearchQuery: "楞嚴咒 佛光山梵唄"
+    },
+    {
+      id: "practice-lengyan-ddm",
+      title: "【楞嚴神咒】法鼓山僧團《楞嚴咒》早課版",
+      masterId: "ddm-sangha",
+      sutraId: "daily-practice",
+      sect: "chan",
+      ddmHall: true,
+      practiceGroup: "shurangama-mantra",
+      type: "collection",
+      episodeCount: 2,
+      level: "早課持誦",
+      year: "法鼓山 DDMTV・法鼓山僧團",
+      featured: true,
+      description: "收錄法鼓山僧團清淨攝心的《楞嚴咒早課》兩版影音（約 38 分鐘），完整呈現法鼓山叢林早課之莊嚴梵唄節奏。",
+      highlights: [
+        "法鼓山叢林早課原音重現，節拍沉穩安詳",
+        "適合每日清晨隨僧團共修持誦《楞嚴咒》"
+      ],
+      episodes: [
+        { title: "法鼓山 DDMTV《楞嚴咒早課》（2018 完整版）", videoId: "gHoF77sqBXw", duration: "38:50", channel: "DDMTV法鼓山網路電視台" },
+        { title: "法鼓山僧團《楞嚴早課》清淨梵唄版", videoId: "iw97JbVsRNc", duration: "38:00", channel: "法鼓山僧團" }
+      ],
+      youtubeSearchQuery: "楞嚴咒 法鼓山 早課"
+    },
+    {
+      id: "practice-puja-amitabha",
+      title: "【共修法會】《佛說阿彌陀經》線上共修儀軌與念誦（法鼓山）",
+      masterId: "ddm-sangha",
+      sutraId: "daily-practice",
+      sect: "pureland",
+      ddmHall: true,
+      practiceGroup: "puja",
+      type: "collection",
+      episodeCount: 2,
+      level: "晚課共修",
+      year: "DDMTV法鼓山網路電視台",
+      featured: false,
+      description: "收錄法鼓山官方《佛說阿彌陀經》完整共修儀軌（23 分鐘，含爐香讚、經文、往生咒、讚佛偈與迴向）及精簡純念誦版（12 分鐘）。",
+      highlights: [
+        "完整標準漢傳晚課儀軌，居家即可莊嚴共修",
+        "另有 12 分鐘精簡念誦版，方便忙碌日定課不間斷"
+      ],
+      episodes: [
+        { title: "法鼓山 誦念《阿彌陀經》完整儀軌", videoId: "iGKbccVrWnA", duration: "23:04", channel: "DDMTV法鼓山網路電視台" },
+        { title: "法鼓山《阿彌陀經》純念誦版", videoId: "3dUZBzOhuqg", duration: "12:27", channel: "DDMTV法鼓山網路電視台" }
+      ],
+      youtubeSearchQuery: "法鼓山 阿彌陀經 共修"
+    },
+    {
+      id: "practice-puja-diamond",
+      title: "【共修法會】《金剛經》線上共修法會與莊嚴讀誦（法鼓山・佛光山・慧律法師）",
+      masterId: "ddm-sangha",
+      sutraId: "daily-practice",
+      sect: "chan",
+      ddmHall: true,
+      practiceGroup: "puja",
+      type: "collection",
+      episodeCount: 4,
+      level: "經典共修",
+      year: "法鼓山・佛光山・文殊講堂",
+      featured: true,
+      description: "一次整合法鼓山《金剛經》念誦（26 分鐘）、佛光山梵唄讀誦（1 小時）、佛光山台北道場完整共修法會（近 2 小時）及慧律法師領眾唱誦版（30 分鐘）。",
+      highlights: [
+        "四大經典道場版本任選，從 25 分鐘日常讀誦到 2 小時完整法會皆備"
+      ],
+      episodes: [
+        { title: "法鼓山《金剛般若波羅蜜經》清淨念誦", videoId: "RquHJ4jzXKs", duration: "25:58", channel: "DDMTV法鼓山網路電視台" },
+        { title: "佛光山梵唄《金剛經》莊嚴讀誦版", videoId: "ATOWBwCcXgk", duration: "1:02:00", channel: "佛光山梵唄讚頌團-如是我聞" },
+        { title: "佛光山台北道場《金剛經》線上共修法會", videoId: "tPze9NQtt2w", duration: "1:56:00", channel: "佛光山台北道場" },
+        { title: "慧律法師《金剛經》領眾唱誦共修版", videoId: "XWNV49hzf90", duration: "30:00", channel: "文殊講堂共修" }
+      ],
+      youtubeSearchQuery: "金剛經 共修 法鼓山 佛光山"
+    },
+    {
+      id: "practice-puja-medicine",
+      title: "【共修法會】《藥師經》線上共修與消災延壽梵唄（法鼓山・佛光山）",
+      masterId: "ddm-sangha",
+      sutraId: "daily-practice",
+      sect: "dual",
+      ddmHall: true,
+      practiceGroup: "puja",
+      type: "collection",
+      episodeCount: 3,
+      level: "消災祈福",
+      year: "法鼓山安和／溫哥華分院・佛光山梵唄",
+      featured: true,
+      description: "收錄法鼓山安和分院與溫哥華道場《藥師琉璃光如來本願功德經》線上共修（約 42 分鐘），以及佛光山梵唄《藥師經》莊嚴唱誦版（1 小時 4 分）。",
+      highlights: [
+        "適合為家人健康祈福、消災延壽與平日定課共修"
+      ],
+      episodes: [
+        { title: "法鼓山安和分院《藥師經》線上共修法會", videoId: "Co5oCG33pc4", duration: "41:43", channel: "法鼓山安和分院" },
+        { title: "法鼓山溫哥華道場《藥師經》網路共修", videoId: "tjtJEtK6_Vs", duration: "43:37", channel: "Dharma Drum Vancouver" },
+        { title: "佛光山梵唄《藥師本願功德經》莊嚴讀誦", videoId: "Lzc_rK0aHDg", duration: "1:04:00", channel: "佛光山梵唄讚頌團-如是我聞" }
+      ],
+      youtubeSearchQuery: "藥師經 共修 法鼓山 佛光山"
+    },
+    {
+      id: "practice-puja-other",
+      title: "【共修法會】《大悲懺》《普門品》《地藏經》線上共修合集（法鼓山）",
+      masterId: "ddm-sangha",
+      sutraId: "daily-practice",
+      sect: "dual",
+      ddmHall: true,
+      practiceGroup: "puja",
+      type: "collection",
+      episodeCount: 4,
+      level: "懺悔祈願",
+      year: "法鼓山官方頻道・香港道場・紫雲寺",
+      featured: false,
+      description: "完整收錄法鼓山線上《大悲懺》拜懺法會、法鼓山《普門品／大悲咒／心經》共修，以及紫雲寺《地藏菩薩本願經》共修，滿足懺悔業障與追思祈福修持所需。",
+      highlights: [
+        "涵蓋法鼓山最受歡迎之《大悲懺》、《普門品》與《地藏經》完整法會"
+      ],
+      episodes: [
+        { title: "法鼓山官方 線上《大悲懺》共修法會", videoId: "jFmnXudDI1g", duration: "1:50:00", channel: "法鼓山DDM官方頻道" },
+        { title: "法鼓山香港道場《大悲懺》共修", videoId: "w_nBc2ofZ6A", duration: "1:50:44", channel: "法鼓山香港道場" },
+        { title: "法鼓山《普門品》〈大悲咒〉《心經》共修", videoId: "utu5jer0Nao", duration: "32:00", channel: "DDMTV法鼓山網路電視台" },
+        { title: "法鼓山紫雲寺《地藏經》線上共修法會", videoId: "zdmylee5bP8", duration: "1:31:00", channel: "法鼓山紫雲寺" }
+      ],
+      youtubeSearchQuery: "法鼓山 大悲懺 普門品 地藏經 共修"
+    },
+    {
+      id: "practice-ddm-meditation-guide",
+      title: "【法鼓山帶領禪修】八式動禪・放鬆引導・靜坐步驟完整實作",
+      masterId: "ddm-sangha",
+      sutraId: "daily-practice",
+      sect: "chan",
+      ddmHall: true,
+      practiceGroup: "ddm-meditation",
+      type: "collection",
+      episodeCount: 6,
+      level: "每日禪修",
+      year: "法鼓山傳燈院・DDMTV・常遠法師",
+      featured: true,
+      description: "由法鼓山傳燈院（禪修中心）、DDMTV 與常遠法師親自帶領：包含立姿與坐姿《八式動禪》完整跟練、上座止靜下座完整禪修步驟，以及 4–5 分鐘快速放鬆與心呼吸練習。",
+      highlights: [
+        "上班族 4 分鐘快速放鬆、睡前靜坐與 30 分鐘八式動禪一次到位",
+        "遵循聖嚴師父「身在哪裡，心在哪裡」的清楚放鬆禪修指引"
+      ],
+      episodes: [
+        { title: "法鼓八式動禪（2015 立姿完整跟練版）", videoId: "nh55lThfQsc", duration: "29:51", channel: "DDMTV法鼓山網路電視台" },
+        { title: "法鼓八式動禪（2015 坐姿完整跟練版）", videoId: "tBHyPyYLLWg", duration: "37:00", channel: "DDMTV法鼓山網路電視台" },
+        { title: "法鼓山傳燈院：禪修的步驟（上座・放鬆・止靜・下座）", videoId: "S4Rr5ai8tdo", duration: "完整引導", channel: "法鼓山傳燈院（禪修中心）" },
+        { title: "法鼓山網路禪修：禪修的步驟實作帶領", videoId: "hDopJrEjSsc", duration: "完整引導", channel: "法鼓山DDM官方頻道" },
+        { title: "常遠法師【心呼吸養成計畫】21天自我禪修引導", videoId: "SfeFnjex7ps", duration: "05:42", channel: "法鼓山DDM官方頻道" },
+        { title: "常遠法師【四分鐘放鬆引導】呼吸與正念練習", videoId: "AVHgF3TQoV8", duration: "04:36", channel: "法鼓山護法總會 DDMF" }
+      ],
+      youtubeSearchQuery: "法鼓山 帶領禪修 八式動禪 靜坐"
+    },
+    {
+      id: "practice-ddm-8form-playlist",
+      title: "【法鼓山帶領禪修】《法鼓八式動禪》立姿逐式分解教學（官方全8集）",
+      masterId: "ddm-sangha",
+      sutraId: "daily-practice",
+      sect: "chan",
+      ddmHall: true,
+      practiceGroup: "ddm-meditation",
+      type: "playlist",
+      playlistId: "PL-hZMgffJyOG5kxm0GbOeMDcwaJAw4S-9",
+      episodeCount: 8,
+      level: "初學分式教學",
+      year: "法鼓山傳燈院（禪修中心）官方清單",
+      featured: false,
+      description: "法鼓山傳燈院官方製作之《法鼓八式動禪》立姿八個招式分集教學播放清單，每一式獨立拆解動作細節與身心覺察要領，最適合初學者逐式學好基本功。",
+      highlights: [
+        "官方 8 集逐式拆解，清楚掌握呼吸配合與放鬆技巧"
+      ],
+      youtubeSearchQuery: "2015 法鼓八式動禪立姿 播放清單"
+    },
+
+    // =========================================================================
+    // 見輝法師（寶嚴禪寺／圓道禪院・見輝法師閱藏居）— 10 部完整官方講經清單
+    // =========================================================================
+    {
+      id: "jianhui-liuzu",
+      title: "《六祖壇經通說》（佛陀教育基金會字幕版・全43集）",
+      masterId: "jian-hui",
+      sutraId: "liuzu",
+      sect: "chan",
+      type: "playlist",
+      playlistId: "PL6Fhf9WQNVGHep0oOANju5Qw4sqKCaviE",
+      episodeCount: 43,
+      level: "入門至進階",
+      year: "見輝法師閱藏居・佛陀教育基金會",
+      featured: true,
+      description: "見輝法師於佛陀教育基金會系統宣講《六祖壇經》完整 43 堂課（附清晰繁體字幕），從行由品到付囑品逐品深入，幫助現代學人透徹六祖惠能大師的頓悟心法。",
+      highlights: [
+        "全 43 集附字幕，脈絡完整、言辭生動易懂",
+        "將祖師禪機轉化為調伏煩惱的日常觀照工夫"
+      ],
+      youtubeSearchQuery: "見輝法師 六祖壇經通說"
+    },
+    {
+      id: "jianhui-lengyan-30",
+      title: "《開悟第一・秒懂楞嚴經》（30日精華・佛法心理學入門）",
+      masterId: "jian-hui",
+      sutraId: "shurangama",
+      sect: "chan",
+      type: "playlist",
+      playlistId: "PL6Fhf9WQNVGH87XtVaxktSSbazOgxwUY4",
+      episodeCount: 30,
+      level: "楞嚴入門首選",
+      year: "見輝法師閱藏居",
+      featured: true,
+      description: "專為現代人設計的《楞嚴經》30 日精華課程！以佛法心理學視角帶您透視前塵虛妄相、七處徵心與十番顯見，大幅降低研讀《楞嚴經》的門檻。",
+      highlights: [
+        "30 集輕量精華設計，每日一集即可打通《楞嚴經》核心架構",
+        "搭配科判精解，清晰分辨真心與妄心"
+      ],
+      youtubeSearchQuery: "見輝法師 秒懂楞嚴經"
+    },
+    {
+      id: "jianhui-lengyan-100q",
+      title: "《楞嚴百問》在生活修練首楞嚴三昧（2024字幕版・全59集）",
+      masterId: "jian-hui",
+      sutraId: "shurangama",
+      sect: "chan",
+      type: "playlist",
+      playlistId: "PL6Fhf9WQNVGHb7cL4VGHfQK9J3hcQmqRn",
+      episodeCount: 59,
+      level: "生活實修",
+      year: "見輝法師閱藏居・2024年",
+      featured: false,
+      description: "見輝法師透過 59 集問答形式剖析《楞嚴經》於現代人情緒、人際與修行盲點上的實際應用，引導學人於日常生活中修練首楞嚴大定。",
+      highlights: [
+        "以問題導向切入，直指日常起心動念與煩惱對治"
+      ],
+      youtubeSearchQuery: "見輝法師 楞嚴百問"
+    },
+    {
+      id: "jianhui-diamond-full",
+      title: "《金剛般若波羅蜜經》完整講經（圓道禪院・全64集）",
+      masterId: "jian-hui",
+      sutraId: "diamond",
+      sect: "chan",
+      type: "playlist",
+      playlistId: "PLoFDoU56jADFU9VgYVs1jIOwkH3T5LzXe",
+      episodeCount: 64,
+      level: "深度系統",
+      year: "圓道禪院・見輝法師",
+      featured: true,
+      description: "圓道禪院完整 64 集《金剛經》細講，逐分展開須菩提請問、離相布施、降伏其心與無住生心，法味醇厚。",
+      highlights: [
+        "全 64 集逐句細講，深入體會般若空性智慧"
+      ],
+      youtubeSearchQuery: "見輝法師 金剛般若波羅蜜經 圓道禪院"
+    },
+    {
+      id: "jianhui-diamond-copy",
+      title: "《金剛經寫經禪》開示集（全42集）",
+      masterId: "jian-hui",
+      sutraId: "diamond",
+      sect: "chan",
+      type: "playlist",
+      playlistId: "PL6Fhf9WQNVGELOHbnOJFT11jY12DgaKU4",
+      episodeCount: 42,
+      level: "寫經靜心",
+      year: "見輝法師閱藏居",
+      featured: false,
+      description: "結合抄寫《金剛經》與禪修定慧的 42 集精華開示，非常適合搭配居家抄經、靜坐與沉澱心靈時聆聽。",
+      highlights: [
+        "將抄經轉化為「寫經禪」，一邊筆耕一邊體悟經義"
+      ],
+      youtubeSearchQuery: "見輝法師 金剛經寫經禪"
+    },
+    {
+      id: "jianhui-huayan-cloud",
+      title: "《雲端華嚴》華嚴經各卷簡說（字幕版・全84集）",
+      masterId: "jian-hui",
+      sutraId: "huayan-yuanjue",
+      sect: "chan",
+      type: "playlist",
+      playlistId: "PL6Fhf9WQNVGHdflTObMeejBF2O4WHFO6-",
+      episodeCount: 84,
+      level: "經王巡禮",
+      year: "見輝法師閱藏居",
+      featured: true,
+      description: "「不讀華嚴，不知佛家之富貴！」見輝法師以 84 堂簡明字幕課程逐卷導覽八十卷《大方廣佛華嚴經》，帶您一覽華嚴海會之浩瀚莊嚴。",
+      highlights: [
+        "84 集完整巡禮《華嚴經》各卷大意，附清晰字幕",
+        "化繁為簡，令現代忙碌讀者也能親近佛門第一富貴大經"
+      ],
+      youtubeSearchQuery: "見輝法師 雲端華嚴"
+    },
+    {
+      id: "jianhui-huayan-quick",
+      title: "《秒懂華嚴經》秒懂佛經系列（全32集）",
+      masterId: "jian-hui",
+      sutraId: "huayan-yuanjue",
+      sect: "chan",
+      type: "playlist",
+      playlistId: "PL6Fhf9WQNVGGxsubDLvFE2wCEpEMMG6Y9",
+      episodeCount: 32,
+      level: "華嚴入門",
+      year: "見輝法師閱藏居",
+      featured: false,
+      description: "以 32 集精要短講提煉《華嚴經》核心修行法門（如十住、十行、十迴向、十地、善財童子五十三參），迅速建立華嚴圓融視野。",
+      highlights: [
+        "篇幅精煉，最適合作為進入八十卷《華嚴經》前導課程"
+      ],
+      youtubeSearchQuery: "見輝法師 秒懂華嚴經"
+    },
+    {
+      id: "jianhui-yuanjue",
+      title: "《秒懂圓覺經》（字幕版・全24集）",
+      masterId: "jian-hui",
+      sutraId: "huayan-yuanjue",
+      sect: "chan",
+      type: "playlist",
+      playlistId: "PL6Fhf9WQNVGFeJibsiszhhv5RyfptXe9x",
+      episodeCount: 24,
+      level: "禪宗要典",
+      year: "見輝法師閱藏居",
+      featured: false,
+      description: "見輝法師以 24 集字幕版系統闡釋禪宗根本經典《大方廣圓覺修多羅了義經》，解析十二大菩薩問答與「知幻即離、離幻即覺」之圓頓禪法。",
+      highlights: [
+        "24 集系統完整，深入《圓覺經》三觀（奢摩他、三摩鉢提、禪那）"
+      ],
+      youtubeSearchQuery: "見輝法師 秒懂圓覺經"
+    },
+    {
+      id: "jianhui-qixinlun",
+      title: "《大乘起信論》僧眾詳實版（2025字幕版・全35集）",
+      masterId: "jian-hui",
+      sutraId: "huayan-yuanjue",
+      sect: "dual",
+      type: "playlist",
+      playlistId: "PL6Fhf9WQNVGFu164TO_WO5ked0tW3-uuB",
+      episodeCount: 35,
+      level: "大乘總綱",
+      year: "見輝法師閱藏居・2025年",
+      featured: false,
+      description: "馬鳴菩薩所造《大乘起信論》乃漢傳大乘佛法（含禪宗與淨土宗）之總綱！見輝法師 2025 年詳實剖析一心二門（心真如門、心生滅門）、覺與不覺及止觀實修。",
+      highlights: [
+        "2025 最新高清字幕版，打通漢傳禪宗、如來藏與淨土勝方便之共同基石"
+      ],
+      youtubeSearchQuery: "見輝法師 大乘起信論"
+    },
+    {
+      id: "jianhui-chan-paramita",
+      title: "天台止觀《釋禪波羅蜜》（2023–2026・全60集）",
+      masterId: "jian-hui",
+      sutraId: "treatises",
+      sect: "chan",
+      type: "playlist",
+      playlistId: "PL6Fhf9WQNVGGmfy0Lsxz7tWKKDIsvXylR",
+      episodeCount: 60,
+      level: "止觀實修",
+      year: "見輝法師閱藏居・2023–2026",
+      featured: false,
+      description: "深度宣講天台智者大師《釋禪波羅蜜次第法門》60 集鉅作，從二十五前方便、調身調息調心到四禪八定、六妙門與觀心實相，為極罕見的完整止觀系統課程。",
+      highlights: [
+        "涵蓋調飲食、調睡眠、調身息心及各層次禪定實修方法"
+      ],
+      youtubeSearchQuery: "見輝法師 釋禪波羅蜜"
+    },
+
+    // =========================================================================
+    // 法鼓山：聖嚴法師經典講座 (@DDMTV02) — 13 部官方真實播放清單
     // =========================================================================
     {
       id: "shengyen-liuzu",
@@ -415,8 +898,7 @@ window.DHARMA_DATA = {
       description: "法鼓山官方經典講座《金剛經》講記完整5集清單，聖嚴師父深入剖析《金剛經》之緒論、說法對象、般若思辨形式與無相離相功德。",
       highlights: [
         "貫通《金剛經》結構與般若空觀思辨邏輯",
-        "解析四相（我相、人相、眾生相、壽者相）的超越",
-        "如何在繁忙俗務中練習「應無所住而生其心」"
+        "解析四相（我相、人相、眾生相、壽者相）的超越"
       ],
       youtubeSearchQuery: "聖嚴法師 金剛經講記"
     },
@@ -435,8 +917,7 @@ window.DHARMA_DATA = {
       featured: false,
       description: "將《金剛經》甚深般若智慧帶入現代人的家庭、職場與人際關係中，教導如何修福修慧、離執自在。",
       highlights: [
-        "以四集專題落實《金剛經》於日常生活",
-        "培養不執著、不煩惱的福慧自在人生觀"
+        "以四集專題落實《金剛經》於日常生活"
       ],
       youtubeSearchQuery: "聖嚴法師 福慧自在 金剛經生活"
     },
@@ -455,8 +936,7 @@ window.DHARMA_DATA = {
       featured: true,
       description: "法鼓山官方完整6集《心經》播放清單，從人生的意義、生活的實踐到生命的超越三層次切入《般若波羅蜜多心經》，照見五蘊皆空、度一切苦厄。",
       highlights: [
-        "心經與人生的意義、生活的實踐、生命的超越",
-        "淺顯清晰，極適合初學佛法者建立空性正見"
+        "心經與人生的意義、生活的實踐、生命的超越"
       ],
       youtubeSearchQuery: "聖嚴法師 心經 實踐與超越"
     },
@@ -476,8 +956,7 @@ window.DHARMA_DATA = {
       featured: true,
       description: "聖嚴法師系統宣講《大佛頂首楞嚴經》卷一完整24集，從經題序分、阿難示墮緣起一路深入「七處徵心」與真心妄心之辨。",
       highlights: [
-        "條理分明剖析《楞嚴經》緣起與「七處徵心」",
-        "釐清妄心識神與常住真心的根本差異"
+        "條理分明剖析《楞嚴經》緣起與「七處徵心」"
       ],
       youtubeSearchQuery: "聖嚴法師 楞嚴經講要 卷一"
     },
@@ -496,8 +975,7 @@ window.DHARMA_DATA = {
       featured: false,
       description: "接續卷一深入剖析《楞嚴經》卷二全48集，完整展開「十番顯見」、別業妄見與同分妄見、以及五陰六入十二處十八界本如來藏妙真如性。",
       highlights: [
-        "完整48集詳釋「十番顯見」與不生不滅之見性",
-        "結合漢傳禪修經驗印證如來藏妙義"
+        "完整48集詳釋「十番顯見」與不生不滅之見性"
       ],
       youtubeSearchQuery: "聖嚴法師 楞嚴經講要 卷二"
     },
@@ -535,8 +1013,7 @@ window.DHARMA_DATA = {
       featured: true,
       description: "聖嚴法師宣講大乘經王《妙法蓮華經》十三品精華講記，包含火宅喻、窮子喻、常不輕菩薩品、如來神力品、藥王本事品與觀世音菩薩普門品等。",
       highlights: [
-        "法鼓山官方完整13集，一次掌握《法華經》一佛乘精神",
-        "詳解〈普門品〉與菩薩道悲智雙運的實踐"
+        "法鼓山官方完整13集，一次掌握《法華經》一佛乘精神"
       ],
       youtubeSearchQuery: "聖嚴法師 法華經講記"
     },
@@ -556,8 +1033,7 @@ window.DHARMA_DATA = {
       featured: true,
       description: "聖嚴法師以《維摩詰所說經》闡發「心淨則佛土淨」的人間淨土思想，全六講分別探討社會關懷、福慧雙修、淨化人生、心靈環保、慈悲喜捨與人間淨土。",
       highlights: [
-        "六講完整涵蓋：社會關懷、福慧雙修、淨化人生",
-        "深入詮釋心靈環保、慈悲喜捨與建設人間淨土"
+        "六講完整涵蓋：社會關懷、福慧雙修、淨化人生、心靈環保、慈悲喜捨與人間淨土"
       ],
       youtubeSearchQuery: "聖嚴法師 維摩經 六講"
     },
@@ -576,8 +1052,7 @@ window.DHARMA_DATA = {
       featured: false,
       description: "聖嚴法師以禪宗大師的宏闊視野講述淨土根本大經《無量壽經》，呈現法鼓山「禪淨雙融、既求生西方淨土亦建設人間淨土」的圓融觀點。",
       highlights: [
-        "從法鼓山圓融視角認識阿彌陀佛願海與極樂莊嚴",
-        "全4集精要明晰，極適合兼修禪淨者聆聽"
+        "從法鼓山圓融視角認識阿彌陀佛願海與極樂莊嚴"
       ],
       youtubeSearchQuery: "聖嚴法師 無量壽經講記"
     },
@@ -596,8 +1071,7 @@ window.DHARMA_DATA = {
       featured: false,
       description: "聖嚴法師11集完整講述《地藏菩薩本願經》與地藏大願的精神，導正民間對地藏法門的迷思，將地藏慈悲落實於懺悔感恩與日常行善。",
       highlights: [
-        "正信解讀地藏菩薩大願與因果業力",
-        "建立穩固的學佛善根與慈悲願力"
+        "正信解讀地藏菩薩大願與因果業力"
       ],
       youtubeSearchQuery: "聖嚴法師 地藏菩薩的大願法門"
     },
@@ -641,7 +1115,7 @@ window.DHARMA_DATA = {
     },
 
     // =========================================================================
-    // 法鼓講堂 (@ddmtv03)：果暉法師（法鼓山方丈和尚）
+    // 法鼓講堂 (@ddmtv03)：果暉・果醒・果徹・惠敏・常寬・果鏡・法師群
     // =========================================================================
     {
       id: "guohui-badaren",
@@ -656,10 +1130,9 @@ window.DHARMA_DATA = {
       level: "入門必聽",
       year: "法鼓講堂特別講座・方丈和尚 果暉法師",
       featured: true,
-      description: "法鼓山方丈和尚果暉法師於法鼓講堂主講《八大人覺經》，帶領大眾透過佛陀遺教的八大覺悟，在變動不安的時代中了解現象本質、境隨心轉、安定身心。",
+      description: "法鼓山方丈和尚果暉法師於法鼓講堂主講《八大人覺經》，帶領大眾透過佛陀遺教的八大覺悟，在變動不安的時代中境隨心轉、安定身心。",
       highlights: [
-        "法鼓講堂官方完整4講清單，方丈和尚親自講授",
-        "由淺入深解析無常、少欲、知足、精進與慈悲普度"
+        "法鼓講堂官方完整4講清單，方丈和尚親自講授"
       ],
       youtubeSearchQuery: "法鼓講堂 果暉法師 安定身心之道 八大人覺經"
     },
@@ -678,15 +1151,10 @@ window.DHARMA_DATA = {
       featured: false,
       description: "果暉法師專精安般法門（數息觀與呼吸禪觀），於法鼓講堂三講系統介紹次第禪觀修學脈絡，幫助禪修初學者與進階者深化靜坐根基。",
       highlights: [
-        "系統講解安般守意（呼吸法門）與次第禪觀",
-        "可立即配合日常靜坐實踐，體驗禪悅清涼"
+        "系統講解安般守意（呼吸法門）與次第禪觀"
       ],
       youtubeSearchQuery: "法鼓講堂 果暉法師 次第禪觀 安般法門"
     },
-
-    // =========================================================================
-    // 法鼓講堂 (@ddmtv03)：果醒法師（法鼓山資深禪修導師）
-    // =========================================================================
     {
       id: "guoxing-lengyan-chanxin",
       title: "【法鼓講堂】楞嚴禪心（全5集）",
@@ -700,10 +1168,9 @@ window.DHARMA_DATA = {
       level: "禪修必聽",
       year: "法鼓講堂特別講座・果醒法師",
       featured: true,
-      description: "果醒法師於法鼓講堂主講之《楞嚴禪心》五講，直探《楞嚴經》「真心」與「禪修用功」的密合之處，指導現代人如何在壓力與逆境中安住清明覺性。",
+      description: "果醒法師於法鼓講堂主講之《楞嚴禪心》五講，直探《楞嚴經》「真心」與「禪修用功」的密合之處，指導現代人安住清明覺性。",
       highlights: [
-        "將《楞嚴經》深理轉化為當下可用的禪心工夫",
-        "法鼓講堂人氣極高之禪修經典專題（全5集）"
+        "將《楞嚴經》深理轉化為當下可用的禪心工夫"
       ],
       youtubeSearchQuery: "法鼓講堂 果醒法師 楞嚴禪心"
     },
@@ -711,7 +1178,7 @@ window.DHARMA_DATA = {
       id: "guoxing-lengyan-yuanjue",
       title: "【法鼓講堂】楞嚴與圓覺（全5集）",
       masterId: "guo-xing",
-      sutraId: "shurangama",
+      sutraId: "huayan-yuanjue",
       sect: "chan",
       ddmHall: true,
       type: "playlist",
@@ -720,10 +1187,9 @@ window.DHARMA_DATA = {
       level: "進階禪學",
       year: "法鼓講堂・果醒法師",
       featured: false,
-      description: "果醒法師會通《大佛頂首楞嚴經》與《大方廣圓覺經》兩大禪宗根本大典，說明「奢摩他、三摩鉢提、禪那」三種觀行與如來圓覺妙心的修證次第。",
+      description: "果醒法師會通《大佛頂首楞嚴經》與《大方廣圓覺經》兩大禪宗根本大典，說明奢摩他、三摩鉢提、禪那三種觀行與圓覺妙心修證次第。",
       highlights: [
-        "對照《楞嚴經》與《圓覺經》的修行核心架構",
-        "釐清破妄顯真與離幻即覺的禪修關鍵"
+        "對照《楞嚴經》與《圓覺經》的修行核心架構"
       ],
       youtubeSearchQuery: "法鼓講堂 果醒法師 楞嚴與圓覺"
     },
@@ -742,8 +1208,7 @@ window.DHARMA_DATA = {
       featured: true,
       description: "深入結合《楞嚴經》心法與漢傳禪宗兩大實修利器——曹洞宗「默照禪」與臨濟宗「話頭禪」，解答禪修者在參話頭、修默照過程中的常見瓶頸。",
       highlights: [
-        "法鼓山中華禪「默照」與「話頭」雙脈實修指南",
-        "以《楞嚴經》印證禪堂實際用功體驗"
+        "法鼓山中華禪「默照」與「話頭」雙脈實修指南"
       ],
       youtubeSearchQuery: "法鼓講堂 果醒法師 楞嚴與默照話頭"
     },
@@ -762,8 +1227,7 @@ window.DHARMA_DATA = {
       featured: false,
       description: "深入六祖惠能大師門下荷澤神會禪師之頓悟思想與「知之一字，眾妙之門」，探索南宗禪如何承先啟後、照亮漢傳禪宗史。",
       highlights: [
-        "接續《六祖壇經》脈絡，解析荷澤神會禪師悟境",
-        "釐清「無念為宗」與靈知不昧的實修體會"
+        "接續《六祖壇經》脈絡，解析荷澤神會禪師悟境"
       ],
       youtubeSearchQuery: "法鼓講堂 果醒法師 神會禪師的悟境"
     },
@@ -771,7 +1235,7 @@ window.DHARMA_DATA = {
       id: "guoxing-huayan",
       title: "【法鼓講堂】華嚴心詮與禪（全3集）",
       masterId: "guo-xing",
-      sutraId: "treatises",
+      sutraId: "huayan-yuanjue",
       sect: "chan",
       ddmHall: true,
       type: "playlist",
@@ -805,10 +1269,6 @@ window.DHARMA_DATA = {
       ],
       youtubeSearchQuery: "法鼓講堂 果醒法師 寶鏡無境"
     },
-
-    // =========================================================================
-    // 法鼓講堂 (@ddmtv03)：果徹法師
-    // =========================================================================
     {
       id: "guoche-liuzu",
       title: "【法鼓講堂】《六祖壇經》與無相頌（全4集）",
@@ -822,10 +1282,9 @@ window.DHARMA_DATA = {
       level: "入門至進階",
       year: "法鼓講堂・果徹法師",
       featured: true,
-      description: "果徹法師於法鼓講堂精解《六祖壇經》最膾炙人口的〈無相頌〉，剖析「心平何勞持戒，行直何用修禪」之真實義，破除口頭禪誤解、建立正信禪行。",
+      description: "果徹法師於法鼓講堂精解《六祖壇經》〈無相頌〉，剖析「心平何勞持戒，行直何用修禪」之真實義，破除口頭禪誤解、建立正信禪行。",
       highlights: [
-        "逐句深入《六祖壇經》〈無相頌〉核心法義",
-        "教導如何在俗世生活中落實無相、平直之心"
+        "逐句深入《六祖壇經》〈無相頌〉核心法義"
       ],
       youtubeSearchQuery: "法鼓講堂 果徹法師 六祖壇經 無相頌"
     },
@@ -905,10 +1364,6 @@ window.DHARMA_DATA = {
       ],
       youtubeSearchQuery: "法鼓講堂 果徹法師 三十七道品"
     },
-
-    // =========================================================================
-    // 法鼓講堂 (@ddmtv03)：惠敏法師
-    // =========================================================================
     {
       id: "huimin-lotus",
       title: "【法鼓講堂】「佛傳」與《法華經》（全4集）",
@@ -924,8 +1379,7 @@ window.DHARMA_DATA = {
       featured: true,
       description: "法鼓山首座惠敏法師從佛陀生平「佛傳」脈絡切入《妙法蓮華經》，深入闡釋釋迦牟尼佛出世本懷與大乘《法華經》的宗教情懷。",
       highlights: [
-        "結合佛傳歷史與經教義理，視角新穎且深刻",
-        "法鼓講堂官方完整4講清單"
+        "結合佛傳歷史與經教義理，視角新穎且深刻"
       ],
       youtubeSearchQuery: "法鼓講堂 惠敏法師 佛傳 法華經"
     },
@@ -967,10 +1421,6 @@ window.DHARMA_DATA = {
       ],
       youtubeSearchQuery: "法鼓講堂 惠敏法師 心識論 腦科學"
     },
-
-    // =========================================================================
-    // 法鼓講堂 (@ddmtv03)：常寬法師・果鏡法師・法鼓講堂法師群
-    // =========================================================================
     {
       id: "changkuan-anxin",
       title: "【法鼓講堂】安心方程式（全4集）",
@@ -983,7 +1433,7 @@ window.DHARMA_DATA = {
       episodeCount: 4,
       level: "生活安心",
       year: "法鼓講堂特別講座・常寬法師",
-      featured: true,
+      featured: false,
       description: "常寬法師以生動貼近日常的語言分享法鼓山「面對它、接受它、處理它、放下它」與禪修安心法門，幫助現代人化解焦慮與無常恐懼。",
       highlights: [
         "將聖嚴師父心靈環保與生活禪化為四堂實用安心課"
@@ -1003,7 +1453,7 @@ window.DHARMA_DATA = {
       level: "觀音法門",
       year: "法鼓講堂・果鏡法師",
       featured: false,
-      description: "果鏡法師深入解析觀世音菩薩之慈悲與般若妙智（結合《心經》、《普門品》與耳根圓通），引導大眾學習觀音菩薩自在觀照、聞聲救苦的精神。",
+      description: "果鏡法師深入解析觀世音菩薩之慈悲與般若妙智（結合《心經》、《普門品》與耳根圓通），引導大眾學習觀音菩薩自在觀照的精神。",
       highlights: [
         "四講完整認識觀音法門的智慧與慈悲雙運"
       ],
@@ -1021,8 +1471,8 @@ window.DHARMA_DATA = {
       episodeCount: 4,
       level: "禪淨雙融",
       year: "法鼓講堂・果舫法師主講",
-      featured: true,
-      description: "由果舫法師系統導讀聖嚴法師重要著作《聖嚴法師教淨土法門》，深入闡述法鼓山如何以禪修的安定覺照配合念佛法門，成就人間淨土與彌陀淨土。",
+      featured: false,
+      description: "由果舫法師系統導讀聖嚴法師重要著作《聖嚴法師教淨土法門》，闡述法鼓山如何以禪修的安定覺照配合念佛法門，成就人間淨土與彌陀淨土。",
       highlights: [
         "連接禪宗法鼓山與淨土念佛法門的最佳橋樑（全4集）"
       ],
@@ -1125,146 +1575,7 @@ window.DHARMA_DATA = {
     },
 
     // =========================================================================
-    // 淨空老法師 (淨土宗)
-    // =========================================================================
-    {
-      id: "chinkung-dajing-2014",
-      title: "《淨土大經科註》（2014第四回・無量壽經）",
-      masterId: "chin-kung",
-      sutraId: "wuliangshou",
-      sect: "pureland",
-      type: "playlist",
-      playlistId: "PLS1qGEdEAca2jcTmDhoIl6PfPEbupGjLM",
-      episodeCount: 370,
-      level: "深度研學",
-      year: "2014年第四回宣講",
-      featured: true,
-      description: "淨空老法師晚年最具代表性之《大乘無量壽經》圓滿細講，依據黃念祖老居士《大經科註》逐句剖析，圓融華嚴、法華與淨土一乘了義大法。",
-      highlights: [
-        "晚年爐火純青之淨土大經系統講記",
-        "融合印光、蕅益、善導諸祖與黃念祖老居士註解",
-        "支援依集數快速跳轉與自動記憶上次收聽集數"
-      ],
-      youtubeSearchQuery: "淨空法師 淨土大經科註 2014 播放清單"
-    },
-    {
-      id: "chinkung-amitabha-yaojie",
-      title: "《佛說阿彌陀經要解》（1993加州迪安薩大學・全48集）",
-      masterId: "chin-kung",
-      sutraId: "amitabha",
-      sect: "pureland",
-      type: "playlist",
-      playlistId: "PL0MMDkWhLtbmD5Jw9DAcgdZ3rObcIgZ0I",
-      episodeCount: 48,
-      level: "入門至進階",
-      year: "1993年美國加州宣講",
-      featured: true,
-      description: "印光大師讚歎蕅益大師《彌陀要解》「即使古佛再來，亦不能加其上」。淨空法師此套48集經典演講神采奕奕、條理清晰，是認識淨土宗信願持名的必聽佳作。",
-      highlights: [
-        "全48集篇幅精煉，最適合系統完整聽完",
-        "詳解蕅益大師「信、願、行」三資糧精髓",
-        "明辨事持與理持、極樂世界四土圓融之理"
-      ],
-      youtubeSearchQuery: "淨空法師 阿彌陀經要解 48集"
-    },
-    {
-      id: "chinkung-dajing-2010",
-      title: "《淨土大經解演義》（2010版・全600集）",
-      masterId: "chin-kung",
-      sutraId: "wuliangshou",
-      sect: "pureland",
-      type: "playlist",
-      playlistId: "PLS1qGEdEAca3Ardcgo82gCm6D7rP_6w4g",
-      episodeCount: 600,
-      level: "深度長修",
-      year: "2010–2011年香港佛陀教育協會",
-      featured: false,
-      description: "依據黃念祖老居士《佛說大乘無量壽莊嚴清淨平等覺經解》展開之600集鉅作，博引佛門經論與聖賢教誨，適合每日定課一集、長年薰修。",
-      highlights: [
-        "全600集完整大部頭，支援每50集分區瀏覽",
-        "每日定課一集，徹底建立淨土正知正見"
-      ],
-      youtubeSearchQuery: "淨空法師 淨土大經解演義 播放清單"
-    },
-    {
-      id: "chinkung-dajing-2012",
-      title: "《淨土大經科註》（2012版・無量壽經）",
-      masterId: "chin-kung",
-      sutraId: "wuliangshou",
-      sect: "pureland",
-      type: "playlist",
-      playlistId: "PLS1qGEdEAca1pAISnsaIoWNkkji_UQy0k",
-      episodeCount: 500,
-      level: "深度長修",
-      year: "2012年香港宣講",
-      featured: false,
-      description: "淨空老法師依據科判脈絡講解《大乘無量壽經》，層次井然，闡發「發菩提心，一向專念」之核心修學綱領。",
-      highlights: [
-        "依嚴謹科判逐段深入經文脈絡",
-        "強調「一門深入，長時薰修」之修學次第"
-      ],
-      youtubeSearchQuery: "淨空法師 淨土大經科註 2012 播放清單"
-    },
-    {
-      id: "chinkung-wuliangshou-early",
-      title: "《無量壽經》早期經典講記（新加坡／澳洲時期）",
-      masterId: "chin-kung",
-      sutraId: "wuliangshou",
-      sect: "pureland",
-      type: "playlist",
-      playlistId: "PLE87CC70AE38DF83A",
-      episodeCount: 60,
-      level: "入門必聽",
-      year: "新加坡／澳洲早期宣講",
-      featured: false,
-      description: "淨空法師中壯年時期講述之《無量壽經》精要版本，節奏明快、重點突出，特別適合初次接觸《無量壽經》的蓮友建立全經鳥瞰。",
-      highlights: [
-        "篇幅適中，比600集演義更易於初學者完整圓滿",
-        "早期經典錄影，語氣懇切、直指念佛要領"
-      ],
-      youtubeSearchQuery: "淨空法師 無量壽經 新加坡 播放清單"
-    },
-    {
-      id: "chinkung-ksitigarbha",
-      title: "《地藏菩薩本願經》講記（1998新加坡・全51集）",
-      masterId: "chin-kung",
-      sutraId: "ksitigarbha",
-      sect: "pureland",
-      type: "playlist",
-      playlistId: "PLkg6HpSCyjIpwk9uPmQJXT3jhGtWVhUp0",
-      episodeCount: 51,
-      level: "初學必聽",
-      year: "1998年新加坡淨宗學會",
-      featured: true,
-      description: "淨空法師於新加坡居士林宣講之經典51集《地藏經》，從孝親尊師與深信因果切入，將《地藏經》定位為學佛與修學淨土的根本築基。",
-      highlights: [
-        "全51集結構完整，廣受初學佛友推崇",
-        "詳解孝道、因果報應、懺悔滅罪與超度之正理"
-      ],
-      youtubeSearchQuery: "淨空法師 地藏菩薩本願經 51集"
-    },
-    {
-      id: "chinkung-diamond",
-      title: "《金剛經講記》（1995新加坡・依江味農講義）",
-      masterId: "chin-kung",
-      sutraId: "diamond",
-      sect: "dual",
-      type: "playlist",
-      playlistId: "PLkg6HpSCyjIq1QDnmddBtiPHtKSJJIh57",
-      episodeCount: 120,
-      level: "進階研學",
-      year: "1995年新加坡居士林",
-      featured: false,
-      description: "依據近代大德江味農居士《金剛經講義》深入剖析，將般若「離一切相，即一切法」之智慧導歸淨土念佛，示現「教宗般若，行歸彌陀」之大乘風範。",
-      highlights: [
-        "以般若智慧破除執著，助益念佛功夫成片",
-        "融會江味農居士畢生治經心血"
-      ],
-      youtubeSearchQuery: "淨空法師 金剛經講記 新加坡 播放清單"
-    },
-
-    // =========================================================================
-    // 宣化上人 (禪宗溈仰宗・禪淨兼弘)
+    // 宣化上人・慧律法師・淨界法師・大安法師・惟覺老和尚・星雲大師・慧淨法師・夢參老和尚
     // =========================================================================
     {
       id: "hsuanhua-shurangama",
@@ -1299,15 +1610,10 @@ window.DHARMA_DATA = {
       featured: false,
       description: "經過現代音頻降噪與高畫質字幕優化之宣化上人《地藏經淺釋》系列，深入闡釋地藏菩薩大悲願力、三世因果與修行戒定慧之要領。",
       highlights: [
-        "高清音畫優化，適合 Windows 10 電腦大螢幕舒心聞法",
-        "上人以生動公案與因果事證，令聞者發起深切道心"
+        "高清音畫優化，適合 Windows 10 電腦大螢幕舒心聞法"
       ],
       youtubeSearchQuery: "宣化上人 地藏菩薩本願經淺釋 播放清單"
     },
-
-    // =========================================================================
-    // 慧律法師 (禪淨雙修)
-    // =========================================================================
     {
       id: "huilu-shurangama",
       title: "《大佛頂首楞嚴經》完整講記合集",
@@ -1322,8 +1628,7 @@ window.DHARMA_DATA = {
       featured: true,
       description: "慧律法師耗費數十年心血弘揚《楞嚴經》，包含〈楞嚴經總論〉、〈七處徵心〉、〈十番顯見〉、〈二十五圓通〉與〈五十陰魔〉，深入淺出、法喜充滿。",
       highlights: [
-        "當代公認最生動透徹的《楞嚴經》白話講記之一",
-        "極力強調建立佛法正見、破除著相執著"
+        "當代公認最生動透徹的《楞嚴經》白話講記之一"
       ],
       youtubeSearchQuery: "慧律法師 楞嚴經 播放清單"
     },
@@ -1339,10 +1644,9 @@ window.DHARMA_DATA = {
       level: "入門至進階",
       year: "高雄文殊講堂",
       featured: false,
-      description: "慧律法師以俐落明快的禪門機鋒剖析《六祖壇經》，直指六祖惠能大師「本來無一物」、「自性具足」之見性心法。內附一鍵前往完整後續集數清單。",
+      description: "慧律法師以俐落明快的禪門機鋒剖析《六祖壇經》，直指六祖惠能大師「本來無一物」、「自性具足」之見性心法。",
       highlights: [
-        "破除對禪宗的神秘誤解，直顯平常心是道",
-        "善用生活實例對照六祖法語，聽來酣暢淋漓"
+        "破除對禪宗的神秘誤解，直顯平常心是道"
       ],
       youtubeSearchQuery: "慧律法師 六祖壇經 播放清單"
     },
@@ -1358,36 +1662,12 @@ window.DHARMA_DATA = {
       level: "入門推薦",
       year: "大崗山吉祥精舍",
       featured: false,
-      description: "慧律法師闡發《金剛經》甚深般若空義，說明如何以空性智慧觀照人生逆境、降伏煩惱妄心，令修行人得大自在。",
+      description: "慧律法師闡發《金剛經》甚深般若空義，說明如何以空性智慧觀照人生逆境、降伏煩惱妄心。",
       highlights: [
-        "點破「應無所住而生其心」的實修關鍵",
-        "由淺入深領悟緣起性空與離相無執"
+        "點破「應無所住而生其心」的實修關鍵"
       ],
       youtubeSearchQuery: "慧律法師 金剛經 講解 播放清單"
     },
-    {
-      id: "huilu-diamond-chant",
-      title: "《金剛經》莊嚴領眾唱誦與讀誦共修合集",
-      masterId: "hui-lu",
-      sutraId: "diamond",
-      sect: "dual",
-      type: "playlist",
-      playlistId: "PLpbsMW2RjOKCkqP8CMmmS8o99_cU_yCYD",
-      videoId: "XWNV49hzf90",
-      episodeCount: 12,
-      level: "每日早晚課",
-      year: "共修唱誦精選",
-      featured: false,
-      description: "收錄慧律法師莊嚴清亮的《金剛經》領眾唱誦（約30分鐘完整共修版）與經典讀誦合輯，極適合用於居家每日定課共修、沉澱心靈。",
-      highlights: [
-        "音聲莊嚴攝受，節奏穩定適合跟誦"
-      ],
-      youtubeSearchQuery: "慧律法師 金剛經 唱誦"
-    },
-
-    // =========================================================================
-    // 淨界法師 (淨土宗・教觀並重)
-    // =========================================================================
     {
       id: "jingjie-amitabha-yaojie",
       title: "《佛說阿彌陀經要解》精華導讀",
@@ -1423,8 +1703,7 @@ window.DHARMA_DATA = {
       featured: true,
       description: "淨界法師代表鉅作！將《楞嚴經》「安住力、調伏力、引導力」三大修學核心與淨土法門深度融合，教導先破妄顯真、再以佛號直趨極樂。",
       highlights: [
-        "極具系統性的《楞嚴經》現代詮釋（百餘集完整版）",
-        "將「首楞嚴王三昧」轉化為每日面對逆境的觀照工夫"
+        "極具系統性的《楞嚴經》現代詮釋（百餘集完整版）"
       ],
       youtubeSearchQuery: "淨界法師 楞嚴經 播放清單"
     },
@@ -1443,8 +1722,7 @@ window.DHARMA_DATA = {
       featured: false,
       description: "深入導讀《觀無量壽佛經》之淨業三福、定善十三觀與散善三福九品，闡明如何透過觀想極樂依正莊嚴生起真切願力。",
       highlights: [
-        "解析「是心作佛，是心是佛」之淨土心法",
-        "詳述淨業三福如何作為往生極樂的穩固根基"
+        "解析「是心作佛，是心是佛」之淨土心法"
       ],
       youtubeSearchQuery: "淨界法師 觀無量壽佛經 導讀 播放清單"
     },
@@ -1467,10 +1745,6 @@ window.DHARMA_DATA = {
       ],
       youtubeSearchQuery: "淨界法師 淨土十疑論 導讀"
     },
-
-    // =========================================================================
-    // 大安法師 (廬山東林寺・淨土宗)
-    // =========================================================================
     {
       id: "daan-wuliangshou",
       title: "《佛說無量壽經》述義（廬山東林寺・全96講）",
@@ -1508,10 +1782,6 @@ window.DHARMA_DATA = {
       ],
       youtubeSearchQuery: "大安法師 阿彌陀經 圓中鈔 53講"
     },
-
-    // =========================================================================
-    // 惟覺老和尚・星雲大師・慧淨法師・夢參老和尚
-    // =========================================================================
     {
       id: "weichueh-chanqi",
       title: "惟覺老和尚禪七與佛法開示合集（含〈覺與迷〉）",
@@ -1527,8 +1797,7 @@ window.DHARMA_DATA = {
       featured: true,
       description: "收錄中台禪寺開山祖師惟覺老和尚珍貴的禪七主七開示與中道思想專題（含經典名篇〈覺與迷〉），直指「師父說法、諸位聽法這念心」的當下安住工夫。",
       highlights: [
-        "直白而極具力量的禪七現場開示原音重現",
-        "深入闡述「堅住正念、隨順覺性」與中道實相觀"
+        "直白而極具力量的禪七現場開示原音重現"
       ],
       youtubeSearchQuery: "惟覺老和尚 禪七開示 播放清單"
     },
@@ -1546,8 +1815,7 @@ window.DHARMA_DATA = {
       featured: false,
       description: "彙整星雲大師講授《六祖壇經偈頌大意》、《金剛經大義》與《般若心經的生活觀》之 YouTube 官方與佛光山檢索入口。",
       highlights: [
-        "涵蓋香港紅館大型佛學講座與西來大學心經系列",
-        "支援一鍵前往 YouTube 並可隨時匯入清單至本平台"
+        "涵蓋香港紅館大型佛學講座與西來大學心經系列"
       ],
       youtubeSearchQuery: "星雲大師 六祖壇經 金剛經 心經 全集"
     },
@@ -1565,8 +1833,7 @@ window.DHARMA_DATA = {
       featured: false,
       description: "直達「淨土宗官方 YouTube 頻道 (@Plbamt)」播放清單總覽，完整收錄慧淨法師主講之《觀無量壽經》概說與善導大師思想專題。",
       highlights: [
-        "完整呈現唐代善導大師「本願稱名、平生業成」淨土宗風",
-        "多數官方影片附有清晰繁體中文 CC 字幕"
+        "完整呈現唐代善導大師「本願稱名、平生業成」淨土宗風"
       ],
       youtubeSearchQuery: "慧淨法師 觀無量壽經 概說 播放清單"
     },
