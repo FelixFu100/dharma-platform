@@ -2,75 +2,59 @@
 <html lang="zh-Hant" data-theme="light" data-font-size="normal">
 <head>
   <meta charset="UTF-8" />
-  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>法海津梁｜漢傳佛教影音藏經閣（禪宗・淨土宗大德開示彙整）</title>
-  <meta name="description" content="漢傳佛教 YouTube 教學影音彙整平台，系統整理禪宗與淨土宗領袖級法師開示影片，支援依經典、法師、集數選播、進度紀錄與個人聞思筆記。" />
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%239f352e'/%3E%3Crect x='5' y='5' width='54' height='54' rx='10' fill='none' stroke='%23fdf8f0' stroke-width='2.5' stroke-opacity='0.5'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-size='28' font-family='serif' font-weight='bold' fill='%23fdf8f0'%3E法%3C/text%3E%3C/svg%3E" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>法海津梁｜日常修持共修與漢傳佛教開示</title>
+  <meta name="description" content="日常修持共修（念佛、楞嚴咒、共修法會、法鼓山帶領禪修）與禪宗淨土宗大德講經影音平台，支援 iPhone、安卓平板安裝為 App 使用。" />
 
-  <!-- 連網時自動載入思源宋體與思源黑體；離線時優雅降級為 Windows 10 微軟正黑體與新細明體 -->
+  <!-- iPhone & 安卓平板 PWA App 設定 -->
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <meta name="theme-color" content="#9f352e" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="法海津梁" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
+  <link rel="icon" type="image/svg+xml" href="./icons/icon.svg" />
+
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet" />
 
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <!-- 當使用者直接以 file:// 開啟時的貼心提示橫幅 -->
-  <div id="protocolBanner" class="protocol-banner" style="display:none;" role="status">
-    <span>
-      💡 您目前是以 <strong>本機檔案 (file://)</strong> 模式開啟。因 YouTube 內嵌安全規範，部分影片可能無法直接內嵌播放；建議雙擊資料夾內的 <strong>「啟動佛教影音平台.bat」</strong>（免安裝任何軟體），即可在 Windows 10 Chrome 享受 100% 順暢內嵌選集與倍速播放！
-    </span>
-    <button type="button" id="dismissBannerBtn" class="banner-dismiss">知道了</button>
-  </div>
-
-  <!-- 頂部導覽列 -->
+  <!-- 簡潔頂部列（大字友善、手機／平板／電腦皆清晰） -->
   <header class="site-header">
     <div class="header-inner">
-      <div class="brand" id="brandHome" role="button" tabindex="0" title="返回法海津梁首頁">
+      <div class="brand" id="brandHome" role="button" tabindex="0" title="返回首頁">
         <div class="brand-seal" aria-hidden="true">
           <span>法</span><span>海</span>
           <span>津</span><span>梁</span>
         </div>
         <div class="brand-text">
           <h1>法海津梁</h1>
-          <p>漢傳佛教影音藏經閣｜禪宗・淨土宗</p>
+          <p>修持共修・漢傳佛法</p>
         </div>
       </div>
 
-      <div class="search-box">
-        <span class="search-icon" aria-hidden="true">🔍</span>
-        <input
-          type="search"
-          id="globalSearch"
-          placeholder="搜尋經典（楞嚴經、金剛經）、法師（聖嚴、見輝）或修持（念佛、楞嚴咒、共修、動禪）……"
-          autocomplete="off"
-          aria-label="搜尋經典、法師或關鍵字"
-        />
-        <button type="button" id="searchClearBtn" class="search-clear" title="清除搜尋" aria-label="清除搜尋">✕</button>
-      </div>
-
-      <nav class="header-nav" aria-label="主要瀏覽模式">
-        <button type="button" class="nav-tab active" data-nav="sutras">📖 依經典</button>
-        <button type="button" class="nav-tab" data-nav="masters">🪷 依法師</button>
-        <button type="button" class="nav-tab" data-nav="practice">🙏 修持共修</button>
-        <button type="button" class="nav-tab" data-nav="all">📚 全部講座</button>
-        <button type="button" class="nav-tab" data-nav="study">✍ 我的功課</button>
+      <!-- 桌機／橫向平板顯示之三大主導覽 -->
+      <nav class="desktop-nav" aria-label="主要功能選單">
+        <button type="button" class="nav-tab active" data-nav="home">🙏 日常修持</button>
+        <button type="button" class="nav-tab" data-nav="lectures">📖 法師講經</button>
+        <button type="button" class="nav-tab" data-nav="study">★ 我的收藏</button>
       </nav>
 
+      <!-- 精簡工具列（字大・夜間・裝成App） -->
       <div class="header-tools">
-        <button type="button" id="openCustomBtn" class="btn-primary" title="貼上任意 YouTube 影片或播放清單網址收錄至平台">
-          ＋ 收錄影片
+        <button type="button" id="fontCycleBtn" class="tool-btn" title="切換文字大小（標準／大字／特大）">
+          字：標準
         </button>
-
-        <div class="font-size-group" role="group" aria-label="調整字體大小">
-          <button type="button" class="font-size-btn active" data-size="normal" title="標準字體">標準</button>
-          <button type="button" class="font-size-btn" data-size="large" title="舒適大字">舒適</button>
-          <button type="button" class="font-size-btn" data-size="xlarge" title="長輩護眼特大字">特大</button>
-        </div>
-
-        <button type="button" id="themeToggleBtn" class="btn-secondary" title="切換日光宣紙／晚課深色護眼模式">
-          ☾ 晚課深色
+        <button type="button" id="themeToggleBtn" class="tool-btn" title="切換日間／夜間護眼模式">
+          ☾ 夜間
+        </button>
+        <button type="button" id="openInstallBtn" class="tool-btn tool-btn-accent" title="安裝到手機或平板主畫面・背景播客教學">
+          📲 裝成App
         </button>
       </div>
     </div>
@@ -81,20 +65,80 @@
 
   <!-- 頁尾 -->
   <footer class="site-footer">
-    <p style="margin:0 0 4px;">
-      法海津梁｜漢傳佛教影音藏經閣 — 所有影片來源均嵌入或連結自 YouTube 公開弘法資源，版權歸各道場與上傳機構所有。
-    </p>
-    <p style="margin:0;">
-      願以此功德，莊嚴佛淨土；上報四重恩，下濟三途苦。專為 Windows 10 Chrome 瀏覽器最佳化。
-    </p>
+    <p style="margin:0 0 6px;">法海津梁｜日常修持共修與漢傳佛教影音彙整</p>
+    <p style="margin:0;">影片均連結自 YouTube 公開弘法道場，版權歸各道場所有。願以此功德，普及於一切。</p>
   </footer>
+
+  <!-- 手機／平板底部大按鈕導覽列（長輩單手一鍵切換） -->
+  <nav class="mobile-bottom-nav" aria-label="底部快捷導覽">
+    <button type="button" class="bottom-nav-btn active" data-nav="home">
+      <span class="bnav-icon">🙏</span>
+      <span class="bnav-label">日常修持</span>
+    </button>
+    <button type="button" class="bottom-nav-btn" data-nav="lectures">
+      <span class="bnav-icon">📖</span>
+      <span class="bnav-label">法師講經</span>
+    </button>
+    <button type="button" class="bottom-nav-btn" data-nav="study">
+      <span class="bnav-icon">★</span>
+      <span class="bnav-label">我的收藏</span>
+    </button>
+  </nav>
+
+  <!-- 安裝成 App（iPhone／安卓平板）＋ 關螢幕當播客收聽教學彈窗 -->
+  <div id="installModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="installModalTitle">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 id="installModalTitle">📲 裝成手機／平板 App 與關螢幕收聽</h3>
+        <button type="button" id="closeInstallModalBtn" class="btn-ghost" aria-label="關閉">✕ 關閉</button>
+      </div>
+
+      <div id="nativeInstallWrap" style="display:none;margin-bottom:16px;">
+        <button type="button" id="nativeInstallBtn" class="btn-primary btn-block">
+          ⬇ 一鍵安裝「法海津梁」App 到桌面
+        </button>
+      </div>
+
+      <div class="guide-section">
+        <h4>🍎 iPhone 安裝成 App（2 步驟）</h4>
+        <ol>
+          <li>用 <strong>Safari</strong>（或 <strong>Brave 瀏覽器</strong>）開啟本網頁。</li>
+          <li>點螢幕最下方中央的 <strong>「分享 ⬆️」</strong> 按鈕 → 往下滑點 <strong>「加入主畫面」</strong> → 點右上角「新增」，桌面就會出現「法海津梁」App 圖示！</li>
+        </ol>
+      </div>
+
+      <div class="guide-section">
+        <h4>📱 安卓平板／手機安裝成 App（2 步驟）</h4>
+        <ol>
+          <li>用 <strong>Chrome</strong>（或 <strong>Brave 瀏覽器</strong>）開啟本網頁。</li>
+          <li>點右上角 <strong>「⋮」選單</strong> → 點 <strong>「安裝應用程式」</strong> 或 <strong>「加到主畫面」</strong> 即可像一般 App 一鍵開啟。</li>
+        </ol>
+      </div>
+
+      <div class="guide-section guide-podcast">
+        <h4>🎧 如何「縮小視窗」或「關閉螢幕」當播客繼續聽？</h4>
+        <p class="guide-note">
+          因 YouTube 官方規定，一般網頁直接鎖屏會暫停播放。以下 3 種方式可讓長輩安心關螢幕連續念佛或聽經：
+        </p>
+        <ol>
+          <li><strong>免費最推薦（iPhone／安卓平板皆適用）</strong>：免費下載 <strong>Brave 瀏覽器</strong>，打開設定開啟 <strong>「背景播放」</strong>，用 Brave 開啟本網址並加入主畫面——之後縮小視窗或關閉螢幕都會自動繼續播放！</li>
+          <li><strong>已有 YouTube Premium 會員</strong>：在播放頁點 <strong>「用 YouTube App 開啟」</strong>，就能直接縮小視窗或關閉螢幕連續收聽。</li>
+          <li><strong>不裝其他軟體（縮小浮動窗）</strong>：影片全螢幕播放時，點左上角「畫中畫」小窗按鈕，即可把影片縮到角落繼續聽；或在播放頁開啟 <strong>「🎧 播客省電模式」</strong> 讓畫面變暗防誤觸。</li>
+        </ol>
+      </div>
+
+      <div class="modal-actions">
+        <button type="button" id="okInstallModalBtn" class="btn-primary btn-block">我知道了</button>
+      </div>
+    </div>
+  </div>
 
   <!-- 自訂收錄 YouTube 影片 / 播放清單彈窗 -->
   <div id="customModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="customModalTitle">
     <div class="modal-box">
       <div class="modal-head">
-        <h3 id="customModalTitle">＋ 收錄自訂 YouTube 講經影片／清單</h3>
-        <button type="button" id="closeCustomModalBtn" class="btn-ghost" aria-label="關閉視窗">✕</button>
+        <h3 id="customModalTitle">＋ 自行新增 YouTube 影片或清單</h3>
+        <button type="button" id="closeCustomModalBtn" class="btn-ghost" aria-label="關閉">✕ 關閉</button>
       </div>
 
       <form id="customSeriesForm">
@@ -104,40 +148,40 @@
             type="url"
             id="customUrlInput"
             required
-            placeholder="貼上 https://www.youtube.com/playlist?list=... 或 watch?v=..."
+            placeholder="貼上 YouTube 連結（watch?v=... 或 playlist?list=...）"
           />
           <div id="urlParsePreview" class="parse-preview"></div>
         </div>
 
         <div class="form-group">
-          <label for="customTitleInput">講座名稱 *</label>
+          <label for="customTitleInput">名稱 *</label>
           <input
             type="text"
             id="customTitleInput"
             required
-            placeholder="例如：星雲大師《金剛經大義》全集、夢參老和尚《地藏經》37集"
+            placeholder="例如：法鼓山晚課、見輝法師開示……"
           />
         </div>
 
         <div class="form-row">
           <div class="form-group">
-            <label for="customMasterSelect">主講法師</label>
+            <label for="customMasterSelect">法師／道場</label>
             <select id="customMasterSelect"></select>
           </div>
           <div class="form-group">
-            <label for="customSutraSelect">歸屬經典</label>
+            <label for="customSutraSelect">分類</label>
             <select id="customSutraSelect"></select>
           </div>
         </div>
 
         <div class="form-group" id="customMasterOtherWrap" style="display:none;">
-          <label for="customMasterOtherInput">自行輸入法師法號</label>
-          <input type="text" id="customMasterOtherInput" placeholder="例如：印順導師、廣欽老和尚、海濤法師" />
+          <label for="customMasterOtherInput">自行輸入法師或道場名稱</label>
+          <input type="text" id="customMasterOtherInput" placeholder="例如：廣欽老和尚、法鼓山……" />
         </div>
 
         <div class="form-row">
           <div class="form-group">
-            <label for="customSectSelect">所屬宗派</label>
+            <label for="customSectSelect">宗派</label>
             <select id="customSectSelect">
               <option value="chan">禪宗</option>
               <option value="pureland">淨土宗</option>
@@ -145,28 +189,27 @@
             </select>
           </div>
           <div class="form-group">
-            <label for="customEpCountInput">預估總集數（播放清單用）</label>
-            <input type="number" id="customEpCountInput" min="1" max="1000" value="20" />
+            <label for="customEpCountInput">預估集數</label>
+            <input type="number" id="customEpCountInput" min="1" max="1000" value="10" />
           </div>
         </div>
 
         <div class="form-group">
-          <label for="customDescInput">簡介備註（選填）</label>
-          <textarea id="customDescInput" rows="2" placeholder="可簡述講述年份、地點或推薦理由……"></textarea>
+          <label for="customDescInput">備註（選填）</label>
+          <textarea id="customDescInput" rows="2" placeholder="簡短備註……"></textarea>
         </div>
 
         <div class="modal-actions">
           <button type="button" id="cancelCustomModalBtn" class="btn-secondary">取消</button>
-          <button type="submit" class="btn-primary">確認收錄並開啟播放</button>
+          <button type="submit" class="btn-primary">確認新增</button>
         </div>
       </form>
     </div>
   </div>
 
-  <!-- 輕量提示吐司 -->
+  <!-- 輕量提示 -->
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-  <!-- 純靜態載入（離線與 file:// 皆無 CORS 限制） -->
   <script src="data.js"></script>
   <script src="app.js"></script>
 </body>

@@ -1,0 +1,31 @@
+{
+  "name": "法海津梁｜漢傳佛教影音藏經閣",
+  "short_name": "法海津梁",
+  "description": "日常修持共修（念佛・楞嚴咒・共修法會・法鼓山禪修）與禪宗淨土宗大德開示影音平台",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f6f2ea",
+  "theme_color": "#9f352e",
+  "lang": "zh-Hant",
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
