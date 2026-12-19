@@ -2711,6 +2711,803 @@ window.DHARMA_PODCASTS = [
     "episodeCount": 13
   },
   {
+    "id": "pod-fgs-juepei-distance",
+    "title": "【純音播客】覺培法師《我們與佛的距離：佛法精要＆金剛經》（全24集）",
+    "masterId": "jue-pei",
+    "sutraId": "prajna",
+    "sect": "chan",
+    "type": "podcast",
+    "episodeCount": 24,
+    "level": "佛光山播客",
+    "year": "國際佛光會官方 Podcast",
+    "rssUrl": "https://anchor.fm/s/6ac12360/podcast/rss",
+    "featured": true,
+    "description": "國際佛光會秘書長覺培法師親自主講！前 10 集暢談無常、無我、空性、緣起、中道、般若與涅槃，第 11–24 集深入解析《金剛經》十二大問，每集 5–15 分鐘，最適合通勤與運動關螢幕收聽。",
+    "episodes": [
+      {
+        "title": "佛法精要 EP1：無常",
+        "audioUrl": "https://anchor.fm/s/6ac12360/podcast/play/39980667/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2021-8-8%2F5830228a-bdb4-8fbb-caa9-45d0a8256ecc.mp3",
+        "duration": "00:07:10"
+      },
+      {
+        "title": "佛法精要 EP2：無我",
+        "audioUrl": "https://anchor.fm/s/6ac12360/podcast/play/39981138/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2021-8-8%2F95e3f75e-6148-0759-9e97-c25788ee75f5.mp3",
+        "duration": "00:08:14"
+      },
+      {
+        "title": "佛法精要 EP3：空性",
+        "audioUrl": "https://anchor.fm/s/6ac12360/podcast/play/39982546/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2021-8-8%2Fe0b3defc-b71c-d85b-08f7-06bd53e4b3c5.mp3",
+        "duration": "00:07:11"
+      },
+      {
+        "title": "佛法精要 EP4：緣起",
+        "audioUrl": "https://anchor.fm/s/6ac12360/podcast/play/40532426/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2021-8-20%2Fc79cb6fb-e50b-fa44-594b-f77c5afdfd42.mp3",
+        "duration": "00:06:46"
+      },
+      {
+        "title": "佛法精要 EP5：業感",
+        "audioUrl": "https://anchor.fm/s/6ac12360/podcast/play/40732251/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2021-8-23%2F408b4df3-73a5-b8cc-cc63-f9e8bc6779ec.mp3",
+        "duration": "00:06:45"
+      },
+      {
+        "title": "佛法精要 EP6：苦聚",
+        "audioUrl": "https://anchor.fm/s/6ac12360/podcast/play/41120393/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2021-9-1%2Fb93a7100-aa25-eb0d-80c9-f9348c0a1819.mp3",
+        "duration": "00:06:50"
+      },
+      {
+        "title": "佛法精要 EP7：因果",
+        "audioUrl": "https://anchor.fm/s/6ac12360/podcast/play/41603776/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2021-9-11%2Fbbb1a7a4-2409-1e4c-b5fa-767f30516612.mp3",
+        "duration": "00:07:19"
+      },
+      {
+        "title": "佛法精要 EP8：般若",
+        "audioUrl": "https://anchor.fm/s/6ac12360/podcast/play/41817188/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2021-9-15%2Fdfb36c56-3808-8768-9c7d-590417d51e77.mp3",
+        "duration": "00:07:04"
+      },
+      {
+        "title": "佛法精要 EP9：中道",
+        "audioUrl": "https://anchor.fm/s/6ac12360/podcast/play/42332609/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2021-9-26%2Fefc6938c-851f-9c07-8b01-81650877f130.mp3",
+        "duration": "00:06:40"
+      },
+      {
+        "title": "佛法精要 EP10：涅槃",
+        "audioUrl": "https://anchor.fm/s/6ac12360/podcast/play/42612997/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2021-9-31%2F8766cbbf-33f3-fdb6-79a7-9df3aecf3849.mp3",
+        "duration": "00:07:31"
+      },
+      {
+        "title": "金剛經 EP11：前言",
+        "audioUrl": "https://anchor.fm/s/6ac12360/podcast/play/60395998/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2022-10-10%2F06367c2d-5816-dac6-1478-576bf5fe3ecb.mp3",
+        "duration": "00:15:01"
+      },
+      {
+        "title": "金剛經 EP12：第一問",
+        "audioUrl": "https://anchor.fm/s/6ac12360/podcast/play/60440477/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2022-10-11%2F9b990f4f-d3ea-451f-5f9b-5ecfbf02d767.mp3",
+        "duration": "00:03:43"
+      },
+      {
+        "title": "金剛經 EP13：第二問",
+        "audioUrl": "https://anchor.fm/s/6ac12360/podcast/play/60453209/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2022-10-11%2F6b7642b6-9c09-d743-3721-aae19f49a143.mp3",
+        "duration": "00:02:32"
+      },
+      {
+        "title": "金剛經 EP14：第三問",
+        "audioUrl": "https://anchor.fm/s/6ac12360/podcast/play/60453303/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2022-10-11%2F39f5e845-6469-b431-b93c-cdfb7edb7087.mp3",
+        "duration": "00:04:16"
+      },
+      {
+        "title": "金剛經 EP15：第四問",
+        "audioUrl": "https://anchor.fm/s/6ac12360/podcast/play/60453922/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2022-10-11%2F2afda7a8-cd78-4829-389d-7df192d17f4e.mp3",
+        "duration": "00:11:33"
+      },
+      {
+        "title": "金剛經 EP16：第五問",
+        "audioUrl": "https://anchor.fm/s/6ac12360/podcast/play/60454220/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2022-10-11%2F108f1913-2d33-9699-f1be-f02d1df06dce.mp3",
+        "duration": "00:04:57"
+      },
+      {
+        "title": "金剛經 EP17：第六問",
+        "audioUrl": "https://anchor.fm/s/6ac12360/podcast/play/60454498/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2022-10-11%2F1005a2f1-47e0-ddf8-f499-f44e8f6751ec.mp3",
+        "duration": "00:06:21"
+      },
+      {
+        "title": "金剛經 EP18：第七問",
+        "audioUrl": "https://anchor.fm/s/6ac12360/podcast/play/60454639/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2022-10-11%2Fef202ec6-85fa-47cf-0414-f90073f59331.mp3",
+        "duration": "00:27:28"
+      },
+      {
+        "title": "金剛經 EP19：第八問",
+        "audioUrl": "https://anchor.fm/s/6ac12360/podcast/play/60454725/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2022-10-11%2F40bd0175-6343-5dec-98e4-c731d039389f.mp3",
+        "duration": "00:15:03"
+      },
+      {
+        "title": "金剛經 EP20：第九問",
+        "audioUrl": "https://anchor.fm/s/6ac12360/podcast/play/60454814/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2022-10-11%2F5449d20b-0c12-055f-4a18-fba42c9c11dd.mp3",
+        "duration": "00:03:19"
+      },
+      {
+        "title": "金剛經 EP21：第十問",
+        "audioUrl": "https://anchor.fm/s/6ac12360/podcast/play/60454858/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2022-10-11%2F5b6d19df-d95a-6527-08ab-680edf504983.mp3",
+        "duration": "00:04:07"
+      },
+      {
+        "title": "金剛經 EP22：第十一問",
+        "audioUrl": "https://anchor.fm/s/6ac12360/podcast/play/60454901/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2022-10-11%2Faba1c7ef-2be7-bd1d-cc23-40c0a30b075c.mp3",
+        "duration": "00:05:08"
+      },
+      {
+        "title": "金剛經 EP23：第十二問",
+        "audioUrl": "https://anchor.fm/s/6ac12360/podcast/play/60454944/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2022-10-11%2F18718e35-ced3-ed6d-432d-3d441ba93b06.mp3",
+        "duration": "00:06:31"
+      },
+      {
+        "title": "金剛經 EP24：結語",
+        "audioUrl": "https://anchor.fm/s/6ac12360/podcast/play/60455018/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2022-10-11%2Fdc532c4a-599a-e62a-3484-cff7d5aa61bd.mp3",
+        "duration": "00:09:46"
+      }
+    ]
+  },
+  {
+    "id": "pod-fgs-huizhao-masters",
+    "title": "【佛光山純音】慧昭法師・心保和尚・慧傳法師法會開示（15集）",
+    "masterId": "hui-zhao",
+    "sutraId": "life-buddhism",
+    "sect": "chan",
+    "type": "podcast",
+    "episodeCount": 15,
+    "level": "佛光山播客",
+    "year": "佛光山南屏別院官方 Podcast",
+    "rssUrl": "https://feed.firstory.me/rss/user/ckqd5zj813bvb0855ztnblqqy",
+    "featured": true,
+    "description": "精選佛光山南屏之音官方純音檔：收錄佛光山副住持慧昭法師、住持心保和尚與常務副住持慧傳法師於孝道月、藥師與彌陀佛七法會之親切開示。",
+    "episodes": [
+      {
+        "title": "燄口法會-慧昭法師開示🌟2026孝道月祈安報恩法會✨成就他人就是在完成自己",
+        "audioUrl": "https://m.cdn.firstory.me/track/ckqd5zj813bvb0855ztnblqqy/cmtdtpuy70rox01zr231p3en9/https%3A%2F%2Ffile.cdn.firstory.me%2FRecord%2Fckqd5zj813bvb0855ztnblqqy%2Fcmtdtpuy70roy01zr8qh3a49m.mp3?v=1787974291155",
+        "duration": "11:49"
+      },
+      {
+        "title": "2025孝道月祈安報恩法會✨慧昭法師開示✨發菩提心，行利生事，即與佛心相應",
+        "audioUrl": "https://m.cdn.firstory.me/track/ckqd5zj813bvb0855ztnblqqy/cmf8bjwyn02p201safjcjghin/https%3A%2F%2Ffile.cdn.firstory.me%2FRecord%2Fckqd5zj813bvb0855ztnblqqy%2Fcmf8bjwyn02p301sadaur66gi.mp3?v=1757166496088",
+        "duration": "12:28"
+      },
+      {
+        "title": "2026萬緣建寺法會🌟心保和尚開示💫護持三寶，功不唐捐",
+        "audioUrl": "https://m.cdn.firstory.me/track/ckqd5zj813bvb0855ztnblqqy/cmvdvc7mj0nn701wxaa9kbnmy/https%3A%2F%2Ffile.cdn.firstory.me%2FRecord%2Fckqd5zj813bvb0855ztnblqqy%2Fcmvdvc7mj0nn801wxhbw721uo.mp3?v=1792330570174",
+        "duration": "6:12"
+      },
+      {
+        "title": "心保和尚開示🌟2026孝道月祈安報恩法會✨改變自己，成就菩提",
+        "audioUrl": "https://m.cdn.firstory.me/track/ckqd5zj813bvb0855ztnblqqy/cmsridlne0gu201ysha53hs8d/https%3A%2F%2Ffile.cdn.firstory.me%2FRecord%2Fckqd5zj813bvb0855ztnblqqy%2Fcmsridlne0gu301ys3w0p9r6s.mp3?v=1786624984874",
+        "duration": "8:51"
+      },
+      {
+        "title": "心保和尚開示💫2026清明梁皇法會✨念佛使三業清淨自在",
+        "audioUrl": "https://m.cdn.firstory.me/track/ckqd5zj813bvb0855ztnblqqy/cmnlq5dqc0kpa01v2epld6wcv/https%3A%2F%2Ffile.cdn.firstory.me%2FRecord%2Fckqd5zj813bvb0855ztnblqqy%2Fcmnlq5dqc0kpb01v2amyvau6x.mp3?v=1775391330299",
+        "duration": "8:56"
+      },
+      {
+        "title": "心保和尚開示💫2025彌陀佛七法會．灑淨✨修行以念佛為穩當",
+        "audioUrl": "https://m.cdn.firstory.me/track/ckqd5zj813bvb0855ztnblqqy/cmjrbcobl07g601rhe44g4u81/https%3A%2F%2Ffile.cdn.firstory.me%2FRecord%2Fckqd5zj813bvb0855ztnblqqy%2Fcmjrbcobl07g701rhaizj6hij.mp3?v=1767022153300",
+        "duration": "19:34"
+      },
+      {
+        "title": "心保和尚開示🌿2025藥師法會．灑淨✨常懷慈悲菩提心，消災延壽降吉祥",
+        "audioUrl": "https://m.cdn.firstory.me/track/ckqd5zj813bvb0855ztnblqqy/cmhqehotv00i001vt7lvc0zg2/https%3A%2F%2Ffile.cdn.firstory.me%2FRecord%2Fckqd5zj813bvb0855ztnblqqy%2Fcmhqehotv00i101vt76ai3wv1.mp3?v=1762613382045",
+        "duration": "7:50"
+      },
+      {
+        "title": "2025孝道月祈安報恩法會✨燄口法會．心保和尚開示✨發心成佛，福慧雙修，報無量劫父母之恩",
+        "audioUrl": "https://m.cdn.firstory.me/track/ckqd5zj813bvb0855ztnblqqy/cmeoci4x400ii01xo5wwzaalg/https%3A%2F%2Ffile.cdn.firstory.me%2FRecord%2Fckqd5zj813bvb0855ztnblqqy%2Fcmeoci4x400ij01xo4ztt4zj2.mp3?v=1755958765440",
+        "duration": "9:22"
+      },
+      {
+        "title": "2025孝道月祈安報恩法會🌿灑淨．心保和尚開示🌿以慈心加持身口意，俱足自在解脫",
+        "audioUrl": "https://m.cdn.firstory.me/track/ckqd5zj813bvb0855ztnblqqy/cmemz56nt009401xi85ehal1v/https%3A%2F%2Ffile.cdn.firstory.me%2FRecord%2Fckqd5zj813bvb0855ztnblqqy%2Fcmemz56nt009501xi3nkvcafr.mp3?v=1755875858158",
+        "duration": "7:00"
+      },
+      {
+        "title": "2025南屏別院．三皈五戒🌟心保和尚開示🌟皈依、受戒， 成就清淨菩提道業",
+        "audioUrl": "https://m.cdn.firstory.me/track/ckqd5zj813bvb0855ztnblqqy/cmcq4jbgw0n7301zchhj4dyrz/https%3A%2F%2Ffile.cdn.firstory.me%2FRecord%2Fckqd5zj813bvb0855ztnblqqy%2Fcmcq4jbgw0n7401zc7wi14s4u.mp3?v=1751712757734",
+        "duration": "17:45"
+      },
+      {
+        "title": "慧傳法師開示🌿2026藥師法會🌿做自己與他人生命中的藥師如來",
+        "audioUrl": "https://m.cdn.firstory.me/track/ckqd5zj813bvb0855ztnblqqy/cmw7t4uuz00zt01ws3b3g935p/https%3A%2F%2Ffile.cdn.firstory.me%2FRecord%2Fckqd5zj813bvb0855ztnblqqy%2Fcmw7t4uuz00zu01wsd2ps40db.mp3?v=1794140863305",
+        "duration": "15:51"
+      },
+      {
+        "title": "三時繫念圓滿法會．慧傳法師開示🌟2026孝道月祈安報恩法會✨將此身心奉塵剎，是則名為報佛恩",
+        "audioUrl": "https://m.cdn.firstory.me/track/ckqd5zj813bvb0855ztnblqqy/cmte9w7ys0xfn01wyfrk94ini/https%3A%2F%2Ffile.cdn.firstory.me%2FRecord%2Fckqd5zj813bvb0855ztnblqqy%2Fcmte9w7ys0xfo01wygih74p3r.mp3?v=1788001466506",
+        "duration": "15:21"
+      },
+      {
+        "title": "慧傳法師開示🌿2025藥師法會💫幸福安樂的藥師法門",
+        "audioUrl": "https://m.cdn.firstory.me/track/ckqd5zj813bvb0855ztnblqqy/cmi01b67c00o1010gei0uho3k/https%3A%2F%2Ffile.cdn.firstory.me%2FRecord%2Fckqd5zj813bvb0855ztnblqqy%2Fcmi01b67c00o2010g83794z3z.mp3?v=1763195920229",
+        "duration": "19:30"
+      },
+      {
+        "title": "2025萬緣建寺．瑜伽燄口法會💫慧傳法師開示💫為法為教，感恩傳承，共成十方事",
+        "audioUrl": "https://m.cdn.firstory.me/track/ckqd5zj813bvb0855ztnblqqy/cmhc3mzgs00r901vbehtgboph/https%3A%2F%2Ffile.cdn.firstory.me%2FRecord%2Fckqd5zj813bvb0855ztnblqqy%2Fcmhc3mzgs00ra01vb0kxmcw60.mp3?v=1761748633650",
+        "duration": "12:30"
+      },
+      {
+        "title": "2025孝道月祈安報恩法會✨慧傳法師開示✨廣結法界善緣，滋長慈悲智慧",
+        "audioUrl": "https://m.cdn.firstory.me/track/ckqd5zj813bvb0855ztnblqqy/cmf85b69n02aj01rsh8lg77rp/https%3A%2F%2Ffile.cdn.firstory.me%2FRecord%2Fckqd5zj813bvb0855ztnblqqy%2Fcmf85b69n02ak01rs4y6v65jz.mp3?v=1757156015600",
+        "duration": "16:30"
+      }
+    ]
+  },
+  {
+    "id": "pod-fgs-miaoguang",
+    "title": "【佛光山純音】妙光法師藥師法會開示精選（2集）",
+    "masterId": "miao-guang",
+    "sutraId": "life-buddhism",
+    "sect": "chan",
+    "type": "podcast",
+    "episodeCount": 2,
+    "level": "佛光山播客",
+    "year": "佛光山南屏別院官方 Podcast",
+    "rssUrl": "https://feed.firstory.me/rss/user/ckqd5zj813bvb0855ztnblqqy",
+    "featured": false,
+    "description": "佛光山人間佛教研究院副院長妙光法師親講〈佛菩薩如何護佑我們？〉與〈如何使自己進步〉純音檔。",
+    "episodes": [
+      {
+        "title": "妙光法師開示🌿2026藥師法會🌿佛菩薩如何護佑我們？",
+        "audioUrl": "https://m.cdn.firstory.me/track/ckqd5zj813bvb0855ztnblqqy/cmw05wtip01vh01z7arox7ivb/https%3A%2F%2Ffile.cdn.firstory.me%2FRecord%2Fckqd5zj813bvb0855ztnblqqy%2Fcmw05wtip01vi01z78jea3m4k.mp3?v=1793678592946",
+        "duration": "18:10"
+      },
+      {
+        "title": "妙光法師開示🌿2025藥師法會💫如何使自己進步",
+        "audioUrl": "https://m.cdn.firstory.me/track/ckqd5zj813bvb0855ztnblqqy/cmhx0h90t01b801uoded41wzl/https%3A%2F%2Ffile.cdn.firstory.me%2FRecord%2Fckqd5zj813bvb0855ztnblqqy%2Fcmhx0h90t01b901uo90b68ta9.mp3?v=1763031474468",
+        "duration": "26:06"
+      }
+    ]
+  },
+  {
+    "id": "pod-fgs-nanping-all",
+    "title": "【佛光山純音】《南屏之音》佛光山法師群佛法開示（30集）",
+    "masterId": "hsing-yun",
+    "sutraId": "life-buddhism",
+    "sect": "chan",
+    "type": "podcast",
+    "episodeCount": 30,
+    "level": "佛光山播客",
+    "year": "佛光山南屏別院官方 Podcast",
+    "rssUrl": "https://feed.firstory.me/rss/user/ckqd5zj813bvb0855ztnblqqy",
+    "featured": true,
+    "description": "佛光山南屏別院《南屏之音》最新 30 集法師開示，涵蓋慧傳、慧昭、妙光、心保、慧讓、妙南、慧知、滿益等諸位法師之生活修持與法會精華。",
+    "episodes": [
+      {
+        "title": "慧傳法師開示🌿2026藥師法會🌿做自己與他人生命中的藥師如來",
+        "audioUrl": "https://m.cdn.firstory.me/track/ckqd5zj813bvb0855ztnblqqy/cmw7t4uuz00zt01ws3b3g935p/https%3A%2F%2Ffile.cdn.firstory.me%2FRecord%2Fckqd5zj813bvb0855ztnblqqy%2Fcmw7t4uuz00zu01wsd2ps40db.mp3?v=1794140863305",
+        "duration": "15:51"
+      },
+      {
+        "title": "慧裴法師開示🌿2026藥師法會🌿讓精進成為一生的習慣",
+        "audioUrl": "https://m.cdn.firstory.me/track/ckqd5zj813bvb0855ztnblqqy/cmw7naxx2025p01zb7c4v6f9u/https%3A%2F%2Ffile.cdn.firstory.me%2FRecord%2Fckqd5zj813bvb0855ztnblqqy%2Fcmw7naxx3025q01zbezjgd348.mp3?v=1794131069248",
+        "duration": "16:01"
+      },
+      {
+        "title": "永平法師開示🌿2026藥師法會🌿發廣大心，如藥師佛光明普照世間",
+        "audioUrl": "https://m.cdn.firstory.me/track/ckqd5zj813bvb0855ztnblqqy/cmw7mrbbv029901xa714k3drw/https%3A%2F%2Ffile.cdn.firstory.me%2FRecord%2Fckqd5zj813bvb0855ztnblqqy%2Fcmw7mrbbv029a01xabvxv6s3r.mp3?v=1794130166822",
+        "duration": "26:29"
+      },
+      {
+        "title": "慧讓法師開示🌿2026藥師法會🌿「四給」就是菩薩行",
+        "audioUrl": "https://m.cdn.firstory.me/track/ckqd5zj813bvb0855ztnblqqy/cmw6kvzcc016p01xae3zf6nyw/https%3A%2F%2Ffile.cdn.firstory.me%2FRecord%2Fckqd5zj813bvb0855ztnblqqy%2Fcmw6kvzcc016q01xa4a962kba.mp3?v=1794066551933",
+        "duration": "20:55"
+      },
+      {
+        "title": "妙璋法師開示🌿2026藥師法會🌿求佛不如學佛：學習藥師佛的慈悲",
+        "audioUrl": "https://m.cdn.firstory.me/track/ckqd5zj813bvb0855ztnblqqy/cmw6b0fwc00so01w2hw3kffua/https%3A%2F%2Ffile.cdn.firstory.me%2FRecord%2Fckqd5zj813bvb0855ztnblqqy%2Fcmw6b0fwc00sp01w2d4i49hjv.mp3?v=1794049970128",
+        "duration": "19:59"
+      },
+      {
+        "title": "慧楷法師開示🌿2026藥師法會🌿生活就是修行",
+        "audioUrl": "https://m.cdn.firstory.me/track/ckqd5zj813bvb0855ztnblqqy/cmw6027du00r101vp7n094gxi/https%3A%2F%2Ffile.cdn.firstory.me%2FRecord%2Fckqd5zj813bvb0855ztnblqqy%2Fcmw6027du00r201vpb4rh2i81.mp3?v=1794031567855",
+        "duration": "19:47"
+      },
+      {
+        "title": "滿醍法師開示🌿2026藥師法會🌿如何修福修慧，讓人生更有力量？",
+        "audioUrl": "https://m.cdn.firstory.me/track/ckqd5zj813bvb0855ztnblqqy/cmw4xr0wt00iu01ztevo071fw/https%3A%2F%2Ffile.cdn.firstory.me%2FRecord%2Fckqd5zj813bvb0855ztnblqqy%2Fcmw4xr0wt00iv01ztctsj8eyh.mp3?v=1793967217635",
+        "duration": "17:08"
+      },
+      {
+        "title": "滿益法師開示🌿2026藥師法會🌿覺知自心佛性～齊心承擔，傳承信仰",
+        "audioUrl": "https://m.cdn.firstory.me/track/ckqd5zj813bvb0855ztnblqqy/cmw4shz2v002v01nw0acm7gnj/https%3A%2F%2Ffile.cdn.firstory.me%2FRecord%2Fckqd5zj813bvb0855ztnblqqy%2Fcmw4shz2v002w01nwbk0z6ym3.mp3?v=1793958408120",
+        "duration": "19:00"
+      },
+      {
+        "title": "妙南法師開示🌿2026藥師法會🌿懺悔-生命重新開始的力量",
+        "audioUrl": "https://m.cdn.firstory.me/track/ckqd5zj813bvb0855ztnblqqy/cmw3sazo3085x01y13t526t94/https%3A%2F%2Ffile.cdn.firstory.me%2FRecord%2Fckqd5zj813bvb0855ztnblqqy%2Fcmw3sazo3085y01y17wuzh3u0.mp3?v=1793897608770",
+        "duration": "22:14"
+      },
+      {
+        "title": "慧知法師開示🌿2026藥師法會🌿為什麼學佛多年，煩惱還是很多？",
+        "audioUrl": "https://m.cdn.firstory.me/track/ckqd5zj813bvb0855ztnblqqy/cmw3i5zu108le01xp5m3z0quf/https%3A%2F%2Ffile.cdn.firstory.me%2FRecord%2Fckqd5zj813bvb0855ztnblqqy%2Fcmw3i5zu108lf01xp1cuyayoe.mp3?v=1793880583998",
+        "duration": "21:49"
+      },
+      {
+        "title": "慧安法師開示🌿2026藥師法會🌿身心健康之道",
+        "audioUrl": "https://m.cdn.firstory.me/track/ckqd5zj813bvb0855ztnblqqy/cmw34wcz50egd01z19f5feswv/https%3A%2F%2Ffile.cdn.firstory.me%2FRecord%2Fckqd5zj813bvb0855ztnblqqy%2Fcmw34wcz50ege01z14b0x1ejf.mp3?v=1793858285633",
+        "duration": "11:05"
+      },
+      {
+        "title": "慧功法師開示🌿2026藥師法會🌿命運可以改變嗎？從求好運到種善因",
+        "audioUrl": "https://m.cdn.firstory.me/track/ckqd5zj813bvb0855ztnblqqy/cmw25wngm09b701097bt04m8w/https%3A%2F%2Ffile.cdn.firstory.me%2FRecord%2Fckqd5zj813bvb0855ztnblqqy%2Fcmw25wngm09b8010924600qxy.mp3?v=1793799534346",
+        "duration": "20:00"
+      },
+      {
+        "title": "覺軒法師開示🌿2026藥師法會🌿如何真正消災免難？",
+        "audioUrl": "https://m.cdn.firstory.me/track/ckqd5zj813bvb0855ztnblqqy/cmw1xxorw087w0109e81hh2lm/https%3A%2F%2Ffile.cdn.firstory.me%2FRecord%2Fckqd5zj813bvb0855ztnblqqy%2Fcmw1xxorw087x01099u271da0.mp3?v=1793786142032",
+        "duration": "19:59"
+      },
+      {
+        "title": "妙文法師開示🌿2026藥師法會🌿從藥師佛的願，找到自己的人生方向",
+        "audioUrl": "https://m.cdn.firstory.me/track/ckqd5zj813bvb0855ztnblqqy/cmw0nbkfc040d01xu2nk15r11/https%3A%2F%2Ffile.cdn.firstory.me%2FRecord%2Fckqd5zj813bvb0855ztnblqqy%2Fcmw0nbkfc040e01xu808gd6sa.mp3?v=1793707837912",
+        "duration": "19:20"
+      },
+      {
+        "title": "覺輝法師開示🌿2026藥師法會🌿從藥師大願增上菩提心～離苦得樂",
+        "audioUrl": "https://m.cdn.firstory.me/track/ckqd5zj813bvb0855ztnblqqy/cmw0qjynr045j01xub3z337bj/https%3A%2F%2Ffile.cdn.firstory.me%2FRecord%2Fckqd5zj813bvb0855ztnblqqy%2Fcmw0qjynr045k01xufquaf18v.mp3?v=1793713268618",
+        "duration": "19:09"
+      },
+      {
+        "title": "妙光法師開示🌿2026藥師法會🌿佛菩薩如何護佑我們？",
+        "audioUrl": "https://m.cdn.firstory.me/track/ckqd5zj813bvb0855ztnblqqy/cmw05wtip01vh01z7arox7ivb/https%3A%2F%2Ffile.cdn.firstory.me%2FRecord%2Fckqd5zj813bvb0855ztnblqqy%2Fcmw05wtip01vi01z78jea3m4k.mp3?v=1793678592946",
+        "duration": "18:10"
+      },
+      {
+        "title": "慧思法師開示🌿2026藥師法會🌿為什麼要參加藥師法會？",
+        "audioUrl": "https://m.cdn.firstory.me/track/ckqd5zj813bvb0855ztnblqqy/cmvzd29ul007t01wy3369fi23/https%3A%2F%2Ffile.cdn.firstory.me%2FRecord%2Fckqd5zj813bvb0855ztnblqqy%2Fcmvzd29ul007u01wy9klmhrr8.mp3?v=1793630146174",
+        "duration": "19:59"
+      },
+      {
+        "title": "慧喜法師開示🌿2026藥師法會🌿藥師佛給我們的禮物",
+        "audioUrl": "https://m.cdn.firstory.me/track/ckqd5zj813bvb0855ztnblqqy/cmvyw9nn901r801z3grf90cm0/https%3A%2F%2Ffile.cdn.firstory.me%2FRecord%2Fckqd5zj813bvb0855ztnblqqy%2Fcmvyw9nn901r901z34bbyd329.mp3?v=1793601963028",
+        "duration": "25:46"
+      },
+      {
+        "title": "妙樂法師開示🌿2026藥師法會🌿不忘初心，以正念深化修行",
+        "audioUrl": "https://m.cdn.firstory.me/track/ckqd5zj813bvb0855ztnblqqy/cmvxxtzi5005j01z10ffl68d5/https%3A%2F%2Ffile.cdn.firstory.me%2FRecord%2Fckqd5zj813bvb0855ztnblqqy%2Fcmvxxtzi5005k01z1bpci26az.mp3?v=1793545110672",
+        "duration": "18:51"
+      },
+      {
+        "title": "2026萬緣建寺法會🌟心保和尚開示💫護持三寶，功不唐捐",
+        "audioUrl": "https://m.cdn.firstory.me/track/ckqd5zj813bvb0855ztnblqqy/cmvdvc7mj0nn701wxaa9kbnmy/https%3A%2F%2Ffile.cdn.firstory.me%2FRecord%2Fckqd5zj813bvb0855ztnblqqy%2Fcmvdvc7mj0nn801wxhbw721uo.mp3?v=1792330570174",
+        "duration": "6:12"
+      },
+      {
+        "title": "2026萬緣建寺法會🌟慧思法師開示💫以戒為本，由懺入道，體悟中道實相",
+        "audioUrl": "https://m.cdn.firstory.me/track/ckqd5zj813bvb0855ztnblqqy/cmvci3n5y08o001ycek23c72o/https%3A%2F%2Ffile.cdn.firstory.me%2FRecord%2Fckqd5zj813bvb0855ztnblqqy%2Fcmvci3n5y08o101yc9txx5817.mp3?v=1792247879749",
+        "duration": "16:38"
+      },
+      {
+        "title": "2026萬緣建寺法會🌟慧知法師開示💫盡己之力，轉苦為樂，成就佛教堂新時代弘法使命",
+        "audioUrl": "https://m.cdn.firstory.me/track/ckqd5zj813bvb0855ztnblqqy/cmvaz03fg0en201xm579jdgw8/https%3A%2F%2Ffile.cdn.firstory.me%2FRecord%2Fckqd5zj813bvb0855ztnblqqy%2Fcmvaz03fg0en301xmffmjdu04.mp3?v=1792155334645",
+        "duration": "13:46"
+      },
+      {
+        "title": "三時繫念圓滿法會．慧思法師開示🌟2026孝道月祈安報恩法會✨持戒慈悲明因果，心心即佛向解脫",
+        "audioUrl": "https://m.cdn.firstory.me/track/ckqd5zj813bvb0855ztnblqqy/cmteh7twy0ynu01wyd9836clm/https%3A%2F%2Ffile.cdn.firstory.me%2FRecord%2Fckqd5zj813bvb0855ztnblqqy%2Fcmteh7twz0ynv01wy67ap3q7v.mp3?v=1788013761810",
+        "duration": "13:42"
+      },
+      {
+        "title": "三時繫念圓滿法會．慧傳法師開示🌟2026孝道月祈安報恩法會✨將此身心奉塵剎，是則名為報佛恩",
+        "audioUrl": "https://m.cdn.firstory.me/track/ckqd5zj813bvb0855ztnblqqy/cmte9w7ys0xfn01wyfrk94ini/https%3A%2F%2Ffile.cdn.firstory.me%2FRecord%2Fckqd5zj813bvb0855ztnblqqy%2Fcmte9w7ys0xfo01wygih74p3r.mp3?v=1788001466506",
+        "duration": "15:21"
+      },
+      {
+        "title": "燄口法會-慧昭法師開示🌟2026孝道月祈安報恩法會✨成就他人就是在完成自己",
+        "audioUrl": "https://m.cdn.firstory.me/track/ckqd5zj813bvb0855ztnblqqy/cmtdtpuy70rox01zr231p3en9/https%3A%2F%2Ffile.cdn.firstory.me%2FRecord%2Fckqd5zj813bvb0855ztnblqqy%2Fcmtdtpuy70roy01zr8qh3a49m.mp3?v=1787974291155",
+        "duration": "11:49"
+      },
+      {
+        "title": "滿醍法師開示🌟2026孝道月祈安報恩法會✨菩提路",
+        "audioUrl": "https://m.cdn.firstory.me/track/ckqd5zj813bvb0855ztnblqqy/cmtbhoupg06l601z400ogfyb1/https%3A%2F%2Ffile.cdn.firstory.me%2FRecord%2Fckqd5zj813bvb0855ztnblqqy%2Fcmtbhoupg06l701z4h7zi1cv4.mp3?v=1787833155366",
+        "duration": "10:53"
+      },
+      {
+        "title": "慧知法師開示🌟2026孝道月祈安報恩法會✨慈悲手",
+        "audioUrl": "https://m.cdn.firstory.me/track/ckqd5zj813bvb0855ztnblqqy/cmtbay1bz04ru01z48mm137p6/https%3A%2F%2Ffile.cdn.firstory.me%2FRecord%2Fckqd5zj813bvb0855ztnblqqy%2Fcmtbay1bz04rv01z44xskac04.mp3?v=1787821834864",
+        "duration": "19:01"
+      },
+      {
+        "title": "慧功法師開示🌟2026孝道月祈安報恩法會✨常存佛心",
+        "audioUrl": "https://m.cdn.firstory.me/track/ckqd5zj813bvb0855ztnblqqy/cmta9j8uz05te01vf36ry5t68/https%3A%2F%2Ffile.cdn.firstory.me%2FRecord%2Fckqd5zj813bvb0855ztnblqqy%2Fcmta9j8uz05tf01vfc56dciq6.mp3?v=1787758991403",
+        "duration": "11:43"
+      },
+      {
+        "title": "妙南法師開示🌟2026孝道月祈安報恩法會✨莊嚴自己",
+        "audioUrl": "https://m.cdn.firstory.me/track/ckqd5zj813bvb0855ztnblqqy/cmt9yr20803og01vfaxkj58ca/https%3A%2F%2Ffile.cdn.firstory.me%2FRecord%2Fckqd5zj813bvb0855ztnblqqy%2Fcmt9yr20803oh01vf5c3r3q1j.mp3?v=1787740890261",
+        "duration": "19:31"
+      },
+      {
+        "title": "覺禹法師開示🌟2026孝道月祈安報恩法會✨自我承擔",
+        "audioUrl": "https://m.cdn.firstory.me/track/ckqd5zj813bvb0855ztnblqqy/cmt8sbyjk1e8001wd3w9w3xvn/https%3A%2F%2Ffile.cdn.firstory.me%2FRecord%2Fckqd5zj813bvb0855ztnblqqy%2Fcmt8sbyjk1e8101wdg6g94c2w.mp3?v=1787669636911",
+        "duration": "16:11"
+      }
+    ]
+  },
+  {
+    "id": "pod-fgs-fushansi-full",
+    "title": "【佛光山純音】彰化福山寺《就是FuLL》人間佛教與佛門行儀（40集）",
+    "masterId": "hsing-yun",
+    "sutraId": "life-buddhism",
+    "sect": "chan",
+    "type": "podcast",
+    "episodeCount": 40,
+    "level": "佛光山播客",
+    "year": "佛光山彰化福山寺官方 SoundOn",
+    "rssUrl": "https://feeds.soundon.fm/podcasts/08217a7c-0873-4f54-88a1-66f421de4223.xml",
+    "featured": false,
+    "description": "佛光山彰化福山寺官方播客，每集 8–16 分鐘深入淺出介紹星雲大師人間佛教精神、四威儀、共修、朝山、水陸法會與佛門智慧。",
+    "episodes": [
+      {
+        "title": "161鬼",
+        "audioUrl": "https://rss.soundon.fm/rssf/08217a7c-0873-4f54-88a1-66f421de4223/feedurl/5df18c0f-1229-42d7-889a-87f357c90be8/rssFileVip.mp3?timestamp=1655624192278",
+        "duration": "10:59"
+      },
+      {
+        "title": "162非人",
+        "audioUrl": "https://rss.soundon.fm/rssf/08217a7c-0873-4f54-88a1-66f421de4223/feedurl/4d5bd556-2c3a-4076-b85b-7f0e804095ad/rssFileVip.mp3?timestamp=1655624205950",
+        "duration": "14:21"
+      },
+      {
+        "title": "163菩薩與義工",
+        "audioUrl": "https://rss.soundon.fm/rssf/08217a7c-0873-4f54-88a1-66f421de4223/feedurl/7c56dd74-6a93-4c81-b0c6-d64c4d71ac33/rssFileVip.mp3?timestamp=1655624191866",
+        "duration": "9:10"
+      },
+      {
+        "title": "164觀世音",
+        "audioUrl": "https://rss.soundon.fm/rssf/08217a7c-0873-4f54-88a1-66f421de4223/feedurl/6b5d7998-a4f9-4357-8643-9a92b6d9c030/rssFileVip.mp3?timestamp=1655624206049",
+        "duration": "13:51"
+      },
+      {
+        "title": "165雲水行佛",
+        "audioUrl": "https://rss.soundon.fm/rssf/08217a7c-0873-4f54-88a1-66f421de4223/feedurl/df6abc25-32eb-4037-a1c4-6fc314188ff5/rssFileVip.mp3?timestamp=1655624196455",
+        "duration": "10:01"
+      },
+      {
+        "title": "166方便教化",
+        "audioUrl": "https://rss.soundon.fm/rssf/08217a7c-0873-4f54-88a1-66f421de4223/feedurl/99e0e1af-b332-48bf-85db-2090012b464c/rssFileVip.mp3?timestamp=1655624192024",
+        "duration": "14:43"
+      },
+      {
+        "title": "167真西遊記",
+        "audioUrl": "https://rss.soundon.fm/rssf/08217a7c-0873-4f54-88a1-66f421de4223/feedurl/b9c85738-6ce6-4d74-9317-b3e275a20cf3/rssFileVip.mp3?timestamp=1655624191451",
+        "duration": "12:43"
+      },
+      {
+        "title": "168走江湖",
+        "audioUrl": "https://rss.soundon.fm/rssf/08217a7c-0873-4f54-88a1-66f421de4223/feedurl/a1a22d40-58f3-4a31-9647-b026012b8eff/rssFileVip.mp3?timestamp=1655624192706",
+        "duration": "10:15"
+      },
+      {
+        "title": "169美麗",
+        "audioUrl": "https://rss.soundon.fm/rssf/08217a7c-0873-4f54-88a1-66f421de4223/feedurl/b6f21369-8be6-43df-9260-238bd1a4a3fe/rssFileVip.mp3?timestamp=1655624191825",
+        "duration": "9:19"
+      },
+      {
+        "title": "170四威儀",
+        "audioUrl": "https://rss.soundon.fm/rssf/08217a7c-0873-4f54-88a1-66f421de4223/feedurl/ec3ee29a-d900-4716-8076-28051c052565/rssFileVip.mp3?timestamp=1655624194752",
+        "duration": "14:54"
+      },
+      {
+        "title": "171輕聲慢語",
+        "audioUrl": "https://rss.soundon.fm/rssf/08217a7c-0873-4f54-88a1-66f421de4223/feedurl/097a0ad2-c875-42ac-95a5-59f10add277b/rssFileVip.mp3?timestamp=1655624192664",
+        "duration": "14:38"
+      },
+      {
+        "title": "172海青長衫",
+        "audioUrl": "https://rss.soundon.fm/rssf/08217a7c-0873-4f54-88a1-66f421de4223/feedurl/9145da64-44af-47e5-8268-8670f39107c4/rssFileVip.mp3?timestamp=1655624192052",
+        "duration": "12:34"
+      },
+      {
+        "title": "173式叉摩那",
+        "audioUrl": "https://rss.soundon.fm/rssf/08217a7c-0873-4f54-88a1-66f421de4223/feedurl/72b5c844-a53f-4ee8-ae63-c4ca78f541d5/rssFileVip.mp3?timestamp=1655624184492",
+        "duration": "10:53"
+      },
+      {
+        "title": "174如意寮",
+        "audioUrl": "https://rss.soundon.fm/rssf/08217a7c-0873-4f54-88a1-66f421de4223/feedurl/f1ac5744-88d5-4c20-9fe1-c4ebfa8b9756/rssFileVip.mp3?timestamp=1655624202300",
+        "duration": "12:09"
+      },
+      {
+        "title": "175天下第一經",
+        "audioUrl": "https://rss.soundon.fm/rssf/08217a7c-0873-4f54-88a1-66f421de4223/feedurl/ef4bb11a-502d-4bf2-962e-b438e3f8da2a/rssFileVip.mp3?timestamp=1655624191887",
+        "duration": "15:08"
+      },
+      {
+        "title": "176趙樸初菩薩",
+        "audioUrl": "https://rss.soundon.fm/rssf/08217a7c-0873-4f54-88a1-66f421de4223/feedurl/12b31e9c-af70-44bd-ac9a-58f8da2ba2c6/rssFileVip.mp3?timestamp=1655624195756",
+        "duration": "11:49"
+      },
+      {
+        "title": "177革新佛教",
+        "audioUrl": "https://rss.soundon.fm/rssf/08217a7c-0873-4f54-88a1-66f421de4223/feedurl/c864baa6-3bb8-4385-b201-807b4111cae0/rssFileVip.mp3?timestamp=1655624183523",
+        "duration": "8:04"
+      },
+      {
+        "title": "178以清規代替戒律",
+        "audioUrl": "https://rss.soundon.fm/rssf/08217a7c-0873-4f54-88a1-66f421de4223/feedurl/c02a0ed5-f6a8-4b35-8f96-7164b2642e4a/rssFileVip.mp3?timestamp=1655624183733",
+        "duration": "16:20"
+      },
+      {
+        "title": "179人生禮儀",
+        "audioUrl": "https://rss.soundon.fm/rssf/08217a7c-0873-4f54-88a1-66f421de4223/feedurl/5274b900-c086-431d-8bb1-8d306d190370/rssFileVip.mp3?timestamp=1655624185675",
+        "duration": "10:29"
+      },
+      {
+        "title": "180三寶節",
+        "audioUrl": "https://rss.soundon.fm/rssf/08217a7c-0873-4f54-88a1-66f421de4223/feedurl/527e9f2b-fe1a-4287-975d-c899d7a44201/rssFileVip.mp3?timestamp=1655624184045",
+        "duration": "11:43"
+      },
+      {
+        "title": "181佛學會考",
+        "audioUrl": "https://rss.soundon.fm/rssf/08217a7c-0873-4f54-88a1-66f421de4223/feedurl/9cf7af2a-367f-48ec-a42d-5e155bdf7b0f/rssFileVip.mp3?timestamp=1655624186193",
+        "duration": "9:00"
+      },
+      {
+        "title": "182檀講師",
+        "audioUrl": "https://rss.soundon.fm/rssf/08217a7c-0873-4f54-88a1-66f421de4223/feedurl/61795d3e-38de-4886-b00e-4e21bcc7f9e4/rssFileVip.mp3?timestamp=1655624185288",
+        "duration": "13:15"
+      },
+      {
+        "title": "183佛光親屬會",
+        "audioUrl": "https://rss.soundon.fm/rssf/08217a7c-0873-4f54-88a1-66f421de4223/feedurl/a6d4a9dc-de6e-44bc-85ba-2275f228855b/rssFileVip.mp3?timestamp=1655624197287",
+        "duration": "12:42"
+      },
+      {
+        "title": "184滴水坊",
+        "audioUrl": "https://rss.soundon.fm/rssf/08217a7c-0873-4f54-88a1-66f421de4223/feedurl/409c02ee-11f9-4b17-b38c-c5c76c438e63/rssFileVip.mp3?timestamp=1655624191981",
+        "duration": "9:40"
+      },
+      {
+        "title": "185百萬人興學的意義",
+        "audioUrl": "https://rss.soundon.fm/rssf/08217a7c-0873-4f54-88a1-66f421de4223/feedurl/d2949a13-163c-4455-84cf-72f4a1c461a9/rssFileVip.mp3?timestamp=1655624195997",
+        "duration": "9:27"
+      },
+      {
+        "title": "186短期出家",
+        "audioUrl": "https://rss.soundon.fm/rssf/08217a7c-0873-4f54-88a1-66f421de4223/feedurl/9cc270a7-25f8-4347-a442-32e77300c83b/rssFileVip.mp3?timestamp=1655624196998",
+        "duration": "16:08"
+      },
+      {
+        "title": "187參訪",
+        "audioUrl": "https://rss.soundon.fm/rssf/08217a7c-0873-4f54-88a1-66f421de4223/feedurl/85f112a5-6a22-4ac1-a855-978854a96e9e/rssFileVip.mp3?timestamp=1655624193240",
+        "duration": "9:30"
+      },
+      {
+        "title": "188朝山",
+        "audioUrl": "https://rss.soundon.fm/rssf/08217a7c-0873-4f54-88a1-66f421de4223/feedurl/243ca28f-3b2d-4663-b7e4-ca17c5b27d1b/rssFileVip.mp3?timestamp=1655624191349",
+        "duration": "11:33"
+      },
+      {
+        "title": "189密行",
+        "audioUrl": "https://rss.soundon.fm/rssf/08217a7c-0873-4f54-88a1-66f421de4223/feedurl/59dc50fd-b891-4543-8c5b-6f43dc92cb74/rssFileVip.mp3?timestamp=1655624185849",
+        "duration": "9:48"
+      },
+      {
+        "title": "190共修",
+        "audioUrl": "https://rss.soundon.fm/rssf/08217a7c-0873-4f54-88a1-66f421de4223/feedurl/9b7acaff-3421-433c-a0ca-76f50e9be5e4/rssFileVip.mp3?timestamp=1655624185612",
+        "duration": "12:42"
+      },
+      {
+        "title": "191香會",
+        "audioUrl": "https://rss.soundon.fm/rssf/08217a7c-0873-4f54-88a1-66f421de4223/feedurl/866e392a-012f-4a13-9f3d-2faa0b2b547d/rssFileVip.mp3?timestamp=1655624183162",
+        "duration": "11:37"
+      },
+      {
+        "title": "192法會",
+        "audioUrl": "https://rss.soundon.fm/rssf/08217a7c-0873-4f54-88a1-66f421de4223/feedurl/4aa0f7b1-a3bd-4887-af83-203ed741f5a9/rssFileVip.mp3?timestamp=1655624186974",
+        "duration": "9:27"
+      },
+      {
+        "title": "193化緣",
+        "audioUrl": "https://rss.soundon.fm/rssf/08217a7c-0873-4f54-88a1-66f421de4223/feedurl/b1d6638b-8803-4a51-95f0-77c7537a733c/rssFileVip.mp3?timestamp=1655624185881",
+        "duration": "8:51"
+      },
+      {
+        "title": "194初夜中夜後夜",
+        "audioUrl": "https://rss.soundon.fm/rssf/08217a7c-0873-4f54-88a1-66f421de4223/feedurl/3007f78e-956c-4911-afb0-bfb3722b2862/rssFileVip.mp3?timestamp=1655624183903",
+        "duration": "13:04"
+      },
+      {
+        "title": "195水陸法會",
+        "audioUrl": "https://rss.soundon.fm/rssf/08217a7c-0873-4f54-88a1-66f421de4223/feedurl/99f5f9cb-0c03-457c-b5dd-1d700d23d1a1/rssFileVip.mp3?timestamp=1655624206161",
+        "duration": "14:48"
+      },
+      {
+        "title": "196六齋日",
+        "audioUrl": "https://rss.soundon.fm/rssf/08217a7c-0873-4f54-88a1-66f421de4223/feedurl/c9cbd85a-40e6-4618-845b-4b1ff22a93c5/rssFileVip.mp3?timestamp=1655624194231",
+        "duration": "10:39"
+      },
+      {
+        "title": "197五十三參",
+        "audioUrl": "https://rss.soundon.fm/rssf/08217a7c-0873-4f54-88a1-66f421de4223/feedurl/3d15324e-0640-46f9-b1b7-308cb1063bb8/rssFileVip.mp3?timestamp=1655624193249",
+        "duration": "9:20"
+      },
+      {
+        "title": "198以音聲做佛事",
+        "audioUrl": "https://rss.soundon.fm/rssf/08217a7c-0873-4f54-88a1-66f421de4223/feedurl/c7a89422-6c3e-4a21-a2c4-5f229cae50e7/rssFileVip.mp3?timestamp=1655624193592",
+        "duration": "9:25"
+      },
+      {
+        "title": "199事業要宣揚佛法",
+        "audioUrl": "https://rss.soundon.fm/rssf/08217a7c-0873-4f54-88a1-66f421de4223/feedurl/0a812614-56fa-4f2a-a7a9-43377e604c74/rssFileVip.mp3?timestamp=1655624183262",
+        "duration": "9:36"
+      },
+      {
+        "title": "200「傳承」的重要",
+        "audioUrl": "https://rss.soundon.fm/rssf/08217a7c-0873-4f54-88a1-66f421de4223/feedurl/85a3d256-c859-4c70-bd45-0f167f21f4b9/rssFileVip.mp3?timestamp=1655624202877",
+        "duration": "11:16"
+      }
+    ]
+  },
+  {
+    "id": "pod-fgs-banqiao-turn",
+    "title": "【佛光山純音】板橋講堂《轉角・轉念・轉機》生活佛法（全20集）",
+    "masterId": "hsing-yun",
+    "sutraId": "life-buddhism",
+    "sect": "chan",
+    "type": "podcast",
+    "episodeCount": 20,
+    "level": "佛光山播客",
+    "year": "佛光山板橋講堂官方 SoundOn",
+    "rssUrl": "https://feeds.soundon.fm/podcasts/1d207db3-fba3-4f77-bc57-d34d7e8f556e.xml",
+    "featured": false,
+    "description": "佛光山板橋講堂 20 集溫暖短開示（每集約 5 分鐘），探討耳根修行、命運我作主、突破困境與轉念自在。",
+    "episodes": [
+      {
+        "title": "適合的人生",
+        "audioUrl": "https://rss.soundon.fm/rssf/1d207db3-fba3-4f77-bc57-d34d7e8f556e/feedurl/c0b561c9-fe1d-45a7-809b-9eecfbfb6724/rssFileVip.mp3?timestamp=1669015813664",
+        "duration": "4:35"
+      },
+      {
+        "title": "輸贏之間",
+        "audioUrl": "https://rss.soundon.fm/rssf/1d207db3-fba3-4f77-bc57-d34d7e8f556e/feedurl/3ac2d985-9fcc-401a-991f-9a14f01524d1/rssFileVip.mp3?timestamp=1669015833753",
+        "duration": "4:43"
+      },
+      {
+        "title": "可怕的是非",
+        "audioUrl": "https://rss.soundon.fm/rssf/1d207db3-fba3-4f77-bc57-d34d7e8f556e/feedurl/27693725-5692-4603-9c87-f114fd6c27c6/rssFileVip.mp3?timestamp=1669015732388",
+        "duration": "5:00"
+      },
+      {
+        "title": "人生是過客",
+        "audioUrl": "https://rss.soundon.fm/rssf/1d207db3-fba3-4f77-bc57-d34d7e8f556e/feedurl/6faf89d3-e15e-4ad8-8e87-a6acf773fd85/rssFileVip.mp3?timestamp=1669121025695",
+        "duration": "4:33"
+      },
+      {
+        "title": "耳根的修行",
+        "audioUrl": "https://rss.soundon.fm/rssf/1d207db3-fba3-4f77-bc57-d34d7e8f556e/feedurl/dae263b3-b984-4e07-aa07-e2013024d6a8/rssFileVip.mp3?timestamp=1669184627991",
+        "duration": "5:48"
+      },
+      {
+        "title": "認錯",
+        "audioUrl": "https://rss.soundon.fm/rssf/1d207db3-fba3-4f77-bc57-d34d7e8f556e/feedurl/85dba7b2-97f2-4ddb-9f75-5d758ac1b3f8/rssFileVip.mp3?timestamp=1669373013144",
+        "duration": "5:20"
+      },
+      {
+        "title": "致富密碼",
+        "audioUrl": "https://rss.soundon.fm/rssf/1d207db3-fba3-4f77-bc57-d34d7e8f556e/feedurl/9f6793d0-6121-4d53-8a1f-ea333fdce1ed/rssFileVip.mp3?timestamp=1669628095809",
+        "duration": "5:32"
+      },
+      {
+        "title": "命運我作主",
+        "audioUrl": "https://rss.soundon.fm/rssf/1d207db3-fba3-4f77-bc57-d34d7e8f556e/feedurl/bf08d77e-5751-443a-8fe9-249929bc41b9/rssFileVip.mp3?timestamp=1669789036279",
+        "duration": "4:46"
+      },
+      {
+        "title": "認錯~進階版",
+        "audioUrl": "https://rss.soundon.fm/rssf/1d207db3-fba3-4f77-bc57-d34d7e8f556e/feedurl/a5e2b64d-d170-4bc9-89b3-821ffd5eb21b/rssFileVip.mp3?timestamp=1669789246492",
+        "duration": "5:46"
+      },
+      {
+        "title": "遺產新思維",
+        "audioUrl": "https://rss.soundon.fm/rssf/1d207db3-fba3-4f77-bc57-d34d7e8f556e/feedurl/13734d16-8ea2-46ba-9b9b-2719af2060e0/rssFileVip.mp3?timestamp=1669790851049",
+        "duration": "5:42"
+      },
+      {
+        "title": "淚為何而流",
+        "audioUrl": "https://rss.soundon.fm/rssf/1d207db3-fba3-4f77-bc57-d34d7e8f556e/feedurl/75ca6bc6-6be4-49e6-b170-6eb648bb6de5/rssFileVip.mp3?timestamp=1670415575584",
+        "duration": "4:42"
+      },
+      {
+        "title": "突破困境",
+        "audioUrl": "https://rss.soundon.fm/rssf/1d207db3-fba3-4f77-bc57-d34d7e8f556e/feedurl/e673c26d-3b5b-46be-ba58-b2823826cb66/rssFileVip.mp3?timestamp=1670415705863",
+        "duration": "5:35"
+      },
+      {
+        "title": "價值",
+        "audioUrl": "https://rss.soundon.fm/rssf/1d207db3-fba3-4f77-bc57-d34d7e8f556e/feedurl/4e9a77de-9ced-4594-94c9-d6545fc80e6a/rssFileVip.mp3?timestamp=1670565805136",
+        "duration": "4:59"
+      },
+      {
+        "title": "機會在哪裡?",
+        "audioUrl": "https://rss.soundon.fm/rssf/1d207db3-fba3-4f77-bc57-d34d7e8f556e/feedurl/318076d5-e9bc-4f95-bf4c-bb6a09b26c3b/rssFileVip.mp3?timestamp=1670566113654",
+        "duration": "5:10"
+      },
+      {
+        "title": "烏鴉嘴",
+        "audioUrl": "https://rss.soundon.fm/rssf/1d207db3-fba3-4f77-bc57-d34d7e8f556e/feedurl/c7c6d940-36a8-45e9-8d60-ee57f1c4f807/rssFileVip.mp3?timestamp=1670566328721",
+        "duration": "4:52"
+      },
+      {
+        "title": "人生如球",
+        "audioUrl": "https://rss.soundon.fm/rssf/1d207db3-fba3-4f77-bc57-d34d7e8f556e/feedurl/bc10f91f-884a-4fb4-8cd8-177ef34289f9/rssFileVip.mp3?timestamp=1670566542454",
+        "duration": "5:20"
+      },
+      {
+        "title": "冤冤相報何時了",
+        "audioUrl": "https://rss.soundon.fm/rssf/1d207db3-fba3-4f77-bc57-d34d7e8f556e/feedurl/e1bb1f27-9103-4f97-a08b-d8a130869f94/rssFileVip.mp3?timestamp=1670566709315",
+        "duration": "5:32"
+      },
+      {
+        "title": "女人的煩惱",
+        "audioUrl": "https://rss.soundon.fm/rssf/1d207db3-fba3-4f77-bc57-d34d7e8f556e/feedurl/d5239d98-ddde-4138-9dfc-12f2b6d8df5b/rssFileVip.mp3?timestamp=1670566830236",
+        "duration": "4:52"
+      },
+      {
+        "title": "不能講",
+        "audioUrl": "https://rss.soundon.fm/rssf/1d207db3-fba3-4f77-bc57-d34d7e8f556e/feedurl/b072d225-a41a-438b-b141-9509e8d1da12/rssFileVip.mp3?timestamp=1670566955151",
+        "duration": "6:25"
+      },
+      {
+        "title": "免疫力",
+        "audioUrl": "https://rss.soundon.fm/rssf/1d207db3-fba3-4f77-bc57-d34d7e8f556e/feedurl/61e8f42f-b63d-443a-9377-df0e76846f6a/rssFileVip.mp3?timestamp=1670567088835",
+        "duration": "5:48"
+      }
+    ]
+  },
+  {
+    "id": "pod-fgs-xingyun-star",
+    "title": "【佛光山純音】《永恆的星：話說星雲大師》（全6集深度長講）",
+    "masterId": "hsing-yun",
+    "sutraId": "life-buddhism",
+    "sect": "chan",
+    "type": "podcast",
+    "episodeCount": 6,
+    "level": "佛光山播客",
+    "year": "國際佛光會官方 SoundOn",
+    "rssUrl": "https://feeds.soundon.fm/podcasts/0b1924c6-9a24-4a51-bd41-45e589bee705.xml",
+    "featured": false,
+    "description": "國際佛光會傳燈分會製作，深度回顧星雲大師「乘願再來、直下承擔、給人因緣、行佛人生」之悲智行誼（全 6 集）。",
+    "episodes": [
+      {
+        "title": "EP01. 乘願再來",
+        "audioUrl": "https://rss.soundon.fm/rssf/0b1924c6-9a24-4a51-bd41-45e589bee705/feedurl/df3e7680-5ef7-4b0a-a49e-37d8872752c5/rssFileVip.mp3?timestamp=1687878736529",
+        "duration": "26:27"
+      },
+      {
+        "title": "EP02. 直下承擔",
+        "audioUrl": "https://rss.soundon.fm/rssf/0b1924c6-9a24-4a51-bd41-45e589bee705/feedurl/d3dfedf2-e892-46ef-857e-9d273dfdb763/rssFileVip.mp3?timestamp=1687878736274",
+        "duration": "25:40"
+      },
+      {
+        "title": "EP03. 給人一些因緣",
+        "audioUrl": "https://rss.soundon.fm/rssf/0b1924c6-9a24-4a51-bd41-45e589bee705/feedurl/f3bf4391-304f-479b-b192-606c02691b57/rssFileVip.mp3?timestamp=1687878736367",
+        "duration": "36:39"
+      },
+      {
+        "title": "EP04. 歡喜的正能量",
+        "audioUrl": "https://rss.soundon.fm/rssf/0b1924c6-9a24-4a51-bd41-45e589bee705/feedurl/4639f9df-7392-4968-9319-610ae959d22b/rssFileVip.mp3?timestamp=1687878736169",
+        "duration": "24:02"
+      },
+      {
+        "title": "EP05. 把握現在",
+        "audioUrl": "https://rss.soundon.fm/rssf/0b1924c6-9a24-4a51-bd41-45e589bee705/feedurl/8eec8aa5-6731-4e46-b382-929c8b96de41/rssFileVip.mp3?timestamp=1687878736037",
+        "duration": "42:41"
+      },
+      {
+        "title": "EP06. 行佛的人生",
+        "audioUrl": "https://rss.soundon.fm/rssf/0b1924c6-9a24-4a51-bd41-45e589bee705/feedurl/e9deb378-1ecb-48d3-b11a-2a68606c66db/rssFileVip.mp3?timestamp=1695949520393",
+        "duration": "55:14"
+      }
+    ]
+  },
+  {
     "id": "pod-practice-nianfo",
     "title": "【純音念佛】優美柔和・歸鄉調・法鼓山・佛光山・懺公・印祖調",
     "masterId": "ddm-sangha",

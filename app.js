@@ -10,7 +10,8 @@
 
   const DEFAULT_USER_STATE = {
     theme: "light",
-    fontSize: "normal", // normal(18px) | large(21px) | xlarge(24px)
+    fontSize: "normal", // normal(18px) | large(20px) | xlarge(23px)
+    audioVolume: 100,   // 純音播客音量（0~100）
     favorites: [],
     progress: {},
     notes: {},
@@ -534,7 +535,20 @@
       if (appState.podcastScope === "practice") {
         bodyHtml = `<div class="cards-grid">${practicePods.map(renderSimpleCard).join("")}</div>`;
       } else {
-        const priorityOrder = ["chi-chern", "shengyen", "ddm-sangha", "jian-hui"];
+        const priorityOrder = [
+          "chi-chern",
+          "shengyen",
+          "ddm-sangha",
+          "jue-pei",
+          "hui-zhao",
+          "miao-guang",
+          "hsing-yun",
+          "jian-hui"
+        ];
+        // 自動補齊任何其他有播客的法師
+        lecturePods.forEach((s) => {
+          if (!priorityOrder.includes(s.masterId)) priorityOrder.push(s.masterId);
+        });
         bodyHtml = priorityOrder
           .map((mid) => {
             const items = lecturePods.filter((s) => s.masterId === mid);
@@ -792,6 +806,14 @@
                 <button type="button" class="audio-play-big-btn" id="audioPlayPauseBtn" aria-label="播放或暫停">${isPlaying ? "⏸" : "▶"}</button>
                 <button type="button" class="audio-skip-btn" id="audioFwd30Btn">⏩ +30秒</button>
               </div>
+
+              <div class="audio-volume-row" aria-label="純音音量調整">
+                <button type="button" class="audio-vol-btn" id="audioMuteBtn" aria-label="靜音或恢復音量">${(audioEl && audioEl.muted) || (appState.user.audioVolume ?? 100) === 0 ? "🔇" : "🔊"}</button>
+                <button type="button" class="audio-vol-btn" id="audioVolDownBtn" aria-label="降低音量">－</button>
+                <input type="range" id="audioVolumeSlider" class="audio-vol-slider" min="0" max="100" step="5" value="${audioEl && audioEl.muted ? 0 : (appState.user.audioVolume ?? 100)}" aria-label="音量滑桿" />
+                <button type="button" class="audio-vol-btn" id="audioVolUpBtn" aria-label="提高音量">＋</button>
+                <span class="audio-vol-pct" id="audioVolPct">${audioEl && audioEl.muted ? "0%" : `${appState.user.audioVolume ?? 100}%`}</span>
+              </div>
             </div>
 
             <div class="player-controls">
@@ -1033,6 +1055,32 @@
     return document.getElementById("globalPodcastAudio");
   }
 
+  function applyAudioVolume(volPercent, fromUser) {
+    const audio = getAudioEl();
+    const clamped = Math.min(100, Math.max(0, Math.round(Number(volPercent) || 0)));
+    appState.user.audioVolume = clamped;
+    saveUserState();
+
+    if (audio) {
+      audio.muted = clamped === 0;
+      const targetVol = clamped / 100;
+      try {
+        audio.volume = targetVol;
+      } catch (e) {}
+      // iPhone Safari 系統限制網頁直接修改 audio.volume，若偵測未生效給予友善提醒
+      if (fromUser && clamped > 0 && clamped < 100 && Math.abs(audio.volume - targetVol) > 0.05) {
+        showToast("iPhone 請同步按機身側邊音量鍵調整大小聲");
+      }
+    }
+
+    const slider = document.getElementById("audioVolumeSlider");
+    const pct = document.getElementById("audioVolPct");
+    const muteBtn = document.getElementById("audioMuteBtn");
+    if (slider) slider.value = String(clamped);
+    if (pct) pct.textContent = `${clamped}%`;
+    if (muteBtn) muteBtn.textContent = clamped === 0 ? "🔇" : clamped < 45 ? "🔉" : "🔊";
+  }
+
   function updateMiniAudioBar() {
     const bar = document.getElementById("miniAudioBar");
     const audio = getAudioEl();
@@ -1142,6 +1190,7 @@
     if (!isSameTrack) {
       audio.src = epObj.audioUrl;
       audio.playbackRate = appState.playbackRate || 1;
+      applyAudioVolume(appState.user.audioVolume ?? 100, false);
       const prog = ensureProgressObj(series.id);
       const savedSec = prog.positions && prog.positions[episode];
       if (savedSec && savedSec > 3) {
@@ -1886,6 +1935,50 @@
       seekSlider.addEventListener("input", () => {
         const audio = getAudioEl();
         if (audio) audio.currentTime = Number(seekSlider.value) || 0;
+      });
+    }
+
+    // 純音檔音量控制（滑桿、－、＋、靜音）
+    const volSlider = document.getElementById("audioVolumeSlider");
+    if (volSlider) {
+      volSlider.addEventListener("input", () => {
+        applyAudioVolume(Number(volSlider.value), true);
+      });
+    }
+
+    const volDown = document.getElementById("audioVolDownBtn");
+    if (volDown) {
+      volDown.addEventListener("click", () => {
+        const cur = appState.user.audioVolume ?? 100;
+        applyAudioVolume(cur - 10, true);
+      });
+    }
+
+    const volUp = document.getElementById("audioVolUpBtn");
+    if (volUp) {
+      volUp.addEventListener("click", () => {
+        const cur = appState.user.audioVolume ?? 100;
+        applyAudioVolume(cur + 10, true);
+      });
+    }
+
+    const muteBtn = document.getElementById("audioMuteBtn");
+    if (muteBtn) {
+      muteBtn.addEventListener("click", () => {
+        const audio = getAudioEl();
+        const cur = appState.user.audioVolume ?? 100;
+        if (cur === 0 || (audio && audio.muted)) {
+          applyAudioVolume(cur > 0 ? cur : 80, false);
+          showToast("已恢復聲音");
+        } else {
+          if (audio) audio.muted = true;
+          const slider = document.getElementById("audioVolumeSlider");
+          const pct = document.getElementById("audioVolPct");
+          if (slider) slider.value = "0";
+          if (pct) pct.textContent = "靜音";
+          muteBtn.textContent = "🔇";
+          showToast("已靜音");
+        }
       });
     }
 
