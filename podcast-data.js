@@ -2709,5 +2709,483 @@ window.DHARMA_PODCASTS = [
       }
     ],
     "episodeCount": 13
+  },
+  {
+    "id": "pod-practice-nianfo",
+    "title": "【純音念佛】優美柔和・歸鄉調・法鼓山・佛光山・懺公・印祖調",
+    "masterId": "ddm-sangha",
+    "sutraId": "pureland-teachings",
+    "sect": "pureland",
+    "practiceGroup": "nianfo",
+    "type": "podcast",
+    "episodeCount": 18,
+    "level": "關螢幕可聽",
+    "year": "純音 MP3 播客・支援循環",
+    "rssUrl": "https://feed.firstory.me/rss/user/ckzicljg1021a08815kciv14i",
+    "featured": true,
+    "description": "精選最受歡迎的 18 首純音檔念佛：包含黃慧音柔和唱誦、歸鄉佛號、祥林黃昏配樂、法鼓山四字、佛光山七音、懺公上人、自誠法師、慧律法師與印祖調。關閉螢幕或開啟「單集循環」即可全天安心念佛。",
+    "episodes": [
+      {
+        "title": "【優美柔和】南無阿彌陀佛 — 黃慧音居士柔和唱誦",
+        "audioUrl": "https://m.cdn.firstory.me/track/ckzicljg1021a08815kciv14i/clek61bpn02rk01v39k5mg6yq/https%3A%2F%2Ffile.cdn.firstory.me%2FRecord%2Fckzicljg1021a08815kciv14i%2Fclek61bpo02rl01v32ktd7xff.mp3?v=1796279634034",
+        "duration": "39:06"
+      },
+      {
+        "title": "【優美思鄉】南無阿彌陀佛 — 歸鄉佛號六字四音",
+        "audioUrl": "https://m.cdn.firstory.me/track/ckzicljg1021a08815kciv14i/clewzru93006c01vwew56gzdf/https%3A%2F%2Ffile.cdn.firstory.me%2FRecord%2Fckzicljg1021a08815kciv14i%2Fclewzru93006d01vwg7mk0dua.mp3?v=1796282717419",
+        "duration": "31:31"
+      },
+      {
+        "title": "【優美梵音】南無阿彌陀佛 — 黃慧音唱誦東林佛號",
+        "audioUrl": "https://m.cdn.firstory.me/track/ckzicljg1021a08815kciv14i/ckzngc5n202y309783dzuv8n2/https%3A%2F%2Ffile.cdn.firstory.me%2FRecord%2Fckzicljg1021a08815kciv14i%2F1644888819514.mp3?v=1644888826742",
+        "duration": "24:44"
+      },
+      {
+        "title": "【法鼓山】四字四音 阿彌陀佛（1小時版）",
+        "audioUrl": "https://m.cdn.firstory.me/track/ckzicljg1021a08815kciv14i/ckzngo8ds049q0860wghdogm8/https%3A%2F%2Ffile.cdn.firstory.me%2FRecord%2Fckzicljg1021a08815kciv14i%2F1644889373507.mp3?v=1673696624409",
+        "duration": "1:00:18"
+      },
+      {
+        "title": "【佛光山】七音調 南無阿彌陀佛（48分鐘）",
+        "audioUrl": "https://m.cdn.firstory.me/track/ckzicljg1021a08815kciv14i/ckznggqf82aqf081809u73izz/https%3A%2F%2Ffile.cdn.firstory.me%2FRecord%2Fckzicljg1021a08815kciv14i%2F1644889029201.mp3?v=1644889040245",
+        "duration": "48:08"
+      },
+      {
+        "title": "【自誠法師】六度彌陀 南無阿彌陀佛",
+        "audioUrl": "https://m.cdn.firstory.me/track/ckzicljg1021a08815kciv14i/cl6u646ui01va01xoahah2136/https%3A%2F%2Ffile.cdn.firstory.me%2FRecord%2Fckzicljg1021a08815kciv14i%2Fcl6u646ui01vb01xo67dj1056.mp3?v=1660533425973",
+        "duration": "18:16"
+      },
+      {
+        "title": "【懺公上人】四字阿彌陀佛（72分鐘）",
+        "audioUrl": "https://m.cdn.firstory.me/track/ckzicljg1021a08815kciv14i/cl8k9fltw007r01ws9tjk10bd/https%3A%2F%2Ffile.cdn.firstory.me%2FRecord%2Fckzicljg1021a08815kciv14i%2Fcl8k9fltw007s01wsharxartz.mp3?v=1664289142975",
+        "duration": "1:12:48"
+      },
+      {
+        "title": "【妙蓮老和尚】六度彌陀 南無阿彌陀佛",
+        "audioUrl": "https://m.cdn.firstory.me/track/ckzicljg1021a08815kciv14i/cl6u5zmvv05om01z64zxw83or/https%3A%2F%2Ffile.cdn.firstory.me%2FRecord%2Fckzicljg1021a08815kciv14i%2Fcl6u5zmvv05on01z6c3ch5r6e.mp3?v=1660760650343",
+        "duration": "29:57"
+      },
+      {
+        "title": "【印祖調】合聲南無阿彌陀佛（國語・1小時）",
+        "audioUrl": "https://m.cdn.firstory.me/track/ckzicljg1021a08815kciv14i/ckznfu6aa027z0832gq8xwrvz/https%3A%2F%2Ffile.cdn.firstory.me%2FRecord%2Fckzicljg1021a08815kciv14i%2F1644887973831.mp3?v=1644887987767",
+        "duration": "1:03:39"
+      },
+      {
+        "title": "【印祖調】合聲南無阿彌陀佛（台語・1小時）",
+        "audioUrl": "https://m.cdn.firstory.me/track/ckzicljg1021a08815kciv14i/ckznfq4du1dnj09233m46ny7s/https%3A%2F%2Ffile.cdn.firstory.me%2FRecord%2Fckzicljg1021a08815kciv14i%2F1644887790950.mp3?v=1673717473352",
+        "duration": "1:00:24"
+      },
+      {
+        "title": "【慧淨法師】金山念佛調（31分鐘）",
+        "audioUrl": "https://m.cdn.firstory.me/track/ckzicljg1021a08815kciv14i/ckzm47ccg6lh20a46qhkfkt8o/https%3A%2F%2Ffile.cdn.firstory.me%2FRecord%2Fckzicljg1021a08815kciv14i%2F1644807973098.mp3?v=1644807980595",
+        "duration": "31:16"
+      },
+      {
+        "title": "【承天禪寺】六字二音 南無阿彌陀佛（45分鐘）",
+        "audioUrl": "https://m.cdn.firstory.me/track/ckzicljg1021a08815kciv14i/cl6u6gmqo01vc01xo7x80etvh/https%3A%2F%2Ffile.cdn.firstory.me%2FRecord%2Fckzicljg1021a08815kciv14i%2Fcl6u6gmqo01vd01xof5r4drqw.mp3?v=1660539121541",
+        "duration": "45:12"
+      },
+      {
+        "title": "【道證法師】西想佛號 南無阿彌陀佛",
+        "audioUrl": "https://m.cdn.firstory.me/track/ckzicljg1021a08815kciv14i/ckzng75xp2acr0818njynpmu2/https%3A%2F%2Ffile.cdn.firstory.me%2FRecord%2Fckzicljg1021a08815kciv14i%2F1644888589237.mp3?v=1644888593859",
+        "duration": "10:52"
+      },
+      {
+        "title": "【優美配樂】西方之路 南無阿彌陀佛",
+        "audioUrl": "https://m.cdn.firstory.me/track/ckzicljg1021a08815kciv14i/ckzng4ugt1ea20923ajs7ifc3/https%3A%2F%2Ffile.cdn.firstory.me%2FRecord%2Fckzicljg1021a08815kciv14i%2F1644888479978.mp3?v=1644888485673",
+        "duration": "21:14"
+      },
+      {
+        "title": "【優美配樂】祥林黃昏 南無阿彌陀佛",
+        "audioUrl": "https://m.cdn.firstory.me/track/ckm97ryrvy4fz0807jtp2c1h5/cmaxm8eqf08lh01vv0tzr32xn/https%3A%2F%2Ffile.cdn.firstory.me%2FRecord%2Fckm97ryrvy4fz0807jtp2c1h5%2Fcmaxm8eqf08li01vvfqxuho6f.mp3?v=1747812175405",
+        "duration": "9:55"
+      },
+      {
+        "title": "【優美華樂】南無阿彌陀佛六字佛號（1小時）",
+        "audioUrl": "https://m.cdn.firstory.me/track/ckm97ryrvy4fz0807jtp2c1h5/cmd2pcmnk017501r1cv7sa38r/https%3A%2F%2Ffile.cdn.firstory.me%2FRecord%2Fckm97ryrvy4fz0807jtp2c1h5%2Fcmd2pcmnk017601r1f0z0gqq3.mp3?v=1752473386422",
+        "duration": "1:03:46"
+      },
+      {
+        "title": "【慧律法師】四字阿彌陀佛唱誦（71分鐘）",
+        "audioUrl": "https://m.cdn.firstory.me/track/ckm4plmv58pa50915exn7vy6g/cme85k18601zw01w8c8wjag4u/https%3A%2F%2Ffile.cdn.firstory.me%2FRecord%2Fckm4plmv58pa50915exn7vy6g%2Fcme85k18601zx01w85nl74na5.mp3?v=1754979736285",
+        "duration": "1:11:55"
+      },
+      {
+        "title": "【廣欽老和尚】四字阿彌陀佛誦念",
+        "audioUrl": "https://m.cdn.firstory.me/track/ckzicljg1021a08815kciv14i/cl6u6vi6801vm01xo86aqcgjt/https%3A%2F%2Ffile.cdn.firstory.me%2FRecord%2Fckzicljg1021a08815kciv14i%2Fcl6u6vi6801vn01xo2aom3mq3.mp3?v=1660533694976",
+        "duration": "13:38"
+      }
+    ]
+  },
+  {
+    "id": "pod-practice-mantra",
+    "title": "【純音持咒】楞嚴咒七遍・漢傳大悲咒・六字大明咒・分段背誦",
+    "masterId": "ddm-sangha",
+    "sutraId": "shurangama",
+    "sect": "dual",
+    "practiceGroup": "shurangama-mantra",
+    "type": "podcast",
+    "episodeCount": 19,
+    "level": "關螢幕可聽",
+    "year": "純音 MP3 播客・支援循環",
+    "rssUrl": "https://feed.firstory.me/rss/user/ckc9tv1bgesal0918m818m980",
+    "featured": true,
+    "description": "通勤散步皆可關螢幕持咒：收錄靈巖山寺《楞嚴咒》七遍、清淨《大悲咒》、《六字大明咒》以及《楞嚴咒》全咒與五會分段跟讀音檔。",
+    "episodes": [
+      {
+        "title": "《大佛頂首楞嚴咒》共七遍 — 台灣靈巖山寺唱誦",
+        "audioUrl": "https://m.cdn.firstory.me/track/ckm4plmv58pa50915exn7vy6g/cme6n4vz3011401ulatqsdo0c/https%3A%2F%2Ffile.cdn.firstory.me%2FRecord%2Fckm4plmv58pa50915exn7vy6g%2Fcme6n4vz3011501ul75wgbn9q.mp3?v=1754888253805",
+        "duration": "32:13"
+      },
+      {
+        "title": "《漢傳大悲咒》清淨持誦版（26分鐘）",
+        "audioUrl": "https://m.cdn.firstory.me/track/ckm4plmv58pa50915exn7vy6g/cme59xn6o00mt01ro63eib9u0/https%3A%2F%2Ffile.cdn.firstory.me%2FRecord%2Fckm4plmv58pa50915exn7vy6g%2Fcme59xn6o00mu01rohksz1c7k.mp3?v=1754805614735",
+        "duration": "26:45"
+      },
+      {
+        "title": "《楊枝淨水讚・大悲咒》共修版（58分鐘）",
+        "audioUrl": "https://m.cdn.firstory.me/track/ckm97ryrvy4fz0807jtp2c1h5/cmgorwaaj00b901ygel4dhnys/https%3A%2F%2Ffile.cdn.firstory.me%2FRecord%2Fckm97ryrvy4fz0807jtp2c1h5%2Fcmgorwaaj00ba01yg6p5j7ig8.mp3?v=1760338234030",
+        "duration": "58:02"
+      },
+      {
+        "title": "《六字大明咒》優美唱誦（19分鐘）",
+        "audioUrl": "https://m.cdn.firstory.me/track/ckm4plmv58pa50915exn7vy6g/cme6n9efu019701v8dfzk2mki/https%3A%2F%2Ffile.cdn.firstory.me%2FRecord%2Fckm4plmv58pa50915exn7vy6g%2Fcme6n9efu019801v83ut24t5l.mp3?v=1754888458061",
+        "duration": "19:56"
+      },
+      {
+        "title": "《楞嚴咒》全咒清淨讀誦（11分鐘）",
+        "audioUrl": "https://backend.endpoints.firstory-709db.cloud.goog/play.mp3?url=https%3A%2F%2Fstorage.googleapis.com%2Ffirstory-709db.appspot.com%2FRecord%2Fckc9tv1bgesal0918m818m980%2F1594681797198.mp3",
+        "duration": "10:57"
+      },
+      {
+        "title": "分段學背：楞嚴咒_第一會(1)",
+        "audioUrl": "https://backend.endpoints.firstory-709db.cloud.goog/play.mp3?url=https%3A%2F%2Fstorage.googleapis.com%2Ffirstory-709db.appspot.com%2FRecord%2Fckc9tv1bgesal0918m818m980%2F1594682022758.mp3",
+        "duration": "0:38"
+      },
+      {
+        "title": "分段學背：楞嚴咒_第一會(2)",
+        "audioUrl": "https://backend.endpoints.firstory-709db.cloud.goog/play.mp3?url=https%3A%2F%2Fstorage.googleapis.com%2Ffirstory-709db.appspot.com%2FRecord%2Fckc9tv1bgesal0918m818m980%2F1594682162275.mp3",
+        "duration": "0:37"
+      },
+      {
+        "title": "分段學背：楞嚴咒_第一會(3)",
+        "audioUrl": "https://backend.endpoints.firstory-709db.cloud.goog/play.mp3?url=https%3A%2F%2Fstorage.googleapis.com%2Ffirstory-709db.appspot.com%2FRecord%2Fckc9tv1bgesal0918m818m980%2F1594682287463.mp3",
+        "duration": "0:48"
+      },
+      {
+        "title": "分段學背：楞嚴咒_第一會(4)",
+        "audioUrl": "https://backend.endpoints.firstory-709db.cloud.goog/play.mp3?url=https%3A%2F%2Fstorage.googleapis.com%2Ffirstory-709db.appspot.com%2FRecord%2Fckc9tv1bgesal0918m818m980%2F1594682599869.mp3",
+        "duration": "1:03"
+      },
+      {
+        "title": "分段學背：楞嚴咒_第一會(5)",
+        "audioUrl": "https://backend.endpoints.firstory-709db.cloud.goog/play.mp3?url=https%3A%2F%2Fstorage.googleapis.com%2Ffirstory-709db.appspot.com%2FRecord%2Fckc9tv1bgesal0918m818m980%2F1594682689936.mp3",
+        "duration": "0:45"
+      },
+      {
+        "title": "分段學背：楞嚴咒_第二會",
+        "audioUrl": "https://backend.endpoints.firstory-709db.cloud.goog/play.mp3?url=https%3A%2F%2Fstorage.googleapis.com%2Ffirstory-709db.appspot.com%2FRecord%2Fckc9tv1bgesal0918m818m980%2F1594682737826.mp3",
+        "duration": "0:47"
+      },
+      {
+        "title": "分段學背：楞嚴咒_第三會(1)",
+        "audioUrl": "https://backend.endpoints.firstory-709db.cloud.goog/play.mp3?url=https%3A%2F%2Fstorage.googleapis.com%2Ffirstory-709db.appspot.com%2FRecord%2Fckc9tv1bgesal0918m818m980%2F1594682879897.mp3",
+        "duration": "1:02"
+      },
+      {
+        "title": "分段學背：楞嚴咒_第三會(2)",
+        "audioUrl": "https://backend.endpoints.firstory-709db.cloud.goog/play.mp3?url=https%3A%2F%2Fstorage.googleapis.com%2Ffirstory-709db.appspot.com%2FRecord%2Fckc9tv1bgesal0918m818m980%2F1594682934794.mp3",
+        "duration": "1:26"
+      },
+      {
+        "title": "分段學背：楞嚴咒_第四會(1)",
+        "audioUrl": "https://backend.endpoints.firstory-709db.cloud.goog/play.mp3?url=https%3A%2F%2Fstorage.googleapis.com%2Ffirstory-709db.appspot.com%2FRecord%2Fckc9tv1bgesal0918m818m980%2F1594683007725.mp3",
+        "duration": "0:25"
+      },
+      {
+        "title": "分段學背：楞嚴咒_第四會(2)",
+        "audioUrl": "https://backend.endpoints.firstory-709db.cloud.goog/play.mp3?url=https%3A%2F%2Fstorage.googleapis.com%2Ffirstory-709db.appspot.com%2FRecord%2Fckc9tv1bgesal0918m818m980%2F1594683088681.mp3",
+        "duration": "0:40"
+      },
+      {
+        "title": "分段學背：楞嚴咒_第四會(3)",
+        "audioUrl": "https://backend.endpoints.firstory-709db.cloud.goog/play.mp3?url=https%3A%2F%2Fstorage.googleapis.com%2Ffirstory-709db.appspot.com%2FRecord%2Fckc9tv1bgesal0918m818m980%2F1594683160936.mp3",
+        "duration": "0:30"
+      },
+      {
+        "title": "分段學背：楞嚴咒_第五會(1)",
+        "audioUrl": "https://backend.endpoints.firstory-709db.cloud.goog/play.mp3?url=https%3A%2F%2Fstorage.googleapis.com%2Ffirstory-709db.appspot.com%2FRecord%2Fckc9tv1bgesal0918m818m980%2F1594683296535.mp3",
+        "duration": "0:46"
+      },
+      {
+        "title": "分段學背：楞嚴咒_第五會(2)",
+        "audioUrl": "https://backend.endpoints.firstory-709db.cloud.goog/play.mp3?url=https%3A%2F%2Fstorage.googleapis.com%2Ffirstory-709db.appspot.com%2FRecord%2Fckc9tv1bgesal0918m818m980%2F1594683374306.mp3",
+        "duration": "0:37"
+      },
+      {
+        "title": "分段學背：楞嚴咒_第五會(3)",
+        "audioUrl": "https://backend.endpoints.firstory-709db.cloud.goog/play.mp3?url=https%3A%2F%2Fstorage.googleapis.com%2Ffirstory-709db.appspot.com%2FRecord%2Fckc9tv1bgesal0918m818m980%2F1594683426178.mp3",
+        "duration": "0:48"
+      }
+    ]
+  },
+  {
+    "id": "pod-practice-morning",
+    "title": "【純音早晚課】早課楞嚴大悲・法鼓山心經108遍・阿彌陀經晚課",
+    "masterId": "ddm-sangha",
+    "sutraId": "pureland-teachings",
+    "sect": "dual",
+    "practiceGroup": "morning-evening",
+    "type": "podcast",
+    "episodeCount": 7,
+    "level": "關螢幕可聽",
+    "year": "純音 MP3 播客",
+    "rssUrl": "https://feed.firstory.me/rss/user/ckm4plmv58pa50915exn7vy6g",
+    "featured": true,
+    "description": "純音版早晚定課：收錄早課（楞嚴咒、十小咒、大悲咒、心經）、法鼓山《心經》108遍、國／台語《阿彌陀經》與舒緩懺悔文。",
+    "episodes": [
+      {
+        "title": "【早課】楞嚴咒・十小咒・大悲咒・心經（慧律法師領誦）",
+        "audioUrl": "https://m.cdn.firstory.me/track/ckm4plmv58pa50915exn7vy6g/cme48ch7y00q801uq5wxz2bas/https%3A%2F%2Ffile.cdn.firstory.me%2FRecord%2Fckm4plmv58pa50915exn7vy6g%2Fcme48ch7y00q901uq9eys16zj.mp3?v=1754742481814",
+        "duration": "22:59"
+      },
+      {
+        "title": "【法鼓山】《心經》108遍精進持誦（2小時19分）",
+        "audioUrl": "https://m.cdn.firstory.me/track/ckm4plmv58pa50915exn7vy6g/cme6p0pz701fh01uz2pj67dq3/https%3A%2F%2Ffile.cdn.firstory.me%2FRecord%2Fckm4plmv58pa50915exn7vy6g%2Fcme6p0pz701fi01uzh2drgon8.mp3?v=1754891585696",
+        "duration": "2:19:29"
+      },
+      {
+        "title": "【晚課】《佛說阿彌陀經》淨律寺清淨讀誦",
+        "audioUrl": "https://m.cdn.firstory.me/track/ckm4plmv58pa50915exn7vy6g/cme2iy2q0002g01v36qyih8tt/https%3A%2F%2Ffile.cdn.firstory.me%2FRecord%2Fckm4plmv58pa50915exn7vy6g%2Fcme2iy2q0002h01v372ju331a.mp3?v=1754639334044",
+        "duration": "13:04"
+      },
+      {
+        "title": "【晚課】《佛說阿彌陀經》國語讀誦（15分鐘）",
+        "audioUrl": "https://m.cdn.firstory.me/track/ckm97ryrvy4fz0807jtp2c1h5/cmlaacr5i086d010geitzbepk/https%3A%2F%2Ffile.cdn.firstory.me%2FRecord%2Fckm97ryrvy4fz0807jtp2c1h5%2Fcmlaacr5i086e010g4z3f6tt7.mp3?v=1770346112720",
+        "duration": "14:59"
+      },
+      {
+        "title": "【晚課】《佛說阿彌陀經》台語讀誦（13分鐘）",
+        "audioUrl": "https://m.cdn.firstory.me/track/ckm97ryrvy4fz0807jtp2c1h5/cmlaaiigr088c010g4es9afg5/https%3A%2F%2Ffile.cdn.firstory.me%2FRecord%2Fckm97ryrvy4fz0807jtp2c1h5%2Fcmlaaiigr088d010g4w1p875l.mp3?v=1770346380859",
+        "duration": "13:19"
+      },
+      {
+        "title": "【晚課懺悔】清淨懺悔文唱誦（44分鐘）",
+        "audioUrl": "https://m.cdn.firstory.me/track/ckm4plmv58pa50915exn7vy6g/cme6n1xvq01gv01st2dk0bzi6/https%3A%2F%2Ffile.cdn.firstory.me%2FRecord%2Fckm4plmv58pa50915exn7vy6g%2Fcme6n1xvq01gw01stcu33fu3m.mp3?v=1754888118479",
+        "duration": "17:54"
+      },
+      {
+        "title": "【優美佛曲】懺悔歌（舒緩療癒・63分鐘）",
+        "audioUrl": "https://m.cdn.firstory.me/track/ckm4plmv58pa50915exn7vy6g/cme59syd800zw01uqa00ecpwh/https%3A%2F%2Ffile.cdn.firstory.me%2FRecord%2Fckm4plmv58pa50915exn7vy6g%2Fcme59syd800zx01uq41g549z8.mp3?v=1754805451642",
+        "duration": "1:03:50"
+      }
+    ]
+  },
+  {
+    "id": "pod-practice-puja",
+    "title": "【純音共修】八十八佛・法鼓山金剛經＆普門品・地藏經・普賢行願",
+    "masterId": "ddm-sangha",
+    "sutraId": "bodhisattva-vows",
+    "sect": "dual",
+    "practiceGroup": "puja",
+    "type": "podcast",
+    "episodeCount": 12,
+    "level": "關螢幕可聽",
+    "year": "純音 MP3 播客",
+    "rssUrl": "https://feed.firstory.me/rss/user/ckoed02l2f0zl089911lck2cx",
+    "featured": true,
+    "description": "純音版經典共修合集：文殊講堂《八十八佛大懺悔文》、法鼓山《金剛經》與《普門品》、見輝法師恭誦經典、國台語《地藏經》及觀音地藏聖號。",
+    "episodes": [
+      {
+        "title": "《八十八佛大懺悔文》高雄文殊講堂唱誦版",
+        "audioUrl": "https://m.cdn.firstory.me/track/ckm4plmv58pa50915exn7vy6g/cme6n1xvq01gv01st2dk0bzi6/https%3A%2F%2Ffile.cdn.firstory.me%2FRecord%2Fckm4plmv58pa50915exn7vy6g%2Fcme6n1xvq01gw01stcu33fu3m.mp3?v=1754888118479",
+        "duration": "17:54"
+      },
+      {
+        "title": "【法鼓山】《金剛般若波羅蜜經》清淨念誦",
+        "audioUrl": "https://m.cdn.firstory.me/track/ckm4plmv58pa50915exn7vy6g/cme85bpay01q701sw05f4azob/https%3A%2F%2Ffile.cdn.firstory.me%2FRecord%2Fckm4plmv58pa50915exn7vy6g%2Fcme85bpay01q801sw76wo595x.mp3?v=1754979273084",
+        "duration": "25:57"
+      },
+      {
+        "title": "【法鼓山】《觀世音菩薩普門品》清淨念誦",
+        "audioUrl": "https://m.cdn.firstory.me/track/ckm4plmv58pa50915exn7vy6g/cme59od42013w01tfaskz0que/https%3A%2F%2Ffile.cdn.firstory.me%2FRecord%2Fckm4plmv58pa50915exn7vy6g%2Fcme59od42013x01tfha72ab4s.mp3?v=1754805175954",
+        "duration": "20:12"
+      },
+      {
+        "title": "【見輝法師】《金剛經》莊嚴恭誦",
+        "audioUrl": "https://m.cdn.firstory.me/track/ckoed02l2f0zl089911lck2cx/ckoed9o6an6jx08298l7x12tp/https%3A%2F%2Fd3mww1g1pfq2pt.cloudfront.net%2FRecord%2Fckoed02l2f0zl089911lck2cx%2F1620394864768.mp3?v=1620394870622",
+        "duration": "38:51"
+      },
+      {
+        "title": "【見輝法師】《心經》莊嚴讀誦",
+        "audioUrl": "https://m.cdn.firstory.me/track/ckoed02l2f0zl089911lck2cx/ckoed6yquf75x0828mlhhm9kw/https%3A%2F%2Fd3mww1g1pfq2pt.cloudfront.net%2FRecord%2Fckoed02l2f0zl089911lck2cx%2F1620394730620.mp3?v=1620394743386",
+        "duration": "2:19"
+      },
+      {
+        "title": "【見輝法師】《普門品》莊嚴恭誦",
+        "audioUrl": "https://m.cdn.firstory.me/track/ckoed02l2f0zl089911lck2cx/clfkt81zp012101tlg8x051tc/https%3A%2F%2Fd3mww1g1pfq2pt.cloudfront.net%2FRecord%2Fckoed02l2f0zl089911lck2cx%2Fclfkt81zp012201tl62x26pej.mp3?v=1679557604009",
+        "duration": "13:40"
+      },
+      {
+        "title": "【見輝法師】《普賢行願品》莊嚴恭誦",
+        "audioUrl": "https://m.cdn.firstory.me/track/ckoed02l2f0zl089911lck2cx/clcfitun5002s01yg577k79n8/https%3A%2F%2Fd3mww1g1pfq2pt.cloudfront.net%2FRecord%2Fckoed02l2f0zl089911lck2cx%2Fclcfitun5002t01yg1kue1v9m.mp3?v=1672707600259",
+        "duration": "45:22"
+      },
+      {
+        "title": "《普賢行願品》悟勝法師恭讀",
+        "audioUrl": "https://m.cdn.firstory.me/track/ckm4plmv58pa50915exn7vy6g/cme488pkn00ns01tghpsdhhrf/https%3A%2F%2Ffile.cdn.firstory.me%2FRecord%2Fckm4plmv58pa50915exn7vy6g%2Fcme488pkn00nt01tg20ss4x6m.mp3?v=1754742303576",
+        "duration": "31:56"
+      },
+      {
+        "title": "《地藏菩薩本願經》溫柔女聲完整讀誦",
+        "audioUrl": "https://m.cdn.firstory.me/track/ckm97ryrvy4fz0807jtp2c1h5/cmi2ko4bz01vt010g7rfb698f/https%3A%2F%2Ffile.cdn.firstory.me%2FRecord%2Fckm97ryrvy4fz0807jtp2c1h5%2Fcmi2ko4bz01vu010g9ul38hwn.mp3?v=1763349397010",
+        "duration": "1:13:25"
+      },
+      {
+        "title": "《地藏菩薩本願經》台語完整讀誦",
+        "audioUrl": "https://m.cdn.firstory.me/track/ckm97ryrvy4fz0807jtp2c1h5/cmgorgwvk00au01yg3fb381ti/https%3A%2F%2Ffile.cdn.firstory.me%2FRecord%2Fckm97ryrvy4fz0807jtp2c1h5%2Fcmgorgwvl00av01yg20lc6v2c.mp3?v=1760337625097",
+        "duration": "2:19:03"
+      },
+      {
+        "title": "《南無觀世音菩薩聖號》七字五音優美唱誦",
+        "audioUrl": "https://m.cdn.firstory.me/track/ckm4plmv58pa50915exn7vy6g/cme48579r00md01tfb0rg8vj4/https%3A%2F%2Ffile.cdn.firstory.me%2FRecord%2Fckm4plmv58pa50915exn7vy6g%2Fcme48579s00me01tfhdujbo2b.mp3?v=1754742140312",
+        "duration": "18:17"
+      },
+      {
+        "title": "《南無地藏王菩薩聖號》莊嚴唱誦",
+        "audioUrl": "https://m.cdn.firstory.me/track/ckm4plmv58pa50915exn7vy6g/cme2j0wgi00ae01wa3cqj7h1w/https%3A%2F%2Ffile.cdn.firstory.me%2FRecord%2Fckm4plmv58pa50915exn7vy6g%2Fcme2j0wgi00af01wa9k5bcgsd.mp3?v=1754639481204",
+        "duration": "19:39"
+      }
+    ]
+  },
+  {
+    "id": "pod-practice-meditation",
+    "title": "【純音禪修】法鼓山《心裡有軌》身心放鬆與生活禪覺察",
+    "masterId": "ddm-sangha",
+    "sutraId": "chan-mozhao-huatou",
+    "sect": "chan",
+    "ddmHall": true,
+    "practiceGroup": "ddm-meditation",
+    "type": "podcast",
+    "episodeCount": 9,
+    "level": "關螢幕可聽",
+    "year": "法鼓山官方 SoundOn 純音",
+    "rssUrl": "https://feeds.soundon.fm/podcasts/b0ee1496-91db-4cb3-a225-674628bdd0c0.xml",
+    "featured": true,
+    "description": "法鼓山官方純音播客精選：溫和引導身心放鬆、覺察呼吸與生活禪修，睡前或靜坐時關螢幕聆聽最安心。",
+    "episodes": [
+      {
+        "title": "【聖嚴法師自在語│EP260】台語版／放鬆身心、體驗身心，才能夠與自我和平相處。",
+        "audioUrl": "https://rss.soundon.fm/rssf/b0ee1496-91db-4cb3-a225-674628bdd0c0/feedurl/0453e5be-caf1-4ad4-bdef-acf991ddc795/rssFileVip.mp3?timestamp=1785006241433",
+        "duration": "4:18"
+      },
+      {
+        "title": "【聖嚴法師自在語│EP260】國語版／放鬆身心、體驗身心，才能夠與自我和平相處。",
+        "audioUrl": "https://rss.soundon.fm/rssf/b0ee1496-91db-4cb3-a225-674628bdd0c0/feedurl/e45f13ac-da4d-4e17-8d95-a6d8ac1abe76/rssFileVip.mp3?timestamp=1785006241009",
+        "duration": "3:38"
+      },
+      {
+        "title": "【禪，不纏｜EP259】禪宗故事／雲棲袾宏．參究念佛",
+        "audioUrl": "https://rss.soundon.fm/rssf/b0ee1496-91db-4cb3-a225-674628bdd0c0/feedurl/645352b8-201b-435e-ad8c-a47b4dd38470/rssFileVip.mp3?timestamp=1784069994337",
+        "duration": "29:20"
+      },
+      {
+        "title": "【吾聊有聊│EP115】放鬆不是一種操作，而是一種覺察(下)",
+        "audioUrl": "https://rss.soundon.fm/rssf/b0ee1496-91db-4cb3-a225-674628bdd0c0/feedurl/6c5188da-af6d-4270-acf7-cedc978cbe54/rssFileVip.mp3?timestamp=1769728715154",
+        "duration": "32:24"
+      },
+      {
+        "title": "【吾聊有聊│EP114】放鬆不是一種操作，而是一種覺察",
+        "audioUrl": "https://rss.soundon.fm/rssf/b0ee1496-91db-4cb3-a225-674628bdd0c0/feedurl/cd7b7bbc-39fe-4c51-a1a8-00db96aebb9c/rssFileVip.mp3?timestamp=1769649541746",
+        "duration": "38:34"
+      },
+      {
+        "title": "【聖嚴法師自在語│EP220】國語版／身心常放鬆，逢人面帶笑；放鬆能使 我們身心健康，帶笑容易增進彼此友誼。",
+        "audioUrl": "https://rss.soundon.fm/rssf/b0ee1496-91db-4cb3-a225-674628bdd0c0/feedurl/da91fe2c-f364-4693-8481-c1e0f3c18ec7/rssFileVip.mp3?timestamp=1760824845725",
+        "duration": "3:05"
+      },
+      {
+        "title": "【聖嚴法師自在語│EP220】台語版／身心常放鬆，逢人面帶笑；放鬆能使 我們身心健康，帶笑容易增進彼此友誼。",
+        "audioUrl": "https://rss.soundon.fm/rssf/b0ee1496-91db-4cb3-a225-674628bdd0c0/feedurl/165a701a-f113-4723-8f03-76cf36601a41/rssFileVip.mp3?timestamp=1760824847280",
+        "duration": "3:32"
+      },
+      {
+        "title": "【吾聊有聊│EP104】禪修即生活(下)",
+        "audioUrl": "https://rss.soundon.fm/rssf/b0ee1496-91db-4cb3-a225-674628bdd0c0/feedurl/8bf4d335-3ccb-4194-a6e7-fc24790827dd/rssFileVip.mp3?timestamp=1751588903217",
+        "duration": "50:44"
+      },
+      {
+        "title": "【吾聊有聊│EP103】禪修即生活(上)",
+        "audioUrl": "https://rss.soundon.fm/rssf/b0ee1496-91db-4cb3-a225-674628bdd0c0/feedurl/52469cdf-a7da-4058-9f46-6afa74ce4b28/rssFileVip.mp3?timestamp=1750374573120",
+        "duration": "1:12:51"
+      }
+    ]
+  },
+  {
+    "id": "pod-practice-music",
+    "title": "【純音頌缽】西藏頌缽・冥想雨聲・靜心鋼琴大提琴助眠純音樂",
+    "masterId": "ddm-sangha",
+    "sutraId": "chan-mozhao-huatou",
+    "sect": "chan",
+    "practiceGroup": "zen-music",
+    "type": "podcast",
+    "episodeCount": 10,
+    "level": "關螢幕助眠",
+    "year": "純音 MP3 播客・支援定時關閉",
+    "rssUrl": "https://feed.firstory.me/rss/user/cl4rvix6t008z01zn5k177obd",
+    "featured": true,
+    "description": "無干擾純音版西藏頌缽、雨聲白噪音與靜心輕音樂！搭配「單集循環」與「15／30／60 分鐘定時關閉」，打坐、閱讀、睡前關螢幕最省電。",
+    "episodes": [
+      {
+        "title": "空靈清澈・西藏頌缽冥想音樂（32分鐘）",
+        "audioUrl": "https://m.cdn.firstory.me/track/cl4rvix6t008z01zn5k177obd/cmlni4nff017d01u56rsve1w1/https%3A%2F%2Ffile.cdn.firstory.me%2FRecord%2Fcl4rvix6t008z01zn5k177obd%2Fcmlni4nff017e01u577btb9an.mp3?v=1796280518458",
+        "duration": "32:38"
+      },
+      {
+        "title": "古老的頌缽療癒・身心平衡",
+        "audioUrl": "https://m.cdn.firstory.me/track/cl4rvix6t008z01zn5k177obd/cmf9fdlaf04pw01t6chu3435w/https%3A%2F%2Ffile.cdn.firstory.me%2FRecord%2Fcl4rvix6t008z01zn5k177obd%2Fcmf9fdlaf04px01t64uxu5f4j.mp3?v=1797502474507",
+        "duration": "6:30"
+      },
+      {
+        "title": "1小時冥想雨聲・清空思緒",
+        "audioUrl": "https://m.cdn.firstory.me/track/cl4rvix6t008z01zn5k177obd/cme5d7qcs00v101v85tr833l2/https%3A%2F%2Ffile.cdn.firstory.me%2FRecord%2Fcl4rvix6t008z01zn5k177obd%2Fcme5d7qcs00v201v87ct655dr.mp3?v=1796985689688",
+        "duration": "1:01:34"
+      },
+      {
+        "title": "平靜減壓放鬆音樂・仰望星辰（32分鐘）",
+        "audioUrl": "https://m.cdn.firstory.me/track/cl4rvix6t008z01zn5k177obd/cmjutfuzu0pck01rh1v5agukm/https%3A%2F%2Ffile.cdn.firstory.me%2FRecord%2Fcl4rvix6t008z01zn5k177obd%2Fcmjutfuzu0pcl01rhe77rch0o.mp3?v=1797503496468",
+        "duration": "32:11"
+      },
+      {
+        "title": "正念冥想導入・釋放疲憊（32分鐘）",
+        "audioUrl": "https://m.cdn.firstory.me/track/cl4rvix6t008z01zn5k177obd/cmk9erko300ub01u82htngi6t/https%3A%2F%2Ffile.cdn.firstory.me%2FRecord%2Fcl4rvix6t008z01zn5k177obd%2Fcmk9erko300uc01u8cvs5fqji.mp3?v=1796467450160",
+        "duration": "32:38"
+      },
+      {
+        "title": "壓力消散・阿爾法靜心波（35分鐘）",
+        "audioUrl": "https://m.cdn.firstory.me/track/cl4rvix6t008z01zn5k177obd/cmi1qqjwf01sm010hbv1h17a2/https%3A%2F%2Ffile.cdn.firstory.me%2FRecord%2Fcl4rvix6t008z01zn5k177obd%2Fcmi1qqjwf01sn010h5ldmamrz.mp3?v=1797502594173",
+        "duration": "35:23"
+      },
+      {
+        "title": "心靈漂流・深度助眠音樂（36分鐘）",
+        "audioUrl": "https://m.cdn.firstory.me/track/cl4rvix6t008z01zn5k177obd/cmhzzvs6400ly010hc4910plq/https%3A%2F%2Ffile.cdn.firstory.me%2FRecord%2Fcl4rvix6t008z01zn5k177obd%2Fcmhzzvs6400lz010h8aot8pcg.mp3?v=1797676418450",
+        "duration": "36:14"
+      },
+      {
+        "title": "空靈鋼琴・靜心舒眠（33分鐘）",
+        "audioUrl": "https://m.cdn.firstory.me/track/cl4rvix6t008z01zn5k177obd/clz18uv4303d701vgbh2db3mb/https%3A%2F%2Ffile.cdn.firstory.me%2FRecord%2Fcl4rvix6t008z01zn5k177obd%2Fclz18uv4303d801vg02juhwll.mp3?v=1797504033435",
+        "duration": "33:22"
+      },
+      {
+        "title": "靜心大提琴・安神療癒",
+        "audioUrl": "https://m.cdn.firstory.me/track/cl4rvix6t008z01zn5k177obd/cmftf8pvi01kz01xt1sy17eir/https%3A%2F%2Ffile.cdn.firstory.me%2FRecord%2Fcl4rvix6t008z01zn5k177obd%2Fcmftf8pvj01l001xt9tk04807.mp3?v=1797675374741",
+        "duration": "5:30"
+      },
+      {
+        "title": "爵士心經・輕柔咖啡時光",
+        "audioUrl": "https://m.cdn.firstory.me/track/cl4rvix6t008z01zn5k177obd/cmofiqs5706v801w671g2aiq4/https%3A%2F%2Ffile.cdn.firstory.me%2FRecord%2Fcl4rvix6t008z01zn5k177obd%2Fcmofiqs5706v901w68srh5gi9.mp3?v=1797676259800",
+        "duration": "3:59"
+      }
+    ]
   }
 ];

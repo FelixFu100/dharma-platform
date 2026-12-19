@@ -83,8 +83,8 @@
 }
 
 [data-font-size="normal"] { --base-font-size: 18px; }
-[data-font-size="large"]  { --base-font-size: 21px; }
-[data-font-size="xlarge"] { --base-font-size: 24px; }
+[data-font-size="large"]  { --base-font-size: 20px; }
+[data-font-size="xlarge"] { --base-font-size: 23px; }
 
 *, *::before, *::after {
   box-sizing: border-box;
@@ -94,6 +94,8 @@
 html {
   font-size: var(--base-font-size);
   scroll-behavior: smooth;
+  overflow-x: clip;
+  max-width: 100%;
 }
 
 body {
@@ -101,8 +103,10 @@ body {
   font-family: var(--font-sans);
   background-color: var(--bg-page);
   color: var(--text-primary);
-  line-height: 1.6;
+  line-height: 1.55;
   min-height: 100vh;
+  max-width: 100%;
+  overflow-x: clip;
   padding-bottom: env(safe-area-inset-bottom, 0px);
   -webkit-font-smoothing: antialiased;
 }
@@ -136,51 +140,55 @@ a { color: inherit; text-decoration: none; }
 .header-inner {
   max-width: 1200px;
   margin: 0 auto;
-  padding: 10px 16px;
+  padding: 10px 14px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: 8px;
 }
 
 .brand {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
   cursor: pointer;
   flex-shrink: 0;
+  min-width: 0;
 }
 
 .brand-seal {
-  width: 42px;
-  height: 42px;
-  border-radius: 10px;
+  width: 38px;
+  height: 38px;
+  border-radius: 9px;
   background: var(--seal-red);
   color: #fdf8f0;
   font-family: var(--font-serif);
   font-weight: 700;
-  font-size: 0.92rem;
+  font-size: 14px;
   line-height: 1.05;
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   place-items: center;
-  padding: 4px;
-  box-shadow: inset 0 0 0 2px rgba(253, 248, 240, 0.4);
+  padding: 3px;
+  box-shadow: inset 0 0 0 1.5px rgba(253, 248, 240, 0.4);
+  flex-shrink: 0;
 }
 
 .brand-text h1 {
   margin: 0;
   font-family: var(--font-serif);
-  font-size: 1.18rem;
+  font-size: 19px;
   font-weight: 700;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.04em;
   line-height: 1.15;
+  white-space: nowrap;
 }
 
 .brand-text p {
   margin: 1px 0 0;
-  font-size: 0.7rem;
+  font-size: 12px;
   color: var(--text-muted);
+  white-space: nowrap;
 }
 
 .desktop-nav {
@@ -192,12 +200,13 @@ a { color: inherit; text-decoration: none; }
 .nav-tab {
   border: 1px solid transparent;
   background: transparent;
-  padding: 10px 18px;
+  padding: 9px 16px;
   border-radius: var(--radius-pill);
-  font-size: 0.95rem;
+  font-size: 16px;
   font-weight: 700;
   color: var(--text-secondary);
   min-height: 44px;
+  white-space: nowrap;
 }
 
 .nav-tab:hover {
@@ -215,6 +224,7 @@ a { color: inherit; text-decoration: none; }
   display: flex;
   align-items: center;
   gap: 6px;
+  flex-shrink: 0;
 }
 
 .tool-btn {
@@ -222,10 +232,10 @@ a { color: inherit; text-decoration: none; }
   background: var(--bg-elevated);
   color: var(--text-primary);
   border-radius: var(--radius-pill);
-  padding: 7px 12px;
-  font-size: 0.8rem;
-  font-weight: 600;
-  min-height: 40px;
+  padding: 6px 11px;
+  font-size: 14px;
+  font-weight: 700;
+  min-height: 38px;
   white-space: nowrap;
 }
 
@@ -268,13 +278,14 @@ a { color: inherit; text-decoration: none; }
 }
 
 .bottom-nav-btn .bnav-icon {
-  font-size: 1.25rem;
+  font-size: 21px;
   line-height: 1;
 }
 
 .bottom-nav-btn .bnav-label {
-  font-size: 0.78rem;
+  font-size: 13px;
   font-weight: 700;
+  white-space: nowrap;
 }
 
 .bottom-nav-btn.active {
@@ -494,51 +505,296 @@ a { color: inherit; text-decoration: none; }
   font-weight: 700;
 }
 
-/* 講經頁最上方：日常修持共修獨立快捷條（與講經區隔、一鍵直達） */
-.top-practice-strip {
-  background: var(--pureland-soft);
+/* 講經頁最上方：日常修持共修 1 條超精簡快捷按鈕（不佔版面、放大絕不跑版） */
+.top-practice-banner {
+  width: 100%;
   border: 1.5px solid var(--pureland-border);
+  background: var(--pureland-soft);
+  color: var(--text-primary);
   border-radius: var(--radius-md);
   padding: 12px 14px;
-  margin-bottom: 18px;
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  text-align: left;
+  box-shadow: var(--shadow-sm);
+}
+
+.top-practice-banner:hover {
+  border-color: var(--seal-red);
+}
+
+.top-practice-banner strong {
+  font-family: var(--font-serif);
+  font-size: 0.96rem;
+  color: var(--pureland-main);
+  line-height: 1.3;
+}
+
+.top-practice-banner-cta {
+  background: var(--pureland-main);
+  color: #fff;
+  border-radius: var(--radius-pill);
+  padding: 5px 12px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* 三欄均分超大頁籤（依法師／依主題／純音版，放大字體絕不跑版） */
+.mode-tabs-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  background: var(--bg-surface-alt);
+  padding: 5px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  margin-bottom: 12px;
+}
+
+.mode-tab-btn {
+  border: none;
+  background: transparent;
+  border-radius: 10px;
+  padding: 10px 6px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+  min-height: 46px;
+  text-align: center;
+  line-height: 1.2;
+  word-break: keep-all;
+}
+
+.mode-tab-btn.active {
+  background: var(--bg-elevated);
+  color: var(--text-primary);
+  box-shadow: var(--shadow-sm);
+}
+
+.mode-tab-btn.mode-tab-pod.active {
+  background: var(--success);
+  color: #fff;
+}
+
+/* 二欄均分頁籤 */
+.mode-tabs-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+  background: var(--bg-surface-alt);
+  padding: 5px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  margin-bottom: 14px;
+}
+
+/* 道場／法脈極簡篩選列 */
+.lineage-pills {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.lineage-pill {
+  border: 1.5px solid var(--border-strong);
+  background: var(--bg-elevated);
+  color: var(--text-primary);
+  padding: 8px 14px;
+  border-radius: var(--radius-pill);
+  font-size: 0.88rem;
+  font-weight: 700;
+  min-height: 42px;
+  white-space: nowrap;
+}
+
+.lineage-pill.active {
+  background: var(--seal-red);
+  color: #fff;
+  border-color: var(--seal-red);
+}
+
+/* 法師極簡名錄卡（一點進入該法師專頁，不再一次堆 280 個按鈕） */
+.master-dir-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr));
+  gap: 10px;
+}
+
+.master-dir-card {
+  width: 100%;
+  text-align: left;
+  background: var(--bg-surface);
+  border: 1.5px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 13px 14px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 74px;
+  box-shadow: var(--shadow-sm);
+  transition: border-color 0.15s, transform 0.14s;
+}
+
+.master-dir-card:hover {
+  border-color: var(--seal-red);
+  transform: translateY(-1px);
+}
+
+.master-dir-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.master-dir-name {
+  font-family: var(--font-serif);
+  font-size: 1.06rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.25;
+}
+
+.master-dir-role {
+  margin-top: 2px;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.master-dir-count {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--seal-red);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* 9 大主題極簡大按鈕網格 */
+.topic-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr));
+  gap: 10px;
+}
+
+.topic-tile-btn {
+  width: 100%;
+  text-align: left;
+  background: var(--bg-surface);
+  border: 1.5px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 15px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 68px;
+  box-shadow: var(--shadow-sm);
+}
+
+.topic-tile-btn:hover {
+  border-color: var(--chan-main);
+  background: var(--chan-soft);
+}
+
+.topic-tile-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.topic-tile-icon {
+  font-size: 1.45rem;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.topic-tile-title {
+  font-family: var(--font-serif);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.3;
+}
+
+.topic-tile-count {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--chan-main);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* 第二層返回列（已選法師／已選主題） */
+.drill-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 10px;
   flex-wrap: wrap;
+  background: var(--bg-surface);
+  border: 1.5px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  padding: 12px 14px;
+  margin-bottom: 14px;
 }
 
-.top-practice-label {
+.drill-header h3 {
+  margin: 0;
   font-family: var(--font-serif);
-  font-size: 0.96rem;
-  font-weight: 700;
-  color: var(--pureland-main);
-  white-space: nowrap;
+  font-size: 1.15rem;
+  line-height: 1.3;
 }
 
-.top-practice-pills {
-  display: flex;
+/* 日常修持 6 大簡明按鈕（圖示＋4字短標題，特大字依然 2 欄不跑版） */
+.practice-tiles-compact {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 8px;
-  flex-wrap: wrap;
-  flex: 1;
-  justify-content: flex-end;
+  margin-bottom: 16px;
 }
 
-.quick-prac-btn {
-  border: 1.5px solid var(--pureland-border);
-  background: var(--bg-elevated);
-  color: var(--text-primary);
-  border-radius: var(--radius-pill);
-  padding: 7px 14px;
-  font-size: 0.88rem;
-  font-weight: 700;
-  min-height: 42px;
+.practice-tile-simple {
+  border: 1.5px solid transparent;
+  border-radius: var(--radius-md);
+  padding: 13px 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-height: 78px;
+  text-align: center;
   box-shadow: var(--shadow-sm);
 }
 
-.quick-prac-btn:hover {
-  border-color: var(--seal-red);
-  color: var(--seal-red);
+.practice-tile-simple.active-tile {
+  outline: 3px solid var(--seal-red);
+  outline-offset: 1px;
+}
+
+.practice-tile-simple .tile-icon {
+  font-size: 1.65rem;
+}
+
+.practice-tile-simple strong {
+  font-family: var(--font-serif);
+  font-size: 0.96rem;
+  color: var(--text-primary);
+  line-height: 1.2;
+}
+
+.btn-loop-active {
+  background: var(--success) !important;
+  color: #fff !important;
+  border-color: var(--success) !important;
 }
 
 /* ==========================================================================
@@ -748,8 +1004,9 @@ a { color: inherit; text-decoration: none; }
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 16px;
+  gap: 12px;
   padding: 4px 0;
+  flex-wrap: wrap;
 }
 
 .audio-skip-btn {
@@ -757,10 +1014,11 @@ a { color: inherit; text-decoration: none; }
   background: rgba(255, 255, 255, 0.1);
   color: #fffaf0;
   border-radius: var(--radius-pill);
-  padding: 10px 16px;
-  font-size: 0.9rem;
+  padding: 10px 14px;
+  font-size: 0.88rem;
   font-weight: 700;
-  min-height: 50px;
+  min-height: 48px;
+  white-space: nowrap;
 }
 
 .audio-play-big-btn {
@@ -914,20 +1172,21 @@ a { color: inherit; text-decoration: none; }
    ========================================================================== */
 .cards-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
-  gap: 14px;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+  gap: 12px;
 }
 
 .series-card {
   background: var(--bg-surface);
   border: 1.5px solid var(--border-subtle);
   border-radius: var(--radius-md);
-  padding: 18px;
+  padding: 15px 16px;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 8px;
   box-shadow: var(--shadow-sm);
   cursor: pointer;
+  min-width: 0;
   transition: transform 0.16s, border-color 0.16s;
 }
 
@@ -970,33 +1229,39 @@ a { color: inherit; text-decoration: none; }
 .series-title {
   margin: 0;
   font-family: var(--font-serif);
-  font-size: 1.12rem;
+  font-size: 1.05rem;
   font-weight: 700;
-  line-height: 1.4;
+  line-height: 1.38;
+  overflow-wrap: anywhere;
 }
 
 .series-meta {
-  font-size: 0.88rem;
+  font-size: 0.85rem;
   color: var(--text-secondary);
   font-weight: 500;
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 .card-action-row {
   margin-top: auto;
-  padding-top: 8px;
+  padding-top: 6px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
+  gap: 8px;
+  flex-wrap: wrap;
 }
 
 .card-play-pill {
   background: var(--seal-red);
   color: #fff;
-  padding: 8px 16px;
+  padding: 7px 14px;
   border-radius: var(--radius-pill);
-  font-size: 0.88rem;
+  font-size: 0.86rem;
   font-weight: 700;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 /* 經典／法師折疊群組卡片（簡潔清楚） */
@@ -1582,12 +1847,19 @@ a { color: inherit; text-decoration: none; }
 }
 
 @media (max-width: 640px) {
-  .header-inner { padding: 8px 12px; }
+  .header-inner { padding: 8px 10px; gap: 6px; }
+  .brand-seal { width: 34px; height: 34px; font-size: 12px; }
+  .brand-text h1 { font-size: 17px; }
   .brand-text p { display: none; }
-  .tool-btn { padding: 6px 10px; font-size: 0.76rem; }
-  .main-container { padding: 14px 12px 36px; }
-  .practice-hero-box { padding: 14px; }
+  .tool-btn { padding: 5px 9px; font-size: 13px; min-height: 36px; }
+  .main-container { padding: 12px 10px 36px; }
+  .practice-hero-box { padding: 12px; }
   .practice-tiles-grid { grid-template-columns: 1fr; }
-  .cards-grid, .master-grid { grid-template-columns: 1fr; }
+  .practice-tiles-compact { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cards-grid, .master-grid, .master-dir-grid, .topic-grid { grid-template-columns: 1fr; }
   .form-row { grid-template-columns: 1fr; }
+  .group-block { padding: 14px 12px; }
+  .podcast-studio-stage { padding: 18px 14px; }
+  .podcast-cover-seal { width: 54px; height: 54px; font-size: 1.1rem; }
+  .episode-grid { grid-template-columns: repeat(4, 1fr); }
 }

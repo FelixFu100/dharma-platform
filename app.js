@@ -20,12 +20,13 @@
   const appState = {
     view: "lectures",             // 預設開啟「法師講經」：'lectures' | 'home' | 'study' | 'player'
     previousBrowseView: "lectures",
-    practiceSubFilter: "all",     // 'all' | 'nianfo' | 'shurangama-mantra' | 'puja' | 'ddm-meditation'
-    lectureSubView: "sutras",     // 'sutras'(依主題／經典) | 'masters'(依法師) | 'podcasts'(🎧純音播客)
-    topicFilter: "all",           // 主題快捷篩選
-    sectFilter: "all",            // 'all' | 'chan' | 'pureland' | 'dual'
-    ddmOnly: false,
-    podcastOnly: false,
+    practiceSubFilter: "all",     // 'all' | 'nianfo' | 'shurangama-mantra' | 'morning-evening' | 'puja' | 'ddm-meditation' | 'zen-music'
+    practiceFormat: "all",        // 'all' | 'podcast' | 'video'
+    lectureSubView: "masters",    // 'masters'(依法師) | 'sutras'(依主題) | 'podcasts'(🎧純音版)
+    masterGroupFilter: "all",     // 'all' | 'ddm' | 'fgs' | 'other'
+    selectedMasterId: null,       // 已點選法師（兩層極簡導覽）
+    selectedTopicId: null,        // 已點選主題（兩層極簡導覽）
+    podcastScope: "lectures",     // 'lectures' | 'practice'
     searchQuery: "",
     activeSeriesId: null,
     activeEpisode: 1,
@@ -36,6 +37,7 @@
     // 全域背景純音檔播客狀態（切頁、縮小、關螢幕皆不中斷）
     audioPlayingSeriesId: null,
     audioPlayingEpisode: 1,
+    audioLoopOne: false,
     sleepTimerMinutes: 0,
     sleepTimerEndAt: 0,
     user: loadUserState()
@@ -319,35 +321,36 @@
 
     const countLabel =
       isPod
-        ? `純音 ${prog.total} 集`
+        ? `${prog.total} 集`
         : series.type === "collection"
-        ? `共 ${prog.total} 個版本`
+        ? `${prog.total} 首`
         : series.type === "playlist"
-        ? `共 ${prog.total} 集`
+        ? `${prog.total} 集`
         : series.type === "video"
-        ? "完整單集"
-        : "官方頻道";
+        ? "單集"
+        : "頻道";
 
     const cta =
       series.type === "channel"
-        ? "開啟頻道 →"
+        ? "開啟 →"
         : isPod
-        ? prog.lastWatchedAt
-          ? `🎧 續聽第 ${prog.lastEpisode} 集`
-          : "🎧 立即聽播客"
-        : isPractice
-        ? "▶ 開始修持"
-        : prog.lastWatchedAt
-        ? `▶ 續聽第 ${prog.lastEpisode} 集`
-        : "▶ 開始收聽";
+        ? "🎧 播放"
+        : "▶ 播放";
+
+    const tag1 = isPod
+      ? `<span class="badge badge-podcast">🎧 純音・關螢幕</span>`
+      : series.level && series.level.includes("優美")
+      ? `<span class="badge badge-pureland">✨ 優美版</span>`
+      : isPractice
+      ? `<span class="badge badge-neutral">📺 影音</span>`
+      : getSectBadgeHtml(series.sect);
 
     return `
       <article class="series-card" data-open-series="${escapeHtml(series.id)}" tabindex="0" role="button">
         <div class="card-top">
           <div class="card-badges">
-            ${isPod ? `<span class="badge badge-podcast">🎧 純音播客・關螢幕可聽</span>` : ""}
-            ${isPractice ? `<span class="badge badge-pureland">自我修持</span>` : getSectBadgeHtml(series.sect)}
-            ${series.ddmHall ? `<span class="badge badge-ddm">法鼓山</span>` : ""}
+            ${tag1}
+            ${prog.doneCount > 0 ? `<span class="badge badge-done">已聽 ${prog.doneCount}/${prog.total}</span>` : ""}
           </div>
           <button type="button" class="fav-toggle ${fav ? "active" : ""}" data-fav-id="${escapeHtml(series.id)}" aria-label="${fav ? "取消收藏" : "加入收藏"}">
             ${fav ? "★" : "☆"}
@@ -356,14 +359,8 @@
 
         <h4 class="series-title">${escapeHtml(series.title)}</h4>
 
-        <div class="series-meta">
-          ${isPractice ? escapeHtml(series.year || "居家共修") : `${escapeHtml(master.name)}`} ・ ${escapeHtml(countLabel)}
-        </div>
-
         <div class="card-action-row">
-          <span style="font-size:0.8rem;color:var(--text-muted);">
-            ${prog.doneCount > 0 ? `已完成 ${prog.doneCount}/${prog.total}` : escapeHtml(series.level || "")}
-          </span>
+          <span class="series-meta">${isPractice ? escapeHtml(countLabel) : `${escapeHtml(master.name)} ・ ${escapeHtml(countLabel)}`}</span>
           <span class="card-play-pill" ${isPod ? `style="background:var(--success);"` : ""}>${cta}</span>
         </div>
       </article>
@@ -385,31 +382,35 @@
     const prog = getSeriesProgress(latest);
     return `
       <section class="resume-strip">
-        <div>
-          <div class="resume-label">⏱ 上次聽到這裡</div>
-          <div class="resume-title">${escapeHtml(latest.title)}（第 ${prog.lastEpisode} ${latest.type === "collection" ? "首" : "集"}）</div>
+        <div style="min-width:0;flex:1;">
+          <div class="resume-label">⏱ 繼續上次收聽</div>
+          <div class="resume-title">${escapeHtml(latest.title)}</div>
         </div>
         <button type="button" class="btn-primary" data-open-series="${escapeHtml(latest.id)}" data-open-ep="${prog.lastEpisode}">
-          ▶ 繼續播放
+          ▶ 續聽
         </button>
       </section>
     `;
   }
 
   /* ========================================================================
-     主視圖 1：首頁・《日常修持共修》獨立置頂（非講經開示）
+     主視圖 1：日常修持共修（極簡大按鈕・支援純音關螢幕與優美影音雙版本）
      ======================================================================== */
   function renderHomeView() {
     const groups = window.DHARMA_DATA.practiceGroups || [];
-    const practiceItems = getPracticeSeries();
+    const allPractice = getPracticeSeries().filter((s) => {
+      if (appState.practiceFormat === "podcast") return s.type === "podcast";
+      if (appState.practiceFormat === "video") return s.type !== "podcast";
+      return true;
+    });
 
     const tiles = [
-      { id: "nianfo", cls: "tile-nianfo", icon: "📿", title: "念佛修持", sub: "四字阿彌陀佛・六字南無阿彌陀佛" },
-      { id: "shurangama-mantra", cls: "tile-mantra", icon: "🔔", title: "楞嚴咒・大悲咒", sub: "法鼓山／佛光山雙版本" },
-      { id: "morning-evening", cls: "tile-morning", icon: "🌅", title: "早課・晚課", sub: "法鼓山早晚課・佛光山早晚課" },
-      { id: "puja", cls: "tile-puja", icon: "🕯️", title: "共修・八十八佛", sub: "八十八佛大懺悔文・彌陀・金剛・藥師" },
-      { id: "ddm-meditation", cls: "tile-meditation", icon: "🧘", title: "法鼓山禪修", sub: "八式動禪・放鬆引導・靜坐步驟" },
-      { id: "zen-music", cls: "tile-music", icon: "🎵", title: "頌缽・禪修音樂", sub: "西藏頌缽・靜心學習輕音樂" }
+      { id: "nianfo", cls: "tile-nianfo", icon: "📿", title: "念佛" },
+      { id: "shurangama-mantra", cls: "tile-mantra", icon: "🔔", title: "持咒" },
+      { id: "morning-evening", cls: "tile-morning", icon: "🌅", title: "早晚課" },
+      { id: "puja", cls: "tile-puja", icon: "🕯️", title: "共修懺悔" },
+      { id: "ddm-meditation", cls: "tile-meditation", icon: "🧘", title: "禪修引導" },
+      { id: "zen-music", cls: "tile-music", icon: "🎵", title: "頌缽禪樂" }
     ];
 
     const selectedGroups =
@@ -419,11 +420,14 @@
 
     const groupsHtml = selectedGroups
       .map((g) => {
-        const items = practiceItems.filter((s) => s.practiceGroup === g.id);
+        const items = allPractice.filter((s) => s.practiceGroup === g.id);
+        if (items.length === 0) return "";
+        const shortHeading = tiles.find((t) => t.id === g.id);
         return `
           <section class="group-block" id="practice-${escapeHtml(g.id)}">
             <div class="group-block-head">
-              <h3>${g.icon} ${escapeHtml(g.title)}</h3>
+              <h3>${g.icon} ${escapeHtml(shortHeading ? shortHeading.title : g.title)}</h3>
+              <span class="badge badge-neutral">${items.length} 組</span>
             </div>
             <div class="cards-grid">
               ${items.map(renderSimpleCard).join("")}
@@ -434,99 +438,58 @@
       .join("");
 
     return `
-      <!-- 最上方獨立置頂：《日常修持共修》（自我修持・非講經開示） -->
-      <section class="practice-hero-box" aria-label="日常修持共修快捷區">
-        <div class="practice-hero-head">
-          <div>
-            <h2>🙏 日常修持共修（早晚課・自我修持）</h2>
-            <p class="practice-hero-sub">點下方大按鈕直接選擇念佛、持咒、早晚課、八十八佛共修、法鼓山禪修或靜心背景音樂</p>
-          </div>
-          ${
-            appState.practiceSubFilter !== "all"
-              ? `<button type="button" class="btn-secondary" id="showAllPracticeBtn">顯示全部 6 項</button>`
-              : ""
-          }
-        </div>
-
-        <div class="practice-tiles-grid">
-          ${tiles
-            .map(
-              (t) => `
-            <button type="button" class="practice-tile ${t.cls} ${appState.practiceSubFilter === t.id ? "active-tile" : ""}" data-practice-tile="${t.id}">
-              <span class="tile-icon">${t.icon}</span>
-              <span class="tile-text">
-                <strong>${t.title}</strong>
-                <span>${t.sub}</span>
-              </span>
-            </button>`
-            )
-            .join("")}
-        </div>
-      </section>
-
-      ${renderResumeStrip()}
-
-      ${groupsHtml}
-
-      <div style="text-align:center;margin-top:26px;">
-        <button type="button" class="btn-primary" id="goToLecturesBtn" style="padding:14px 28px;font-size:1rem;">
-          📖 想聽法師講經開示？點此進入 →
-        </button>
+      <div class="section-bar" style="margin-top:0;margin-bottom:10px;">
+        <h3>🙏 日常修持共修</h3>
+        ${appState.practiceSubFilter !== "all" ? `<button type="button" class="btn-secondary" id="showAllPracticeBtn" style="min-height:40px;padding:6px 14px;">看全部 6 項</button>` : ""}
       </div>
+
+      <div class="mode-tabs-3" role="tablist" aria-label="修持格式切換">
+        <button type="button" class="mode-tab-btn ${appState.practiceFormat === "all" ? "active" : ""}" data-practice-format="all">全部</button>
+        <button type="button" class="mode-tab-btn mode-tab-pod ${appState.practiceFormat === "podcast" ? "active" : ""}" data-practice-format="podcast">🎧 純音關螢幕</button>
+        <button type="button" class="mode-tab-btn ${appState.practiceFormat === "video" ? "active" : ""}" data-practice-format="video">📺 影音優美版</button>
+      </div>
+
+      <div class="practice-tiles-compact" aria-label="日常修持六大分類">
+        ${tiles
+          .map(
+            (t) => `
+          <button type="button" class="practice-tile-simple ${t.cls} ${appState.practiceSubFilter === t.id ? "active-tile" : ""}" data-practice-tile="${t.id}">
+            <span class="tile-icon">${t.icon}</span>
+            <strong>${t.title}</strong>
+          </button>`
+          )
+          .join("")}
+      </div>
+
+      ${groupsHtml || `<div class="empty-state"><p>此分類尚無項目</p></div>`}
     `;
   }
 
   /* ========================================================================
-     主視圖 2：法師講經開示（僅呈現法師講經，完全不混入修持念佛影片）
+     主視圖 2：法師講經（兩層極簡導覽：先選法師／主題，再看單一清單）
      ======================================================================== */
-  function getFilteredLectures() {
-    const q = appState.searchQuery.trim().toLowerCase();
-    return getLectureSeries().filter((series) => {
-      if ((appState.lectureSubView === "podcasts" || appState.podcastOnly) && series.type !== "podcast") {
-        return false;
-      }
-      if (appState.ddmOnly && !series.ddmHall) return false;
-      if (appState.sectFilter !== "all" && series.sect !== appState.sectFilter) return false;
-      if (appState.lectureSubView === "sutras" && appState.topicFilter !== "all" && series.sutraId !== appState.topicFilter) {
-        return false;
-      }
-      if (q) {
-        const master = getMasterById(series.masterId);
-        const sutra = getSutraById(series.sutraId);
-        const hay = [series.title, master.name, sutra.title, sutra.shortTitle, series.year]
-          .join(" ")
-          .toLowerCase();
-        if (!hay.includes(q)) return false;
-      }
-      return true;
-    });
+  function getMasterGroupKey(master) {
+    if (master.group === "ddm") return "ddm";
+    if (master.group === "fgs") return "fgs";
+    return "other";
   }
 
   function renderLecturesView() {
-    const filtered = getFilteredLectures();
+    const allLectures = getLectureSeries();
+    const q = appState.searchQuery.trim().toLowerCase();
 
-    const topControls = `
-      <section class="top-practice-strip" aria-label="日常修持共修快捷列">
-        <span class="top-practice-label">🙏 日常修持共修</span>
-        <div class="top-practice-pills">
-          <button type="button" class="quick-prac-btn" data-jump-practice="nianfo">📿 念佛</button>
-          <button type="button" class="quick-prac-btn" data-jump-practice="shurangama-mantra">🔔 楞嚴咒・大悲咒</button>
-          <button type="button" class="quick-prac-btn" data-jump-practice="morning-evening">🌅 早晚課</button>
-          <button type="button" class="quick-prac-btn" data-jump-practice="puja">🕯️ 共修・八十八佛</button>
-          <button type="button" class="quick-prac-btn" data-jump-practice="ddm-meditation">🧘 法鼓山禪修</button>
-          <button type="button" class="quick-prac-btn" data-jump-practice="zen-music">🎵 頌缽禪樂</button>
-        </div>
-      </section>
+    const topHeader = `
+      <button type="button" class="top-practice-banner" id="jumpToPracticeHomeBtn">
+        <strong>🙏 日常修持共修（念佛・持咒・早晚課・純音）</strong>
+        <span class="top-practice-banner-cta">進入 →</span>
+      </button>
 
       ${renderResumeStrip()}
 
-      <div class="section-bar" style="margin-top:0;">
-        <h3>📖 法師講經與佛法演講</h3>
-        <div class="segment-switch" role="tablist">
-          <button type="button" class="segment-btn ${appState.lectureSubView === "sutras" ? "active" : ""}" data-lecture-sub="sutras">依主題／經典</button>
-          <button type="button" class="segment-btn ${appState.lectureSubView === "masters" ? "active" : ""}" data-lecture-sub="masters">依法師找</button>
-          <button type="button" class="segment-btn ${appState.lectureSubView === "podcasts" ? "active" : ""}" data-lecture-sub="podcasts">🎧 純音播客</button>
-        </div>
+      <div class="mode-tabs-3" role="tablist" aria-label="講經分類方式">
+        <button type="button" class="mode-tab-btn ${appState.lectureSubView === "masters" ? "active" : ""}" data-lecture-sub="masters">👨‍🏫 依法師</button>
+        <button type="button" class="mode-tab-btn ${appState.lectureSubView === "sutras" ? "active" : ""}" data-lecture-sub="sutras">📚 依主題</button>
+        <button type="button" class="mode-tab-btn mode-tab-pod ${appState.lectureSubView === "podcasts" ? "active" : ""}" data-lecture-sub="podcasts">🎧 純音版</button>
       </div>
 
       <div class="simple-search-row">
@@ -535,142 +498,152 @@
           id="lectureSearchInput"
           class="simple-search-input"
           value="${escapeHtml(appState.searchQuery)}"
-          placeholder="🔍 搜尋法師、經名或播客（例：播客、果如、懺雲、慧開、覺培、聖嚴）"
-          aria-label="搜尋主題、經名或法師"
+          placeholder="🔍 搜尋法師、經名或主題"
+          aria-label="搜尋法師、經名或主題"
         />
         ${appState.searchQuery ? `<button type="button" class="btn-secondary" id="clearLectureSearchBtn">清除</button>` : ""}
       </div>
-
-      <div class="sect-pills">
-        <button type="button" class="sect-pill ${appState.sectFilter === "all" && !appState.ddmOnly && !appState.podcastOnly ? "active" : ""}" data-sect="all">全部宗派</button>
-        <button type="button" class="sect-pill sect-pill-podcast ${appState.podcastOnly || appState.lectureSubView === "podcasts" ? "active" : ""}" id="podcastOnlyToggle">🎧 純音播客（可關螢幕聽）</button>
-        <button type="button" class="sect-pill ${appState.sectFilter === "chan" && !appState.ddmOnly ? "active" : ""}" data-sect="chan">禪宗</button>
-        <button type="button" class="sect-pill sect-pill-ddm ${appState.ddmOnly ? "active" : ""}" id="ddmOnlyToggle">🏮 法鼓山・法鼓講堂</button>
-        <button type="button" class="sect-pill ${appState.sectFilter === "pureland" && !appState.ddmOnly ? "active" : ""}" data-sect="pureland">淨土宗</button>
-        <button type="button" class="sect-pill ${appState.sectFilter === "dual" && !appState.ddmOnly ? "active" : ""}" data-sect="dual">禪淨雙修</button>
-      </div>
-
-      ${
-        appState.lectureSubView === "sutras"
-          ? `
-        <div class="topic-pills" aria-label="主題快速篩選">
-          <button type="button" class="topic-pill ${appState.topicFilter === "all" ? "active" : ""}" data-topic-filter="all">全部主題</button>
-          ${window.DHARMA_DATA.sutras
-            .map(
-              (s) => `
-            <button type="button" class="topic-pill ${appState.topicFilter === s.id ? "active" : ""}" data-topic-filter="${escapeHtml(s.id)}">
-              ${s.icon || "📖"} ${escapeHtml(s.shortTitle)}
-            </button>`
-            )
-            .join("")}
-        </div>`
-          : ""
-      }
     `;
 
-    if (filtered.length === 0) {
+    // 若輸入關鍵字搜尋，直接顯示符合的精簡結果（不需再層層點選）
+    if (q) {
+      const matched = getAllSeries().filter((series) => {
+        const master = getMasterById(series.masterId);
+        const sutra = getSutraById(series.sutraId);
+        const hay = [series.title, master.name, sutra.title, sutra.shortTitle, series.year].join(" ").toLowerCase();
+        return hay.includes(q);
+      });
+      if (matched.length === 0) {
+        return `${topHeader}<div class="empty-state"><p>找不到「${escapeHtml(appState.searchQuery)}」相關內容</p><button type="button" class="btn-secondary" id="clearLectureSearchBtn2">清除搜尋</button></div>`;
+      }
       return `
-        ${topControls}
-        <div class="empty-state">
-          <p>找不到符合條件的講經開示。</p>
-          <button type="button" class="btn-secondary" id="resetLectureFiltersBtn">重設篩選</button>
+        ${topHeader}
+        <div class="drill-header">
+          <h3>🔍 搜尋結果（${matched.length} 部）</h3>
         </div>
+        <div class="cards-grid">${matched.map(renderSimpleCard).join("")}</div>
       `;
     }
 
-    // 專屬「🎧 純音播客」視圖（優先呈現 繼程法師、聖嚴法師，接續法鼓山與見輝法師）
+    // 分頁 C：🎧 純音版（Podcast 關螢幕通勤運動專區：包含講經播客＋修持純音）
     if (appState.lectureSubView === "podcasts") {
-      const priorityOrder = ["chi-chern", "shengyen", "ddm-sangha", "jian-hui"];
-      const sectionsHtml = priorityOrder
-        .map((mid) => {
-          const items = filtered.filter((s) => s.masterId === mid);
-          if (items.length === 0) return "";
-          const m = getMasterById(mid);
-          const totalPodEps = items.reduce((sum, s) => sum + getSeriesEpisodeCount(s), 0);
-          return `
-            <section class="group-block">
-              <div class="group-block-head">
-                <div>
-                  <h3>🎧 ${escapeHtml(m.name)} — 純音檔播客 <span class="badge badge-podcast">${items.length} 部・共 ${totalPodEps} 集</span></h3>
-                  <p class="practice-hero-sub" style="margin-top:4px;">${escapeHtml(m.title)}</p>
+      const lecturePods = allLectures.filter((s) => s.type === "podcast");
+      const practicePods = getPracticeSeries().filter((s) => s.type === "podcast");
+
+      let bodyHtml = "";
+      if (appState.podcastScope === "practice") {
+        bodyHtml = `<div class="cards-grid">${practicePods.map(renderSimpleCard).join("")}</div>`;
+      } else {
+        const priorityOrder = ["chi-chern", "shengyen", "ddm-sangha", "jian-hui"];
+        bodyHtml = priorityOrder
+          .map((mid) => {
+            const items = lecturePods.filter((s) => s.masterId === mid);
+            if (items.length === 0) return "";
+            const m = getMasterById(mid);
+            return `
+              <section class="group-block">
+                <div class="group-block-head">
+                  <h3>🎧 ${escapeHtml(m.name)}</h3>
+                  <span class="badge badge-podcast">${items.length} 部</span>
                 </div>
-              </div>
-              <div class="cards-grid">
-                ${items.map(renderSimpleCard).join("")}
-              </div>
-            </section>
-          `;
-        })
-        .join("");
+                <div class="cards-grid">${items.map(renderSimpleCard).join("")}</div>
+              </section>
+            `;
+          })
+          .join("");
+      }
 
       return `
-        ${topControls}
+        ${topHeader}
         <div class="podcast-banner-box">
-          <strong>✓ 原生純音檔 Podcast（支援 iPhone／安卓關螢幕・通勤・運動收聽）</strong><br/>
-          全數串流官方 MP3／M4A 音檔，<strong>不經過 YouTube</strong>：手機縮到最小、放口袋或關閉螢幕皆可持續播放並自動接播下一集，支援鎖屏與藍牙耳機控制，並自動記憶上次聽到的秒數！
+          <strong>✓ 原生純音檔：關螢幕、放口袋、通勤運動皆可續播</strong>（支援單集循環與定時關閉）
         </div>
-        ${sectionsHtml}
+        <div class="mode-tabs-2">
+          <button type="button" class="mode-tab-btn mode-tab-pod ${appState.podcastScope === "lectures" ? "active" : ""}" data-pod-scope="lectures">📖 講經播客 (${lecturePods.length})</button>
+          <button type="button" class="mode-tab-btn mode-tab-pod ${appState.podcastScope === "practice" ? "active" : ""}" data-pod-scope="practice">🙏 修持純音 (${practicePods.length})</button>
+        </div>
+        ${bodyHtml}
       `;
     }
 
-    if (appState.lectureSubView === "masters") {
-      const mastersHtml = window.DHARMA_DATA.masters
-        .map((master) => {
-          const items = filtered.filter((s) => s.masterId === master.id);
-          if (items.length === 0) return "";
+    // 分頁 B：📚 依主題（兩層直觀導覽）
+    if (appState.lectureSubView === "sutras") {
+      if (appState.selectedTopicId) {
+        const sutra = getSutraById(appState.selectedTopicId);
+        const items = allLectures.filter((s) => s.sutraId === appState.selectedTopicId);
+        return `
+          ${topHeader}
+          <div class="drill-header">
+            <button type="button" class="btn-secondary" id="backToTopicsBtn" style="min-height:42px;padding:6px 14px;">← 換主題</button>
+            <h3>${sutra.icon || "📖"} ${escapeHtml(sutra.shortTitle)}（${items.length}）</h3>
+          </div>
+          <div class="cards-grid">${items.map(renderSimpleCard).join("")}</div>
+        `;
+      }
+
+      const tilesHtml = window.DHARMA_DATA.sutras
+        .map((s) => {
+          const cnt = allLectures.filter((item) => item.sutraId === s.id).length;
+          if (cnt === 0) return "";
           return `
-            <article class="master-card">
-              <div class="master-head">
-                <div class="master-seal">${escapeHtml(master.seal)}</div>
-                <div>
-                  <h3>${escapeHtml(master.name)}</h3>
-                  <p class="master-sub">${escapeHtml(master.title)}</p>
-                </div>
-              </div>
-              <div class="master-series-list">
-                ${items
-                  .map(
-                    (s) => `
-                  <button type="button" class="master-series-btn" data-open-series="${escapeHtml(s.id)}">
-                    <strong>${s.type === "podcast" ? "🎧 " : ""}${escapeHtml(s.title)}</strong>
-                    <span>${s.type === "channel" ? "開啟 →" : s.type === "podcast" ? `🎧 ${getSeriesEpisodeCount(s)} 集 ▶` : `${getSeriesEpisodeCount(s)} 集 ▶`}</span>
-                  </button>`
-                  )
-                  .join("")}
-              </div>
-            </article>
+            <button type="button" class="topic-tile-btn" data-select-topic="${escapeHtml(s.id)}">
+              <span class="topic-tile-left">
+                <span class="topic-tile-icon">${s.icon || "📖"}</span>
+                <span class="topic-tile-title">${escapeHtml(s.shortTitle)}</span>
+              </span>
+              <span class="topic-tile-count">${cnt} 部 →</span>
+            </button>
           `;
         })
         .join("");
 
-      return `${topControls}<div class="master-grid">${mastersHtml}</div>`;
+      return `${topHeader}<div class="topic-grid">${tilesHtml}</div>`;
     }
 
-    // 依主題／經典分組
-    const sutrasHtml = window.DHARMA_DATA.sutras
-      .map((sutra) => {
-        const items = filtered.filter((s) => s.sutraId === sutra.id);
+    // 分頁 A（預設）：👨‍🏫 依法師（道場分頁＋點入單一法師，介面極致乾淨！）
+    if (appState.selectedMasterId) {
+      const m = getMasterById(appState.selectedMasterId);
+      const items = allLectures.filter((s) => s.masterId === appState.selectedMasterId);
+      return `
+        ${topHeader}
+        <div class="drill-header">
+          <button type="button" class="btn-secondary" id="backToMastersBtn" style="min-height:42px;padding:6px 14px;">← 換法師</button>
+          <h3>${escapeHtml(m.name)}（${items.length} 部）</h3>
+        </div>
+        <div class="cards-grid">${items.map(renderSimpleCard).join("")}</div>
+      `;
+    }
+
+    const lineageBar = `
+      <div class="lineage-pills" role="tablist" aria-label="道場篩選">
+        <button type="button" class="lineage-pill ${appState.masterGroupFilter === "all" ? "active" : ""}" data-master-group="all">全部法師</button>
+        <button type="button" class="lineage-pill ${appState.masterGroupFilter === "ddm" ? "active" : ""}" data-master-group="ddm">🏮 法鼓山</button>
+        <button type="button" class="lineage-pill ${appState.masterGroupFilter === "fgs" ? "active" : ""}" data-master-group="fgs">🪷 佛光山</button>
+        <button type="button" class="lineage-pill ${appState.masterGroupFilter === "other" ? "active" : ""}" data-master-group="other">🙏 淨土・其他</button>
+      </div>
+    `;
+
+    const mastersHtml = window.DHARMA_DATA.masters
+      .filter((m) => appState.masterGroupFilter === "all" || getMasterGroupKey(m) === appState.masterGroupFilter)
+      .map((m) => {
+        const items = allLectures.filter((s) => s.masterId === m.id);
         if (items.length === 0) return "";
+        const hasPod = items.some((s) => s.type === "podcast");
+        const shortRole = (m.title || "").split("・")[0].split("／")[0];
         return `
-          <section class="group-block">
-            <div class="group-block-head">
-              <div>
-                <h3>
-                  ${sutra.icon || "📖"} ${escapeHtml(sutra.title)}
-                  <span class="badge badge-neutral">${items.length} 部</span>
-                </h3>
-                ${sutra.summary ? `<p class="practice-hero-sub" style="margin-top:4px;">${escapeHtml(sutra.summary)}</p>` : ""}
-              </div>
+          <button type="button" class="master-dir-card" data-select-master="${escapeHtml(m.id)}">
+            <div class="master-seal">${escapeHtml(m.seal)}</div>
+            <div class="master-dir-info">
+              <div class="master-dir-name">${escapeHtml(m.name)}</div>
+              <div class="master-dir-role">${escapeHtml(shortRole)}${hasPod ? "・🎧有純音" : ""}</div>
             </div>
-            <div class="cards-grid">
-              ${items.map(renderSimpleCard).join("")}
-            </div>
-          </section>
+            <span class="master-dir-count">${items.length} 部 →</span>
+          </button>
         `;
       })
       .join("");
 
-    return `${topControls}${sutrasHtml}`;
+    return `${topHeader}${lineageBar}<div class="master-dir-grid">${mastersHtml}</div>`;
   }
 
   /* ========================================================================
@@ -829,10 +802,13 @@
               </div>
 
               <div class="controls-row">
+                <button type="button" class="btn-secondary ${appState.audioLoopOne ? "btn-loop-active" : ""}" id="toggleLoopOneBtn">
+                  ${appState.audioLoopOne ? "🔁 循環中" : "🔁 單集循環"}
+                </button>
+                <button type="button" class="btn-secondary" id="sleepTimerBtn">${sleepLabel}</button>
                 <button type="button" class="${isEpDone ? "btn-primary" : "btn-secondary"}" id="toggleEpDoneBtn">
                   ${isEpDone ? "✓ 已聽完" : "○ 標記聽完"}
                 </button>
-                <button type="button" class="btn-secondary" id="sleepTimerBtn">${sleepLabel}</button>
                 <div class="speed-pills" title="調整語速">
                   ${[0.75, 1, 1.25, 1.5]
                     .map((r) => `<button type="button" class="speed-btn ${appState.playbackRate === r ? "active" : ""}" data-speed="${r}">${r}x</button>`)
@@ -1262,6 +1238,13 @@
       if (!sid) return;
       const series = getAllSeries().find((s) => s.id === sid);
       if (!series) return;
+
+      // 若開啟單集循環（適合念佛／持咒／頌缽），關螢幕狀態下無縫重播本首
+      if (appState.audioLoopOne) {
+        audio.currentTime = 0;
+        audio.play().catch(() => {});
+        return;
+      }
 
       // 清除本集斷點並標記已完成，自動連播下一集（關螢幕時同樣自動續播！）
       const p = ensureProgressObj(sid);
@@ -1713,24 +1696,31 @@
       btn.addEventListener("click", (e) => toggleFavorite(btn.getAttribute("data-fav-id"), e));
     });
 
-    // 講經頁最上方「日常修持共修」一鍵直達按鈕
-    root.querySelectorAll("[data-jump-practice]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        appState.practiceSubFilter = btn.getAttribute("data-jump-practice") || "all";
+    // 講經頁最上方「日常修持共修」一鍵進入
+    const jumpPracticeHome = document.getElementById("jumpToPracticeHomeBtn");
+    if (jumpPracticeHome) {
+      jumpPracticeHome.addEventListener("click", () => {
+        appState.practiceSubFilter = "all";
         appState.view = "home";
         renderCurrentView();
         window.scrollTo({ top: 0, behavior: "smooth" });
       });
+    }
+
+    // 日常修持格式切換（全部 / 純音 / 影音）
+    root.querySelectorAll("[data-practice-format]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        appState.practiceFormat = btn.getAttribute("data-practice-format") || "all";
+        renderCurrentView();
+      });
     });
 
-    // 首頁日常修持 4 大按鈕
+    // 日常修持 6 大簡明按鈕
     root.querySelectorAll("[data-practice-tile]").forEach((tile) => {
       tile.addEventListener("click", () => {
         const id = tile.getAttribute("data-practice-tile");
         appState.practiceSubFilter = appState.practiceSubFilter === id ? "all" : id;
         renderCurrentView();
-        const target = document.getElementById("practice-" + id);
-        if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
       });
     });
 
@@ -1742,37 +1732,66 @@
       });
     }
 
-    const goLectures = document.getElementById("goToLecturesBtn");
-    if (goLectures) {
-      goLectures.addEventListener("click", () => {
-        appState.view = "lectures";
-        renderCurrentView();
-        window.scrollTo({ top: 0, behavior: "smooth" });
-      });
-    }
-
-    // 法師講經切換與篩選
+    // 法師講經 3 大頁籤切換（依法師 / 依主題 / 純音版）
     root.querySelectorAll("[data-lecture-sub]").forEach((btn) => {
       btn.addEventListener("click", () => {
         appState.lectureSubView = btn.getAttribute("data-lecture-sub");
-        if (appState.lectureSubView !== "podcasts") appState.podcastOnly = false;
+        appState.selectedMasterId = null;
+        appState.selectedTopicId = null;
         renderCurrentView();
       });
     });
 
-    const podOnlyBtn = document.getElementById("podcastOnlyToggle");
-    if (podOnlyBtn) {
-      podOnlyBtn.addEventListener("click", () => {
-        if (appState.lectureSubView === "podcasts") {
-          appState.lectureSubView = "sutras";
-          appState.podcastOnly = false;
-        } else {
-          appState.lectureSubView = "podcasts";
-          appState.podcastOnly = false;
-        }
+    // 道場篩選（全部 / 法鼓山 / 佛光山 / 淨土其他）
+    root.querySelectorAll("[data-master-group]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        appState.masterGroupFilter = btn.getAttribute("data-master-group") || "all";
+        appState.selectedMasterId = null;
+        renderCurrentView();
+      });
+    });
+
+    // 點入單一法師
+    root.querySelectorAll("[data-select-master]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        appState.selectedMasterId = btn.getAttribute("data-select-master");
+        renderCurrentView();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    });
+
+    const backMasters = document.getElementById("backToMastersBtn");
+    if (backMasters) {
+      backMasters.addEventListener("click", () => {
+        appState.selectedMasterId = null;
         renderCurrentView();
       });
     }
+
+    // 點入單一主題
+    root.querySelectorAll("[data-select-topic]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        appState.selectedTopicId = btn.getAttribute("data-select-topic");
+        renderCurrentView();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    });
+
+    const backTopics = document.getElementById("backToTopicsBtn");
+    if (backTopics) {
+      backTopics.addEventListener("click", () => {
+        appState.selectedTopicId = null;
+        renderCurrentView();
+      });
+    }
+
+    // 純音版內切換（講經播客 / 修持純音）
+    root.querySelectorAll("[data-pod-scope]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        appState.podcastScope = btn.getAttribute("data-pod-scope") || "lectures";
+        renderCurrentView();
+      });
+    });
 
     const lectureSearch = document.getElementById("lectureSearchInput");
     if (lectureSearch) {
@@ -1798,41 +1817,9 @@
         renderCurrentView();
       });
     }
-
-    root.querySelectorAll(".sect-pill[data-sect]").forEach((pill) => {
-      pill.addEventListener("click", () => {
-        appState.ddmOnly = false;
-        appState.podcastOnly = false;
-        if (appState.lectureSubView === "podcasts") appState.lectureSubView = "sutras";
-        appState.sectFilter = pill.getAttribute("data-sect");
-        renderCurrentView();
-      });
-    });
-
-    const ddmBtn = document.getElementById("ddmOnlyToggle");
-    if (ddmBtn) {
-      ddmBtn.addEventListener("click", () => {
-        appState.ddmOnly = !appState.ddmOnly;
-        if (appState.ddmOnly) appState.sectFilter = "all";
-        renderCurrentView();
-      });
-    }
-
-    root.querySelectorAll("[data-topic-filter]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const tid = btn.getAttribute("data-topic-filter");
-        appState.topicFilter = appState.topicFilter === tid ? "all" : tid;
-        renderCurrentView();
-      });
-    });
-
-    const resetLecture = document.getElementById("resetLectureFiltersBtn");
-    if (resetLecture) {
-      resetLecture.addEventListener("click", () => {
-        appState.sectFilter = "all";
-        appState.ddmOnly = false;
-        appState.podcastOnly = false;
-        appState.topicFilter = "all";
+    const clearSearch2 = document.getElementById("clearLectureSearchBtn2");
+    if (clearSearch2) {
+      clearSearch2.addEventListener("click", () => {
         appState.searchQuery = "";
         renderCurrentView();
       });
@@ -1905,6 +1892,16 @@
     const sleepBtn = document.getElementById("sleepTimerBtn");
     if (sleepBtn) {
       sleepBtn.addEventListener("click", cycleSleepTimer);
+    }
+
+    const loopBtn = document.getElementById("toggleLoopOneBtn");
+    if (loopBtn) {
+      loopBtn.addEventListener("click", () => {
+        appState.audioLoopOne = !appState.audioLoopOne;
+        loopBtn.classList.toggle("btn-loop-active", appState.audioLoopOne);
+        loopBtn.textContent = appState.audioLoopOne ? "🔁 循環中" : "🔁 單集循環";
+        showToast(appState.audioLoopOne ? "已開啟單集循環（念佛／持咒不斷播）" : "已切換為自動播下一集");
+      });
     }
 
     root.querySelectorAll(".speed-btn").forEach((btn) => {
@@ -2042,9 +2039,9 @@
     const themeBtn = document.getElementById("themeToggleBtn");
     if (themeBtn) themeBtn.textContent = appState.user.theme === "dark" ? "☀ 日間" : "☾ 夜間";
 
-    const fontMap = { normal: "字：標準", large: "字：大字", xlarge: "字：特大" };
+    const fontMap = { normal: "標準字", large: "大字", xlarge: "特大字" };
     const fontBtn = document.getElementById("fontCycleBtn");
-    if (fontBtn) fontBtn.textContent = fontMap[appState.user.fontSize || "normal"] || "字：標準";
+    if (fontBtn) fontBtn.textContent = fontMap[appState.user.fontSize || "normal"] || "標準字";
   }
 
   function initModalsAndPwa() {
@@ -2170,13 +2167,20 @@
   function initGlobalEvents() {
     document.getElementById("brandHome").addEventListener("click", () => {
       appState.view = "lectures";
+      appState.selectedMasterId = null;
+      appState.selectedTopicId = null;
       renderCurrentView();
       window.scrollTo({ top: 0, behavior: "smooth" });
     });
 
     document.querySelectorAll("[data-nav]").forEach((btn) => {
       btn.addEventListener("click", () => {
-        appState.view = btn.getAttribute("data-nav");
+        const target = btn.getAttribute("data-nav");
+        if (target === "lectures") {
+          appState.selectedMasterId = null;
+          appState.selectedTopicId = null;
+        }
+        appState.view = target;
         renderCurrentView();
         window.scrollTo({ top: 0, behavior: "smooth" });
       });

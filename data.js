@@ -391,6 +391,7 @@ window.DHARMA_DATA = {
       title: "佛光山開山祖師與佛光山梵唄讚頌團",
       era: "1927–2023",
       sect: "chan",
+      group: "fgs",
       lineage: "臨濟宗第四十八代傳人・人間佛教",
       monastery: "台灣高雄佛光山",
       seal: "佛光",
@@ -404,6 +405,7 @@ window.DHARMA_DATA = {
       title: "佛光山副住持・叢林學院男眾學部院長",
       era: "佛光山資深禪修大德",
       sect: "chan",
+      group: "fgs",
       lineage: "佛光山臨濟宗・人間生活禪",
       monastery: "台灣高雄佛光山",
       seal: "慧昭",
@@ -417,6 +419,7 @@ window.DHARMA_DATA = {
       title: "佛光山資深法師・人間佛學主講",
       era: "佛光山人間佛學 (@FGSiBuddha)",
       sect: "chan",
+      group: "fgs",
       lineage: "佛光山・華嚴・法華・壇經大乘講席",
       monastery: "台灣佛光山",
       seal: "永本",
@@ -430,6 +433,7 @@ window.DHARMA_DATA = {
       title: "佛光山副住持・南華大學生死學教授",
       era: "佛光山生死學與淨土權威",
       sect: "pureland",
+      group: "fgs",
       lineage: "佛光山・現代生死學・彌陀淨土法門",
       monastery: "台灣佛光山／南華大學",
       seal: "慧開",
@@ -443,6 +447,7 @@ window.DHARMA_DATA = {
       title: "國際佛光會秘書長・佛光山金光明寺住持",
       era: "佛光山資深弘法大德",
       sect: "chan",
+      group: "fgs",
       lineage: "佛光山・人間佛教・般若與大乘經典",
       monastery: "台灣佛光山金光明寺",
       seal: "覺培",
@@ -456,6 +461,7 @@ window.DHARMA_DATA = {
       title: "佛光山人間佛教研究院副院長・星雲大師英語翻譯",
       era: "中英雙語國際弘法名師",
       sect: "chan",
+      group: "fgs",
       lineage: "佛光山・人間佛教雙語弘法",
       monastery: "台灣佛光山人間佛教研究院",
       seal: "妙光",
@@ -469,6 +475,7 @@ window.DHARMA_DATA = {
       title: "佛光山宗務委員・北京光中文教館館長",
       era: "佛光山資深弘法法師",
       sect: "chan",
+      group: "fgs",
       lineage: "佛光山・人間佛教・情緒管理與生活修行",
       monastery: "台灣佛光山・北京光中文教館",
       seal: "慧寬",
@@ -482,6 +489,7 @@ window.DHARMA_DATA = {
       title: "佛光山資深法師・海內外巡迴弘法名師",
       era: "佛光山資深弘法大德",
       sect: "dual",
+      group: "fgs",
       lineage: "佛光山・人間佛教・地藏法門與養生修心",
       monastery: "台灣佛光山",
       seal: "永東",
@@ -548,6 +556,31 @@ window.DHARMA_DATA = {
     // 一、日常修持共修專區（自我修持・早晚課・不混入法師講經開示）
     // =========================================================================
     {
+      id: "practice-nianfo-melodic",
+      title: "【優美念佛】天籟女聲・思鄉佛號・快速循環・黃慧音柔和版",
+      masterId: "hui-jing",
+      sutraId: "pureland-teachings",
+      sect: "pureland",
+      practiceGroup: "nianfo",
+      type: "collection",
+      episodeCount: 8,
+      level: "✨ 優美推薦",
+      year: "梵境・阿彌陀佛咖啡館・彌陀之光・黃慧音",
+      featured: true,
+      description: "精選最溫柔療癒的優美念佛版本：四字快速循環、天籟女聲咖啡輕音樂版、思鄉佛號、印光大師唱調、黃慧音柔和唱誦、李娜經典佛曲與 12 小時空靈女音版。",
+      episodes: [
+        { title: "《阿彌陀佛》快速循環持念・四字四音（梵境）", videoId: "QXQFZnakqMA", duration: "24:55", channel: "梵境 MANTRA REALM" },
+        { title: "天籟女聲 四字四音《阿彌陀佛》輕音樂版（1小時）", videoId: "EPwRSNHEzdE", duration: "1:00:56", channel: "阿彌陀佛咖啡館" },
+        { title: "思鄉佛號《南無阿彌陀佛》思鄉調・有一天我們都要回家", videoId: "V4Jmg5e_kIY", duration: "1:13:32", channel: "彌陀之光" },
+        { title: "天籟版 印光大師唱調《南無阿彌陀佛》輕音樂版（1小時）", videoId: "A5Mcjbkee9Q", duration: "1:01:11", channel: "阿彌陀佛咖啡館" },
+        { title: "黃慧音《南無阿彌陀佛》柔和唱誦版", videoId: "XgSHrzFt5Bw", duration: "39:00", channel: "黃慧音 Imee Ooi" },
+        { title: "李娜《南無阿彌陀佛》經典天籟優美佛曲", videoId: "sw9zdyxRPWs", duration: "06:48", channel: "經典優美佛曲" },
+        { title: "印光大師唱調《南無阿彌陀佛》（2小時清淨版）", videoId: "Ba_S5F1SVP4", duration: "2:01:01", channel: "江大李文化" },
+        { title: "空靈女音《南無阿彌陀佛》（12小時精進念佛）", videoId: "XmB6JA8omsc", duration: "11:44:48", channel: "照聞見" }
+      ],
+      youtubeSearchQuery: "優美 阿彌陀佛 天籟 思鄉佛號 黃慧音"
+    },
+    {
       id: "practice-nianfo-4char",
       title: "【念佛修持】四字「阿彌陀佛」聖號共修合集（法鼓山・佛光山）",
       masterId: "ddm-sangha",
@@ -589,6 +622,30 @@ window.DHARMA_DATA = {
         { title: "淨土宗台中念佛會 極樂梵音「南無阿彌陀佛」六字名號", videoId: "7UeZkRGIRrM", duration: "03:44", channel: "淨土宗台中念佛會" }
       ],
       youtubeSearchQuery: "六字南無阿彌陀佛 念佛 法鼓山 佛光山"
+    },
+    {
+      id: "practice-mantra-melodic",
+      title: "【優美持咒】黃慧音大悲咒・藥師真言・見睹法師楞嚴咒・楞嚴咒心",
+      masterId: "hsing-yun",
+      sutraId: "shurangama",
+      sect: "dual",
+      practiceGroup: "shurangama-mantra",
+      type: "collection",
+      episodeCount: 7,
+      level: "✨ 優美推薦",
+      year: "黃慧音・見睹法師・靈鷲山・清淨梵唱",
+      featured: true,
+      description: "集結廣受百萬聽眾喜愛之天籟優美持咒版本：黃慧音《大悲咒》漢音／梵音、《藥師灌頂真言》、見睹法師漢音《楞嚴神咒》、尼眾優美楞嚴咒與靈鷲山《楞嚴咒心》。",
+      episodes: [
+        { title: "黃慧音《大悲咒》經典天籟版", videoId: "fsfU4acfFAs", duration: "12:44", channel: "Imee Ooi 黃慧音" },
+        { title: "黃慧音《大悲咒》漢音優美唱誦（25分鐘）", videoId: "8vYz9lOhZAk", duration: "25:01", channel: "黃慧音 Imee Ooi" },
+        { title: "《大悲咒》空靈療癒女聲助眠版", videoId: "27KKSmz-wAk", duration: "08:04", channel: "聲未盡" },
+        { title: "黃慧音《藥師灌頂真言》梵音療癒唱誦（33分鐘）", videoId: "fAm-QSNiUSo", duration: "33:33", channel: "Imee Ooi 黃慧音" },
+        { title: "見睹法師《楞嚴神咒》漢音優美完整版", videoId: "z4XC2fWlo9E", duration: "14:59", channel: "見睹法師弘法梵音輯" },
+        { title: "尼眾優美唱誦《大佛頂首楞嚴咒》清淨佛音", videoId: "ie1eqEjCM7Q", duration: "21:25", channel: "清淨尼眾梵唄" },
+        { title: "靈鷲山線上共修《楞嚴咒心》優美唱誦（40分鐘）", videoId: "HCphih_e40M", duration: "40:00", channel: "靈鷲山電視台" }
+      ],
+      youtubeSearchQuery: "優美 大悲咒 楞嚴咒 黃慧音 見睹法師"
     },
     {
       id: "practice-lengyan-fgs",
@@ -711,6 +768,26 @@ window.DHARMA_DATA = {
         { title: "佛光山晚課：《南無消災延壽藥師佛》", videoId: "Dqa4NEJzfno", duration: "25:46", channel: "佛光山梵唄讚頌團-如是我聞" }
       ],
       youtubeSearchQuery: "佛光山 早課 晚課"
+    },
+    {
+      id: "practice-88buddhas-melodic",
+      title: "【優美懺悔】《八十八佛大懺悔文》佛光山法相・沙彌師父・文殊講堂版",
+      masterId: "hui-lu",
+      sutraId: "bodhisattva-vows",
+      sect: "dual",
+      practiceGroup: "puja",
+      type: "collection",
+      episodeCount: 3,
+      level: "✨ 優美推薦",
+      year: "佛光山梵唄・清淨沙彌・文殊講堂",
+      featured: true,
+      description: "三種清淨柔和、極受大眾喜愛的《八十八佛大懺悔文》唱誦版：佛光山佛陀法相版（245 萬觀看）、清淨沙彌師父唱誦版與高雄文殊講堂唱誦版。",
+      episodes: [
+        { title: "《八十八佛大懺悔文》佛光山梵唄（佛陀法相版）", videoId: "W6R1juvNLzo", duration: "16:03", channel: "佛光山梵唄讚頌團" },
+        { title: "《八十八佛大懺悔文》清淨沙彌師父優美唱誦", videoId: "t2rzLN7WZrE", duration: "20:59", channel: "清淨梵唄" },
+        { title: "《八十八佛大懺悔文》高雄文殊講堂唱誦版", videoId: "lqdocl3fEF0", duration: "17:54", channel: "高雄文殊講堂" }
+      ],
+      youtubeSearchQuery: "優美 八十八佛大懺悔文 唱誦"
     },
     {
       id: "practice-88buddhas",
@@ -894,6 +971,26 @@ window.DHARMA_DATA = {
       featured: false,
       description: "每天短短幾分鐘跟著常遠法師練習「心呼吸」，建立隨時隨地放鬆覺察的日常禪修好習慣。",
       youtubeSearchQuery: "法鼓山 心呼吸 常遠法師"
+    },
+    {
+      id: "practice-music-guqin",
+      title: "【優美禪樂】古琴《禪定》・山寺古琴冬簫頌缽・東方禪意純音樂",
+      masterId: "ddm-sangha",
+      sutraId: "chan-mozhao-huatou",
+      sect: "chan",
+      practiceGroup: "zen-music",
+      type: "collection",
+      episodeCount: 3,
+      level: "✨ 優美推薦",
+      year: "李祥霆古琴・東方禪意聲景",
+      featured: true,
+      description: "靜謐深遠的古琴與山寺禪音：古琴大師李祥霆《禪定》、山寺古琴冬簫頌缽流水聲景與古琴靜心放鬆音樂，靜坐閱讀皆宜。",
+      episodes: [
+        { title: "古琴《禪定》李祥霆大師經典名作（1小時06分）", videoId: "0KVmcb4YAgs", duration: "1:06:31", channel: "古琴禪定" },
+        { title: "山寺古琴・冬簫・頌缽・寺鐘・流水東方禪意（1小時17分）", videoId: "I6_qnCIJLPQ", duration: "1:17:06", channel: "心靈音境" },
+        { title: "古琴靜心放鬆禪意音樂（51分鐘）", videoId: "MSIsehZoMhc", duration: "51:43", channel: "穿越古今" }
+      ],
+      youtubeSearchQuery: "古琴 禪定 頌缽 禪意音樂"
     },
     {
       id: "practice-music-singing-bowl",
