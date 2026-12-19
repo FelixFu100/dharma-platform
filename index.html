@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>法海津梁｜日常修持共修與漢傳佛教開示</title>
-  <meta name="description" content="日常修持共修（念佛、楞嚴咒、共修法會、法鼓山帶領禪修）與禪宗淨土宗大德講經影音平台，支援 iPhone、安卓平板安裝為 App 使用。" />
+  <title>法海津梁｜漢傳佛教藏經閣與日常修持</title>
+  <meta name="description" content="法海津梁漢傳佛教講經開示、純音檔播客與日常修持共修平台，支援手機、平板與電腦安裝為 App 使用。" />
 
   <!-- iPhone & 安卓平板 PWA App 設定 -->
   <link rel="manifest" href="./manifest.webmanifest" />
-  <meta name="theme-color" content="#9f352e" />
+  <meta name="theme-color" content="#963329" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="法海津梁" />
@@ -19,42 +19,42 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;600;700&display=swap" rel="stylesheet" />
 
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <!-- 簡潔頂部列（大字友善、手機／平板／電腦皆清晰） -->
+  <!-- 宋版書卷風頂部導覽列 -->
   <header class="site-header">
     <div class="header-inner">
-      <div class="brand" id="brandHome" role="button" tabindex="0" title="返回首頁">
+      <div class="brand" id="brandHome" role="button" tabindex="0" title="返回法海津梁首頁">
         <div class="brand-seal" aria-hidden="true">
           <span>法</span><span>海</span>
           <span>津</span><span>梁</span>
         </div>
         <div class="brand-text">
           <h1>法海津梁</h1>
-          <p>修持共修・漢傳佛法</p>
+          <p>漢傳影音藏經閣</p>
         </div>
       </div>
 
-      <!-- 桌機／橫向平板顯示之三大主導覽 -->
+      <!-- 桌機／橫向平板三大主導覽 -->
       <nav class="desktop-nav" aria-label="主要功能選單">
-        <button type="button" class="nav-tab" data-nav="home">🙏 日常修持</button>
-        <button type="button" class="nav-tab active" data-nav="lectures">📖 法師講經</button>
-        <button type="button" class="nav-tab" data-nav="study">★ 我的收藏</button>
+        <button type="button" class="nav-tab active" data-nav="lectures">法師講經</button>
+        <button type="button" class="nav-tab" data-nav="home">日常修持</button>
+        <button type="button" class="nav-tab" data-nav="study">我的收藏</button>
       </nav>
 
-      <!-- 精簡工具列（字大・夜間・安裝） -->
+      <!-- 精簡工具列 -->
       <div class="header-tools">
         <button type="button" id="fontCycleBtn" class="tool-btn" title="切換文字大小（標準／大字／特大）">
-          大字
+          標準字
         </button>
         <button type="button" id="themeToggleBtn" class="tool-btn" title="切換日間／夜間護眼模式">
-          ☾ 夜間
+          夜間
         </button>
         <button type="button" id="openInstallBtn" class="tool-btn tool-btn-accent" title="安裝到手機或平板主畫面・關螢幕收聽說明">
-          📲 安裝
+          安裝
         </button>
       </div>
     </div>
@@ -63,63 +63,78 @@
   <!-- 主要內容區 -->
   <main id="appMain" class="main-container" aria-live="polite"></main>
 
-  <!-- 頁尾 -->
+  <!-- 頁尾與設計聯繫資訊 -->
   <footer class="site-footer">
-    <p style="margin:0 0 6px;">法海津梁｜日常修持共修與漢傳佛教影音彙整</p>
-    <p style="margin:0;">影片均連結自 YouTube 公開弘法道場，版權歸各道場所有。願以此功德，普及於一切。</p>
+    <p class="footer-title">法海津梁　漢傳佛教講經與日常修持</p>
+    <p class="footer-note">影音與純音均連結自各弘法道場公開頻道，版權歸原道場所有。願以此功德，普及於一切。</p>
+    <p class="footer-credit">
+      設計者：Felix　｜　聯繫窗口：<a href="mailto:yusiang.felix@gmail.com">yusiang.felix@gmail.com</a>
+    </p>
   </footer>
 
-  <!-- 手機／平板底部大按鈕導覽列（長輩單手一鍵切換） -->
+  <!-- 手機／平板底部導覽列（極簡線條圖示＋清楚文字） -->
   <nav class="mobile-bottom-nav" aria-label="底部快捷導覽">
-    <button type="button" class="bottom-nav-btn" data-nav="home">
-      <span class="bnav-icon">🙏</span>
-      <span class="bnav-label">日常修持</span>
-    </button>
     <button type="button" class="bottom-nav-btn active" data-nav="lectures">
-      <span class="bnav-icon">📖</span>
+      <svg class="bnav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+        <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+      </svg>
       <span class="bnav-label">法師講經</span>
     </button>
+    <button type="button" class="bottom-nav-btn" data-nav="home">
+      <svg class="bnav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="9"/>
+        <circle cx="12" cy="12" r="3"/>
+        <line x1="12" y1="3" x2="12" y2="9"/>
+        <line x1="12" y1="15" x2="12" y2="21"/>
+        <line x1="3" y1="12" x2="9" y2="12"/>
+        <line x1="15" y1="12" x2="21" y2="12"/>
+      </svg>
+      <span class="bnav-label">日常修持</span>
+    </button>
     <button type="button" class="bottom-nav-btn" data-nav="study">
-      <span class="bnav-icon">★</span>
+      <svg class="bnav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/>
+      </svg>
       <span class="bnav-label">我的收藏</span>
     </button>
   </nav>
 
-  <!-- 安裝成 App（iPhone／安卓平板）＋ 關螢幕當播客收聽教學彈窗 -->
+  <!-- 安裝成 App ＋ 關螢幕收聽說明彈窗 -->
   <div id="installModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="installModalTitle">
     <div class="modal-box">
       <div class="modal-head">
-        <h3 id="installModalTitle">📲 裝成手機／平板 App 與關螢幕收聽</h3>
-        <button type="button" id="closeInstallModalBtn" class="btn-ghost" aria-label="關閉">✕ 關閉</button>
+        <h3 id="installModalTitle">安裝為手機／平板 App 與關螢幕收聽</h3>
+        <button type="button" id="closeInstallModalBtn" class="btn-ghost" aria-label="關閉">關閉</button>
       </div>
 
       <div id="nativeInstallWrap" style="display:none;margin-bottom:16px;">
         <button type="button" id="nativeInstallBtn" class="btn-primary btn-block">
-          ⬇ 一鍵安裝「法海津梁」App 到桌面
+          一鍵安裝「法海津梁」到桌面
         </button>
       </div>
 
       <div class="guide-section">
-        <h4>🍎 iPhone 安裝成 App（2 步驟）</h4>
+        <h4>iPhone 加入主畫面（2 步驟）</h4>
         <ol>
-          <li>用 <strong>Safari</strong>（或 <strong>Brave 瀏覽器</strong>）開啟本網頁。</li>
-          <li>點螢幕最下方中央的 <strong>「分享 ⬆️」</strong> 按鈕 → 往下滑點 <strong>「加入主畫面」</strong> → 點右上角「新增」，桌面就會出現「法海津梁」App 圖示！</li>
+          <li>用 <strong>Safari</strong>（或 <strong>Brave 瀏覽器</strong>）開啟本頁。</li>
+          <li>點螢幕下方中央的 <strong>「分享」</strong> 圖示 → 往下滑選 <strong>「加入主畫面」</strong> → 點「新增」，桌面即可像一般 App 直接開啟。</li>
         </ol>
       </div>
 
       <div class="guide-section">
-        <h4>📱 安卓平板／手機安裝成 App（2 步驟）</h4>
+        <h4>安卓平板／手機安裝（2 步驟）</h4>
         <ol>
-          <li>用 <strong>Chrome</strong>（或 <strong>Brave 瀏覽器</strong>）開啟本網頁。</li>
-          <li>點右上角 <strong>「⋮」選單</strong> → 點 <strong>「安裝應用程式」</strong> 或 <strong>「加到主畫面」</strong> 即可像一般 App 一鍵開啟。</li>
+          <li>用 <strong>Chrome</strong>（或 <strong>Brave 瀏覽器</strong>）開啟本頁。</li>
+          <li>點右上角 <strong>「⋮」選單</strong> → 選 <strong>「安裝應用程式」</strong> 或 <strong>「加到主畫面」</strong>。</li>
         </ol>
       </div>
 
       <div class="guide-section guide-podcast">
-        <h4>🎧 關螢幕・通勤運動收聽（兩種方式）</h4>
+        <h4>關螢幕・通勤運動背景收聽說明</h4>
         <ol>
-          <li><strong>最簡單（免裝任何軟體）</strong>：直接點選站內 <strong>「🎧 純音版／純音播客」</strong>（講經與日常修持皆有純音版），不經過 YouTube，按下播放後即可直接關閉螢幕、放口袋，並支援單集循環、鎖屏控制與定時關閉！</li>
-          <li><strong>YouTube 影音系列也想關螢幕聽</strong>：免費下載 <strong>Brave 瀏覽器</strong>（設定開啟「背景播放」）開啟本網址並加入主畫面；或有 YouTube Premium 時點「用 YouTube App 開啟」。</li>
+          <li><strong>最簡單（免裝任何軟體）</strong>：直接點選站內 <strong>「純音播客」</strong>（講經與日常修持皆有純音版），不經過 YouTube，按下播放即可關閉螢幕、放口袋，並支援單集循環、鎖屏控制與定時關閉。</li>
+          <li><strong>YouTube 影音也想關螢幕聽</strong>：可免費下載 <strong>Brave 瀏覽器</strong>（設定中開啟「背景播放」）開啟本頁並加入主畫面；或於播放頁點「用 YouTube App 開啟」（YouTube Premium 會員適用）。</li>
         </ol>
       </div>
 
@@ -133,8 +148,8 @@
   <div id="customModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="customModalTitle">
     <div class="modal-box">
       <div class="modal-head">
-        <h3 id="customModalTitle">＋ 自行新增 YouTube 影片或清單</h3>
-        <button type="button" id="closeCustomModalBtn" class="btn-ghost" aria-label="關閉">✕ 關閉</button>
+        <h3 id="customModalTitle">自行新增 YouTube 影音或清單</h3>
+        <button type="button" id="closeCustomModalBtn" class="btn-ghost" aria-label="關閉">關閉</button>
       </div>
 
       <form id="customSeriesForm">
@@ -150,7 +165,7 @@
         </div>
 
         <div class="form-group">
-          <label for="customTitleInput">名稱 *</label>
+          <label for="customTitleInput">標題 *</label>
           <input
             type="text"
             id="customTitleInput"
@@ -203,18 +218,18 @@
     </div>
   </div>
 
-  <!-- 全域原生純音檔播客引擎（跨頁面持續背景播放、支援 iPhone／安卓關螢幕鎖屏控制） -->
+  <!-- 全域原生純音檔播客引擎（跨頁面持續背景播放、支援關螢幕鎖屏控制） -->
   <audio id="globalPodcastAudio" preload="metadata" playsinline></audio>
 
-  <!-- 迷你背景播放條（切回其他分頁瀏覽時，純音播客依然不中斷） -->
+  <!-- 迷你背景播放條 -->
   <div id="miniAudioBar" class="mini-audio-bar" style="display:none;" role="region" aria-label="背景純音播放器">
     <button type="button" id="miniOpenPlayerBtn" class="mini-audio-info">
-      <span class="mini-audio-badge">🎧 播客播放中</span>
+      <span class="mini-audio-badge">純音背景播放中</span>
       <span id="miniAudioTitle" class="mini-audio-title"></span>
     </button>
     <div class="mini-audio-actions">
-      <button type="button" id="miniPlayPauseBtn" class="mini-ctrl-btn" aria-label="播放或暫停">⏸</button>
-      <button type="button" id="miniNextBtn" class="mini-ctrl-btn" aria-label="下一集">⏭</button>
+      <button type="button" id="miniPlayPauseBtn" class="mini-ctrl-btn" aria-label="播放或暫停">暫停</button>
+      <button type="button" id="miniNextBtn" class="mini-ctrl-btn" aria-label="下一集">下首</button>
       <button type="button" id="miniCloseBtn" class="mini-ctrl-btn mini-close" aria-label="停止並關閉">✕</button>
     </div>
   </div>

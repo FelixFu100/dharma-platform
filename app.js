@@ -19,14 +19,14 @@
   };
 
   const appState = {
-    view: "lectures",             // 預設開啟「法師講經」：'lectures' | 'home' | 'study' | 'player'
+    view: "lectures",             // 預設開啟「法師講經」
     previousBrowseView: "lectures",
     practiceSubFilter: "all",     // 'all' | 'nianfo' | 'shurangama-mantra' | 'morning-evening' | 'puja' | 'ddm-meditation' | 'zen-music'
     practiceFormat: "all",        // 'all' | 'podcast' | 'video'
-    lectureSubView: "masters",    // 'masters'(依法師) | 'sutras'(依主題) | 'podcasts'(🎧純音版)
+    lectureSubView: "sutras",     // 預設為「依主題」：'sutras'(依主題) | 'masters'(依法師) | 'podcasts'(純音播客)
     masterGroupFilter: "all",     // 'all' | 'ddm' | 'fgs' | 'other'
-    selectedMasterId: null,       // 已點選法師（兩層極簡導覽）
-    selectedTopicId: null,        // 已點選主題（兩層極簡導覽）
+    selectedMasterId: null,
+    selectedTopicId: null,
     podcastScope: "lectures",     // 'lectures' | 'practice'
     searchQuery: "",
     activeSeriesId: null,
@@ -333,21 +333,21 @@
 
     const cta =
       series.type === "channel"
-        ? "開啟 →"
+        ? "前往頻道 →"
         : isPod
-        ? "🎧 播放"
-        : "▶ 播放";
+        ? "收聽純音 →"
+        : "開始播放 →";
 
     const tag1 = isPod
-      ? `<span class="badge badge-podcast">🎧 純音・關螢幕</span>`
+      ? `<span class="badge badge-podcast">純音・可關螢幕</span>`
       : series.level && series.level.includes("優美")
-      ? `<span class="badge badge-pureland">✨ 優美版</span>`
+      ? `<span class="badge badge-pureland">優美版本</span>`
       : isPractice
-      ? `<span class="badge badge-neutral">📺 影音</span>`
+      ? `<span class="badge badge-neutral">影音修持</span>`
       : getSectBadgeHtml(series.sect);
 
     return `
-      <article class="series-card" data-open-series="${escapeHtml(series.id)}" tabindex="0" role="button">
+      <article class="series-card ${isPod ? "is-podcast-card" : ""}" data-open-series="${escapeHtml(series.id)}" tabindex="0" role="button">
         <div class="card-top">
           <div class="card-badges">
             ${tag1}
@@ -362,7 +362,7 @@
 
         <div class="card-action-row">
           <span class="series-meta">${isPractice ? escapeHtml(countLabel) : `${escapeHtml(master.name)} ・ ${escapeHtml(countLabel)}`}</span>
-          <span class="card-play-pill" ${isPod ? `style="background:var(--success);"` : ""}>${cta}</span>
+          <span class="card-play-pill ${isPod ? "pod-play" : ""}">${cta}</span>
         </div>
       </article>
     `;
@@ -384,18 +384,18 @@
     return `
       <section class="resume-strip">
         <div style="min-width:0;flex:1;">
-          <div class="resume-label">⏱ 繼續上次收聽</div>
+          <div class="resume-label">上次收聽進度</div>
           <div class="resume-title">${escapeHtml(latest.title)}</div>
         </div>
         <button type="button" class="btn-primary" data-open-series="${escapeHtml(latest.id)}" data-open-ep="${prog.lastEpisode}">
-          ▶ 續聽
+          繼續收聽
         </button>
       </section>
     `;
   }
 
   /* ========================================================================
-     主視圖 1：日常修持共修（極簡大按鈕・支援純音關螢幕與優美影音雙版本）
+     主視圖 1：日常修持共修（宋版題印美學・支援純音關螢幕與優美影音）
      ======================================================================== */
   function renderHomeView() {
     const groups = window.DHARMA_DATA.practiceGroups || [];
@@ -406,12 +406,12 @@
     });
 
     const tiles = [
-      { id: "nianfo", cls: "tile-nianfo", icon: "📿", title: "念佛" },
-      { id: "shurangama-mantra", cls: "tile-mantra", icon: "🔔", title: "持咒" },
-      { id: "morning-evening", cls: "tile-morning", icon: "🌅", title: "早晚課" },
-      { id: "puja", cls: "tile-puja", icon: "🕯️", title: "共修懺悔" },
-      { id: "ddm-meditation", cls: "tile-meditation", icon: "🧘", title: "禪修引導" },
-      { id: "zen-music", cls: "tile-music", icon: "🎵", title: "頌缽禪樂" }
+      { id: "nianfo", seal: "念", title: "念佛" },
+      { id: "shurangama-mantra", seal: "咒", title: "持咒" },
+      { id: "morning-evening", seal: "課", title: "早晚課" },
+      { id: "puja", seal: "懺", title: "共修懺悔" },
+      { id: "ddm-meditation", seal: "禪", title: "禪修引導" },
+      { id: "zen-music", seal: "樂", title: "頌缽禪樂" }
     ];
 
     const selectedGroups =
@@ -423,12 +423,15 @@
       .map((g) => {
         const items = allPractice.filter((s) => s.practiceGroup === g.id);
         if (items.length === 0) return "";
-        const shortHeading = tiles.find((t) => t.id === g.id);
+        const meta = tiles.find((t) => t.id === g.id);
         return `
           <section class="group-block" id="practice-${escapeHtml(g.id)}">
             <div class="group-block-head">
-              <h3>${g.icon} ${escapeHtml(shortHeading ? shortHeading.title : g.title)}</h3>
-              <span class="badge badge-neutral">${items.length} 組</span>
+              <h3>
+                <span class="chapter-seal" style="width:32px;height:32px;font-size:0.88rem;">${meta ? meta.seal : "修"}</span>
+                ${escapeHtml(meta ? meta.title : g.title)}
+              </h3>
+              <span class="series-meta">共 ${items.length} 組</span>
             </div>
             <div class="cards-grid">
               ${items.map(renderSimpleCard).join("")}
@@ -439,23 +442,23 @@
       .join("");
 
     return `
-      <div class="section-bar" style="margin-top:0;margin-bottom:10px;">
-        <h3>🙏 日常修持共修</h3>
-        ${appState.practiceSubFilter !== "all" ? `<button type="button" class="btn-secondary" id="showAllPracticeBtn" style="min-height:40px;padding:6px 14px;">看全部 6 項</button>` : ""}
+      <div class="section-bar">
+        <h3>日常修持共修</h3>
+        ${appState.practiceSubFilter !== "all" ? `<button type="button" class="btn-secondary" id="showAllPracticeBtn" style="min-height:38px;padding:6px 14px;">顯示全部</button>` : ""}
       </div>
 
       <div class="mode-tabs-3" role="tablist" aria-label="修持格式切換">
-        <button type="button" class="mode-tab-btn ${appState.practiceFormat === "all" ? "active" : ""}" data-practice-format="all">全部</button>
-        <button type="button" class="mode-tab-btn mode-tab-pod ${appState.practiceFormat === "podcast" ? "active" : ""}" data-practice-format="podcast">🎧 純音關螢幕</button>
-        <button type="button" class="mode-tab-btn ${appState.practiceFormat === "video" ? "active" : ""}" data-practice-format="video">📺 影音優美版</button>
+        <button type="button" class="mode-tab-btn ${appState.practiceFormat === "all" ? "active" : ""}" data-practice-format="all">全部版本</button>
+        <button type="button" class="mode-tab-btn mode-tab-pod ${appState.practiceFormat === "podcast" ? "active" : ""}" data-practice-format="podcast">純音關螢幕</button>
+        <button type="button" class="mode-tab-btn ${appState.practiceFormat === "video" ? "active" : ""}" data-practice-format="video">影音優美版</button>
       </div>
 
       <div class="practice-tiles-compact" aria-label="日常修持六大分類">
         ${tiles
           .map(
             (t) => `
-          <button type="button" class="practice-tile-simple ${t.cls} ${appState.practiceSubFilter === t.id ? "active-tile" : ""}" data-practice-tile="${t.id}">
-            <span class="tile-icon">${t.icon}</span>
+          <button type="button" class="practice-tile-simple ${appState.practiceSubFilter === t.id ? "active-tile" : ""}" data-practice-tile="${t.id}">
+            <span class="chapter-seal">${t.seal}</span>
             <strong>${t.title}</strong>
           </button>`
           )
@@ -467,7 +470,7 @@
   }
 
   /* ========================================================================
-     主視圖 2：法師講經（兩層極簡導覽：先選法師／主題，再看單一清單）
+     主視圖 2：法師講經（預設「依主題」・兩層宋版書目導覽）
      ======================================================================== */
   function getMasterGroupKey(master) {
     if (master.group === "ddm") return "ddm";
@@ -481,16 +484,22 @@
 
     const topHeader = `
       <button type="button" class="top-practice-banner" id="jumpToPracticeHomeBtn">
-        <strong>🙏 日常修持共修（念佛・持咒・早晚課・純音）</strong>
-        <span class="top-practice-banner-cta">進入 →</span>
+        <span class="top-practice-banner-left">
+          <span class="chapter-seal">修</span>
+          <span>
+            <strong>日常修持共修</strong>
+            <span class="top-practice-banner-sub">念佛・持咒・早晚課・八十八佛・純音關螢幕</span>
+          </span>
+        </span>
+        <span class="top-practice-banner-cta">進入修持 →</span>
       </button>
 
       ${renderResumeStrip()}
 
       <div class="mode-tabs-3" role="tablist" aria-label="講經分類方式">
-        <button type="button" class="mode-tab-btn ${appState.lectureSubView === "masters" ? "active" : ""}" data-lecture-sub="masters">👨‍🏫 依法師</button>
-        <button type="button" class="mode-tab-btn ${appState.lectureSubView === "sutras" ? "active" : ""}" data-lecture-sub="sutras">📚 依主題</button>
-        <button type="button" class="mode-tab-btn mode-tab-pod ${appState.lectureSubView === "podcasts" ? "active" : ""}" data-lecture-sub="podcasts">🎧 純音版</button>
+        <button type="button" class="mode-tab-btn ${appState.lectureSubView === "sutras" ? "active" : ""}" data-lecture-sub="sutras">依主題</button>
+        <button type="button" class="mode-tab-btn ${appState.lectureSubView === "masters" ? "active" : ""}" data-lecture-sub="masters">依法師</button>
+        <button type="button" class="mode-tab-btn mode-tab-pod ${appState.lectureSubView === "podcasts" ? "active" : ""}" data-lecture-sub="podcasts">純音播客</button>
       </div>
 
       <div class="simple-search-row">
@@ -499,14 +508,14 @@
           id="lectureSearchInput"
           class="simple-search-input"
           value="${escapeHtml(appState.searchQuery)}"
-          placeholder="🔍 搜尋法師、經名或主題"
-          aria-label="搜尋法師、經名或主題"
+          placeholder="搜尋經名、法師或主題（例：壇經、中論、往生論、聖嚴）"
+          aria-label="搜尋經名、法師或主題"
         />
         ${appState.searchQuery ? `<button type="button" class="btn-secondary" id="clearLectureSearchBtn">清除</button>` : ""}
       </div>
     `;
 
-    // 若輸入關鍵字搜尋，直接顯示符合的精簡結果（不需再層層點選）
+    // 關鍵字即時檢索
     if (q) {
       const matched = getAllSeries().filter((series) => {
         const master = getMasterById(series.masterId);
@@ -520,13 +529,13 @@
       return `
         ${topHeader}
         <div class="drill-header">
-          <h3>🔍 搜尋結果（${matched.length} 部）</h3>
+          <h3>檢索結果（共 ${matched.length} 部）</h3>
         </div>
         <div class="cards-grid">${matched.map(renderSimpleCard).join("")}</div>
       `;
     }
 
-    // 分頁 C：🎧 純音版（Podcast 關螢幕通勤運動專區：包含講經播客＋修持純音）
+    // 分頁 C：純音播客（講經播客＋修持純音）
     if (appState.lectureSubView === "podcasts") {
       const lecturePods = allLectures.filter((s) => s.type === "podcast");
       const practicePods = getPracticeSeries().filter((s) => s.type === "podcast");
@@ -545,7 +554,6 @@
           "hsing-yun",
           "jian-hui"
         ];
-        // 自動補齊任何其他有播客的法師
         lecturePods.forEach((s) => {
           if (!priorityOrder.includes(s.masterId)) priorityOrder.push(s.masterId);
         });
@@ -557,7 +565,7 @@
             return `
               <section class="group-block">
                 <div class="group-block-head">
-                  <h3>🎧 ${escapeHtml(m.name)}</h3>
+                  <h3>${escapeHtml(m.name)}</h3>
                   <span class="badge badge-podcast">${items.length} 部</span>
                 </div>
                 <div class="cards-grid">${items.map(renderSimpleCard).join("")}</div>
@@ -570,17 +578,17 @@
       return `
         ${topHeader}
         <div class="podcast-banner-box">
-          <strong>✓ 原生純音檔：關螢幕、放口袋、通勤運動皆可續播</strong>（支援單集循環與定時關閉）
+          <strong>原生純音檔播客</strong>：關閉螢幕、放入口袋或通勤運動皆可持續播放，支援單集循環、音量調整與定時關閉。
         </div>
         <div class="mode-tabs-2">
-          <button type="button" class="mode-tab-btn mode-tab-pod ${appState.podcastScope === "lectures" ? "active" : ""}" data-pod-scope="lectures">📖 講經播客 (${lecturePods.length})</button>
-          <button type="button" class="mode-tab-btn mode-tab-pod ${appState.podcastScope === "practice" ? "active" : ""}" data-pod-scope="practice">🙏 修持純音 (${practicePods.length})</button>
+          <button type="button" class="mode-tab-btn mode-tab-pod ${appState.podcastScope === "lectures" ? "active" : ""}" data-pod-scope="lectures">講經播客（${lecturePods.length}）</button>
+          <button type="button" class="mode-tab-btn mode-tab-pod ${appState.podcastScope === "practice" ? "active" : ""}" data-pod-scope="practice">修持純音（${practicePods.length}）</button>
         </div>
         ${bodyHtml}
       `;
     }
 
-    // 分頁 B：📚 依主題（兩層直觀導覽）
+    // 分頁 A（預設）：依主題（10 大經典書目題簽，點入單一主題）
     if (appState.lectureSubView === "sutras") {
       if (appState.selectedTopicId) {
         const sutra = getSutraById(appState.selectedTopicId);
@@ -588,8 +596,11 @@
         return `
           ${topHeader}
           <div class="drill-header">
-            <button type="button" class="btn-secondary" id="backToTopicsBtn" style="min-height:42px;padding:6px 14px;">← 換主題</button>
-            <h3>${sutra.icon || "📖"} ${escapeHtml(sutra.shortTitle)}（${items.length}）</h3>
+            <button type="button" class="btn-secondary" id="backToTopicsBtn" style="min-height:40px;padding:6px 14px;">← 返回書目</button>
+            <div class="drill-header-title">
+              <span class="chapter-seal" style="width:34px;height:34px;font-size:0.9rem;">${escapeHtml(sutra.seal || "經")}</span>
+              <h3>${escapeHtml(sutra.shortTitle)}（${items.length} 部）</h3>
+            </div>
           </div>
           <div class="cards-grid">${items.map(renderSimpleCard).join("")}</div>
         `;
@@ -602,8 +613,11 @@
           return `
             <button type="button" class="topic-tile-btn" data-select-topic="${escapeHtml(s.id)}">
               <span class="topic-tile-left">
-                <span class="topic-tile-icon">${s.icon || "📖"}</span>
-                <span class="topic-tile-title">${escapeHtml(s.shortTitle)}</span>
+                <span class="chapter-seal">${escapeHtml(s.seal || "經")}</span>
+                <span class="topic-tile-body">
+                  <span class="topic-tile-title">${escapeHtml(s.shortTitle)}</span>
+                  <span class="topic-tile-cat">${escapeHtml(s.category || "")}</span>
+                </span>
               </span>
               <span class="topic-tile-count">${cnt} 部 →</span>
             </button>
@@ -614,15 +628,18 @@
       return `${topHeader}<div class="topic-grid">${tilesHtml}</div>`;
     }
 
-    // 分頁 A（預設）：👨‍🏫 依法師（道場分頁＋點入單一法師，介面極致乾淨！）
+    // 分頁 B：依法師（道場篩選＋點入單一法師）
     if (appState.selectedMasterId) {
       const m = getMasterById(appState.selectedMasterId);
       const items = allLectures.filter((s) => s.masterId === appState.selectedMasterId);
       return `
         ${topHeader}
         <div class="drill-header">
-          <button type="button" class="btn-secondary" id="backToMastersBtn" style="min-height:42px;padding:6px 14px;">← 換法師</button>
-          <h3>${escapeHtml(m.name)}（${items.length} 部）</h3>
+          <button type="button" class="btn-secondary" id="backToMastersBtn" style="min-height:40px;padding:6px 14px;">← 返回名錄</button>
+          <div class="drill-header-title">
+            <span class="master-seal" style="width:36px;height:36px;font-size:0.82rem;">${escapeHtml(m.seal)}</span>
+            <h3>${escapeHtml(m.name)}（${items.length} 部）</h3>
+          </div>
         </div>
         <div class="cards-grid">${items.map(renderSimpleCard).join("")}</div>
       `;
@@ -631,9 +648,9 @@
     const lineageBar = `
       <div class="lineage-pills" role="tablist" aria-label="道場篩選">
         <button type="button" class="lineage-pill ${appState.masterGroupFilter === "all" ? "active" : ""}" data-master-group="all">全部法師</button>
-        <button type="button" class="lineage-pill ${appState.masterGroupFilter === "ddm" ? "active" : ""}" data-master-group="ddm">🏮 法鼓山</button>
-        <button type="button" class="lineage-pill ${appState.masterGroupFilter === "fgs" ? "active" : ""}" data-master-group="fgs">🪷 佛光山</button>
-        <button type="button" class="lineage-pill ${appState.masterGroupFilter === "other" ? "active" : ""}" data-master-group="other">🙏 淨土・其他</button>
+        <button type="button" class="lineage-pill ${appState.masterGroupFilter === "ddm" ? "active" : ""}" data-master-group="ddm">法鼓山</button>
+        <button type="button" class="lineage-pill ${appState.masterGroupFilter === "fgs" ? "active" : ""}" data-master-group="fgs">佛光山</button>
+        <button type="button" class="lineage-pill ${appState.masterGroupFilter === "other" ? "active" : ""}" data-master-group="other">淨土・經論</button>
       </div>
     `;
 
@@ -649,7 +666,7 @@
             <div class="master-seal">${escapeHtml(m.seal)}</div>
             <div class="master-dir-info">
               <div class="master-dir-name">${escapeHtml(m.name)}</div>
-              <div class="master-dir-role">${escapeHtml(shortRole)}${hasPod ? "・🎧有純音" : ""}</div>
+              <div class="master-dir-role">${escapeHtml(shortRole)}${hasPod ? "・附純音播客" : ""}</div>
             </div>
             <span class="master-dir-count">${items.length} 部 →</span>
           </button>
@@ -672,22 +689,22 @@
       .slice(0, 8);
 
     return `
-      <div class="section-bar" style="margin-top:0;">
-        <h3>★ 我的收藏與收聽紀錄</h3>
-        <button type="button" class="btn-primary" id="openCustomFromStudyBtn">＋ 新增 YouTube 連結</button>
+      <div class="section-bar">
+        <h3>我的收藏與收聽紀錄</h3>
+        <button type="button" class="btn-primary" id="openCustomFromStudyBtn">新增 YouTube 連結</button>
       </div>
 
       <section class="group-block">
-        <div class="group-block-head"><h3>⭐ 我收藏的修持與講座（${favs.length}）</h3></div>
+        <div class="group-block-head"><h3>已收藏（${favs.length}）</h3></div>
         ${
           favs.length > 0
             ? `<div class="cards-grid">${favs.map(renderSimpleCard).join("")}</div>`
-            : `<p style="margin:0;color:var(--text-muted);">點擊卡片右上角的「☆」即可把常聽的念佛或講經加到這裡，以後一點就開！</p>`
+            : `<p style="margin:0;color:var(--text-muted);">點選卡片右上角的「☆」即可把常聽的念佛或講經收入此處。</p>`
         }
       </section>
 
       <section class="group-block">
-        <div class="group-block-head"><h3>⏱ 最近播放紀錄（${recents.length}）</h3></div>
+        <div class="group-block-head"><h3>最近播放（${recents.length}）</h3></div>
         ${
           recents.length > 0
             ? `<div class="cards-grid">${recents.map(renderSimpleCard).join("")}</div>`
@@ -696,14 +713,14 @@
       </section>
 
       <section class="group-block">
-        <div class="group-block-head"><h3>💾 備份與進階管理</h3></div>
+        <div class="group-block-head"><h3>備份與安裝說明</h3></div>
         <div class="controls-row">
-          <button type="button" class="btn-secondary" id="exportDataBtn">⬇ 匯出收藏備份</button>
+          <button type="button" class="btn-secondary" id="exportDataBtn">匯出備份</button>
           <label class="btn-secondary" style="cursor:pointer;">
-            ⬆ 還原收藏備份
+            還原備份
             <input type="file" id="importDataInput" accept=".json" style="display:none;" />
           </label>
-          <button type="button" class="btn-secondary" id="openInstallFromStudyBtn">📲 裝成App／關螢幕聽教學</button>
+          <button type="button" class="btn-secondary" id="openInstallFromStudyBtn">App 安裝與關螢幕說明</button>
         </div>
         ${
           appState.user.customSeries.length > 0
@@ -769,14 +786,14 @@
       })
       .join("");
 
-    const sleepLabel = appState.sleepTimerMinutes > 0 ? `⏰ ${appState.sleepTimerMinutes}分後停` : "⏰ 定時關閉";
+    const sleepLabel = appState.sleepTimerMinutes > 0 ? `${appState.sleepTimerMinutes}分後停` : "定時關閉";
 
     return `
       <div class="player-top-bar">
         <button type="button" class="btn-secondary" id="backToBrowseBtn">← 返回</button>
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
           <button type="button" class="btn-secondary" data-fav-id="${escapeHtml(series.id)}">${fav ? "★ 已收藏" : "☆ 收藏"}</button>
-          ${series.rssUrl ? `<a href="${escapeHtml(series.rssUrl)}" target="_blank" rel="noopener noreferrer" class="btn-secondary">📡 官方 RSS</a>` : ""}
+          ${series.rssUrl ? `<a href="${escapeHtml(series.rssUrl)}" target="_blank" rel="noopener noreferrer" class="btn-secondary">官方 RSS</a>` : ""}
         </div>
       </div>
 
@@ -787,7 +804,7 @@
               <div class="podcast-stage-top">
                 <div class="podcast-cover-seal">${escapeHtml(master.seal)}</div>
                 <div style="min-width:0;flex:1;">
-                  <div class="podcast-live-badge">🎧 原生純音播客・縮小或關螢幕皆可續播</div>
+                  <div class="podcast-live-badge">原生純音播客・關螢幕可續播</div>
                   <h2 class="podcast-ep-heading" id="podcastEpHeading">${escapeHtml(epObj ? epObj.title : series.title)}</h2>
                   <p class="podcast-ep-sub">${escapeHtml(master.name)} ・ 第 ${currentEp} / ${totalEps} 集</p>
                 </div>
@@ -802,13 +819,13 @@
               </div>
 
               <div class="audio-main-transport">
-                <button type="button" class="audio-skip-btn" id="audioBack15Btn">⏪ -15秒</button>
+                <button type="button" class="audio-skip-btn" id="audioBack15Btn">-15秒</button>
                 <button type="button" class="audio-play-big-btn" id="audioPlayPauseBtn" aria-label="播放或暫停">${isPlaying ? "⏸" : "▶"}</button>
-                <button type="button" class="audio-skip-btn" id="audioFwd30Btn">⏩ +30秒</button>
+                <button type="button" class="audio-skip-btn" id="audioFwd30Btn">+30秒</button>
               </div>
 
               <div class="audio-volume-row" aria-label="純音音量調整">
-                <button type="button" class="audio-vol-btn" id="audioMuteBtn" aria-label="靜音或恢復音量">${(audioEl && audioEl.muted) || (appState.user.audioVolume ?? 100) === 0 ? "🔇" : "🔊"}</button>
+                <button type="button" class="audio-vol-btn" id="audioMuteBtn" aria-label="靜音或恢復音量">${(audioEl && audioEl.muted) || (appState.user.audioVolume ?? 100) === 0 ? "靜" : "音"}</button>
                 <button type="button" class="audio-vol-btn" id="audioVolDownBtn" aria-label="降低音量">－</button>
                 <input type="range" id="audioVolumeSlider" class="audio-vol-slider" min="0" max="100" step="5" value="${audioEl && audioEl.muted ? 0 : (appState.user.audioVolume ?? 100)}" aria-label="音量滑桿" />
                 <button type="button" class="audio-vol-btn" id="audioVolUpBtn" aria-label="提高音量">＋</button>
@@ -818,18 +835,18 @@
 
             <div class="player-controls">
               <div class="controls-row">
-                <button type="button" class="btn-secondary" id="prevEpBtn" ${currentEp <= 1 ? "disabled" : ""}>⏮ 上一集</button>
-                <strong style="font-size:0.96rem;">第 ${currentEp} / ${totalEps} 集</strong>
-                <button type="button" class="btn-secondary" id="nextEpBtn" ${currentEp >= totalEps ? "disabled" : ""}>下一集 ⏭</button>
+                <button type="button" class="btn-secondary" id="prevEpBtn" ${currentEp <= 1 ? "disabled" : ""}>上一集</button>
+                <strong style="font-size:0.94rem;">第 ${currentEp} / ${totalEps} 集</strong>
+                <button type="button" class="btn-secondary" id="nextEpBtn" ${currentEp >= totalEps ? "disabled" : ""}>下一集</button>
               </div>
 
               <div class="controls-row">
                 <button type="button" class="btn-secondary ${appState.audioLoopOne ? "btn-loop-active" : ""}" id="toggleLoopOneBtn">
-                  ${appState.audioLoopOne ? "🔁 循環中" : "🔁 單集循環"}
+                  ${appState.audioLoopOne ? "單集循環中" : "單集循環"}
                 </button>
                 <button type="button" class="btn-secondary" id="sleepTimerBtn">${sleepLabel}</button>
                 <button type="button" class="${isEpDone ? "btn-primary" : "btn-secondary"}" id="toggleEpDoneBtn">
-                  ${isEpDone ? "✓ 已聽完" : "○ 標記聽完"}
+                  ${isEpDone ? "✓ 已聽完" : "標記聽完"}
                 </button>
                 <div class="speed-pills" title="調整語速">
                   ${[0.75, 1, 1.25, 1.5]
@@ -846,8 +863,8 @@
           </section>
 
           <details class="notes-details">
-            <summary>✍ 聞思筆記（點擊展開記錄心得）</summary>
-            <textarea id="lectureNoteInput" class="notes-textarea" placeholder="記下喜歡的法語或修持心得（會自動存檔）……">${escapeHtml(noteObj.text)}</textarea>
+            <summary>聞思筆記（點擊展開記錄心得）</summary>
+            <textarea id="lectureNoteInput" class="notes-textarea" placeholder="記下法語或修持心得（自動存檔）……">${escapeHtml(noteObj.text)}</textarea>
             <div style="margin-top:8px;font-size:0.78rem;color:var(--text-muted);" id="noteSavedStatus">
               ${noteObj.updatedAt ? `上次儲存：${formatDate(noteObj.updatedAt)}` : "輸入後自動儲存"}
             </div>
@@ -856,7 +873,7 @@
 
         <aside class="episode-panel">
           <div class="episode-panel-head">
-            <h3>🎧 集數音檔選單</h3>
+            <h3>集數音檔目錄</h3>
             <span class="badge badge-done">已完成 ${prog.doneCount}/${totalEps}</span>
           </div>
           ${rangeTabsHtml ? `<div class="range-tabs">${rangeTabsHtml}</div>` : ""}
@@ -936,9 +953,9 @@
         : `
           <div id="yt-player-mount"></div>
           <div class="podcast-dim-overlay">
-            <div style="font-size:1.3rem;">🎧 播客純聽省電模式</div>
-            <div style="font-size:0.86rem;opacity:0.85;">畫面已調暗防誤觸，聲音持續播放中</div>
-            <button type="button" class="btn-secondary" id="exitPodcastModeBtn" style="color:#1d1915;background:#fdfbf7;min-height:40px;padding:6px 16px;">恢復顯示影片畫面</button>
+            <div style="font-family:var(--font-serif);font-size:1.25rem;">純聽省電模式</div>
+            <div style="font-size:0.86rem;opacity:0.82;">畫面已調暗防誤觸，聲音持續播放中</div>
+            <button type="button" class="btn-secondary" id="exitPodcastModeBtn" style="color:#1d1915;background:#faf6ee;min-height:40px;padding:6px 16px;">恢復顯示畫面</button>
           </div>`;
 
     return `
@@ -947,7 +964,7 @@
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
           <button type="button" class="btn-secondary" data-fav-id="${escapeHtml(series.id)}">${fav ? "★ 已收藏" : "☆ 收藏"}</button>
           <a id="openYoutubeLink" href="${escapeHtml(watchUrl)}" target="_blank" rel="noopener noreferrer" class="btn-primary">
-            📱 用 YouTube App 開啟
+            於 YouTube 開啟
           </a>
         </div>
       </div>
@@ -963,27 +980,27 @@
               series.type !== "channel"
                 ? `
               <div class="podcast-tip-bar">
-                <span>🎧 想縮小或關螢幕當播客收聽？</span>
+                <span>需要純聽省電或關螢幕背景收聽？</span>
                 <div style="display:flex;gap:8px;flex-wrap:wrap;">
                   <button type="button" class="tool-btn" id="togglePodcastModeBtn">
-                    ${appState.podcastMode ? "📺 恢復影片" : "🎧 純聽省電"}
+                    ${appState.podcastMode ? "恢復影片" : "純聽省電"}
                   </button>
                   <button type="button" class="tool-btn tool-btn-accent" id="openPodcastGuideBtn">
-                    關螢幕聽教學
+                    關螢幕說明
                   </button>
                 </div>
               </div>
 
               <div class="player-controls">
                 <div class="controls-row">
-                  <button type="button" class="btn-secondary" id="prevEpBtn" ${currentEp <= 1 ? "disabled" : ""}>⏮ 上一集</button>
-                  <strong style="font-size:0.98rem;">第 ${currentEp} / ${totalEps} ${series.type === "collection" ? "首" : "集"}</strong>
-                  <button type="button" class="btn-secondary" id="nextEpBtn" ${currentEp >= totalEps ? "disabled" : ""}>下一集 ⏭</button>
+                  <button type="button" class="btn-secondary" id="prevEpBtn" ${currentEp <= 1 ? "disabled" : ""}>上一集</button>
+                  <strong style="font-size:0.95rem;">第 ${currentEp} / ${totalEps} ${series.type === "collection" ? "首" : "集"}</strong>
+                  <button type="button" class="btn-secondary" id="nextEpBtn" ${currentEp >= totalEps ? "disabled" : ""}>下一集</button>
                 </div>
 
                 <div class="controls-row">
                   <button type="button" class="${isEpDone ? "btn-primary" : "btn-secondary"}" id="toggleEpDoneBtn">
-                    ${isEpDone ? "✓ 已聽完" : "○ 標記聽完"}
+                    ${isEpDone ? "✓ 已聽完" : "標記聽完"}
                   </button>
                   <div class="speed-pills" title="調整語速">
                     ${[0.75, 1, 1.25, 1.5]
@@ -1003,7 +1020,7 @@
           </section>
 
           <details class="notes-details">
-            <summary>✍ 聞思筆記（點擊展開記錄心得）</summary>
+            <summary>聞思筆記（點擊展開記錄心得）</summary>
             <textarea id="lectureNoteInput" class="notes-textarea" placeholder="記下喜歡的法語或修持心得（會自動存檔）……">${escapeHtml(noteObj.text)}</textarea>
             <div style="margin-top:8px;font-size:0.78rem;color:var(--text-muted);" id="noteSavedStatus">
               ${noteObj.updatedAt ? `上次儲存：${formatDate(noteObj.updatedAt)}` : "輸入後自動儲存"}
@@ -1078,7 +1095,7 @@
     const muteBtn = document.getElementById("audioMuteBtn");
     if (slider) slider.value = String(clamped);
     if (pct) pct.textContent = `${clamped}%`;
-    if (muteBtn) muteBtn.textContent = clamped === 0 ? "🔇" : clamped < 45 ? "🔉" : "🔊";
+    if (muteBtn) muteBtn.textContent = clamped === 0 ? "靜" : "音";
   }
 
   function updateMiniAudioBar() {
@@ -1101,7 +1118,7 @@
     const titleEl = document.getElementById("miniAudioTitle");
     const ppBtn = document.getElementById("miniPlayPauseBtn");
     if (titleEl) titleEl.textContent = (epObj && epObj.title) || series.title;
-    if (ppBtn) ppBtn.textContent = audio.paused ? "▶" : "⏸";
+    if (ppBtn) ppBtn.textContent = audio.paused ? "播放" : "暫停";
   }
 
   function updatePodcastMediaSession(series, episode) {
@@ -1234,7 +1251,7 @@
       const curEl = document.getElementById("audioCurrentTime");
       const durEl = document.getElementById("audioDurationTime");
       const slider = document.getElementById("audioSeekSlider");
-      if (ppBtn) ppBtn.textContent = audio.paused ? "▶" : "⏸";
+      if (ppBtn) ppBtn.textContent = audio.paused ? "播放" : "暫停";
       if (curEl) curEl.textContent = formatAudioTime(audio.currentTime || 0);
       if (Number.isFinite(audio.duration) && audio.duration > 0) {
         if (durEl) durEl.textContent = formatAudioTime(audio.duration);
@@ -1360,13 +1377,13 @@
           clearInterval(sleepInterval);
           showToast("定時時間已到，已自動暫停播放");
           const btn = document.getElementById("sleepTimerBtn");
-          if (btn) btn.textContent = "⏰ 定時關閉";
+          if (btn) btn.textContent = "定時關閉";
         }
       }, 5000);
     }
 
     const btn = document.getElementById("sleepTimerBtn");
-    if (btn) btn.textContent = next > 0 ? `⏰ ${next}分後停` : "⏰ 定時關閉";
+    if (btn) btn.textContent = next > 0 ? `${next}分後停` : "定時關閉";
   }
 
   /* ========================================================================
@@ -1976,7 +1993,7 @@
           const pct = document.getElementById("audioVolPct");
           if (slider) slider.value = "0";
           if (pct) pct.textContent = "靜音";
-          muteBtn.textContent = "🔇";
+          muteBtn.textContent = "靜";
           showToast("已靜音");
         }
       });
@@ -1992,7 +2009,7 @@
       loopBtn.addEventListener("click", () => {
         appState.audioLoopOne = !appState.audioLoopOne;
         loopBtn.classList.toggle("btn-loop-active", appState.audioLoopOne);
-        loopBtn.textContent = appState.audioLoopOne ? "🔁 循環中" : "🔁 單集循環";
+        loopBtn.textContent = appState.audioLoopOne ? "單集循環中" : "單集循環";
         showToast(appState.audioLoopOne ? "已開啟單集循環（念佛／持咒不斷播）" : "已切換為自動播下一集");
       });
     }
@@ -2019,7 +2036,7 @@
       appState.podcastMode = !appState.podcastMode;
       const card = document.getElementById("playerCard");
       if (card) card.classList.toggle("podcast-mode", appState.podcastMode);
-      if (togglePodcast) togglePodcast.textContent = appState.podcastMode ? "📺 恢復影片" : "🎧 純聽省電";
+      if (togglePodcast) togglePodcast.textContent = appState.podcastMode ? "恢復影片" : "純聽省電";
     };
     if (togglePodcast) togglePodcast.addEventListener("click", togglePodcastFn);
     if (exitPodcast) exitPodcast.addEventListener("click", togglePodcastFn);
@@ -2130,7 +2147,7 @@
     document.documentElement.setAttribute("data-font-size", appState.user.fontSize || "normal");
 
     const themeBtn = document.getElementById("themeToggleBtn");
-    if (themeBtn) themeBtn.textContent = appState.user.theme === "dark" ? "☀ 日間" : "☾ 夜間";
+    if (themeBtn) themeBtn.textContent = appState.user.theme === "dark" ? "日間" : "夜間";
 
     const fontMap = { normal: "標準字", large: "大字", xlarge: "特大字" };
     const fontBtn = document.getElementById("fontCycleBtn");
