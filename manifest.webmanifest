@@ -1,7 +1,7 @@
 {
-  "name": "法海津梁｜漢傳佛教影音藏經閣",
+  "name": "法海津梁｜寬心聞妙法・證果登彼岸",
   "short_name": "法海津梁",
-  "description": "日常修持共修（念佛・楞嚴咒・共修法會・法鼓山禪修）與禪宗淨土宗大德開示影音平台",
+  "description": "禪淨雙修法門專精平台：漢傳大德講經、原生純音播客與日常念佛持咒共修",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",

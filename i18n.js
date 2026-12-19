@@ -93,7 +93,7 @@
       footerOriginP2: "本頻道以<strong>禪淨雙修法門</strong>為主軸——融合禪宗「明心見性、當下覺察」與淨土宗「信願持名、安住彌陀」之圓融修持，將散落於各處的漢傳大德經典講座與日常念佛、持咒、早晚課彙整於同一清淨介面，願成為您在浩瀚法海中聞思修持的一座橋樑，每次打開皆能安穩銜接、循序深入。",
       footerOriginSign: "—— 寬證合十敬輯，願以此功德，普及於一切。",
       footerTitle: "法海津梁　禪淨雙修・漢傳佛教講經與日常修持",
-      footerNote: "影音與純音均連結自各弘法道場公開頻道，版權歸原道場所有。",
+      footerNote: "影音與純音均連結自各弘法道場公開頻道，版權歸原道場所有；本平台不蒐集個人資料，紀錄皆存於您的裝置。如有版權異議請來信聯繫，將立即配合下架。",
       footerSeal: "寬證",
       footerCredit: "發心整理與設計：寬證（Felix）　｜　聯繫窗口：<a href=\"mailto:yusiang.felix@gmail.com\">yusiang.felix@gmail.com</a>",
       toastLang: "已切換為繁體中文"
@@ -162,7 +162,7 @@
       footerOriginP2: "Rooted in <strong>Chan & Pure Land Dual Practice (禪淨雙修)</strong>—harmonizing Chan mindful awakening with Pure Land Amitabha mindfulness—this sanctuary gathers scattered Dharma lectures, audio podcasts, and daily chanting into one tranquil home.",
       footerOriginSign: "— Curated with palms joined by Kuan-Zheng (寬證). May all beings share the merit.",
       footerTitle: "Dharma Sea Bridge · Chan & Pure Land Lectures & Practice",
-      footerNote: "All videos and audio streams link directly to public Dharma channels; copyrights belong to their respective monasteries.",
+      footerNote: "All media links to public Dharma channels; copyrights belong to respective monasteries. Zero tracking—all data stays on your device. Contact us for any takedown requests.",
       footerSeal: "寬證",
       footerCredit: "Curated & Designed by Kuan-Zheng (Felix) | Contact: <a href=\"mailto:yusiang.felix@gmail.com\">yusiang.felix@gmail.com</a>",
       toastLang: "Switched to English"

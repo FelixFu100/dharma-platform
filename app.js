@@ -105,6 +105,11 @@
     return JSON.parse(JSON.stringify(o));
   }
 
+  function safeHttpUrl(u) {
+    const s = String(u || "").trim();
+    return /^https?:\/\//i.test(s) ? s : "";
+  }
+
   function escapeHtml(str) {
     if (str == null) return "";
     return String(str)
@@ -901,7 +906,7 @@
         <button type="button" class="btn-secondary" id="backToBrowseBtn">← 返回</button>
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
           <button type="button" class="btn-secondary" data-fav-id="${escapeHtml(series.id)}">${fav ? "★ 已收藏" : "☆ 收藏"}</button>
-          ${series.rssUrl ? `<a href="${escapeHtml(series.rssUrl)}" target="_blank" rel="noopener noreferrer" class="btn-secondary">官方 RSS</a>` : ""}
+          ${safeHttpUrl(series.rssUrl) ? `<a href="${escapeHtml(safeHttpUrl(series.rssUrl))}" target="_blank" rel="noopener noreferrer" class="btn-secondary">官方 RSS</a>` : ""}
         </div>
       </div>
 
@@ -1056,7 +1061,7 @@
           <div class="channel-placeholder">
             <h3 style="margin:0;font-family:var(--font-serif);">${escapeHtml(series.title)}</h3>
             <p style="margin:0;opacity:0.85;">請點下方按鈕前往 YouTube 官方頻道挑選播放</p>
-            <a href="${escapeHtml(watchUrl)}" target="_blank" rel="noopener noreferrer" class="btn-primary">▶ 開啟 YouTube 官方頻道 ↗</a>
+            <a href="${escapeHtml(safeHttpUrl(watchUrl) || "#")}" target="_blank" rel="noopener noreferrer" class="btn-primary">▶ 開啟 YouTube 官方頻道 ↗</a>
           </div>`
         : `
           <div id="yt-player-mount"></div>
@@ -1071,7 +1076,7 @@
         <button type="button" class="btn-secondary" id="backToBrowseBtn">← 返回</button>
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
           <button type="button" class="btn-secondary" data-fav-id="${escapeHtml(series.id)}">${fav ? "★ 已收藏" : "☆ 收藏"}</button>
-          <a id="openYoutubeLink" href="${escapeHtml(watchUrl)}" target="_blank" rel="noopener noreferrer" class="btn-primary">
+          <a id="openYoutubeLink" href="${escapeHtml(safeHttpUrl(watchUrl) || "#")}" target="_blank" rel="noopener noreferrer" class="btn-primary">
             於 YouTube 開啟
           </a>
         </div>
@@ -1166,7 +1171,7 @@
               ? `
             ${rangeTabsHtml ? `<div class="range-tabs">${rangeTabsHtml}</div>` : ""}
             <div class="episode-grid">${epButtonsHtml}</div>`
-              : `<a href="${escapeHtml(watchUrl)}" target="_blank" rel="noopener noreferrer" class="btn-primary btn-block">在 YouTube 觀看更多 ↗</a>`
+              : `<a href="${escapeHtml(safeHttpUrl(watchUrl) || "#")}" target="_blank" rel="noopener noreferrer" class="btn-primary btn-block">在 YouTube 觀看更多 ↗</a>`
           }
         </aside>
       </div>
@@ -2224,7 +2229,25 @@
         const reader = new FileReader();
         reader.onload = () => {
           try {
-            appState.user = { ...cloneObj(DEFAULT_USER_STATE), ...JSON.parse(String(reader.result)) };
+            const parsed = JSON.parse(String(reader.result));
+            if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) throw new Error("invalid");
+            const validThemes = ["dark", "light", "nordic"];
+            const validLangs = ["zh-Hant", "zh-Hans", "en"];
+            const validFonts = ["normal", "large", "xlarge"];
+            appState.user = {
+              ...cloneObj(DEFAULT_USER_STATE),
+              theme: validThemes.includes(parsed.theme) ? parsed.theme : "dark",
+              lang: validLangs.includes(parsed.lang) ? parsed.lang : "zh-Hant",
+              fontSize: validFonts.includes(parsed.fontSize) ? parsed.fontSize : "normal",
+              audioVolume: typeof parsed.audioVolume === "number" ? Math.max(0, Math.min(100, parsed.audioVolume)) : 100,
+              favorites: Array.isArray(parsed.favorites) ? parsed.favorites.filter((x) => typeof x === "string") : [],
+              progress: parsed.progress && typeof parsed.progress === "object" && !Array.isArray(parsed.progress) ? parsed.progress : {},
+              notes: parsed.notes && typeof parsed.notes === "object" && !Array.isArray(parsed.notes) ? parsed.notes : {},
+              customSeries: Array.isArray(parsed.customSeries)
+                ? parsed.customSeries.filter((s) => s && typeof s === "object" && typeof s.id === "string" && typeof s.title === "string")
+                : [],
+              themeV2Migrated: true
+            };
             saveUserState();
             applyAppearance();
             renderCurrentView();
