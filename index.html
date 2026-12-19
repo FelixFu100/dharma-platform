@@ -30,24 +30,32 @@
       <div class="brand" id="brandHome" role="button" tabindex="0" title="返回法海津梁首頁">
         <img src="./icons/icon-192.png?v=14" alt="法海津梁識別徽章" class="brand-logo-img" width="42" height="42" />
         <div class="brand-text">
-          <h1>法海津梁</h1>
-          <p>漢傳影音藏經閣</p>
+          <h1 data-i18n="brandTitle">法海津梁</h1>
+          <p data-i18n="brandSubtitle">寬心入禪・證悟歸淨</p>
         </div>
       </div>
 
       <!-- 桌機／橫向平板三大主導覽 -->
       <nav class="desktop-nav" aria-label="主要功能選單">
-        <button type="button" class="nav-tab active" data-nav="lectures">法師講經</button>
-        <button type="button" class="nav-tab" data-nav="home">日常修持</button>
-        <button type="button" class="nav-tab" data-nav="study">我的收藏</button>
+        <button type="button" class="nav-tab active" data-nav="lectures" data-i18n="navLectures">法師講經</button>
+        <button type="button" class="nav-tab" data-nav="home" data-i18n="navPractice">日常修持</button>
+        <button type="button" class="nav-tab" data-nav="study" data-i18n="navStudy">我的收藏</button>
       </nav>
 
-      <!-- 精簡工具列：三種風格切換（深夜預設／水墨日間／北歐療癒）＋字級＋安裝 -->
+      <!-- 精簡工具列：三語言切換（繁／简／EN）＋三風格切換＋字級＋安裝 -->
       <div class="header-tools">
+        <div class="lang-switcher" role="group" aria-label="語言切換">
+          <button type="button" class="lang-chip active" data-set-lang="zh-Hant" title="繁體中文">繁</button>
+          <button type="button" class="lang-chip" data-set-lang="zh-Hans" title="简体中文">简</button>
+          <button type="button" class="lang-chip" data-set-lang="en" title="English">EN</button>
+        </div>
+        <button type="button" id="langCycleBtn" class="tool-btn tool-btn-lang-mobile" title="切換語言：繁／简／EN">
+          繁
+        </button>
         <div class="theme-switcher" role="group" aria-label="介面風格切換">
-          <button type="button" class="theme-chip active" data-set-theme="dark" title="深夜流光（夜間預設）">深夜</button>
-          <button type="button" class="theme-chip" data-set-theme="light" title="新中式水墨（日間版）">水墨</button>
-          <button type="button" class="theme-chip" data-set-theme="nordic" title="北歐療癒（柔和版）">療癒</button>
+          <button type="button" class="theme-chip active" data-set-theme="dark" data-i18n="themeDark" title="深夜流光（夜間預設）">深夜</button>
+          <button type="button" class="theme-chip" data-set-theme="light" data-i18n="themeLight" title="新中式水墨（日間版）">水墨</button>
+          <button type="button" class="theme-chip" data-set-theme="nordic" data-i18n="themeNordic" title="北歐療癒（柔和版）">療癒</button>
         </div>
         <button type="button" id="themeToggleBtn" class="tool-btn tool-btn-theme-mobile" title="切換風格：深夜／水墨／療癒">
           深夜
@@ -55,7 +63,7 @@
         <button type="button" id="fontCycleBtn" class="tool-btn" title="切換文字大小（標準／大字／特大）">
           標準字
         </button>
-        <button type="button" id="openInstallBtn" class="tool-btn tool-btn-accent" title="安裝到手機或平板主畫面・關螢幕收聽說明">
+        <button type="button" id="openInstallBtn" class="tool-btn tool-btn-accent" data-i18n="btnInstall" title="安裝到手機或平板主畫面・關螢幕收聽說明">
           安裝
         </button>
       </div>
@@ -71,24 +79,24 @@
       <div class="footer-origin-head">
         <img src="./icons/brand-emblem.png?v=14" alt="法海津梁識別徽章" class="footer-origin-emblem" width="52" height="52" />
         <div>
-          <h4 class="footer-origin-title">關於「法海津梁」的命名由來</h4>
-          <p class="footer-origin-sub">漢傳佛教影音藏經閣・專屬識別印記</p>
+          <h4 class="footer-origin-title" data-i18n="footerOriginTitle">關於「法海津梁」與禪淨雙修初心</h4>
+          <p class="footer-origin-sub" data-i18n="footerOriginSub">寬心入禪・證悟歸淨｜禪淨雙修法門專精平台</p>
         </div>
       </div>
-      <p class="footer-origin-text">
+      <p class="footer-origin-text" data-i18n-html="footerOriginP1">
         <strong>法海</strong>，喻佛法深廣如大海——「佛法大海，信為能入，智為能度」；
         <strong>津梁</strong>，指渡口與橋樑，古德常以「入道之津梁」讚譽能引路契入佛法核心的總集。
       </p>
-      <p class="footer-origin-text">
-        網路上的高僧講經與共修影音散落各處、集數龐雜；本平台將諸大德經典講座與日常念佛、持咒、早晚課彙整於同一清淨介面，願成為您在浩瀚法海中聞思修持的一座橋樑，每次打開皆能安穩銜接、循序深入。
+      <p class="footer-origin-text" data-i18n-html="footerOriginP2">
+        本頻道以<strong>禪淨雙修法門</strong>為主軸——融合禪宗「明心見性、當下覺察」與淨土宗「信願持名、安住彌陀」之圓融修持，將散落於各處的漢傳大德經典講座與日常念佛、持咒、早晚課彙整於同一清淨介面，願成為您在浩瀚法海中聞思修持的一座橋樑，每次打開皆能安穩銜接、循序深入。
       </p>
-      <p class="footer-origin-sign">—— 寬證合十敬輯，願以此功德，普及於一切。</p>
+      <p class="footer-origin-sign" data-i18n="footerOriginSign">—— 寬證合十敬輯，願以此功德，普及於一切。</p>
     </section>
-    <p class="footer-title">法海津梁　漢傳佛教講經與日常修持</p>
-    <p class="footer-note">影音與純音均連結自各弘法道場公開頻道，版權歸原道場所有。</p>
+    <p class="footer-title" data-i18n="footerTitle">法海津梁　禪淨雙修・漢傳佛教講經與日常修持</p>
+    <p class="footer-note" data-i18n="footerNote">影音與純音均連結自各弘法道場公開頻道，版權歸原道場所有。</p>
     <p class="footer-credit">
-      <span class="footer-seal" aria-hidden="true">寬證</span>
-      <span>發心整理與設計：寬證（Felix）　｜　聯繫窗口：<a href="mailto:yusiang.felix@gmail.com">yusiang.felix@gmail.com</a></span>
+      <span class="footer-seal" aria-hidden="true" data-i18n="footerSeal">寬證</span>
+      <span data-i18n-html="footerCredit">發心整理與設計：寬證（Felix）　｜　聯繫窗口：<a href="mailto:yusiang.felix@gmail.com">yusiang.felix@gmail.com</a></span>
     </p>
   </footer>
 
@@ -99,7 +107,7 @@
         <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
         <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
       </svg>
-      <span class="bnav-label">法師講經</span>
+      <span class="bnav-label" data-i18n="navLectures">法師講經</span>
     </button>
     <button type="button" class="bottom-nav-btn" data-nav="home">
       <svg class="bnav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -110,13 +118,13 @@
         <line x1="3" y1="12" x2="9" y2="12"/>
         <line x1="15" y1="12" x2="21" y2="12"/>
       </svg>
-      <span class="bnav-label">日常修持</span>
+      <span class="bnav-label" data-i18n="navPractice">日常修持</span>
     </button>
     <button type="button" class="bottom-nav-btn" data-nav="study">
       <svg class="bnav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/>
       </svg>
-      <span class="bnav-label">我的收藏</span>
+      <span class="bnav-label" data-i18n="navStudy">我的收藏</span>
     </button>
   </nav>
 
@@ -259,6 +267,7 @@
 
   <script src="data.js"></script>
   <script src="podcast-data.js"></script>
+  <script src="i18n.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
