@@ -21,7 +21,8 @@
     view: "lectures",             // 預設開啟「法師講經」：'lectures' | 'home' | 'study' | 'player'
     previousBrowseView: "lectures",
     practiceSubFilter: "all",     // 'all' | 'nianfo' | 'shurangama-mantra' | 'puja' | 'ddm-meditation'
-    lectureSubView: "sutras",     // 'sutras' | 'masters'
+    lectureSubView: "sutras",     // 'sutras'(依主題／經典) | 'masters'(依法師)
+    topicFilter: "all",           // 主題快捷篩選
     sectFilter: "all",            // 'all' | 'chan' | 'pureland' | 'dual'
     ddmOnly: false,
     searchQuery: "",
@@ -456,6 +457,9 @@
     return getLectureSeries().filter((series) => {
       if (appState.ddmOnly && !series.ddmHall) return false;
       if (appState.sectFilter !== "all" && series.sect !== appState.sectFilter) return false;
+      if (appState.lectureSubView === "sutras" && appState.topicFilter !== "all" && series.sutraId !== appState.topicFilter) {
+        return false;
+      }
       if (q) {
         const master = getMasterById(series.masterId);
         const sutra = getSutraById(series.sutraId);
@@ -487,9 +491,9 @@
       ${renderResumeStrip()}
 
       <div class="section-bar" style="margin-top:0;">
-        <h3>📖 法師講經開示</h3>
+        <h3>📖 法師講經與佛法演講</h3>
         <div class="segment-switch" role="tablist">
-          <button type="button" class="segment-btn ${appState.lectureSubView === "sutras" ? "active" : ""}" data-lecture-sub="sutras">依經典找</button>
+          <button type="button" class="segment-btn ${appState.lectureSubView === "sutras" ? "active" : ""}" data-lecture-sub="sutras">依主題／經典</button>
           <button type="button" class="segment-btn ${appState.lectureSubView === "masters" ? "active" : ""}" data-lecture-sub="masters">依法師找</button>
         </div>
       </div>
@@ -500,8 +504,8 @@
           id="lectureSearchInput"
           class="simple-search-input"
           value="${escapeHtml(appState.searchQuery)}"
-          placeholder="🔍 搜尋經名或法師（例：金剛經、楞嚴經、聖嚴、見輝）"
-          aria-label="搜尋經名或法師"
+          placeholder="🔍 搜尋主題、經名或法師（例：默照、話頭、常啟、繼程、見輝）"
+          aria-label="搜尋主題、經名或法師"
         />
         ${appState.searchQuery ? `<button type="button" class="btn-secondary" id="clearLectureSearchBtn">清除</button>` : ""}
       </div>
@@ -513,6 +517,23 @@
         <button type="button" class="sect-pill ${appState.sectFilter === "pureland" && !appState.ddmOnly ? "active" : ""}" data-sect="pureland">淨土宗</button>
         <button type="button" class="sect-pill ${appState.sectFilter === "dual" && !appState.ddmOnly ? "active" : ""}" data-sect="dual">禪淨雙修</button>
       </div>
+
+      ${
+        appState.lectureSubView === "sutras"
+          ? `
+        <div class="topic-pills" aria-label="主題快速篩選">
+          <button type="button" class="topic-pill ${appState.topicFilter === "all" ? "active" : ""}" data-topic-filter="all">全部主題</button>
+          ${window.DHARMA_DATA.sutras
+            .map(
+              (s) => `
+            <button type="button" class="topic-pill ${appState.topicFilter === s.id ? "active" : ""}" data-topic-filter="${escapeHtml(s.id)}">
+              ${s.icon || "📖"} ${escapeHtml(s.shortTitle)}
+            </button>`
+            )
+            .join("")}
+        </div>`
+          : ""
+      }
     `;
 
     if (filtered.length === 0) {
@@ -558,7 +579,7 @@
       return `${topControls}<div class="master-grid">${mastersHtml}</div>`;
     }
 
-    // 依經典分組
+    // 依主題／經典分組
     const sutrasHtml = window.DHARMA_DATA.sutras
       .map((sutra) => {
         const items = filtered.filter((s) => s.sutraId === sutra.id);
@@ -566,10 +587,13 @@
         return `
           <section class="group-block">
             <div class="group-block-head">
-              <h3>
-                《${escapeHtml(sutra.title)}》
-                <span class="badge badge-neutral">${items.length} 部</span>
-              </h3>
+              <div>
+                <h3>
+                  ${sutra.icon || "📖"} ${escapeHtml(sutra.title)}
+                  <span class="badge badge-neutral">${items.length} 部</span>
+                </h3>
+                ${sutra.summary ? `<p class="practice-hero-sub" style="margin-top:4px;">${escapeHtml(sutra.summary)}</p>` : ""}
+              </div>
             </div>
             <div class="cards-grid">
               ${items.map(renderSimpleCard).join("")}
@@ -1271,11 +1295,20 @@
       });
     }
 
+    root.querySelectorAll("[data-topic-filter]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const tid = btn.getAttribute("data-topic-filter");
+        appState.topicFilter = appState.topicFilter === tid ? "all" : tid;
+        renderCurrentView();
+      });
+    });
+
     const resetLecture = document.getElementById("resetLectureFiltersBtn");
     if (resetLecture) {
       resetLecture.addEventListener("click", () => {
         appState.sectFilter = "all";
         appState.ddmOnly = false;
+        appState.topicFilter = "all";
         appState.searchQuery = "";
         renderCurrentView();
       });
