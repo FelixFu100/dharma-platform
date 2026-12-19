@@ -9,7 +9,8 @@
   const STORAGE_KEY = "dharma_platform_state_v1";
 
   const DEFAULT_USER_STATE = {
-    theme: "light",
+    theme: "dark",      // 預設：dark(方案C深夜流光) | light(方案D新中式水墨) | nordic(方案E北歐療癒)
+    themeV2Migrated: true,
     fontSize: "normal", // normal(18px) | large(20px) | xlarge(23px)
     audioVolume: 100,   // 純音播客音量（0~100）
     favorites: [],
@@ -69,9 +70,17 @@
       const raw = localStorage.getItem(STORAGE_KEY);
       if (!raw) return cloneObj(DEFAULT_USER_STATE);
       const parsed = JSON.parse(raw);
+      const validThemes = ["dark", "light", "nordic"];
+      const resolvedTheme = !parsed.themeV2Migrated
+        ? "dark"
+        : validThemes.includes(parsed.theme)
+          ? parsed.theme
+          : "dark";
       return {
         ...cloneObj(DEFAULT_USER_STATE),
         ...parsed,
+        theme: resolvedTheme,
+        themeV2Migrated: true,
         favorites: Array.isArray(parsed.favorites) ? parsed.favorites : [],
         progress: parsed.progress && typeof parsed.progress === "object" ? parsed.progress : {},
         notes: parsed.notes && typeof parsed.notes === "object" ? parsed.notes : {},
@@ -368,7 +377,15 @@
     `;
   }
 
-  function renderResumeStrip() {
+  function getTimeGreeting() {
+    const h = new Date().getHours();
+    if (h >= 5 && h < 11) return "早安，願今日身心自在";
+    if (h >= 11 && h < 14) return "午安，片刻靜心安住當下";
+    if (h >= 14 && h < 18) return "午後好，一盞茶香聞法修心";
+    return "晚安，願今夜清淨安眠";
+  }
+
+  function renderModernHero() {
     const all = getAllSeries();
     let latest = null;
     let latestTime = 0;
@@ -379,17 +396,92 @@
         latest = s;
       }
     }
-    if (!latest) return "";
-    const prog = getSeriesProgress(latest);
-    return `
-      <section class="resume-strip">
-        <div style="min-width:0;flex:1;">
-          <div class="resume-label">上次收聽進度</div>
-          <div class="resume-title">${escapeHtml(latest.title)}</div>
+
+    const r = 21;
+    const circ = 2 * Math.PI * r;
+    let resumeHtml = "";
+    if (latest) {
+      const prog = getSeriesProgress(latest);
+      const pct = Math.max(4, Math.min(100, prog.percent || Math.round((prog.lastEpisode / Math.max(1, latest.episodeCount || 1)) * 100)));
+      const offset = circ * (1 - pct / 100);
+      resumeHtml = `
+        <div class="hero-resume-card">
+          <div class="hero-ring-wrap" aria-hidden="true">
+            <svg class="hero-ring-svg" viewBox="0 0 52 52">
+              <circle class="hero-ring-bg" cx="26" cy="26" r="${r}"></circle>
+              <circle class="hero-ring-fg" cx="26" cy="26" r="${r}" stroke-dasharray="${circ.toFixed(1)}" stroke-dashoffset="${offset.toFixed(1)}"></circle>
+            </svg>
+            <span class="hero-ring-pct">${pct}%</span>
+          </div>
+          <div class="hero-resume-meta">
+            <div class="hero-resume-label">上次收聽進度</div>
+            <div class="hero-resume-title">${escapeHtml(latest.title)}</div>
+            <div class="hero-resume-ep">第 ${prog.lastEpisode} 集・共 ${latest.episodeCount || 1} 集</div>
+          </div>
+          <button type="button" class="btn-primary" style="min-height:42px;padding:8px 16px;flex-shrink:0;" data-open-series="${escapeHtml(latest.id)}" data-open-ep="${prog.lastEpisode}">
+            繼續聽
+          </button>
         </div>
-        <button type="button" class="btn-primary" data-open-series="${escapeHtml(latest.id)}" data-open-ep="${prog.lastEpisode}">
-          繼續收聽
-        </button>
+      `;
+    } else {
+      const featuredPod = all.find((s) => s.id === "pod-shengyen-diamond") || all[0];
+      resumeHtml = featuredPod
+        ? `
+        <div class="hero-resume-card">
+          <div class="hero-ring-wrap" aria-hidden="true">
+            <svg class="hero-ring-svg" viewBox="0 0 52 52">
+              <circle class="hero-ring-bg" cx="26" cy="26" r="${r}"></circle>
+              <circle class="hero-ring-fg" cx="26" cy="26" r="${r}" stroke-dasharray="${circ.toFixed(1)}" stroke-dashoffset="${(circ * 0.72).toFixed(1)}"></circle>
+            </svg>
+            <span class="hero-ring-pct">▶</span>
+          </div>
+          <div class="hero-resume-meta">
+            <div class="hero-resume-label">今日精選純音・關螢幕可聽</div>
+            <div class="hero-resume-title">${escapeHtml(featuredPod.title)}</div>
+            <div class="hero-resume-ep">無廣告清淨音源・共 ${featuredPod.episodeCount || 1} 集</div>
+          </div>
+          <button type="button" class="btn-primary" style="min-height:42px;padding:8px 16px;flex-shrink:0;" data-open-series="${escapeHtml(featuredPod.id)}" data-open-ep="1">
+            立即聽
+          </button>
+        </div>
+      `
+        : "";
+    }
+
+    const quickItems = [
+      { action: "practice", filter: "nianfo", badge: "念", label: "念佛" },
+      { action: "practice", filter: "shurangama-mantra", badge: "咒", label: "持咒" },
+      { action: "practice", filter: "morning-evening", badge: "課", label: "早晚課" },
+      { action: "practice", filter: "puja", badge: "懺", label: "共修" },
+      { action: "practice", filter: "ddm-meditation", badge: "禪", label: "禪修" },
+      { action: "podcasts", filter: "all", badge: "音", label: "純音播客" }
+    ];
+
+    return `
+      <section class="modern-hero" aria-label="法海津梁導覽總覽">
+        <div>
+          <span class="hero-eyebrow">法海津梁・清淨聞思</span>
+          <h2 class="hero-heading">${escapeHtml(getTimeGreeting())}</h2>
+          <p class="hero-sub">彙整漢傳諸大德經典講記、無廣告純音播客與日常共修定課。</p>
+          ${resumeHtml}
+        </div>
+        <div class="hero-dial-panel">
+          <div class="hero-dial-head">
+            <span>日常修持快捷盤</span>
+            <button type="button" class="hero-dial-link" id="jumpToPracticeHomeBtn">全部修持 →</button>
+          </div>
+          <div class="hero-quick-grid">
+            ${quickItems
+              .map(
+                (q) => `
+              <button type="button" class="hero-quick-pill" data-hero-action="${q.action}" data-hero-filter="${q.filter}">
+                <span class="hero-quick-badge">${q.badge}</span>
+                <span class="hero-quick-label">${q.label}</span>
+              </button>`
+              )
+              .join("")}
+          </div>
+        </div>
       </section>
     `;
   }
@@ -484,18 +576,7 @@
     const q = appState.searchQuery.trim().toLowerCase();
 
     const topHeader = `
-      <button type="button" class="top-practice-banner" id="jumpToPracticeHomeBtn">
-        <span class="top-practice-banner-left">
-          <span class="chapter-seal">修</span>
-          <span>
-            <strong>日常修持共修</strong>
-            <span class="top-practice-banner-sub">念佛・持咒・早晚課・八十八佛・純音關螢幕</span>
-          </span>
-        </span>
-        <span class="top-practice-banner-cta">進入修持 →</span>
-      </button>
-
-      ${renderResumeStrip()}
+      ${renderModernHero()}
 
       <div class="mode-tabs-3" role="tablist" aria-label="講經分類方式">
         <button type="button" class="mode-tab-btn ${appState.lectureSubView === "sutras" ? "active" : ""}" data-lecture-sub="sutras">依主題</button>
@@ -1766,6 +1847,25 @@
       btn.addEventListener("click", (e) => toggleFavorite(btn.getAttribute("data-fav-id"), e));
     });
 
+    // 講經頁快捷盤一鍵進入修持分類或純音播客
+    root.querySelectorAll("[data-hero-action]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const act = btn.getAttribute("data-hero-action");
+        const flt = btn.getAttribute("data-hero-filter") || "all";
+        if (act === "podcasts") {
+          appState.view = "lectures";
+          appState.lectureSubView = "podcasts";
+          appState.selectedTopicId = null;
+          appState.selectedMasterId = null;
+        } else {
+          appState.practiceSubFilter = flt;
+          appState.view = "home";
+        }
+        renderCurrentView();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    });
+
     // 講經頁最上方「日常修持共修」一鍵進入
     const jumpPracticeHome = document.getElementById("jumpToPracticeHomeBtn");
     if (jumpPracticeHome) {
@@ -2147,11 +2247,22 @@
   }
 
   function applyAppearance() {
-    document.documentElement.setAttribute("data-theme", appState.user.theme || "light");
+    const theme = appState.user.theme || "dark";
+    document.documentElement.setAttribute("data-theme", theme);
     document.documentElement.setAttribute("data-font-size", appState.user.fontSize || "normal");
 
+    const themeLabels = { dark: "深夜", light: "水墨", nordic: "療癒" };
+    const themeColors = { dark: "#0B0F17", light: "#F5F3EC", nordic: "#FAF6EF" };
+
+    const metaColor = document.getElementById("metaThemeColor");
+    if (metaColor) metaColor.setAttribute("content", themeColors[theme] || "#0B0F17");
+
+    document.querySelectorAll(".theme-chip[data-set-theme]").forEach((chip) => {
+      chip.classList.toggle("active", chip.getAttribute("data-set-theme") === theme);
+    });
+
     const themeBtn = document.getElementById("themeToggleBtn");
-    if (themeBtn) themeBtn.textContent = appState.user.theme === "dark" ? "日間" : "夜間";
+    if (themeBtn) themeBtn.textContent = themeLabels[theme] || "深夜";
 
     const fontMap = { normal: "標準字", large: "大字", xlarge: "特大字" };
     const fontBtn = document.getElementById("fontCycleBtn");
@@ -2309,10 +2420,32 @@
       showToast(next === "xlarge" ? "已切換為特大字體" : next === "large" ? "已切換為大字體" : "已切換為標準大字");
     });
 
+    const themeToasts = {
+      dark: "已切換為「深夜流光」夜間風格",
+      light: "已切換為「新中式水墨」日間風格",
+      nordic: "已切換為「北歐療癒」柔和風格"
+    };
+
+    document.querySelectorAll(".theme-chip[data-set-theme]").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        const next = chip.getAttribute("data-set-theme");
+        appState.user.theme = next;
+        appState.user.themeV2Migrated = true;
+        saveUserState();
+        applyAppearance();
+        showToast(themeToasts[next] || "已切換介面風格");
+      });
+    });
+
     document.getElementById("themeToggleBtn").addEventListener("click", () => {
-      appState.user.theme = appState.user.theme === "dark" ? "light" : "dark";
+      const order = ["dark", "light", "nordic"];
+      const cur = appState.user.theme || "dark";
+      const next = order[(order.indexOf(cur) + 1) % order.length];
+      appState.user.theme = next;
+      appState.user.themeV2Migrated = true;
       saveUserState();
       applyAppearance();
+      showToast(themeToasts[next] || "已切換介面風格");
     });
 
     document.addEventListener("keydown", (e) => {

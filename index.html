@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-Hant" data-theme="light" data-font-size="normal">
+<html lang="zh-Hant" data-theme="dark" data-font-size="normal">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
@@ -8,7 +8,7 @@
 
   <!-- iPhone & 安卓平板 PWA App 設定 -->
   <link rel="manifest" href="./manifest.webmanifest" />
-  <meta name="theme-color" content="#963329" />
+  <meta name="theme-color" content="#0B0F17" id="metaThemeColor" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="法海津梁" />
@@ -45,13 +45,18 @@
         <button type="button" class="nav-tab" data-nav="study">我的收藏</button>
       </nav>
 
-      <!-- 精簡工具列 -->
+      <!-- 精簡工具列：三種風格切換（深夜預設／水墨日間／北歐療癒）＋字級＋安裝 -->
       <div class="header-tools">
+        <div class="theme-switcher" role="group" aria-label="介面風格切換">
+          <button type="button" class="theme-chip active" data-set-theme="dark" title="深夜流光（夜間預設）">深夜</button>
+          <button type="button" class="theme-chip" data-set-theme="light" title="新中式水墨（日間版）">水墨</button>
+          <button type="button" class="theme-chip" data-set-theme="nordic" title="北歐療癒（柔和版）">療癒</button>
+        </div>
+        <button type="button" id="themeToggleBtn" class="tool-btn tool-btn-theme-mobile" title="切換風格：深夜／水墨／療癒">
+          深夜
+        </button>
         <button type="button" id="fontCycleBtn" class="tool-btn" title="切換文字大小（標準／大字／特大）">
           標準字
-        </button>
-        <button type="button" id="themeToggleBtn" class="tool-btn" title="切換日間／夜間護眼模式">
-          夜間
         </button>
         <button type="button" id="openInstallBtn" class="tool-btn tool-btn-accent" title="安裝到手機或平板主畫面・關螢幕收聽說明">
           安裝
