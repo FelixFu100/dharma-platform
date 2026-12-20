@@ -3223,7 +3223,7 @@
     renderCurrentView();
     // 每 10 秒不重複輪播聖嚴法師《108自在語》
     setInterval(() => advanceQuote108(false), 10000);
-    // 每 10 秒輪播三行最新動態公告
-    setInterval(() => advanceNewsTicker(), 10000);
+    // 每 30 秒輪播三行最新動態公告
+    setInterval(() => advanceNewsTicker(), 30000);
   });
 })();
