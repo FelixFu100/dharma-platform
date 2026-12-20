@@ -4597,18 +4597,26 @@ window.DHARMA_DATA = {
   ]
 };
 
-// 全站點閱率最高前 12 部熱門講經（依 YouTube 實測觀看數評比：法鼓山 6 部 ＋ 諸山大德 6 部）
+// 全站點閱率最高前 20 部熱門講經（依 YouTube 實測觀看數排序）
 window.DHARMA_HOT_TOP12 = [
+  { id: "juepei-life-talks", views: 672490, label: "67.2萬次觀看", isDdm: false },
   { id: "huilu-diamond-lecture", views: 235138, label: "23.5萬次觀看", isDdm: false },
   { id: "shengyen-shurangama-v1", views: 157176, label: "15.7萬次觀看", isDdm: true },
   { id: "shengyen-vimalakirti", views: 119977, label: "12.0萬次觀看", isDdm: true },
-  { id: "jingjie-shurangama", views: 105073, label: "10.5萬次觀看", isDdm: false },
-  { id: "shengyen-liuzu", views: 73023, label: "7.3萬次觀看", isDdm: true },
+  { id: "jingjie-shurangama", views: 105086, label: "10.5萬次觀看", isDdm: false },
+  { id: "shengyen-liuzu", views: 73024, label: "7.3萬次觀看", isDdm: true },
   { id: "huilu-liuzu", views: 38537, label: "3.9萬次觀看", isDdm: false },
   { id: "changqi-zazen-retreat", views: 20818, label: "2.1萬次觀看", isDdm: true },
   { id: "changqi-mozhaoming", views: 20019, label: "2.0萬次觀看", isDdm: true },
+  { id: "changqi-meditation-special", views: 16122, label: "1.6萬次觀看", isDdm: true },
+  { id: "huikuan-selected-talks", views: 15466, label: "1.5萬次觀看", isDdm: false },
   { id: "chichern-chan-overview", views: 14146, label: "1.4萬次觀看", isDdm: true },
   { id: "huizhao-chan-tanjing", views: 13846, label: "1.4萬次觀看", isDdm: false },
-  { id: "huizhao-jingang-series", views: 9712, label: "9,700+觀看", isDdm: false },
-  { id: "zicheng-shiyilun", views: 3971, label: "4,000+觀看", isDdm: false }
+  { id: "huizhao-jingang-series", views: 9712, label: "9,712次觀看", isDdm: false },
+  { id: "chichern-signature-talks", views: 5857, label: "5,857次觀看", isDdm: true },
+  { id: "guoyuan-chan-talks", views: 5293, label: "5,293次觀看", isDdm: true },
+  { id: "huikai-shengsi-jingtu", views: 4682, label: "4,682次觀看", isDdm: false },
+  { id: "chichern-sutra-selected", views: 4212, label: "4,212次觀看", isDdm: true },
+  { id: "zicheng-shiyilun", views: 3971, label: "3,971次觀看", isDdm: false },
+  { id: "ddm-mozhao-huatou-selected", views: 3803, label: "3,803次觀看", isDdm: true }
 ];
