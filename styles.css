@@ -3342,3 +3342,106 @@ a { color: inherit; text-decoration: none; }
     height: 480px;
   }
 }
+
+/* 直播共修大廳：即將開始／已直播結束分區與狀態標籤 */
+.live-section { margin-top: 22px; }
+.live-status-tag {
+  font-size: 11px; font-weight: 700; padding: 3px 10px;
+  border-radius: 999px; letter-spacing: 0.04em; white-space: nowrap;
+}
+.live-status-tag.status-upcoming { background: rgba(230,185,110,0.16); color: #d9a94f; border: 1px solid rgba(230,185,110,0.4); }
+.live-status-tag.status-live { background: rgba(220,48,48,0.18); color: #ff6b6b; border: 1px solid rgba(220,48,48,0.45); }
+.live-status-tag.status-ended { background: rgba(148,163,184,0.14); color: var(--text-secondary); border: 1px solid var(--border-subtle); }
+.live-unit { font-size: 0.86rem; font-weight: 700; color: var(--text-primary); }
+.live-channel { font-weight: 500; color: var(--text-secondary); font-size: 0.78rem; }
+.live-card-ended { opacity: 0.88; }
+
+/* 電腦版：聖嚴 108 自在語用滿可用寬度，不擠在左側 */
+@media (min-width: 901px) {
+  .modern-hero { grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); }
+  .hero-brand-row { align-items: flex-start; }
+  .hero-brand-copy { flex: 1 1 auto; min-width: 0; }
+  .quote-108-stage { width: 100%; max-width: none; }
+  .quote-108-text {
+    font-size: 1.45rem;
+    line-height: 1.5;
+    letter-spacing: 0.02em;
+    max-width: none;
+    text-wrap: balance;
+  }
+}
+
+/* ==========================================================================
+   年長者友善層：大字、高對比、大觸控目標、清楚焦點
+   使用者多為年長者，介面以直觀好讀優先於裝飾效果。
+   ========================================================================== */
+/* 提高次要文字對比（原本 muted 灰字在深色底上太淡） */
+:root, [data-theme="light"] { --text-secondary: #3d4c55; --text-muted: #55646d; }
+[data-theme="dark"] { --text-secondary: #ccd4e2; --text-muted: #a9b4c6; }
+[data-theme="nordic"] { --text-secondary: #47534b; --text-muted: #5c6a60; }
+
+body { line-height: 1.7; }
+
+/* 頂部導覽與工具列：字放大、按鈕至少 44px 高 */
+.nav-tab { font-size: 18px; min-height: 48px; padding: 10px 20px; }
+.tool-btn { font-size: 15px; min-height: 44px; padding: 8px 14px; }
+.lang-chip, .theme-chip { font-size: 14px; min-height: 38px; padding: 7px 13px; }
+.brand-text h1 { font-size: 22px; }
+
+/* 主要按鈕至少 52px 高、字級 1rem，手指好點 */
+.btn-primary, .btn-secondary, .btn-ghost { min-height: 52px; font-size: 1rem; padding: 12px 22px; }
+.bell-btn { min-height: 48px; font-size: 0.95rem; padding: 10px 16px; }
+.store-btn { min-height: 52px; font-size: 0.98rem; }
+.fav-toggle { min-width: 48px; min-height: 48px; }
+
+/* 分類分頁與篩選膠囊放大 */
+.mode-tab-btn { font-size: 1rem; min-height: 52px; }
+.lineage-pill { font-size: 0.95rem; min-height: 46px; padding: 9px 18px; }
+.simple-search-input { font-size: 1.05rem; min-height: 54px; }
+
+/* 卡片文字放大、行距放寬 */
+.series-title { font-size: 1.14rem; line-height: 1.55; }
+.series-meta { font-size: 0.92rem; color: var(--text-secondary); }
+.badge { font-size: 0.82rem; padding: 4px 11px; }
+.card-play-pill { font-size: 0.98rem; }
+.group-block-head h3, .section-bar h3 { font-size: 1.3rem; }
+.master-dir-name { font-size: 1.12rem; }
+.master-dir-role { font-size: 0.92rem; }
+.live-title { font-size: 1.16rem; line-height: 1.55; }
+.live-desc { font-size: 0.95rem; line-height: 1.7; }
+.live-time-box { font-size: 1rem; padding: 10px 14px; }
+.live-unit { font-size: 0.98rem; }
+.live-platform-tag, .live-status-tag { font-size: 0.82rem; padding: 5px 12px; }
+.ai-tool-card h4 { font-size: 1.14rem; }
+.ai-tool-card p { font-size: 0.96rem; line-height: 1.7; }
+.news-row-text { font-size: 0.95rem; line-height: 1.65; }
+.hero-quick-label { font-size: 0.92rem; }
+.hero-quick-pill { min-height: 56px; }
+
+/* 手機底部導覽：圖示與標籤放大，整格好點 */
+.bottom-nav-btn { min-height: 64px; }
+.bnav-svg { width: 25px; height: 25px; }
+.bottom-nav-btn .bnav-label { font-size: 14.5px; }
+
+/* 鍵盤／輔助操作焦點清楚可見 */
+button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, [tabindex]:focus-visible {
+  outline: 3px solid var(--seal-red);
+  outline-offset: 2px;
+}
+
+/* 手機版頂部簡化：隱藏語言切換（預設繁體），保留收藏／風格／字體／安裝並放大 */
+@media (max-width: 640px) {
+  .tool-btn { font-size: 14.5px; min-height: 44px; padding: 7px 11px; }
+  .tool-btn-lang-mobile { display: none !important; }
+  .brand-text h1 { font-size: 19px; }
+  .mode-tabs-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); border-radius: var(--radius-md); }
+  .mode-tab-btn { min-height: 54px; }
+  body { padding-bottom: calc(82px + env(safe-area-inset-bottom, 0px)); }
+}
+
+/* 尊重減少動態偏好：關閉動畫與平滑捲動 */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+  .series-card:hover, .live-card:hover { transform: none; }
+}

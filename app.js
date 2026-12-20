@@ -9,10 +9,10 @@
   const STORAGE_KEY = "dharma_platform_state_v1";
 
   const DEFAULT_USER_STATE = {
-    theme: "dark",      // 預設：dark(方案C深夜流光) | light(方案D新中式水墨) | nordic(方案E北歐療癒)
+    theme: "dark",      // 預設夜間風格（felix 2026-12-21 指定）；字體預設大字照顧年長者
     themeV2Migrated: true,
     lang: "zh-Hant",    // zh-Hant(繁體) | zh-Hans(简体) | en(English)
-    fontSize: "normal", // normal(18px) | large(20px) | xlarge(23px)
+    fontSize: "large",  // 新使用者預設大字 20px；可再切特大 23px
     audioVolume: 100,   // 純音播客音量（0~100）
     favorites: [],
     progress: {},
@@ -581,7 +581,7 @@
             <img src="${getCurrentEmblemSrc()}" alt="法海講經閣專屬識別徽章" class="hero-brand-emblem" width="76" height="76" />
             <div class="hero-brand-copy">
               <span class="hero-eyebrow">${escapeHtml(tr("heroEyebrow"))}</span>
-              <div id="quote108Stage" class="quote-108-stage" title="每 10 秒自動不重複輪播，點擊換下一句，滑鼠移入暫停">
+              <div id="quote108Stage" class="quote-108-stage" title="每 20 秒自動不重複輪播，點擊換下一句，滑鼠移入暫停">
                 <h2 id="quote108Text" class="quote-108-text">「${escapeHtml(curQ.text)}」</h2>
               </div>
             </div>
@@ -1028,53 +1028,107 @@
     modal.classList.add("open");
   }
 
+  function liveEventEnd(ev) {
+    if (ev.endTime) return new Date(ev.endTime);
+    const start = new Date(ev.startTime || Date.now());
+    return new Date(start.getTime() + (ev.durationMinutes || 120) * 60000);
+  }
+
+  function liveEventStatus(ev, now) {
+    const start = new Date(ev.startTime || 0);
+    const end = liveEventEnd(ev);
+    if (now < start) return "upcoming";
+    if (now < end) return "live";
+    return "ended";
+  }
+
   function renderLiveView() {
-    const events = appState.liveEvents || [];
+    const now = new Date();
     const platLabel = { youtube: "YouTube 直播", facebook: "Facebook 直播", zoom: "Zoom / Meet 會議室" };
-    const cardsHtml = events.length
-      ? events
-          .map((ev) => {
-            const pKey = ev.platform === "facebook" ? "facebook" : ev.platform === "zoom" || ev.platform === "meet" ? "zoom" : "youtube";
-            const safeUrl = safeHttpUrl(ev.url);
-            const gcal = buildGoogleCalUrl(ev);
-            return `
-              <article class="live-card">
-                <div class="live-card-head">
-                  <span class="live-platform-tag plat-${pKey}">${escapeHtml(platLabel[pKey] || "線上直播")}</span>
-                  <span class="series-meta">${escapeHtml(ev.organizer || "")}</span>
-                </div>
-                <h4 class="live-title">${escapeHtml(ev.title)}</h4>
-                <div class="live-time-box">
-                  🕒 ${escapeHtml(formatLiveTime(ev.startTime))}
-                  ${ev.recurrence ? `<div style="font-size:11.5px;opacity:0.85;margin-top:2px;">${escapeHtml(ev.recurrence)}</div>` : ""}
-                </div>
-                <p class="live-desc">${escapeHtml(ev.description || "")}</p>
-                <div class="live-actions">
-                  ${
-                    pKey === "zoom"
-                      ? `<button type="button" class="btn-primary" style="min-height:38px;padding:7px 14px;" data-open-meeting="${escapeHtml(ev.id)}">開啟會議室資訊</button>`
-                      : safeUrl
-                        ? `<a href="${escapeHtml(safeUrl)}" target="_blank" rel="noopener noreferrer" class="btn-primary" style="min-height:38px;padding:7px 14px;">前往直播 ↗</a>`
-                        : ""
-                  }
-                  <a href="${escapeHtml(gcal)}" target="_blank" rel="noopener noreferrer" class="bell-btn" title="加入 Google 日曆提醒">🔔 Google 提醒</a>
-                  <button type="button" class="bell-btn" data-ics-id="${escapeHtml(ev.id)}" title="下載手機行事曆提醒">📅 .ics 提醒</button>
-                </div>
-              </article>
-            `;
-          })
-          .join("")
-      : `<div class="empty-state"><p>目前尚無排程直播，每週日凌晨 00:00 自動同步法鼓山・佛光山最新直播。</p></div>`;
+    const statusLabel = { upcoming: "即將開始", live: "🔴 直播中", ended: "已直播結束" };
+
+    // 每個道場單位最多列 3 筆：優先最近的即將開始／直播中，其餘名額給最近結束的回放
+    const byUnit = new Map();
+    (appState.liveEvents || []).forEach((ev) => {
+      const unit = ev.organizer || "其他道場";
+      if (!byUnit.has(unit)) byUnit.set(unit, []);
+      byUnit.get(unit).push(ev);
+    });
+    const selected = [];
+    byUnit.forEach((list) => {
+      const upcoming = list
+        .filter((ev) => liveEventStatus(ev, now) !== "ended")
+        .sort((a, b) => new Date(a.startTime) - new Date(b.startTime));
+      const ended = list
+        .filter((ev) => liveEventStatus(ev, now) === "ended")
+        .sort((a, b) => new Date(b.startTime) - new Date(a.startTime));
+      selected.push(...upcoming.slice(0, 3), ...ended.slice(0, Math.max(0, 3 - Math.min(upcoming.length, 3))));
+    });
+
+    const upcomingList = selected
+      .filter((ev) => liveEventStatus(ev, now) !== "ended")
+      .sort((a, b) => new Date(a.startTime) - new Date(b.startTime));
+    const endedList = selected
+      .filter((ev) => liveEventStatus(ev, now) === "ended")
+      .sort((a, b) => new Date(b.startTime) - new Date(a.startTime));
+
+    const renderCard = (ev) => {
+      const status = liveEventStatus(ev, now);
+      const pKey = ev.platform === "facebook" ? "facebook" : ev.platform === "zoom" || ev.platform === "meet" ? "zoom" : "youtube";
+      const safeUrl = safeHttpUrl(ev.url);
+      const gcal = buildGoogleCalUrl(ev);
+      const timeText = ev.timeLabel
+        ? ev.timeLabel
+        : formatLiveTime(ev.startTime) + (ev.endTime ? ` – ${formatLiveTime(ev.endTime).slice(11)}` : "");
+      return `
+        <article class="live-card live-card-${status}">
+          <div class="live-card-head">
+            <span class="live-platform-tag plat-${pKey}">${escapeHtml(platLabel[pKey] || "線上直播")}</span>
+            <span class="live-status-tag status-${status}">${escapeHtml(statusLabel[status])}</span>
+          </div>
+          <div class="live-unit">${escapeHtml(ev.organizer || "")}${ev.channel ? `<span class="live-channel">・${escapeHtml(ev.channel)}</span>` : ""}</div>
+          <h4 class="live-title">${escapeHtml(ev.title)}</h4>
+          <div class="live-time-box">🕒 ${escapeHtml(timeText)}</div>
+          <p class="live-desc">${escapeHtml(ev.description || "")}</p>
+          <div class="live-actions">
+            ${
+              pKey === "zoom" && status !== "ended"
+                ? `<button type="button" class="btn-primary" style="min-height:38px;padding:7px 14px;" data-open-meeting="${escapeHtml(ev.id)}">開啟會議室資訊</button>`
+                : safeUrl
+                  ? `<a href="${escapeHtml(safeUrl)}" target="_blank" rel="noopener noreferrer" class="btn-primary" style="min-height:38px;padding:7px 14px;">${status === "ended" ? "觀看回放 ↗" : status === "live" ? "進入直播 ↗" : "前往直播頁 ↗"}</a>`
+                  : ""
+            }
+            ${
+              status !== "ended"
+                ? `<a href="${escapeHtml(gcal)}" target="_blank" rel="noopener noreferrer" class="bell-btn" title="加入 Google 日曆提醒">🔔 Google 提醒</a>
+                   <button type="button" class="bell-btn" data-ics-id="${escapeHtml(ev.id)}" title="下載手機行事曆提醒">📅 .ics 提醒</button>`
+                : ""
+            }
+          </div>
+        </article>
+      `;
+    };
+
+    const renderSection = (title, list, emptyText) => `
+      <section class="live-section">
+        <div class="group-block-head">
+          <h3>${title}</h3>
+          <span class="badge">${list.length} 場</span>
+        </div>
+        ${list.length ? `<div class="live-grid">${list.map(renderCard).join("")}</div>` : `<div class="empty-state"><p>${emptyText}</p></div>`}
+      </section>
+    `;
 
     return `
       <div class="section-bar">
         <h3>🔴 直播共修大廳</h3>
-        <span class="series-meta">每週日 00:00 自動同步道場最新直播</span>
+        <span class="series-meta">每日自動同步各道場官方頻道・結束自動轉至回放區</span>
       </div>
       <div class="podcast-banner-box">
-        彙整<strong>法鼓山、佛光山及各分院分寺</strong>之 YouTube 直播、Facebook 直播與 Zoom／Meet 線上共修會議室。點選 <strong>🔔 提醒小鈴鐺</strong> 即可於開播前準時通知。
+        彙整<strong>法鼓山、佛光山及各分院分寺</strong>之 YouTube／Facebook 真實直播場次，每個道場為獨立單位、最多列最近 3 筆；直播結束後自動移至「已直播結束」回放區。點選 <strong>🔔 提醒</strong> 可於開播前準時通知。
       </div>
-      <div class="live-grid">${cardsHtml}</div>
+      ${renderSection("即將開始（含直播中）", upcomingList, "目前沒有已驗證的即將開始直播；有新場次公布時會自動同步上來。")}
+      ${renderSection("已直播結束", endedList, "目前尚無可回放的已結束直播。")}
     `;
   }
 
@@ -1088,33 +1142,31 @@
       name: "法鼓全集 2020 紀念版",
       desc: "法鼓文理學院與法鼓文化官方推出，完整收錄聖嚴法師畢生中文定稿著作，支援全文檢索、書籤與離線閱讀，是研究漢傳禪學與淨土思想必備寶典。",
       iosUrl: "https://apps.apple.com/tw/app/id6470000259",
-      androidUrl: "https://play.google.com/store/apps/details?id=tw.org.ddm.books"
+      androidUrl: "https://play.google.com/store/apps/details?id=tw.edu.dila.fgqj"
     },
     {
       id: "app-ddm-chanmen",
       org: "法鼓山",
       name: "禪門日課",
       desc: "法鼓山官方日常定課 App，內建禪修打坐（果元法師語音引導＋引磬提醒）、八式動禪、早晚課、拜佛、持咒與念佛計數六大修持模式，支援國／粵／英三語。",
-      iosUrl: "https://apps.apple.com/app/id6739695600",
-      androidUrl: "https://play.google.com/store/apps/details?id=org.ddmhk.chanmen.android"
+      iosUrl: "https://apps.apple.com/tw/app/id6502377282",
+      androidUrl: "https://play.google.com/store/apps/details?id=fc.com.fctime"
     },
     {
       id: "app-fgs-diamond",
       org: "佛光山",
       name: "佛光山金剛經講話",
       desc: "星雲大師著、佛光山官方發行，完整提供《金剛經》原文、白話解說及中英對照閱讀模式，內建書籤與線上佛經釋疑功能。",
-      iosUrl: "https://apps.apple.com/app/id1545163351",
-      androidUrl: "https://play.google.com/store/apps/details?id=com.fgs.diamond"
+      iosUrl: "https://apps.apple.com/tw/app/id838212317",
+      androidUrl: "https://play.google.com/store/apps/details?id=tw.org.fgs.diamondsutra"
     },
     {
       id: "app-fgs-xingyun",
       org: "佛光山",
-      name: "星雲文集／星雲大師全集",
+      name: "星雲大師全集",
       desc: "收錄星雲大師畢生十二大類人間佛教著述（經義、講演集、佛光山系列、文叢與書法等），提供完整檢索與隨身閱讀體驗。",
-      iosUrl: "https://apps.apple.com/app/id1088497677",
-      iosAltUrl: "https://apps.apple.com/app/id1422709230",
-      iosAltLabel: " iOS 全集版",
-      androidUrl: "https://play.google.com/store/apps/details?id=tw.org.fgs.masterhsingyuncolletion"
+      iosUrl: "https://apps.apple.com/tw/app/id1441930680",
+      androidUrl: "https://play.google.com/store/apps/details?id=org.fgs.introbookapp"
     }
   ];
 
@@ -3221,9 +3273,11 @@
     initVisitorStats();
     if (window.location.protocol !== "file:") ensureYouTubeApiScript();
     renderCurrentView();
-    // 每 10 秒不重複輪播聖嚴法師《108自在語》
-    setInterval(() => advanceQuote108(false), 10000);
+    // 每 20 秒不重複輪播聖嚴法師《108自在語》（年長者閱讀速度）
+    setInterval(() => advanceQuote108(false), 20000);
     // 每 30 秒輪播三行最新動態公告
     setInterval(() => advanceNewsTicker(), 30000);
+    // 每分鐘檢查直播狀態：結束的場次自動從「即將開始」移至「已直播結束」
+    setInterval(() => { if (appState.view === "live") renderCurrentView(); }, 60000);
   });
 })();
