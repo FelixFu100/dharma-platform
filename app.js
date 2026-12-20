@@ -785,7 +785,7 @@
       return `
         ${topHeader}
         <div class="podcast-banner-box">
-          <strong>全站熱門點閱榜（Top 12）</strong>：依本平台所收錄影音實際 YouTube 點閱數評選最高前 12 部經典講記（精選法鼓山 6 部 ＋ 諸山大德 6 部）。
+          <strong>全站熱門點閱榜（Top 12）</strong>：依本平台所收錄影音實際點閱人氣精選前 12 部經典講記。
         </div>
         <div class="cards-grid">${hotCards}</div>
       `;
