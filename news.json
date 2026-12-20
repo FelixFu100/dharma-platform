@@ -27,6 +27,13 @@
       "targetView": "home"
     },
     {
+      "tag": "App",
+      "type": "ai",
+      "text": "全新「精選佛法 App」專區上線：法鼓全集、禪門日課、佛光山金剛經講話與星雲文集，一鍵直達 iOS／Android 商店",
+      "targetView": "ai",
+      "targetAiSub": "apps"
+    },
+    {
       "tag": "AI",
       "type": "ai",
       "text": "全新「AI 佛法釋疑」專區上線：內嵌「問問聖嚴師父」，並收錄 FoGuang AI 2.0 與 Vurbo.ai 佛教專業版",

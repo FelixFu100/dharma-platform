@@ -25,7 +25,9 @@
     previousBrowseView: "lectures",
     practiceSubFilter: "all",     // 'all' | 'nianfo' | 'shurangama-mantra' | 'morning-evening' | 'puja' | 'ddm-meditation' | 'zen-music'
     practiceFormat: "all",        // 'all' | 'podcast' | 'video'
-    lectureSubView: "sutras",     // 預設為「依主題」：'sutras'(依主題) | 'masters'(依法師) | 'podcasts'(純音播客)
+    lectureSubView: "hot",        // 預設為「熱門影片」：'hot' | 'sutras' | 'masters' | 'podcasts'
+    aiSubView: "ai",              // 'ai'(AI佛法釋疑) | 'apps'(精選佛法App)
+    appPlatformFilter: "all",     // 'all' | 'ios' | 'android'
     masterGroupFilter: "all",     // 'all' | 'ddm' | 'fgs' | 'other'
     selectedMasterId: null,
     selectedTopicId: null,
@@ -441,30 +443,60 @@
     return { text: t, meta: m };
   }
 
-  function getActiveNewsItem() {
+  function getVisibleNewsItems() {
     const items = appState.newsItems.length
       ? appState.newsItems
       : [
           {
             tag: "公告",
             type: "notice",
-            text: "「法海講經閣｜DHARMA OCEAN」v2.0 正式上線！新增 108 自在語輪播、熱門 12 榜、直播大廳與 AI 佛法釋疑",
+            text: "「法海講經閣｜DHARMA OCEAN」v2.1 正式上線！新增 108 自在語輪播、熱門 12 榜、直播大廳、AI 佛法釋疑與精選佛法 App",
             targetView: "lectures"
+          },
+          {
+            tag: "直播",
+            type: "live",
+            text: "法鼓山・佛光山官方線上共修與法會直播排程已上線，點進「直播共修」可設 🔔 小鈴鐺提醒",
+            targetView: "live"
+          },
+          {
+            tag: "App",
+            type: "ai",
+            text: "全新「精選佛法 App」專區上線：收錄法鼓全集、禪門日課、佛光山金剛經講話與星雲文集，一鍵直達商店下載",
+            targetView: "ai",
+            targetAiSub: "apps"
           }
         ];
-    const item = items[appState.newsIndex % items.length];
     const lang = (appState.user && appState.user.lang) || "zh-Hant";
-    if (lang === "zh-Hans" && window.DHARMA_I18N) {
-      return { ...item, tag: window.DHARMA_I18N.toSimplified(item.tag), text: window.DHARMA_I18N.toSimplified(item.text) };
+    const out = [];
+    const count = Math.min(3, items.length);
+    for (let i = 0; i < count; i++) {
+      const raw = items[(appState.newsIndex + i) % items.length];
+      if (lang === "zh-Hans" && window.DHARMA_I18N) {
+        out.push({ ...raw, tag: window.DHARMA_I18N.toSimplified(raw.tag), text: window.DHARMA_I18N.toSimplified(raw.text) });
+      } else {
+        out.push(raw);
+      }
     }
-    return item;
+    return out;
+  }
+
+  function renderNewsBoardRows() {
+    return getVisibleNewsItems()
+      .map(
+        (n, idx) => `
+        <button type="button" class="news-row" data-news-idx="${idx}">
+          <span class="news-ticker-badge type-${escapeHtml(n.type || "notice")}">${escapeHtml(n.tag || "最新")}</span>
+          <span class="news-row-text">${escapeHtml(n.text || "")}</span>
+        </button>`
+      )
+      .join("");
   }
 
   function renderModernHero() {
     const all = getAllSeries();
     const isEn = (appState.user.lang || "zh-Hant") === "en";
     const curQ = formatQuoteText(ensureQuoteDeck());
-    const curNews = getActiveNewsItem();
 
     let latest = null;
     let latestTime = 0;
@@ -549,18 +581,14 @@
             <img src="${getCurrentEmblemSrc()}" alt="法海講經閣專屬識別徽章" class="hero-brand-emblem" width="76" height="76" />
             <div class="hero-brand-copy">
               <span class="hero-eyebrow">${escapeHtml(tr("heroEyebrow"))}</span>
-              <div id="quote108Stage" class="quote-108-stage" title="點擊切換下一句，滑鼠移入暫停">
+              <div id="quote108Stage" class="quote-108-stage" title="每 10 秒自動不重複輪播，點擊換下一句，滑鼠移入暫停">
                 <h2 id="quote108Text" class="quote-108-text">「${escapeHtml(curQ.text)}」</h2>
-                <div id="quote108Meta" class="quote-108-meta">${escapeHtml(curQ.meta)}</div>
               </div>
             </div>
           </div>
 
-          <div id="newsTickerBar" class="news-ticker-bar" role="button" tabindex="0" title="點擊查看最新動態">
-            <span id="newsTickerBadge" class="news-ticker-badge type-${escapeHtml(curNews.type || "notice")}">${escapeHtml(curNews.tag || "最新")}</span>
-            <div class="news-ticker-viewport">
-              <div id="newsTickerText" class="news-ticker-text">${escapeHtml(curNews.text || "")}</div>
-            </div>
+          <div id="newsBoard" class="news-board" aria-label="最新動態公告">
+            ${renderNewsBoardRows()}
           </div>
 
           ${resumeHtml}
@@ -1051,14 +1079,110 @@
   }
 
   /* ========================================================================
-     主視圖 5：AI 佛法釋疑（問問聖嚴師父為主頁 ＋ FoGuang AI 2.0 ＋ Vurbo.ai）
+     主視圖 5：AI 佛法釋疑 ＆ 精選佛法 App（iOS / Android 一鍵直達商店）
      ======================================================================== */
+  const RECOMMENDED_APPS = [
+    {
+      id: "app-ddm-quanji",
+      org: "法鼓山",
+      name: "法鼓全集 2020 紀念版",
+      desc: "法鼓文理學院與法鼓文化官方推出，完整收錄聖嚴法師畢生中文定稿著作，支援全文檢索、書籤與離線閱讀，是研究漢傳禪學與淨土思想必備寶典。",
+      iosUrl: "https://apps.apple.com/tw/app/id6470000259",
+      androidUrl: "https://play.google.com/store/apps/details?id=tw.org.ddm.books"
+    },
+    {
+      id: "app-ddm-chanmen",
+      org: "法鼓山",
+      name: "禪門日課",
+      desc: "法鼓山官方日常定課 App，內建禪修打坐（果元法師語音引導＋引磬提醒）、八式動禪、早晚課、拜佛、持咒與念佛計數六大修持模式，支援國／粵／英三語。",
+      iosUrl: "https://apps.apple.com/app/id6739695600",
+      androidUrl: "https://play.google.com/store/apps/details?id=org.ddmhk.chanmen.android"
+    },
+    {
+      id: "app-fgs-diamond",
+      org: "佛光山",
+      name: "佛光山金剛經講話",
+      desc: "星雲大師著、佛光山官方發行，完整提供《金剛經》原文、白話解說及中英對照閱讀模式，內建書籤與線上佛經釋疑功能。",
+      iosUrl: "https://apps.apple.com/app/id1545163351",
+      androidUrl: "https://play.google.com/store/apps/details?id=com.fgs.diamond"
+    },
+    {
+      id: "app-fgs-xingyun",
+      org: "佛光山",
+      name: "星雲文集／星雲大師全集",
+      desc: "收錄星雲大師畢生十二大類人間佛教著述（經義、講演集、佛光山系列、文叢與書法等），提供完整檢索與隨身閱讀體驗。",
+      iosUrl: "https://apps.apple.com/app/id1088497677",
+      iosAltUrl: "https://apps.apple.com/app/id1422709230",
+      iosAltLabel: " iOS 全集版",
+      androidUrl: "https://play.google.com/store/apps/details?id=tw.org.fgs.masterhsingyuncolletion"
+    }
+  ];
+
   function renderAiView() {
+    const isApps = appState.aiSubView === "apps";
+    const pf = appState.appPlatformFilter || "all";
+
+    const subTabsHtml = `
+      <div class="mode-tabs-2" role="tablist" aria-label="智慧工具分類">
+        <button type="button" class="mode-tab-btn ${!isApps ? "active" : ""}" data-ai-sub="ai">✨ AI 佛法釋疑</button>
+        <button type="button" class="mode-tab-btn mode-tab-pod ${isApps ? "active" : ""}" data-ai-sub="apps">📱 精選佛法 App</button>
+      </div>
+    `;
+
+    if (isApps) {
+      const renderGroup = (orgName) => {
+        const list = RECOMMENDED_APPS.filter((a) => a.org === orgName);
+        return `
+          <section class="group-block">
+            <div class="group-block-head">
+              <h3>${escapeHtml(orgName)}官方 App</h3>
+              <span class="badge">${list.length} 款</span>
+            </div>
+            <div class="ai-tools-grid">
+              ${list
+                .map((a) => {
+                  const showIos = pf === "all" || pf === "ios";
+                  const showAnd = pf === "all" || pf === "android";
+                  return `
+                    <article class="ai-tool-card">
+                      <span class="badge">${escapeHtml(a.org)}官方發行</span>
+                      <h4>${escapeHtml(a.name)}</h4>
+                      <p>${escapeHtml(a.desc)}</p>
+                      <div class="app-store-btns">
+                        ${showIos && a.iosUrl ? `<a href="${escapeHtml(a.iosUrl)}" target="_blank" rel="noopener noreferrer" class="store-btn store-btn-ios"> App Store 下載</a>` : ""}
+                        ${showIos && a.iosAltUrl ? `<a href="${escapeHtml(a.iosAltUrl)}" target="_blank" rel="noopener noreferrer" class="store-btn store-btn-ios">${escapeHtml(a.iosAltLabel || " App Store")}</a>` : ""}
+                        ${showAnd && a.androidUrl ? `<a href="${escapeHtml(a.androidUrl)}" target="_blank" rel="noopener noreferrer" class="store-btn store-btn-android">▶ Google Play 下載</a>` : ""}
+                      </div>
+                    </article>
+                  `;
+                })
+                .join("")}
+            </div>
+          </section>
+        `;
+      };
+
+      return `
+        <div class="section-bar">
+          <h3>📱 精選佛法 App 推薦</h3>
+        </div>
+        ${subTabsHtml}
+        <div class="lineage-pills" role="tablist" aria-label="手機系統篩選">
+          <button type="button" class="lineage-pill ${pf === "all" ? "active" : ""}" data-app-plat="all">全部平台（iOS・Android）</button>
+          <button type="button" class="lineage-pill ${pf === "ios" ? "active" : ""}" data-app-plat="ios"> iOS (App Store)</button>
+          <button type="button" class="lineage-pill ${pf === "android" ? "active" : ""}" data-app-plat="android">▶ Android (Google Play)</button>
+        </div>
+        ${renderGroup("法鼓山")}
+        ${renderGroup("佛光山")}
+      `;
+    }
+
     return `
       <div class="section-bar">
         <h3>✨ AI 佛法釋疑</h3>
         <a href="https://ask.shengyen.org/" target="_blank" rel="noopener noreferrer" class="btn-secondary" style="min-height:38px;padding:6px 14px;">另開「問問聖嚴師父」全螢幕 ↗</a>
       </div>
+      ${subTabsHtml}
 
       <section class="ai-hero-card">
         <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
@@ -2210,21 +2334,40 @@
       qStage.addEventListener("click", () => advanceQuote108(true));
     }
 
-    // 跑馬燈移入暫停＋點擊前往對應分頁
-    const tickerBar = document.getElementById("newsTickerBar");
-    if (tickerBar) {
-      tickerBar.addEventListener("mouseenter", () => { appState.newsPaused = true; });
-      tickerBar.addEventListener("mouseleave", () => { appState.newsPaused = false; });
-      tickerBar.addEventListener("click", () => {
-        const cur = getActiveNewsItem();
-        if (cur.targetView) {
+    // 三行最新動態公告欄移入暫停＋點擊前往對應分頁
+    const newsBoard = document.getElementById("newsBoard");
+    if (newsBoard) {
+      newsBoard.addEventListener("mouseenter", () => { appState.newsPaused = true; });
+      newsBoard.addEventListener("mouseleave", () => { appState.newsPaused = false; });
+      newsBoard.addEventListener("click", (e) => {
+        const row = e.target.closest("[data-news-idx]");
+        if (!row) return;
+        const idx = Number(row.getAttribute("data-news-idx")) || 0;
+        const vis = getVisibleNewsItems();
+        const cur = vis[idx];
+        if (cur && cur.targetView) {
           appState.view = cur.targetView;
           if (cur.targetSub) appState.lectureSubView = cur.targetSub;
+          if (cur.targetAiSub) appState.aiSubView = cur.targetAiSub;
           renderCurrentView();
           window.scrollTo({ top: 0, behavior: "smooth" });
         }
       });
     }
+
+    // AI / 精選 App 子分頁與平台篩選
+    root.querySelectorAll("[data-ai-sub]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        appState.aiSubView = btn.getAttribute("data-ai-sub");
+        renderCurrentView();
+      });
+    });
+    root.querySelectorAll("[data-app-plat]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        appState.appPlatformFilter = btn.getAttribute("data-app-plat");
+        renderCurrentView();
+      });
+    });
 
     // 直播頁 Zoom/Meet 視窗與 .ics 提醒
     root.querySelectorAll("[data-open-meeting]").forEach((btn) => {
@@ -2940,31 +3083,25 @@
     if (appState.quotePaused && !force) return;
     const stage = document.getElementById("quote108Stage");
     const textEl = document.getElementById("quote108Text");
-    const metaEl = document.getElementById("quote108Meta");
-    if (!stage || !textEl || !metaEl) return;
+    if (!stage || !textEl) return;
     appState.quoteIndex += 1;
     const nextQ = formatQuoteText(ensureQuoteDeck());
     stage.classList.add("is-fading");
     setTimeout(() => {
       textEl.textContent = `「${nextQ.text}」`;
-      metaEl.textContent = nextQ.meta;
       stage.classList.remove("is-fading");
     }, 320);
   }
 
   function advanceNewsTicker() {
-    if (appState.newsPaused || appState.newsItems.length <= 1) return;
-    const badgeEl = document.getElementById("newsTickerBadge");
-    const textEl = document.getElementById("newsTickerText");
-    if (!badgeEl || !textEl) return;
+    if (appState.newsPaused || appState.newsItems.length <= 3) return;
+    const board = document.getElementById("newsBoard");
+    if (!board) return;
     appState.newsIndex = (appState.newsIndex + 1) % appState.newsItems.length;
-    const cur = getActiveNewsItem();
-    textEl.classList.add("is-fading");
+    board.classList.add("is-fading");
     setTimeout(() => {
-      badgeEl.textContent = cur.tag || "最新";
-      badgeEl.className = `news-ticker-badge type-${cur.type || "notice"}`;
-      textEl.textContent = cur.text || "";
-      textEl.classList.remove("is-fading");
+      board.innerHTML = renderNewsBoardRows();
+      board.classList.remove("is-fading");
     }, 260);
   }
 
@@ -2976,14 +3113,8 @@
         if (data && Array.isArray(data.items) && data.items.length) {
           appState.newsItems = data.items;
           appState.newsIndex = 0;
-          const badgeEl = document.getElementById("newsTickerBadge");
-          const textEl = document.getElementById("newsTickerText");
-          if (badgeEl && textEl) {
-            const cur = getActiveNewsItem();
-            badgeEl.textContent = cur.tag || "最新";
-            badgeEl.className = `news-ticker-badge type-${cur.type || "notice"}`;
-            textEl.textContent = cur.text || "";
-          }
+          const board = document.getElementById("newsBoard");
+          if (board) board.innerHTML = renderNewsBoardRows();
         }
       })
       .catch(() => {});
@@ -3090,9 +3221,9 @@
     initVisitorStats();
     if (window.location.protocol !== "file:") ensureYouTubeApiScript();
     renderCurrentView();
-    // 每 5 秒不重複輪播聖嚴法師《108自在語》
-    setInterval(() => advanceQuote108(false), 5000);
-    // 每 5.5 秒輪播最新動態跑馬燈
-    setInterval(() => advanceNewsTicker(), 5500);
+    // 每 10 秒不重複輪播聖嚴法師《108自在語》
+    setInterval(() => advanceQuote108(false), 10000);
+    // 每 10 秒輪播三行最新動態公告
+    setInterval(() => advanceNewsTicker(), 10000);
   });
 })();

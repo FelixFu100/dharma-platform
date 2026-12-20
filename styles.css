@@ -2587,6 +2587,95 @@ a { color: inherit; text-decoration: none; }
   gap: 8px;
 }
 
+/* 三行最新動態公告欄（每 10 秒輪播，不截斷） */
+.news-board {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px 12px;
+  margin-bottom: 12px;
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  max-width: 100%;
+  min-width: 0;
+  transition: opacity 0.35s ease;
+}
+
+.news-board.is-fading {
+  opacity: 0.25;
+}
+
+.news-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 4px 6px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.18s ease;
+  text-align: left;
+  background: transparent;
+  border: none;
+  width: 100%;
+}
+
+.news-row:hover {
+  background: var(--seal-red-soft);
+}
+
+.news-row-text {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  line-height: 1.45;
+  flex: 1;
+  min-width: 0;
+  word-break: break-word;
+}
+
+/* 精選佛法 App 專區 */
+.app-store-btns {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 6px;
+}
+
+.store-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 9px 15px;
+  border-radius: 999px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: transform 0.18s ease, filter 0.18s ease;
+}
+
+.store-btn:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.06);
+}
+
+.store-btn-ios {
+  background: var(--seal-red);
+  color: #ffffff;
+}
+
+[data-theme="dark"] .store-btn-ios {
+  background: linear-gradient(135deg, #e6b96e, #cfa050);
+  color: #13110d;
+}
+
+.store-btn-android {
+  background: var(--celadon-soft);
+  color: var(--celadon);
+  border: 1px solid var(--celadon-border);
+}
+
 /* 即時動態跑馬燈（取代原本靜態副標） */
 .news-ticker-bar {
   display: flex;
