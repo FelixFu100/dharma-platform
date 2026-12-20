@@ -1,7 +1,7 @@
 {
-  "name": "法海津梁｜寬心聞妙法・證果登彼岸",
-  "short_name": "法海津梁",
-  "description": "禪淨雙修法門專精平台：漢傳大德講經、原生純音播客與日常念佛持咒共修",
+  "name": "法海講經閣｜DHARMA OCEAN",
+  "short_name": "法海講經閣",
+  "description": "法海無邊，一閣傳燈｜以禪淨雙修為本，匯集漢傳佛教講經、純音播客、直播共修與 AI 佛法釋疑",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",

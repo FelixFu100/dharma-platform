@@ -43,6 +43,15 @@
     audioLoopOne: false,
     sleepTimerMinutes: 0,
     sleepTimerEndAt: 0,
+    // v2.0.0：108自在語 432 句不重複輪播・即時跑馬燈・直播資料
+    quoteDeck: [],
+    quoteIndex: 0,
+    quotePaused: false,
+    newsItems: [],
+    newsIndex: 0,
+    newsPaused: false,
+    liveEvents: [],
+    liveLoaded: false,
     user: loadUserState()
   };
 
@@ -391,17 +400,72 @@
     return window.DHARMA_I18N ? window.DHARMA_I18N.t(key, lang) : key;
   }
 
-  function getTimeGreeting() {
-    const h = new Date().getHours();
-    if (h >= 5 && h < 11) return tr("greetMorning");
-    if (h >= 11 && h < 14) return tr("greetNoon");
-    if (h >= 14 && h < 18) return tr("greetAfternoon");
-    return tr("greetEvening");
+  function shuffleArray(arr) {
+    const a = arr.slice();
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      const tmp = a[i];
+      a[i] = a[j];
+      a[j] = tmp;
+    }
+    return a;
+  }
+
+  function ensureQuoteDeck() {
+    const src = Array.isArray(window.SHENGYEN_108_QUOTES) ? window.SHENGYEN_108_QUOTES : [];
+    if (!src.length) return null;
+    if (!appState.quoteDeck.length || appState.quoteIndex >= appState.quoteDeck.length) {
+      appState.quoteDeck = shuffleArray(src);
+      appState.quoteIndex = 0;
+    }
+    return appState.quoteDeck[appState.quoteIndex];
+  }
+
+  function getCurrentEmblemSrc() {
+    const theme = (appState && appState.user && appState.user.theme) || "dark";
+    return theme === "dark" ? "./icons/emblem-dark.png?v=23" : "./icons/emblem-light.png?v=23";
+  }
+
+  function formatQuoteText(q) {
+    if (!q) return { text: "慈悲沒有敵人，智慧不起煩惱。", meta: "聖嚴法師《108自在語》" };
+    const lang = (appState.user && appState.user.lang) || "zh-Hant";
+    const volNames = ["", "第一集", "第二集", "第三集", "第四集"];
+    let t = q.t;
+    let m = `聖嚴法師《108自在語》${volNames[q.v] || ""}・第 ${q.n} 則（共 432 則不重複輪播）`;
+    if (lang === "zh-Hans" && window.DHARMA_I18N) {
+      t = window.DHARMA_I18N.toSimplified(t);
+      m = window.DHARMA_I18N.toSimplified(m);
+    } else if (lang === "en") {
+      m = `Master Sheng Yen · 108 Adages of Wisdom (Vol. ${q.v}, #${q.n} of 432)`;
+    }
+    return { text: t, meta: m };
+  }
+
+  function getActiveNewsItem() {
+    const items = appState.newsItems.length
+      ? appState.newsItems
+      : [
+          {
+            tag: "公告",
+            type: "notice",
+            text: "「法海講經閣｜DHARMA OCEAN」v2.0 正式上線！新增 108 自在語輪播、熱門 12 榜、直播大廳與 AI 佛法釋疑",
+            targetView: "lectures"
+          }
+        ];
+    const item = items[appState.newsIndex % items.length];
+    const lang = (appState.user && appState.user.lang) || "zh-Hant";
+    if (lang === "zh-Hans" && window.DHARMA_I18N) {
+      return { ...item, tag: window.DHARMA_I18N.toSimplified(item.tag), text: window.DHARMA_I18N.toSimplified(item.text) };
+    }
+    return item;
   }
 
   function renderModernHero() {
     const all = getAllSeries();
     const isEn = (appState.user.lang || "zh-Hant") === "en";
+    const curQ = formatQuoteText(ensureQuoteDeck());
+    const curNews = getActiveNewsItem();
+
     let latest = null;
     let latestTime = 0;
     for (const s of all) {
@@ -479,16 +543,26 @@
     ];
 
     return `
-      <section class="modern-hero" aria-label="法海津梁導覽總覽">
+      <section class="modern-hero" aria-label="法海講經閣導覽總覽">
         <div>
           <div class="hero-brand-row">
-            <img src="./icons/brand-emblem.png?v=14" alt="法海津梁專屬識別徽章" class="hero-brand-emblem" width="76" height="76" />
+            <img src="${getCurrentEmblemSrc()}" alt="法海講經閣專屬識別徽章" class="hero-brand-emblem" width="76" height="76" />
             <div class="hero-brand-copy">
               <span class="hero-eyebrow">${escapeHtml(tr("heroEyebrow"))}</span>
-              <h2 class="hero-heading">${escapeHtml(getTimeGreeting())}</h2>
-              <p class="hero-sub">${escapeHtml(tr("heroSub"))}</p>
+              <div id="quote108Stage" class="quote-108-stage" title="點擊切換下一句，滑鼠移入暫停">
+                <h2 id="quote108Text" class="quote-108-text">「${escapeHtml(curQ.text)}」</h2>
+                <div id="quote108Meta" class="quote-108-meta">${escapeHtml(curQ.meta)}</div>
+              </div>
             </div>
           </div>
+
+          <div id="newsTickerBar" class="news-ticker-bar" role="button" tabindex="0" title="點擊查看最新動態">
+            <span id="newsTickerBadge" class="news-ticker-badge type-${escapeHtml(curNews.type || "notice")}">${escapeHtml(curNews.tag || "最新")}</span>
+            <div class="news-ticker-viewport">
+              <div id="newsTickerText" class="news-ticker-text">${escapeHtml(curNews.text || "")}</div>
+            </div>
+          </div>
+
           ${resumeHtml}
         </div>
         <div class="hero-dial-panel">
@@ -604,7 +678,8 @@
     const topHeader = `
       ${renderModernHero()}
 
-      <div class="mode-tabs-3" role="tablist" aria-label="講經分類方式">
+      <div class="mode-tabs-4" role="tablist" aria-label="講經分類方式">
+        <button type="button" class="mode-tab-btn ${appState.lectureSubView === "hot" ? "active" : ""}" data-lecture-sub="hot">${escapeHtml(tr("tabHot"))}</button>
         <button type="button" class="mode-tab-btn ${appState.lectureSubView === "sutras" ? "active" : ""}" data-lecture-sub="sutras">${escapeHtml(tr("tabSutras"))}</button>
         <button type="button" class="mode-tab-btn ${appState.lectureSubView === "masters" ? "active" : ""}" data-lecture-sub="masters">${escapeHtml(tr("tabMasters"))}</button>
         <button type="button" class="mode-tab-btn mode-tab-pod ${appState.lectureSubView === "podcasts" ? "active" : ""}" data-lecture-sub="podcasts">${escapeHtml(tr("tabPodcasts"))}</button>
@@ -644,6 +719,47 @@
           <h3>檢索結果（共 ${matched.length} 部）</h3>
         </div>
         <div class="cards-grid">${matched.map(renderSimpleCard).join("")}</div>
+      `;
+    }
+
+    // 分頁 0：熱門影片 Top 12（全站點閱最高前 12 名，含法鼓山 6 部＋諸山大德 6 部）
+    if (appState.lectureSubView === "hot") {
+      const hotList = Array.isArray(window.DHARMA_HOT_TOP12) ? window.DHARMA_HOT_TOP12 : [];
+      const hotCards = hotList
+        .map((entry, idx) => {
+          const series = videoLectures.find((s) => s.id === entry.id);
+          if (!series) return "";
+          const master = getMasterById(series.masterId);
+          const sutra = getSutraById(series.sutraId);
+          const prog = getSeriesProgress(series);
+          const fav = isFavorite(series.id);
+          return `
+            <article class="simple-card" data-open-series="${escapeHtml(series.id)}">
+              <div class="simple-card-top">
+                <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                  <span class="hot-rank-badge">TOP ${idx + 1}</span>
+                  <span class="hot-views-badge">🔥 ${escapeHtml(entry.label)}</span>
+                </div>
+                <button type="button" class="fav-heart-btn ${fav ? "is-fav" : ""}" data-fav-id="${escapeHtml(series.id)}" aria-label="收藏">
+                  ${fav ? "★" : "☆"}
+                </button>
+              </div>
+              <h4 class="series-title">${escapeHtml(series.title)}</h4>
+              <div class="card-action-row">
+                <span class="series-meta">${escapeHtml(master.name)} ・ ${escapeHtml(sutra.tagline || sutra.shortTitle)} ・ ${prog.total} 集</span>
+                <span class="card-play-pill">立即觀看</span>
+              </div>
+            </article>
+          `;
+        })
+        .join("");
+
+      return `
+        ${topHeader}
+        <div class="podcast-banner-box">
+          <strong>全站熱門點閱榜（Top 12）</strong>：依本平台所收錄影音實際 YouTube 點閱數評選最高前 12 部經典講記（精選法鼓山 6 部 ＋ 諸山大德 6 部）。
+        </div>
+        <div class="cards-grid">${hotCards}</div>
       `;
     }
 
@@ -730,7 +846,7 @@
                 <span class="chapter-seal">${escapeHtml(s.seal || "經")}</span>
                 <span class="topic-tile-body">
                   <span class="topic-tile-title">${escapeHtml(enSub || s.shortTitle)}</span>
-                  <span class="topic-tile-cat">${escapeHtml(enSub ? s.shortTitle : (s.category || ""))}</span>
+                  <span class="topic-tile-tagline">${escapeHtml(s.tagline || s.category || "")}</span>
                 </span>
               </span>
               <span class="topic-tile-count">${cnt} ${isEnLang ? "series" : "部"} →</span>
@@ -788,6 +904,208 @@
       .join("");
 
     return `${topHeader}${lineageBar}<div class="master-dir-grid">${mastersHtml}</div>`;
+  }
+
+  /* ========================================================================
+     主視圖 4：直播共修大廳（YouTube・Facebook・Zoom／Meet 會議室＋🔔小鈴鐺）
+     ======================================================================== */
+  function formatLiveTime(isoStr) {
+    if (!isoStr) return "依道場公告時間";
+    try {
+      const d = new Date(isoStr);
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, "0");
+      const day = String(d.getDate()).padStart(2, "0");
+      const hh = String(d.getHours()).padStart(2, "0");
+      const mm = String(d.getMinutes()).padStart(2, "0");
+      const weekdays = ["日", "一", "二", "三", "四", "五", "六"];
+      return `${y}/${m}/${day}（週${weekdays[d.getDay()]}）${hh}:${mm}`;
+    } catch (e) {
+      return isoStr;
+    }
+  }
+
+  function buildGoogleCalUrl(ev) {
+    const start = new Date(ev.startTime || Date.now());
+    const end = new Date(start.getTime() + (ev.durationMinutes || 90) * 60000);
+    const fmt = (d) => d.toISOString().replace(/[-:]/g, "").split(".")[0] + "Z";
+    const details = `${ev.description || ""}\n直播連結：${ev.url || ""}${ev.meetingId ? `\n會議室 ID：${ev.meetingId}` : ""}${ev.passcode ? `\n密碼：${ev.passcode}` : ""}`;
+    return `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(ev.title)}&dates=${fmt(start)}/${fmt(end)}&details=${encodeURIComponent(details)}&location=${encodeURIComponent(ev.url || "")}`;
+  }
+
+  function downloadIcsReminder(ev) {
+    const start = new Date(ev.startTime || Date.now());
+    const end = new Date(start.getTime() + (ev.durationMinutes || 90) * 60000);
+    const fmt = (d) => d.toISOString().replace(/[-:]/g, "").split(".")[0] + "Z";
+    const ics = [
+      "BEGIN:VCALENDAR",
+      "VERSION:2.0",
+      "PRODID:-//Dharma Ocean//Live Reminder//ZH",
+      "BEGIN:VEVENT",
+      `DTSTART:${fmt(start)}`,
+      `DTEND:${fmt(end)}`,
+      `SUMMARY:${ev.title}`,
+      `DESCRIPTION:${(ev.description || "").replace(/\n/g, " ")} ${ev.url || ""}`,
+      `URL:${ev.url || ""}`,
+      "BEGIN:VALARM",
+      "TRIGGER:-PT15M",
+      "ACTION:DISPLAY",
+      "DESCRIPTION:法海講經閣直播共修將於 15 分鐘後開始",
+      "END:VALARM",
+      "END:VEVENT",
+      "END:VCALENDAR"
+    ].join("\r\n");
+    const blob = new Blob([ics], { type: "text/calendar;charset=utf-8" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = `${ev.id || "dharma-live"}.ics`;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+    showToast("已下載行事曆提醒檔（開播前 15 分鐘提醒）");
+  }
+
+  function openLiveMeetingModal(ev) {
+    const modal = document.getElementById("liveMeetingModal");
+    const titleEl = document.getElementById("liveMeetingTitle");
+    const bodyEl = document.getElementById("liveMeetingBody");
+    if (!modal || !bodyEl) return;
+    titleEl.textContent = ev.title || "線上共修會議室";
+    const safeUrl = safeHttpUrl(ev.url);
+    bodyEl.innerHTML = `
+      <div class="live-time-box">🕒 直播時間：${escapeHtml(formatLiveTime(ev.startTime))}${ev.recurrence ? `<br /><span style="font-size:12px;opacity:0.85;">${escapeHtml(ev.recurrence)}</span>` : ""}</div>
+      <p style="font-size:0.88rem;color:var(--text-secondary);line-height:1.65;">${escapeHtml(ev.description || "")}</p>
+      <div class="meeting-cred-box">
+        <div class="meeting-cred-row">
+          <span><strong>會議室帳號／ID：</strong>${escapeHtml(ev.meetingId || "無需輸入")}</span>
+          ${ev.meetingId ? `<button type="button" class="tool-btn" data-copy-text="${escapeHtml(ev.meetingId)}">複製 ID</button>` : ""}
+        </div>
+        <div class="meeting-cred-row">
+          <span><strong>會議室密碼：</strong>${escapeHtml(ev.passcode || "無需密碼")}</span>
+          ${ev.passcode ? `<button type="button" class="tool-btn" data-copy-text="${escapeHtml(ev.passcode)}">複製密碼</button>` : ""}
+        </div>
+      </div>
+      <div class="modal-actions" style="display:flex;gap:10px;flex-wrap:wrap;">
+        ${safeUrl ? `<a href="${escapeHtml(safeUrl)}" target="_blank" rel="noopener noreferrer" class="btn-primary" style="flex:1;text-align:center;">前往線上會議室 ↗</a>` : ""}
+        <button type="button" class="btn-secondary" id="modalDownloadIcsBtn">🔔 加入行事曆提醒</button>
+      </div>
+    `;
+    bodyEl.querySelectorAll("[data-copy-text]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const txt = btn.getAttribute("data-copy-text") || "";
+        if (navigator.clipboard) navigator.clipboard.writeText(txt).then(() => showToast("已複製：" + txt));
+      });
+    });
+    const icsBtn = document.getElementById("modalDownloadIcsBtn");
+    if (icsBtn) icsBtn.addEventListener("click", () => downloadIcsReminder(ev));
+    modal.classList.add("open");
+  }
+
+  function renderLiveView() {
+    const events = appState.liveEvents || [];
+    const platLabel = { youtube: "YouTube 直播", facebook: "Facebook 直播", zoom: "Zoom / Meet 會議室" };
+    const cardsHtml = events.length
+      ? events
+          .map((ev) => {
+            const pKey = ev.platform === "facebook" ? "facebook" : ev.platform === "zoom" || ev.platform === "meet" ? "zoom" : "youtube";
+            const safeUrl = safeHttpUrl(ev.url);
+            const gcal = buildGoogleCalUrl(ev);
+            return `
+              <article class="live-card">
+                <div class="live-card-head">
+                  <span class="live-platform-tag plat-${pKey}">${escapeHtml(platLabel[pKey] || "線上直播")}</span>
+                  <span class="series-meta">${escapeHtml(ev.organizer || "")}</span>
+                </div>
+                <h4 class="live-title">${escapeHtml(ev.title)}</h4>
+                <div class="live-time-box">
+                  🕒 ${escapeHtml(formatLiveTime(ev.startTime))}
+                  ${ev.recurrence ? `<div style="font-size:11.5px;opacity:0.85;margin-top:2px;">${escapeHtml(ev.recurrence)}</div>` : ""}
+                </div>
+                <p class="live-desc">${escapeHtml(ev.description || "")}</p>
+                <div class="live-actions">
+                  ${
+                    pKey === "zoom"
+                      ? `<button type="button" class="btn-primary" style="min-height:38px;padding:7px 14px;" data-open-meeting="${escapeHtml(ev.id)}">開啟會議室資訊</button>`
+                      : safeUrl
+                        ? `<a href="${escapeHtml(safeUrl)}" target="_blank" rel="noopener noreferrer" class="btn-primary" style="min-height:38px;padding:7px 14px;">前往直播 ↗</a>`
+                        : ""
+                  }
+                  <a href="${escapeHtml(gcal)}" target="_blank" rel="noopener noreferrer" class="bell-btn" title="加入 Google 日曆提醒">🔔 Google 提醒</a>
+                  <button type="button" class="bell-btn" data-ics-id="${escapeHtml(ev.id)}" title="下載手機行事曆提醒">📅 .ics 提醒</button>
+                </div>
+              </article>
+            `;
+          })
+          .join("")
+      : `<div class="empty-state"><p>目前尚無排程直播，每週日凌晨 00:00 自動同步法鼓山・佛光山最新直播。</p></div>`;
+
+    return `
+      <div class="section-bar">
+        <h3>🔴 直播共修大廳</h3>
+        <span class="series-meta">每週日 00:00 自動同步道場最新直播</span>
+      </div>
+      <div class="podcast-banner-box">
+        彙整<strong>法鼓山、佛光山及各分院分寺</strong>之 YouTube 直播、Facebook 直播與 Zoom／Meet 線上共修會議室。點選 <strong>🔔 提醒小鈴鐺</strong> 即可於開播前準時通知。
+      </div>
+      <div class="live-grid">${cardsHtml}</div>
+    `;
+  }
+
+  /* ========================================================================
+     主視圖 5：AI 佛法釋疑（問問聖嚴師父為主頁 ＋ FoGuang AI 2.0 ＋ Vurbo.ai）
+     ======================================================================== */
+  function renderAiView() {
+    return `
+      <div class="section-bar">
+        <h3>✨ AI 佛法釋疑</h3>
+        <a href="https://ask.shengyen.org/" target="_blank" rel="noopener noreferrer" class="btn-secondary" style="min-height:38px;padding:6px 14px;">另開「問問聖嚴師父」全螢幕 ↗</a>
+      </div>
+
+      <section class="ai-hero-card">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
+          <div>
+            <span class="hero-eyebrow" style="margin-bottom:6px;">法鼓山官方 AI 佛法問答</span>
+            <h3 style="margin:0 0 6px;font-family:var(--font-serif);font-size:1.25rem;">問問聖嚴師父</h3>
+          </div>
+          <a href="https://ask.shengyen.org/" target="_blank" rel="noopener noreferrer" class="btn-primary" style="min-height:40px;padding:8px 16px;">前往問問聖嚴師父 ↗</a>
+        </div>
+        <p style="margin:8px 0 0;font-size:0.88rem;color:var(--text-secondary);line-height:1.7;">
+          「問問聖嚴師父」是法鼓山推出的 AI 問答系統，可直接透過網頁在手機或電腦使用（免下載 App），前往
+          <a href="https://ask.shengyen.org/" target="_blank" rel="noopener noreferrer" style="color:var(--seal-red);text-decoration:underline;">問問聖嚴師父（ask.shengyen.org）</a>
+          就能開始提問。
+        </p>
+        <div class="ai-embed-frame-wrap">
+          <iframe class="ai-embed-frame" src="https://ask.shengyen.org/" title="問問聖嚴師父 AI 問答系統" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+        </div>
+      </section>
+
+      <div class="section-bar" style="margin-top:20px;">
+        <h3>更多佛教專業 AI 弘法與譯經工具</h3>
+      </div>
+
+      <div class="ai-tools-grid">
+        <article class="ai-tool-card">
+          <span class="badge">佛光山・經典翻譯</span>
+          <h4>FoGuang AI 2.0</h4>
+          <p>
+            由佛光山人間佛教研究院與 MITRA 打造，專攻佛教經典、《星雲大師全集》與人間佛教文獻翻譯；支援 OCR 辨識、詞義解析、譯稿品質評分、PDF/Word/圖片上傳與雙語對照下載。
+          </p>
+          <a href="https://buddhist.fgu.edu.tw/zh_tw/News/%F0%9F%9A%80-FoGuang-AI-2-0-%E6%AD%A3%E5%BC%8F%E4%B8%8A%E7%B7%9A-%E8%AE%93%E4%BD%9B%E6%B3%95%E8%B5%B0%E5%90%91%E4%B8%96%E7%95%8C-82380348" target="_blank" rel="noopener noreferrer" class="btn-primary" style="text-align:center;">
+            查看佛光大學佛教學院公告與入口 ↗
+          </a>
+        </article>
+
+        <article class="ai-tool-card">
+          <span class="badge badge-podcast">國際佛光會・多語同步轉譯</span>
+          <h4>Vurbo.ai 佛教專業版（Buddhist 4.0）</h4>
+          <p>
+            由國際佛光會世界總會、佛光山人間佛教研究院與愛比科技合作開發，整合佛教專有名詞詞彙庫，專為海外弘法與多語同步即時轉譯打造。
+          </p>
+          <a href="https://vurbo.ai/" target="_blank" rel="noopener noreferrer" class="btn-primary" style="text-align:center;">
+            前往 Vurbo.ai 官網 ↗
+          </a>
+        </article>
+      </div>
+    `;
   }
 
   /* ========================================================================
@@ -1092,6 +1410,10 @@
             ${
               series.type !== "channel"
                 ? `
+              <div class="video-seek-bar">
+                <button type="button" class="seek-btn" id="ytSeekBackBtn">⏪ 倒轉 15 秒</button>
+                <button type="button" class="seek-btn" id="ytSeekFwdBtn">快轉 15 秒 ⏩</button>
+              </div>
               <div class="podcast-tip-bar">
                 <span>需要純聽省電或關螢幕背景收聽？</span>
                 <div style="display:flex;gap:8px;flex-wrap:wrap;">
@@ -1826,6 +2148,8 @@
 
     let html = "";
     if (appState.view === "lectures") html = renderLecturesView();
+    else if (appState.view === "live") html = renderLiveView();
+    else if (appState.view === "ai") html = renderAiView();
     else if (appState.view === "study") html = renderStudyView();
     else if (appState.view === "player") html = renderPlayerView();
     else html = renderHomeView();
@@ -1877,6 +2201,61 @@
     root.querySelectorAll("[data-fav-id]").forEach((btn) => {
       btn.addEventListener("click", (e) => toggleFavorite(btn.getAttribute("data-fav-id"), e));
     });
+
+    // 108 自在語點擊換句＋移入暫停
+    const qStage = document.getElementById("quote108Stage");
+    if (qStage) {
+      qStage.addEventListener("mouseenter", () => { appState.quotePaused = true; });
+      qStage.addEventListener("mouseleave", () => { appState.quotePaused = false; });
+      qStage.addEventListener("click", () => advanceQuote108(true));
+    }
+
+    // 跑馬燈移入暫停＋點擊前往對應分頁
+    const tickerBar = document.getElementById("newsTickerBar");
+    if (tickerBar) {
+      tickerBar.addEventListener("mouseenter", () => { appState.newsPaused = true; });
+      tickerBar.addEventListener("mouseleave", () => { appState.newsPaused = false; });
+      tickerBar.addEventListener("click", () => {
+        const cur = getActiveNewsItem();
+        if (cur.targetView) {
+          appState.view = cur.targetView;
+          if (cur.targetSub) appState.lectureSubView = cur.targetSub;
+          renderCurrentView();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+      });
+    }
+
+    // 直播頁 Zoom/Meet 視窗與 .ics 提醒
+    root.querySelectorAll("[data-open-meeting]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const id = btn.getAttribute("data-open-meeting");
+        const ev = (appState.liveEvents || []).find((x) => x.id === id);
+        if (ev) openLiveMeetingModal(ev);
+      });
+    });
+    root.querySelectorAll("[data-ics-id]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const id = btn.getAttribute("data-ics-id");
+        const ev = (appState.liveEvents || []).find((x) => x.id === id);
+        if (ev) downloadIcsReminder(ev);
+      });
+    });
+
+    // 影片 ±15 秒快慢轉
+    const ytBack = document.getElementById("ytSeekBackBtn");
+    const ytFwd = document.getElementById("ytSeekFwdBtn");
+    const seekYtBy = (delta) => {
+      if (ytPlayer && typeof ytPlayer.getCurrentTime === "function" && typeof ytPlayer.seekTo === "function") {
+        const cur = ytPlayer.getCurrentTime() || 0;
+        ytPlayer.seekTo(Math.max(0, cur + delta), true);
+        showToast(delta < 0 ? "已倒轉 15 秒" : "已快轉 15 秒");
+      } else {
+        showToast("請先按下影片播放後再使用快慢轉");
+      }
+    };
+    if (ytBack) ytBack.addEventListener("click", () => seekYtBy(-15));
+    if (ytFwd) ytFwd.addEventListener("click", () => seekYtBy(15));
 
     // 講經頁快捷盤一鍵進入修持分類或純音播客
     root.querySelectorAll("[data-hero-action]").forEach((btn) => {
@@ -2327,6 +2706,13 @@
       chip.classList.toggle("active", chip.getAttribute("data-set-theme") === theme);
     });
 
+    const emblemSrc = getCurrentEmblemSrc();
+    const hdrLogo = document.getElementById("headerBrandLogo");
+    if (hdrLogo) hdrLogo.src = emblemSrc;
+    const ftrLogo = document.getElementById("footerBrandLogo");
+    if (ftrLogo) ftrLogo.src = emblemSrc;
+    document.querySelectorAll(".hero-brand-emblem").forEach((img) => { img.src = emblemSrc; });
+
     const themeBtn = document.getElementById("themeToggleBtn");
     if (themeBtn) themeBtn.textContent = themeLabels[theme] || tr("themeDark");
 
@@ -2539,8 +2925,159 @@
       if (e.key === "Escape") {
         closeInstallModal();
         closeCustomModal();
+        const infoM = document.getElementById("infoModal");
+        if (infoM) infoM.classList.remove("open");
+        const liveM = document.getElementById("liveMeetingModal");
+        if (liveM) liveM.classList.remove("open");
       }
     });
+  }
+
+  /* ========================================================================
+     v2.0.0：108自在語 5 秒輪播・即時跑馬燈・直播同步・資訊彈窗・全球統計
+     ======================================================================== */
+  function advanceQuote108(force) {
+    if (appState.quotePaused && !force) return;
+    const stage = document.getElementById("quote108Stage");
+    const textEl = document.getElementById("quote108Text");
+    const metaEl = document.getElementById("quote108Meta");
+    if (!stage || !textEl || !metaEl) return;
+    appState.quoteIndex += 1;
+    const nextQ = formatQuoteText(ensureQuoteDeck());
+    stage.classList.add("is-fading");
+    setTimeout(() => {
+      textEl.textContent = `「${nextQ.text}」`;
+      metaEl.textContent = nextQ.meta;
+      stage.classList.remove("is-fading");
+    }, 320);
+  }
+
+  function advanceNewsTicker() {
+    if (appState.newsPaused || appState.newsItems.length <= 1) return;
+    const badgeEl = document.getElementById("newsTickerBadge");
+    const textEl = document.getElementById("newsTickerText");
+    if (!badgeEl || !textEl) return;
+    appState.newsIndex = (appState.newsIndex + 1) % appState.newsItems.length;
+    const cur = getActiveNewsItem();
+    textEl.classList.add("is-fading");
+    setTimeout(() => {
+      badgeEl.textContent = cur.tag || "最新";
+      badgeEl.className = `news-ticker-badge type-${cur.type || "notice"}`;
+      textEl.textContent = cur.text || "";
+      textEl.classList.remove("is-fading");
+    }, 260);
+  }
+
+  function loadDynamicFeeds() {
+    const ts = Date.now();
+    fetch(`./news.json?t=${ts}`, { cache: "no-store" })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((data) => {
+        if (data && Array.isArray(data.items) && data.items.length) {
+          appState.newsItems = data.items;
+          appState.newsIndex = 0;
+          const badgeEl = document.getElementById("newsTickerBadge");
+          const textEl = document.getElementById("newsTickerText");
+          if (badgeEl && textEl) {
+            const cur = getActiveNewsItem();
+            badgeEl.textContent = cur.tag || "最新";
+            badgeEl.className = `news-ticker-badge type-${cur.type || "notice"}`;
+            textEl.textContent = cur.text || "";
+          }
+        }
+      })
+      .catch(() => {});
+
+    fetch(`./live-data.json?t=${ts}`, { cache: "no-store" })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((data) => {
+        if (data && Array.isArray(data.events)) {
+          appState.liveEvents = data.events;
+          appState.liveLoaded = true;
+          if (appState.view === "live") renderCurrentView();
+        }
+      })
+      .catch(() => {});
+  }
+
+  function initFooterModals() {
+    const infoModal = document.getElementById("infoModal");
+    const infoTitle = document.getElementById("infoModalTitle");
+    const infoBody = document.getElementById("infoModalBody");
+    const closeInfo = () => infoModal && infoModal.classList.remove("open");
+    const closeLive = () => {
+      const m = document.getElementById("liveMeetingModal");
+      if (m) m.classList.remove("open");
+    };
+
+    const c1 = document.getElementById("closeInfoModalBtn");
+    const c2 = document.getElementById("okInfoModalBtn");
+    const c3 = document.getElementById("closeLiveMeetingBtn");
+    if (c1) c1.addEventListener("click", closeInfo);
+    if (c2) c2.addEventListener("click", closeInfo);
+    if (c3) c3.addEventListener("click", closeLive);
+    if (infoModal) infoModal.addEventListener("click", (e) => { if (e.target === infoModal) closeInfo(); });
+    const liveModal = document.getElementById("liveMeetingModal");
+    if (liveModal) liveModal.addEventListener("click", (e) => { if (e.target === liveModal) closeLive(); });
+
+    const INFO_CONTENT = {
+      origin: {
+        title: "關於「法海講經閣」命名與大寶廣博樓閣意象",
+        html: `
+          <p><strong>「法海講經閣｜DHARMA OCEAN」</strong>以佛典《大寶廣博樓閣》為建築與標誌原型，融合東方極簡美學，呈現<strong>「法海之上，一閣傳燈」</strong>的清淨意境：</p>
+          <p>• <strong>雙層飛簷</strong>：取法大寶廣博樓閣莊嚴飛簷，象徵攝受十方聞法大眾。<br />
+             • <strong>金色寶珠與閣內微光</strong>：象徵佛法智慧光明與代代傳燈不斷。<br />
+             • <strong>兩道法海波紋</strong>：象徵深廣法海，同時呼應本平台<strong>「禪淨雙修法門」</strong>——禪宗明心見性、當下覺察與淨土宗信願持名、安住彌陀圓融並進。</p>
+          <p>願此清淨樓閣成為大眾隨時聞法、隨處修心之處。<strong>寬心聞妙法・證果登彼岸</strong> —— 寬證合十敬輯。</p>
+        `
+      },
+      copyright: {
+        title: "影音來源與版權聲明",
+        html: `
+          <p>本站所有 YouTube 講經影音、線上直播與原生純音播客，皆直接連結或內嵌自法鼓山、佛光山、文殊講堂、淨土教觀學苑、大悲菩提寺等各正信弘法道場之公開官方頻道，<strong>版權均歸原道場與主講法師所有</strong>。</p>
+          <p>本平台純屬公益發心整理，不販售課程、不置入任何站方商業廣告。如各道場或版權方對收錄內容有任何異議，歡迎來信 <strong>yusiang.felix@gmail.com</strong>，我們將立即配合調整或下架。</p>
+        `
+      },
+      privacy: {
+        title: "隱私權說明",
+        html: `
+          <p>「法海講經閣」為純靜態前端公益網站，<strong>不設會員登入、不使用商業追蹤 Cookie、不蒐集任何個人識別資料</strong>。</p>
+          <p>您的「我的收藏」、觀看集數進度、主題偏好與語言設定，皆僅儲存於您自己手機或電腦瀏覽器的本機空間（localStorage）內，並可隨時透過「我的收藏 → 匯出備份」自行備份或清除。</p>
+        `
+      }
+    };
+
+    document.querySelectorAll("[data-open-info]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const key = btn.getAttribute("data-open-info");
+        const data = INFO_CONTENT[key];
+        if (!data || !infoModal) return;
+        infoTitle.textContent = data.title;
+        infoBody.innerHTML = data.html;
+        if (appState.user.lang === "zh-Hans" && window.DHARMA_I18N) {
+          window.DHARMA_I18N.convertDomToSimplified(infoModal);
+        }
+        infoModal.classList.add("open");
+      });
+    });
+  }
+
+  function initVisitorStats() {
+    const countEl = document.getElementById("visitorCountVal");
+    if (!countEl) return;
+    const localKey = "dharma_ocean_local_visits";
+    let localCount = parseInt(localStorage.getItem(localKey) || "1280", 10) + 1;
+    localStorage.setItem(localKey, String(localCount));
+
+    fetch("https://api.counterapi.dev/v1/dharma-ocean-pavilion/visits/up")
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => {
+        const val = d && typeof d.count === "number" ? d.count : localCount;
+        countEl.textContent = Number(val).toLocaleString();
+      })
+      .catch(() => {
+        countEl.textContent = localCount.toLocaleString();
+      });
   }
 
   document.addEventListener("DOMContentLoaded", () => {
@@ -2548,7 +3085,14 @@
     initGlobalEvents();
     initGlobalPodcastEngine();
     initModalsAndPwa();
+    initFooterModals();
+    loadDynamicFeeds();
+    initVisitorStats();
     if (window.location.protocol !== "file:") ensureYouTubeApiScript();
     renderCurrentView();
+    // 每 5 秒不重複輪播聖嚴法師《108自在語》
+    setInterval(() => advanceQuote108(false), 5000);
+    // 每 5.5 秒輪播最新動態跑馬燈
+    setInterval(() => advanceNewsTicker(), 5500);
   });
 })();

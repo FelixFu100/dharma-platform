@@ -1,0 +1,37 @@
+name: Weekly Dharma YouTube & Live Auto-Sync
+
+on:
+  schedule:
+    # 台灣時間 (UTC+8) 每週日凌晨 00:00 = UTC 週六 16:00
+    - cron: '0 16 * * 6'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Run weekly Dharma sync script
+        run: node scripts/weekly-sync.mjs
+
+      - name: Commit and push updates if any
+        run: |
+          git config user.name "dharma-ocean-bot"
+          git config user.email "bot@users.noreply.github.com"
+          if [[ -n "$(git status --porcelain)" ]]; then
+            git add live-data.json news.json data.js
+            git commit -m "chore(auto-sync): 每週日自動同步法鼓山／佛光山最新直播與影音並更新跑馬燈"
+            git push
+          else
+            echo "No new updates this week."
+          fi

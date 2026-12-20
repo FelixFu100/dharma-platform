@@ -80,6 +80,7 @@ window.DHARMA_DATA = {
       seal: "禪",
       title: "禪修實修・默照與話頭",
       shortTitle: "禪修・默照話頭",
+      tagline: "以心印心・當下覺察",
       category: "禪修實修",
       sect: "chan",
       summary: "法鼓山默照禪與話頭禪雙脈心法、禪七開示、初／中級禪訓、《坐禪儀》、《坐禪箴》與《釋禪波羅蜜》。"
@@ -89,6 +90,7 @@ window.DHARMA_DATA = {
       seal: "壇",
       title: "《六祖壇經》與禪宗祖師語錄",
       shortTitle: "六祖壇經・祖師",
+      tagline: "直指人心・見性成佛",
       category: "祖師禪法",
       sect: "chan",
       summary: "完整收錄法鼓山（聖嚴法師、果徹法師、常悅法師）、佛光山與諸大德《六祖壇經》，及《信心銘》、《證道歌》、《雲門語錄》等祖師心法。"
@@ -98,6 +100,7 @@ window.DHARMA_DATA = {
       seal: "般",
       title: "般若與中觀：《金剛經》・《心經》・《中論》",
       shortTitle: "金剛・心經・中論",
+      tagline: "般若空慧・無住生心",
       category: "般若中觀",
       sect: "chan",
       summary: "涵蓋《金剛經》、《般若心經》及龍樹菩薩《中論》（《中觀論頌講記》），直探緣起性空與無住生心之般若智慧。"
@@ -107,6 +110,7 @@ window.DHARMA_DATA = {
       seal: "楞",
       title: "《大佛頂首楞嚴經》・《楞伽經》",
       shortTitle: "楞嚴經・楞伽經",
+      tagline: "開悟的楞嚴・達摩印心",
       category: "楞嚴楞伽",
       sect: "dual",
       summary: "彙整「開悟的楞嚴」與達摩印心之《楞伽阿跋多羅寶經》，收錄聖嚴、果如、見輝、果醒、慧律、淨界與成觀法師講記。"
@@ -116,6 +120,7 @@ window.DHARMA_DATA = {
       seal: "華",
       title: "《華嚴經》・《圓覺經》・《大乘起信論》",
       shortTitle: "華嚴・圓覺・起信",
+      tagline: "富貴的華嚴・圓頓妙覺",
       category: "圓頓大教",
       sect: "chan",
       summary: "收錄永本、見輝、果如、果醒、聖嚴、懺雲法師宣講之《華嚴經》、《圓覺經》與《大乘起信論》。"
@@ -125,6 +130,7 @@ window.DHARMA_DATA = {
       seal: "經",
       title: "《法華》・《維摩詰》・《大般涅槃》・《大寶積》・《八大人覺》",
       shortTitle: "法華・維摩・涅槃・寶積",
+      tagline: "成佛的法華・紅塵解脫",
       category: "大乘經藏",
       sect: "chan",
       summary: "收錄《妙法蓮華經》、《維摩詰所說經》、《大般涅槃經》、《大寶積經》、《八大人覺經》、《佛遺教經》與《四十二章經》。"
@@ -134,6 +140,7 @@ window.DHARMA_DATA = {
       seal: "論",
       title: "阿含經典與唯識學：《雜阿含》・《瑜伽師地論》",
       shortTitle: "阿含・唯識・瑜伽師地論",
+      tagline: "原始聖典・緣起性空",
       category: "阿含唯識",
       sect: "chan",
       summary: "系統彙整原始佛教《阿含經》、《雜阿含經》，以及法相唯識《唯識學概要》與彌勒菩薩《瑜伽師地論》。"
@@ -143,6 +150,7 @@ window.DHARMA_DATA = {
       seal: "淨",
       title: "淨土五經一論與念佛法門",
       shortTitle: "淨土五經一論",
+      tagline: "三根普被・信願持名",
       category: "淨土法門",
       sect: "pureland",
       summary: "完整收錄淨土五經一論：《無量壽經》、《觀無量壽經》、《阿彌陀經》、《大勢至菩薩念佛圓通章》、《普賢菩薩行願品》及天親菩薩《往生論》。"
@@ -152,6 +160,7 @@ window.DHARMA_DATA = {
       seal: "願",
       title: "菩薩大願與懺法：《地藏經》・《梁皇寶懺》・蒙山",
       shortTitle: "地藏經・懺法行持",
+      tagline: "孝親大願・懺悔業障",
       category: "大願懺悔",
       sect: "dual",
       summary: "收錄聖嚴法師、夢參老和尚、永東法師《地藏經》講記，自誠法師《梁皇寶懺》與懺雲法師《蒙山施食法》。"
@@ -161,6 +170,7 @@ window.DHARMA_DATA = {
       seal: "心",
       title: "生活佛法・安心演講・法鼓全集",
       shortTitle: "生活演講・安心法語",
+      tagline: "人間佛教・心靈環保",
       category: "演講通論",
       sect: "chan",
       summary: "不限單一經文，收錄聖嚴、繼程、果元、常啟、慧開、覺培、妙光、慧寬、自誠、懺雲法師等生活佛法、生死學與安心講座。"
@@ -4586,3 +4596,19 @@ window.DHARMA_DATA = {
     }
   ]
 };
+
+// 全站點閱率最高前 12 部熱門講經（依 YouTube 實測觀看數評比：法鼓山 6 部 ＋ 諸山大德 6 部）
+window.DHARMA_HOT_TOP12 = [
+  { id: "huilu-diamond-lecture", views: 235138, label: "23.5萬次觀看", isDdm: false },
+  { id: "shengyen-shurangama-v1", views: 157176, label: "15.7萬次觀看", isDdm: true },
+  { id: "shengyen-vimalakirti", views: 119977, label: "12.0萬次觀看", isDdm: true },
+  { id: "jingjie-shurangama", views: 105073, label: "10.5萬次觀看", isDdm: false },
+  { id: "shengyen-liuzu", views: 73023, label: "7.3萬次觀看", isDdm: true },
+  { id: "huilu-liuzu", views: 38537, label: "3.9萬次觀看", isDdm: false },
+  { id: "changqi-zazen-retreat", views: 20818, label: "2.1萬次觀看", isDdm: true },
+  { id: "changqi-mozhaoming", views: 20019, label: "2.0萬次觀看", isDdm: true },
+  { id: "chichern-chan-overview", views: 14146, label: "1.4萬次觀看", isDdm: true },
+  { id: "huizhao-chan-tanjing", views: 13846, label: "1.4萬次觀看", isDdm: false },
+  { id: "huizhao-jingang-series", views: 9712, label: "9,700+觀看", isDdm: false },
+  { id: "zicheng-shiyilun", views: 3971, label: "4,000+觀看", isDdm: false }
+];

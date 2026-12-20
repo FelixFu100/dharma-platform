@@ -2507,3 +2507,749 @@ a { color: inherit; text-decoration: none; }
     font-size: 11px;
   }
 }
+
+
+/* ==========================================================================
+   法海講經閣 v2.0.0｜DHARMA OCEAN 全面升級樣式層
+   ========================================================================== */
+
+/* 款式 1 雙語極簡頂部標誌 */
+.brand-en-sub {
+  margin: 2px 0 0 !important;
+  font-size: 9.5px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.24em !important;
+  color: var(--seal-red) !important;
+  text-transform: uppercase;
+  line-height: 1.1;
+}
+
+.mobile-bottom-nav-4 {
+  grid-template-columns: repeat(4, 1fr) !important;
+}
+
+.tool-btn-study.active {
+  background: var(--seal-red-soft);
+  color: var(--seal-red);
+  border-color: var(--seal-red-border);
+}
+
+/* 4 格分類膠囊（熱門影片｜依主題｜依法師｜純音播客） */
+.mode-tabs-4 {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 5px;
+  margin-bottom: 14px;
+  background: var(--bg-surface);
+  padding: 5px;
+  border-radius: 999px;
+  border: 1px solid var(--border-subtle);
+  backdrop-filter: blur(14px);
+}
+
+[data-theme="nordic"] .mode-tabs-4 {
+  border: none;
+  box-shadow: var(--shadow-sm);
+}
+
+/* 聖嚴法師 108 自在語 432 句 5 秒淡入淡出輪播舞台 */
+.quote-108-stage {
+  cursor: pointer;
+  margin: 4px 0 10px;
+  min-height: 62px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  transition: opacity 0.45s ease, transform 0.45s ease;
+}
+
+.quote-108-stage.is-fading {
+  opacity: 0;
+  transform: translateY(4px);
+}
+
+.quote-108-text {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 1.18rem;
+  font-weight: 700;
+  line-height: 1.42;
+  color: var(--text-primary);
+}
+
+.quote-108-meta {
+  margin-top: 4px;
+  font-size: 11.5px;
+  color: var(--seal-red);
+  letter-spacing: 0.04em;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* 即時動態跑馬燈（取代原本靜態副標） */
+.news-ticker-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  margin-bottom: 12px;
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  overflow: hidden;
+  max-width: 100%;
+  min-width: 0;
+  cursor: pointer;
+  transition: border-color 0.2s ease;
+}
+
+.news-ticker-bar:hover {
+  border-color: var(--seal-red-border);
+}
+
+.news-ticker-badge {
+  flex-shrink: 0;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: var(--seal-red);
+  color: #ffffff;
+  letter-spacing: 0.06em;
+}
+
+[data-theme="dark"] .news-ticker-badge {
+  color: #13110d;
+}
+
+.news-ticker-badge.type-live {
+  background: #d94343;
+  color: #ffffff;
+}
+
+.news-ticker-badge.type-new {
+  background: var(--celadon);
+  color: #ffffff;
+}
+
+[data-theme="dark"] .news-ticker-badge.type-new {
+  color: #081512;
+}
+
+.news-ticker-viewport {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.news-ticker-text {
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: opacity 0.35s ease;
+}
+
+.news-ticker-text.is-fading {
+  opacity: 0;
+}
+
+/* 熱門前 12 影片徽章與排名 */
+.hot-rank-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #e6b96e, #d48c3e);
+  color: #17120a;
+}
+
+.hot-views-badge {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--seal-red);
+  background: var(--seal-red-soft);
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+/* 經典摘要小字（開悟的楞嚴・成佛的法華） */
+.topic-tile-tagline {
+  display: block;
+  font-size: 12px;
+  color: var(--seal-red);
+  margin-top: 2px;
+  font-weight: 500;
+}
+
+/* 影片播放頁 ±15 秒快慢轉控制列 */
+.video-seek-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 10px;
+  flex-wrap: wrap;
+}
+
+.seek-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  font-size: 0.85rem;
+  font-weight: 600;
+  transition: all 0.18s ease;
+}
+
+.seek-btn:hover {
+  border-color: var(--seal-red);
+  color: var(--seal-red);
+  transform: translateY(-1px);
+}
+
+/* 直播共修大廳 */
+.live-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+  gap: 16px;
+}
+
+.live-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  backdrop-filter: blur(14px);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.live-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.live-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.live-platform-tag {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 999px;
+  letter-spacing: 0.04em;
+}
+
+.live-platform-tag.plat-youtube { background: rgba(220, 48, 48, 0.16); color: #ef5b5b; border: 1px solid rgba(220, 48, 48, 0.35); }
+.live-platform-tag.plat-facebook { background: rgba(59, 130, 246, 0.16); color: #60a5fa; border: 1px solid rgba(59, 130, 246, 0.35); }
+.live-platform-tag.plat-zoom { background: rgba(16, 185, 129, 0.16); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.35); }
+
+.live-time-box {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--seal-red);
+  background: var(--seal-red-soft);
+  padding: 7px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--seal-red-border);
+}
+
+.live-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 1.02rem;
+  line-height: 1.4;
+  color: var(--text-primary);
+}
+
+.live-desc {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+  line-height: 1.55;
+  flex: 1;
+}
+
+.live-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 4px;
+}
+
+.bell-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 8px 13px;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: transparent;
+  color: var(--text-primary);
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.bell-btn:hover {
+  border-color: var(--seal-red);
+  color: var(--seal-red);
+}
+
+.meeting-cred-box {
+  background: var(--bg-surface-alt);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 14px;
+  margin: 12px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.meeting-cred-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: 0.88rem;
+}
+
+/* AI 佛法釋疑專區 */
+.ai-hero-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 20px;
+  margin-bottom: 18px;
+  box-shadow: var(--shadow-md);
+}
+
+.ai-embed-frame-wrap {
+  margin-top: 14px;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid var(--border-strong);
+  background: #ffffff;
+  height: 620px;
+}
+
+.ai-embed-frame {
+  width: 100%;
+  height: 100%;
+  border: none;
+  display: block;
+}
+
+.ai-tools-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 16px;
+}
+
+.ai-tool-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ai-tool-card h4 {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 1.08rem;
+  color: var(--text-primary);
+}
+
+.ai-tool-card p {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  line-height: 1.65;
+  flex: 1;
+}
+
+/* ==========================================================================
+   詩意山水法海頁尾（深夜金月／日間水墨自動切換）
+   ========================================================================== */
+.poetic-footer {
+  position: relative;
+  overflow: hidden;
+  max-width: 1120px;
+  margin: 28px auto 0;
+  padding: 0;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  text-align: left;
+}
+
+[data-theme="dark"] .poetic-footer {
+  background: linear-gradient(180deg, #0e1625 0%, #090e18 100%);
+  border-color: rgba(230, 185, 110, 0.2);
+}
+
+[data-theme="light"] .poetic-footer {
+  background: linear-gradient(180deg, #faf7f1 0%, #f1ede4 100%);
+  border-color: rgba(31, 83, 99, 0.16);
+}
+
+[data-theme="nordic"] .poetic-footer {
+  background: linear-gradient(180deg, #fbf8f2 0%, #f1ebe0 100%);
+  border-color: rgba(61, 107, 87, 0.14);
+}
+
+.footer-landscape-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* 深夜版山水月波色系 */
+[data-theme="dark"] .f-moon-core { stop-color: rgba(246, 212, 138, 0.55); }
+[data-theme="dark"] .f-moon-halo { stop-color: rgba(230, 185, 110, 0.16); }
+[data-theme="dark"] .f-moon-disc { fill: #f5d38c; opacity: 0.85; }
+[data-theme="dark"] .f-mtn-far { fill: rgba(34, 52, 82, 0.55); }
+[data-theme="dark"] .f-mtn-mid { fill: rgba(21, 35, 58, 0.72); }
+[data-theme="dark"] .f-sea-top { stop-color: rgba(18, 32, 54, 0.78); }
+[data-theme="dark"] .f-sea-bot { stop-color: rgba(9, 14, 24, 0.96); }
+[data-theme="dark"] .f-shimmer line { stroke: #f2cb7c; }
+
+/* 日間水墨／北歐療癒版山水日出色系 */
+[data-theme="light"] .f-moon-core,
+[data-theme="nordic"] .f-moon-core { stop-color: rgba(226, 178, 92, 0.45); }
+[data-theme="light"] .f-moon-halo,
+[data-theme="nordic"] .f-moon-halo { stop-color: rgba(226, 178, 92, 0.12); }
+[data-theme="light"] .f-moon-disc,
+[data-theme="nordic"] .f-moon-disc { fill: #e3b868; opacity: 0.72; }
+[data-theme="light"] .f-mtn-far,
+[data-theme="nordic"] .f-mtn-far { fill: rgba(140, 168, 186, 0.26); }
+[data-theme="light"] .f-mtn-mid,
+[data-theme="nordic"] .f-mtn-mid { fill: rgba(108, 142, 164, 0.30); }
+[data-theme="light"] .f-sea-top,
+[data-theme="nordic"] .f-sea-top { stop-color: rgba(132, 162, 184, 0.34); }
+[data-theme="light"] .f-sea-bot,
+[data-theme="nordic"] .f-sea-bot { stop-color: rgba(241, 237, 228, 0.85); }
+[data-theme="light"] .f-shimmer line,
+[data-theme="nordic"] .f-shimmer line { stroke: #d8a956; }
+
+.poetic-footer-inner {
+  position: relative;
+  z-index: 1;
+  padding: 32px 34px 24px;
+}
+
+.poetic-footer-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 28px;
+}
+
+.poetic-brand-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.poetic-brand-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1.5px solid var(--seal-red-border);
+}
+
+.poetic-brand-name {
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--text-primary);
+}
+
+.poetic-headline {
+  margin: 0 0 14px;
+  font-family: var(--font-serif);
+  font-size: 1.85rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--text-primary);
+}
+
+.poetic-mission {
+  margin: 0 0 16px;
+  font-size: 0.9rem;
+  line-height: 1.8;
+  color: var(--text-secondary);
+}
+
+.poetic-dedication {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 0.9rem;
+  line-height: 1.8;
+  color: var(--text-secondary);
+}
+
+/* 右上角直書藏頭詩句 */
+.poetic-couplet {
+  display: flex;
+  flex-direction: row-reverse;
+  gap: 14px;
+  padding-top: 6px;
+  flex-shrink: 0;
+}
+
+.couplet-col {
+  writing-mode: vertical-rl;
+  font-family: var(--font-serif);
+  font-size: 1.32rem;
+  font-weight: 600;
+  letter-spacing: 0.28em;
+  color: var(--text-primary);
+  line-height: 1.2;
+}
+
+.couplet-col .v-gold {
+  font-style: normal;
+  font-weight: 700;
+  color: var(--seal-red);
+}
+
+.poetic-footer-bar {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding-top: 16px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.poetic-en-brand {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.26em;
+  color: var(--text-primary);
+}
+
+.poetic-credit-line {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-top: 4px;
+}
+
+.poetic-bar-right {
+  text-align: right;
+}
+
+.poetic-links {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.poetic-link-btn {
+  background: none;
+  border: none;
+  padding: 0;
+  font-size: 12.5px;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: color 0.18s ease;
+}
+
+.poetic-link-btn:hover {
+  color: var(--seal-red);
+}
+
+.poetic-email {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-top: 4px;
+}
+
+.poetic-feedback {
+  text-align: left;
+  max-width: none;
+  margin-top: 12px;
+}
+
+/* 全球瀏覽統計＋世界地圖＋版本號列 */
+.footer-stats-strip {
+  margin-top: 18px;
+  padding: 14px 16px;
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.stats-map-wrap {
+  width: 148px;
+  flex-shrink: 0;
+}
+
+.mini-world-map {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.map-land {
+  fill: var(--border-strong);
+  opacity: 0.5;
+}
+
+.map-dot-1 { fill: var(--seal-red); }
+.map-dot-2 { fill: var(--celadon); }
+.map-dot-3 { fill: var(--amber-ink); }
+
+.stats-metrics {
+  flex: 1;
+  min-width: 200px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.stats-visits {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.stats-label {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.stats-number {
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  color: var(--seal-red);
+}
+
+.stats-countries {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.country-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  color: var(--text-secondary);
+  background: var(--bg-surface-alt);
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+
+.c-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.c-dot-1 { background: var(--seal-red); }
+.c-dot-2 { background: var(--celadon); }
+.c-dot-3 { background: var(--amber-ink); }
+
+.stats-version {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+  flex-shrink: 0;
+}
+
+.version-badge {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--seal-red);
+  background: var(--seal-red-soft);
+  border: 1px solid var(--seal-red-border);
+  padding: 2px 9px;
+  border-radius: 999px;
+}
+
+.version-date {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.info-modal-body p {
+  margin: 0 0 12px;
+  font-size: 0.9rem;
+  line-height: 1.75;
+  color: var(--text-secondary);
+}
+
+.info-modal-body strong {
+  color: var(--text-primary);
+}
+
+@media (max-width: 640px) {
+  .mode-tabs-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    border-radius: var(--radius-md);
+  }
+  .poetic-footer-inner {
+    padding: 22px 16px 18px;
+  }
+  .poetic-headline {
+    font-size: 1.35rem;
+  }
+  .poetic-couplet {
+    gap: 8px;
+  }
+  .couplet-col {
+    font-size: 1.05rem;
+    letter-spacing: 0.18em;
+  }
+  .poetic-bar-right {
+    text-align: left;
+  }
+  .poetic-links {
+    justify-content: flex-start;
+  }
+  .ai-embed-frame-wrap {
+    height: 480px;
+  }
+}

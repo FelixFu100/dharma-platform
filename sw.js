@@ -3,20 +3,22 @@
  * 快取核心介面與資料庫，讓 iPhone 與安卓平板啟動更快速、支援安裝至主畫面
  */
 
-const CACHE_NAME = "dharma-platform-pwa-v22";
+const CACHE_NAME = "dharma-platform-pwa-v23";
 const ASSETS = [
   "./",
   "./index.html",
   "./styles.css",
   "./data.js",
   "./podcast-data.js",
+  "./quotes-108.js",
   "./i18n.js",
   "./app.js",
   "./manifest.webmanifest",
   "./icons/icon-192.png",
   "./icons/icon-512.png",
   "./icons/apple-touch-icon.png",
-  "./icons/brand-emblem.png"
+  "./icons/emblem-dark.png",
+  "./icons/emblem-light.png"
 ];
 
 self.addEventListener("install", (event) => {

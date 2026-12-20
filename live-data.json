@@ -1,0 +1,62 @@
+{
+  "updatedAt": "2026-12-20T19:00:00+08:00",
+  "events": [
+    {
+      "id": "live-ddm-official",
+      "title": "法鼓山 DDM 官方頻道｜線上法會與禪修共修直播",
+      "organizer": "法鼓山世界佛教教育園區",
+      "platform": "youtube",
+      "startTime": "2026-12-27T09:00:00+08:00",
+      "durationMinutes": 120,
+      "recurrence": "每週日 09:00（台灣時間）定期共修／法會直播",
+      "url": "https://www.youtube.com/@ddmfilm/streams",
+      "description": "法鼓山總本山及各分院官方 YouTube 直播大廳，包含大悲懺、念佛共修、禪修講座與年度重大法會直播。"
+    },
+    {
+      "id": "live-ddmtv-channel",
+      "title": "DDMTV 法鼓山網路電視台｜24小時線上弘法直播",
+      "organizer": "法鼓山網路電視台",
+      "platform": "youtube",
+      "startTime": "2026-12-21T06:00:00+08:00",
+      "durationMinutes": 90,
+      "recurrence": "每日早晚課與經典輪播",
+      "url": "https://www.youtube.com/@DDMMMP/streams",
+      "description": "DDMTV 法鼓山網路電視台官方直播頻道，隨時隨地收看聖嚴法師開示與法鼓山線上共修活動。"
+    },
+    {
+      "id": "live-fgs-bltv",
+      "title": "佛光山人間衛視 BLTV｜線上法會與人間佛教直播",
+      "organizer": "佛光山寺／人間衛視",
+      "platform": "youtube",
+      "startTime": "2026-12-27T14:00:00+08:00",
+      "durationMinutes": 120,
+      "recurrence": "每週日 14:00（台灣時間）法會與佛學講座直播",
+      "url": "https://www.youtube.com/@FGSiBuddha/streams",
+      "description": "佛光山官方線上弘法與共修直播，涵蓋各地別分院法會、佛學講座與星雲大師人間佛教專題。"
+    },
+    {
+      "id": "live-ddm-fb",
+      "title": "法鼓山官方 Facebook｜法會直播與心靈環保分享",
+      "organizer": "法鼓山官方粉專",
+      "platform": "facebook",
+      "startTime": "2026-12-26T19:30:00+08:00",
+      "durationMinutes": 90,
+      "recurrence": "每週六晚間 19:30（台灣時間）線上共修直播",
+      "url": "https://www.facebook.com/ddm.org.tw/live_videos",
+      "description": "法鼓山官方 Facebook 粉絲專頁直播列表，涵蓋法鼓山總本山與各分院即時法會與禪修引導。"
+    },
+    {
+      "id": "live-ddm-malaysia-zoom",
+      "title": "法鼓山馬來西亞道場｜線上共修與佛法研讀（Zoom／YouTube 雙軌）",
+      "organizer": "法鼓山馬來西亞道場 DDMMalaysia",
+      "platform": "zoom",
+      "startTime": "2026-12-27T20:00:00+08:00",
+      "durationMinutes": 90,
+      "recurrence": "每週日晚間 20:00（台灣／馬來西亞時間）",
+      "url": "https://www.youtube.com/@DDMMalaysia/streams",
+      "meetingId": "請見道場當週公告（或點擊上方 YouTube 直播同步參與）",
+      "passcode": "免密碼（依當期課程公告為準）",
+      "description": "本視窗支援 Zoom／Google Meet 線上會議室場次，提供一鍵開啟會議連結與複製會議室 ID／密碼功能；版主後續新增 Zoom/Meet 場次時將直接顯示完整帳密。"
+    }
+  ]
+}

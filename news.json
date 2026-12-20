@@ -1,0 +1,36 @@
+{
+  "updatedAt": "2026-12-20T19:00:00+08:00",
+  "items": [
+    {
+      "tag": "公告",
+      "type": "notice",
+      "text": "「法海講經閣｜DHARMA OCEAN」v2.0 正式上線！新增 108 自在語 432 句輪播、熱門 12 榜、直播大廳與 AI 佛法釋疑專區——寬證合十",
+      "targetView": "lectures"
+    },
+    {
+      "tag": "直播",
+      "type": "live",
+      "text": "法鼓山・佛光山官方線上共修與法會直播排程已上線，點進「直播共修」可設 🔔 小鈴鐺提醒",
+      "targetView": "live"
+    },
+    {
+      "tag": "新片",
+      "type": "new",
+      "text": "新導入：夢參老和尚《阿彌陀經》、印光大師文鈔擷錄、淨界法師《阿彌陀經要解》、慧律法師《六祖壇經》純音典藏",
+      "targetView": "lectures",
+      "targetSub": "podcasts"
+    },
+    {
+      "tag": "新片",
+      "type": "new",
+      "text": "新導入：大悲菩提寺佛樂持咒、AI巷仔內｜醒著活四大經典悟道歌，及法鼓山四大官方頻道精選 18 部清單",
+      "targetView": "home"
+    },
+    {
+      "tag": "AI",
+      "type": "ai",
+      "text": "全新「AI 佛法釋疑」專區上線：內嵌「問問聖嚴師父」，並收錄 FoGuang AI 2.0 與 Vurbo.ai 佛教專業版",
+      "targetView": "ai"
+    }
+  ]
+}
