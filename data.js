@@ -176,6 +176,16 @@ window.DHARMA_DATA = {
       summary: "不限單一經文，收錄聖嚴、繼程、果元、常啟、慧開、覺培、妙光、慧寬、自誠、懺雲法師等生活佛法、生死學與安心講座。"
     }    ,
     {
+      id: "featured-talks",
+      seal: "選",
+      title: "精選開示・高點擊單篇",
+      shortTitle: "精選開示",
+      tagline: "高點擊單篇開示",
+      category: "精選開示",
+      sect: "dual",
+      summary: "諸位法師高點擊單篇開示：煩惱、情緒、生死與修行心法。"
+    },
+    {
       id: "humanistic-lectures",
       seal: "講",
       title: "系列講座・人間佛教（居士與專業人士生活講座）",
@@ -412,20 +422,6 @@ window.DHARMA_DATA = {
       bio: "專宗專弘唐代善導大師淨土思想，提出「本願稱名、凡夫入報、平生業成、現生不退」，開示溫和懇切。",
       officialChannelUrl: "https://www.youtube.com/@Plbamt",
       officialChannelName: "淨土宗官方頻道 (@Plbamt)"
-    },
-    {
-      id: "jian-xiu",
-      name: "堅修法師",
-      title: "堅修中 YouTube 主講",
-      era: "當代",
-      sect: "dual",
-      group: "other",
-      lineage: "地藏經智慧・生活佛法",
-      monastery: "堅修中（YouTube）",
-      seal: "堅修",
-      bio: "以生活化語言講解《地藏經》智慧，對照日常煩惱與業力因果，親切直白。",
-      officialChannelUrl: "https://www.youtube.com/@xiuxiuschannel",
-      officialChannelName: "堅修中 (@xiuxiuschannel)"
     },
     {
       id: "chang-qi",
@@ -4838,8 +4834,35 @@ window.DHARMA_DATA = {
 {"id": "miaoguang-jiangzuo", "title": "妙光法師佛學講座及座談", "masterId": "miao-guang", "sutraId": "life-buddhism", "sect": "dual", "type": "playlist", "playlistId": "PLzx_IVzoDGjSBAECfb0al9FWdD0UzI4CF", "episodeCount": 13, "level": "大眾入門", "year": "YouTube 播放清單", "featured": false, "description": "妙光法師近年佛學講座與座談合輯。", "youtubeSearchQuery": "妙光法師佛學講座及座談"},
 {"id": "miaoguang-english-talks", "title": "Dharma Talks by Ven. Miao Guang in English 英文講座", "masterId": "miao-guang", "sutraId": "life-buddhism", "sect": "dual", "type": "playlist", "playlistId": "PLzx_IVzoDGjRdTxuQfbyom8tsPyVBtlO0", "episodeCount": 15, "level": "大眾入門", "year": "YouTube 播放清單", "featured": false, "description": "英文長講系列（Buddhist Encounters 等）。", "youtubeSearchQuery": "Dharma Talks by Ven. Miao Guang in English 英文講座"},
 {"id": "fgs-lecture-fabao", "title": "第 55 季法寶講座（佛光山法寶堂）", "masterId": "fgs-lectures", "sutraId": "humanistic-lectures", "sect": "dual", "type": "playlist", "playlistId": "PLyilhPtp2PMKPsrs9T2fUWUbJjSoAMmv3", "episodeCount": 8, "level": "大眾入門", "year": "系列講座", "featured": false, "description": "法師與居士與談的人間生活禪講座。", "youtubeSearchQuery": "第 55 季法寶講座（佛光山法寶堂）"},
-{"id": "jianxiu-dizang-wisdom", "title": "堅修法師《地藏經智慧》轉身看見心地寶藏（全28集）", "masterId": "jian-xiu", "sutraId": "bodhisattva-vows", "sect": "dual", "type": "collection", "episodeCount": 28, "level": "大眾入門", "year": "堅修中 YouTube", "featured": true, "description": "以地藏經智慧對照生活煩惱，轉身看見心地寶藏。", "episodes": [{"title": "堅修法師《地藏經智慧》佛陀：不要我說什麼你就信什麼！從「懷疑」開始的《地藏經》第一課（第1集）", "videoId": "VMmNLA5Ue4I", "channel": "堅修中"}, {"title": "堅修法師《地藏經智慧》為什麼鬼神能找上你？揭開「心門」與「業力」的真相：拿回生命的自主權（第2集）", "videoId": "aQb8pFmb0YA", "channel": "堅修中"}, {"title": "堅修法師《地藏經智慧》「輪迴」其實是你的自動導航？看懂業力怎麼操控你，才能真正改命（第3集）", "videoId": "yyrn5mofUDA", "channel": "堅修中"}, {"title": "堅修法師《地藏經智慧》鐵板神算很準但卻沒算到我出家：如何從「隨業流轉」切換到「隨願而生」?（第4集）", "videoId": "a76HElD6M-Y", "channel": "堅修中"}, {"title": "堅修法師《地藏經智慧》去九華山求智慧，卻被一個「不付錢的比丘」當頭棒喝？（第5集）", "videoId": "sOZ8oaYM9Kc", "channel": "堅修中"}, {"title": "堅修法師《地藏經智慧》為何總有遺憾？「無我」其實是最終救贖（第6集）", "videoId": "j2XMtBIeTaA", "channel": "堅修中"}, {"title": "堅修法師《地藏經智慧》出家就是大不孝？法師：為何越用力的付出，反而越在輪迴受苦！（第7集）", "videoId": "S5u-w4fJhZM", "channel": "堅修中"}, {"title": "堅修法師《地藏經智慧》佛陀涅槃前對母親說了甚麼，竟是脫離痛苦的鑰匙！（第8集）", "videoId": "uWrkjDpOH34", "channel": "堅修中"}, {"title": "堅修法師《地藏經智慧》為何壞人過得比較好？有神通代表修行很厲害? 看懂「五濁惡世」最顛倒的因果真相（第9集）", "videoId": "s4JkF9BQr9s", "channel": "堅修中"}, {"title": "堅修法師《地藏經智慧》你在拜神，還是跟鬼交易？別把生命的主導權交出去！（第10集）", "videoId": "t4wqUQNUbyA", "channel": "堅修中"}, {"title": "堅修法師《地藏經智慧》修行最痛的一課：「明明我是為了你好！」那種被踩在地上的委屈，你體會過嗎？（第11集）", "videoId": "Op5mM7ZyKF8", "channel": "堅修中"}, {"title": "堅修法師《地藏經智慧》別再求事事順心！「快樂」才是把你困在原地的元兇？（第12集）", "videoId": "7ViVvaBkvoc", "channel": "堅修中"}, {"title": "堅修法師《地藏經智慧》念了無數遍大悲咒，卻救不了口中的瞋恨：看穿「遠方的慈悲」（第13集）", "videoId": "iD76xbruQJc", "channel": "堅修中"}, {"title": "堅修法師《地藏經智慧》西藏一尊佛陀親自設計的佛像，竟讓我讀懂了金剛經（第14集）", "videoId": "2CMOvwx4UjM", "channel": "堅修中"}, {"title": "堅修法師《地藏經智慧》從比特幣玩家到出家！讓自己沒有退路，願力才真正發芽（第15集）", "videoId": "c-_wHcSzwgs", "channel": "堅修中"}, {"title": "堅修法師《地藏經智慧》皈依不是找更大的靠山，而是去掉一個外在的主宰！（第16集）", "videoId": "diy1cKTqpUk", "channel": "堅修中"}, {"title": "堅修法師《地藏經智慧》別把「不要的」當慈悲！為何佈施要像「上廁所」？（第17集）", "videoId": "nLUku2JxkZA", "channel": "堅修中"}, {"title": "堅修法師《地藏經智慧》好命狗過得比人好？竟是因為前世修福「少做這件事」！（第18集）", "videoId": "_-NmHSlATQ4", "channel": "堅修中"}, {"title": "堅修法師《地藏經智慧》真正的弱勢，不是不反擊，而是你「只能反擊」！（第19集）", "videoId": "mtrFL507r0E", "channel": "堅修中"}, {"title": "堅修法師《地藏經智慧》忙到沒時間靜心？【法師密行大公開】教你善用零碎時間的秘密任務（第20集）", "videoId": "gI1uIz8bzMo", "channel": "堅修中"}, {"title": "堅修法師《地藏經智慧》佛陀說你死後能升天享福，該答應嗎？（第21集）", "videoId": "laA3oU1kV00", "channel": "堅修中"}, {"title": "堅修法師《地藏經智慧》淨土教主大洗牌！若不是歷代皇帝聯手打壓，我們現在念的可能是他？（第22集）", "videoId": "vdjgAZrcP4c", "channel": "堅修中"}, {"title": "堅修法師《地藏經智慧》當魔王比佛陀『慈悲』？揭開修行路上最溫柔的陷阱（第23集）", "videoId": "2K06Nphoy_8", "channel": "堅修中"}, {"title": "堅修法師《地藏經智慧》人死後真的有靈魂去投胎嗎？牛奶變成優格的比喻，打破你對輪迴的迷思（第24集）", "videoId": "60TQYrCud1Y", "channel": "堅修中"}, {"title": "堅修法師《地藏經智慧》修一輩子善事，不如臨終十念？讀懂《觀經》最震撼的邏輯碰撞（第25集）", "videoId": "lNoCljLgIhw", "channel": "堅修中"}, {"title": "堅修法師《地藏經智慧》法師也刷AI短劇？結果看見了比劇情更真實的東西！（第26集）", "videoId": "lN8VK0qzKGw", "channel": "堅修中"}, {"title": "堅修法師《地藏經智慧》一切都是業？我們不該介入別人的因果？法師直言：佛陀根本沒這樣說！（第27集）", "videoId": "GC8XrGeGYyU", "channel": "堅修中"}, {"title": "堅修法師《地藏經智慧》為什麼沒惡意，講話卻像在吵架？解開你的「膝蓋反應」（第28集）", "videoId": "pvmQVh1Zu7g", "channel": "堅修中"}]},
-{"id": "jianxiu-life-dharma", "title": "堅修法師《生活佛法》精選（全3集）", "masterId": "jian-xiu", "sutraId": "life-buddhism", "sect": "dual", "type": "collection", "episodeCount": 3, "level": "大眾入門", "year": "堅修中 YouTube", "featured": false, "description": "短講生活佛法，日常修行與佛學院見聞。", "episodes": [{"title": "堅修法師《滑手機的時間，拿來做這個會改變你的一生》", "videoId": "Ebfb1j4vqSI", "channel": "堅修中"}, {"title": "堅修法師《持戒與佈施》", "videoId": "xBim-ZFC9Cw", "channel": "堅修中"}, {"title": "堅修法師《初入佛學院的震撼教育》", "videoId": "Ja-TWqy7mjA", "channel": "堅修中"}]}
+{"id": "featured-01", "title": "覺培法師《我們與佛的距離》", "masterId": "jue-pei", "sutraId": "featured-talks", "sect": "dual", "type": "video", "videoId": "BNKCHyFcSDM", "episodeCount": 1, "level": "精選開示", "year": "精選開示", "featured": false, "description": "八義談活得自在，修行心法總覽。"},
+{"id": "featured-02", "title": "妙光法師《我所看到的師父》", "masterId": "miao-guang", "sutraId": "featured-talks", "sect": "dual", "type": "video", "videoId": "4ho7OSN9ZjY", "episodeCount": 1, "level": "精選開示", "year": "精選開示", "featured": false, "description": "隨侍翻譯眼中的星雲大師。"},
+{"id": "featured-03", "title": "覺培法師《讓自己快樂活著》", "masterId": "jue-pei", "sutraId": "featured-talks", "sect": "dual", "type": "video", "videoId": "1h1E6zuvoNw", "episodeCount": 1, "level": "精選開示", "year": "精選開示", "featured": false, "description": "短講談快樂活著，適合長輩入門。"},
+{"id": "featured-04", "title": "覺培法師《看開一點》", "masterId": "jue-pei", "sutraId": "featured-talks", "sect": "dual", "type": "video", "videoId": "eHpWdSaZ1wY", "episodeCount": 1, "level": "精選開示", "year": "精選開示", "featured": false, "description": "不再生死疲勞，直指煩惱。"},
+{"id": "featured-05", "title": "妙淨法師《念珠的力量》", "masterId": "dabei-puti", "sutraId": "featured-talks", "sect": "dual", "type": "video", "videoId": "HRkicm34SE8", "episodeCount": 1, "level": "精選開示", "year": "精選開示", "featured": false, "description": "念珠持誦的實用入門。"},
+{"id": "featured-06", "title": "慧開法師《阿彌陀經的密碼與修持心法》", "masterId": "hui-kai", "sutraId": "featured-talks", "sect": "dual", "type": "video", "videoId": "fFsgh7X_Wc8", "episodeCount": 1, "level": "精選開示", "year": "精選開示", "featured": false, "description": "信願行與往生淨土心法。"},
+{"id": "featured-07", "title": "妙光法師《獻給開燈的人—遇見星雲大師》", "masterId": "miao-guang", "sutraId": "featured-talks", "sect": "dual", "type": "video", "videoId": "KW4C59S0TXU", "episodeCount": 1, "level": "精選開示", "year": "精選開示", "featured": false, "description": "與大師接心，人間佛教。"},
+{"id": "featured-08", "title": "夢參老和尚《如何修行》", "masterId": "meng-can", "sutraId": "featured-talks", "sect": "dual", "type": "video", "videoId": "y2R1taPIzsE", "episodeCount": 1, "level": "精選開示", "year": "精選開示", "featured": false, "description": "修行總綱代表開示。"},
+{"id": "featured-09", "title": "慧律法師《智慧開，蓮花朵朵開》", "masterId": "hui-lu", "sutraId": "featured-talks", "sect": "dual", "type": "video", "videoId": "eO8IVQoq7U8", "episodeCount": 1, "level": "精選開示", "year": "精選開示", "featured": false, "description": "單篇演講，智慧花開。"},
+{"id": "featured-10", "title": "覺培法師《豁然開朗—人生困境的解套》", "masterId": "jue-pei", "sutraId": "featured-talks", "sect": "dual", "type": "video", "videoId": "q5knQNDgUuQ", "episodeCount": 1, "level": "精選開示", "year": "精選開示", "featured": false, "description": "煩惱之因與抽離苦海。"},
+{"id": "featured-11", "title": "聖嚴法師《人生的意義》", "masterId": "shengyen", "sutraId": "featured-talks", "sect": "dual", "type": "video", "videoId": "8S84bPafyZQ", "episodeCount": 1, "level": "精選開示", "year": "精選開示", "featured": false, "description": "官方短開示談人生意義。"},
+{"id": "featured-12", "title": "聖嚴法師《心安就有平安》", "masterId": "shengyen", "sutraId": "featured-talks", "sect": "dual", "type": "video", "videoId": "gr7oD64RPA8", "episodeCount": 1, "level": "精選開示", "year": "精選開示", "featured": false, "description": "情緒壓力與安心之道。"},
+{"id": "featured-13", "title": "淨界法師《面對失智或臨終時該如何處理》", "masterId": "jing-jie", "sutraId": "featured-talks", "sect": "dual", "type": "video", "videoId": "Xh7bEojCs0o", "episodeCount": 1, "level": "精選開示", "year": "精選開示", "featured": false, "description": "家庭照護與臨終陪伴。"},
+{"id": "featured-14", "title": "淨界法師《如何和冤親債主解冤釋結》", "masterId": "jing-jie", "sutraId": "featured-talks", "sect": "dual", "type": "video", "videoId": "0bZU0TRHj7w", "episodeCount": 1, "level": "精選開示", "year": "精選開示", "featured": false, "description": "人際怨結與放下。"},
+{"id": "featured-15", "title": "聖嚴法師《如何消除焦慮和恐懼》", "masterId": "shengyen", "sutraId": "featured-talks", "sect": "dual", "type": "video", "videoId": "_VlPUHoFdEY", "episodeCount": 1, "level": "精選開示", "year": "精選開示", "featured": false, "description": "焦慮恐懼的安心法門。"},
+{"id": "featured-16", "title": "慧律法師《透視人生》", "masterId": "hui-lu", "sutraId": "featured-talks", "sect": "dual", "type": "video", "videoId": "XMXK93gakp8", "episodeCount": 1, "level": "精選開示", "year": "精選開示", "featured": false, "description": "人生主題經典演講。"},
+{"id": "featured-17", "title": "妙光法師《哈囉，你誤會「佛系」了》", "masterId": "miao-guang", "sutraId": "featured-talks", "sect": "dual", "type": "video", "videoId": "X_0sEtpZMAQ", "episodeCount": 1, "level": "精選開示", "year": "精選開示", "featured": false, "description": "破解佛系誤解，貼近生活。"},
+{"id": "featured-18", "title": "大安法師《在床上念佛可以嗎》", "masterId": "da-an", "sutraId": "featured-talks", "sect": "dual", "type": "video", "videoId": "Y9UepWo3UDE", "episodeCount": 1, "level": "精選開示", "year": "精選開示", "featured": false, "description": "日常修行疑慮短答。"},
+{"id": "featured-19", "title": "星雲大師《處事的態度》", "masterId": "hsing-yun", "sutraId": "featured-talks", "sect": "dual", "type": "video", "videoId": "58uBgrzH9Fg", "episodeCount": 1, "level": "精選開示", "year": "精選開示", "featured": false, "description": "聽星雲大師說處事態度。"},
+{"id": "featured-20", "title": "聖嚴法師《情緒》", "masterId": "shengyen", "sutraId": "featured-talks", "sect": "dual", "type": "video", "videoId": "HqedFqs8bj8", "episodeCount": 1, "level": "精選開示", "year": "精選開示", "featured": false, "description": "覺察與消融情緒。"},
+{"id": "featured-21", "title": "永本法師《人間菩薩的省思》", "masterId": "yong-ben", "sutraId": "featured-talks", "sect": "dual", "type": "video", "videoId": "xai_Yef0lKk", "episodeCount": 1, "level": "精選開示", "year": "精選開示", "featured": false, "description": "幸福與安樂的省思。"},
+{"id": "featured-22", "title": "夢參老和尚《了生死》", "masterId": "meng-can", "sutraId": "featured-talks", "sect": "dual", "type": "video", "videoId": "OusBFuKHSlc", "episodeCount": 1, "level": "精選開示", "year": "精選開示", "featured": false, "description": "生死主題核心開示。"},
+{"id": "featured-23", "title": "星雲大師《心能轉境》", "masterId": "hsing-yun", "sutraId": "featured-talks", "sect": "dual", "type": "video", "videoId": "KdRUNaUo0Oc", "episodeCount": 1, "level": "精選開示", "year": "精選開示", "featured": false, "description": "做自己的主人，情緒轉境。"},
+{"id": "featured-24", "title": "懺雲老和尚《一心不亂・念佛方法》", "masterId": "chan-yun", "sutraId": "featured-talks", "sect": "dual", "type": "video", "videoId": "V6nnNYX_Ogc", "episodeCount": 1, "level": "精選開示", "year": "精選開示", "featured": false, "description": "念佛方法精要。"},
+{"id": "featured-25", "title": "永本法師《做一個自在的人》", "masterId": "yong-ben", "sutraId": "featured-talks", "sect": "dual", "type": "video", "videoId": "9nwjfelkdT8", "episodeCount": 1, "level": "精選開示", "year": "精選開示", "featured": false, "description": "自在人生單篇講座。"},
+{"id": "featured-26", "title": "慧寬法師《天天好心情》", "masterId": "hui-kuan", "sutraId": "featured-talks", "sect": "dual", "type": "video", "videoId": "uWsgAtaX-IA", "episodeCount": 1, "level": "精選開示", "year": "精選開示", "featured": false, "description": "情緒管理，天天好心情。"},
+{"id": "featured-27", "title": "大安法師《念佛為什麼能治病》", "masterId": "da-an", "sutraId": "featured-talks", "sect": "dual", "type": "video", "videoId": "WlZxBUZ47ns", "episodeCount": 1, "level": "精選開示", "year": "精選開示", "featured": false, "description": "健康焦慮切入念佛。"},
+{"id": "featured-28", "title": "常啟法師《看待煩惱的四個層次》", "masterId": "chang-qi", "sutraId": "featured-talks", "sect": "dual", "type": "video", "videoId": "oCovah9kG24", "episodeCount": 1, "level": "精選開示", "year": "精選開示", "featured": false, "description": "煩惱主題四層次解析。"},
+{"id": "featured-29", "title": "妙淨法師《起煩惱怎麼辦？修行遇到壓力覺得苦，為何是好事？》", "masterId": "dabei-puti", "sutraId": "featured-talks", "sect": "dual", "type": "video", "videoId": "I32fJHwjn-c", "episodeCount": 1, "level": "精選開示", "year": "精選開示", "featured": false, "description": "壓力覺得苦，為何是好事。"},
   ]
 };
 

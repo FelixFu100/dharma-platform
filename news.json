@@ -1,6 +1,12 @@
 {
-  "updatedAt": "2026-12-21T13:25:00+08:00",
+  "updatedAt": "2026-12-21T20:20:00+08:00",
   "items": [
+    {
+      "tag": "進版",
+      "type": "notice",
+      "text": "進版 v3.9：依主題新增「精選開示」29講，版主推薦跑馬燈輪播（直播中優先同列）",
+      "targetView": "lectures"
+    },
     {
       "tag": "新片",
       "type": "new",
@@ -33,12 +39,6 @@
       "type": "notice",
       "text": "日常修持新增佛光山梵唄持咒、靈巖六度彌陀、聖嚴法師佛號與實錄頌缽，並依道場分區（法鼓山優先）",
       "targetView": "home"
-    },
-    {
-      "tag": "App",
-      "type": "ai",
-      "text": "Android 版 App 免費下載：點右上角「安裝」即可下載 APK；英文介面自動英文字幕，歡迎分享給海外朋友",
-      "targetView": "lectures"
     }
   ]
 }

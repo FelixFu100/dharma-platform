@@ -1026,20 +1026,32 @@
       return `
         ${topHeader}
         <div class="section-bar" style="margin:0 0 14px;">
-          <h3>⭐ ${L("版主推薦", "Editor's Pick")}</h3>
-          <span class="series-meta">${L("堅修法師《地藏經智慧》", "Ven. Jian Xiu — Wisdom of the Ksitigarbha Sutra")}</span>
+          <h3>${livePinCards ? `🔴 ${L("直播中", "Live Now")} ・ ` : ""}⭐ ${L("版主推薦", "Editor's Pick")}</h3>
+          <span class="series-meta">${L("精選開示輪播", "Featured talks, rotating")}</span>
         </div>
         <div class="cards-grid" style="margin-bottom:14px;">
-          <article class="simple-card" data-open-series="jianxiu-dizang-wisdom" data-open-ep="28">
+        ${livePinCards || ""}
+        ${(() => {
+          const ddmMasters = ["shengyen","chi-chern","guo-yuan","guo-ru","guo-xing","guo-hui","guo-che","guo-jing","hui-min","chang-qi","chang-kuan","ddm-sangha","jian-hui"];
+          const fgsMasters = ["hsing-yun","hui-dun","hui-zhao","yong-ben","hui-kai","jue-pei","miao-guang","hui-kuan","yong-dong","hui-jing","fgs-chant"];
+          const orgRank = (s) => ddmMasters.includes(s.masterId) ? 0 : fgsMasters.includes(s.masterId) ? 1 : 2;
+          const featured = videoLectures.filter((s) => s.sutraId === "featured-talks")
+            .sort((a, b) => (a.id === "featured-29" ? -1 : b.id === "featured-29" ? 1 : orgRank(a) - orgRank(b)));
+          if (!featured.length) return "";
+          const idx = Math.floor(Date.now() / 6000) % featured.length;
+          const pick = featured[idx];
+          const master = getMasterById(pick.masterId);
+          return `
+          <article class="simple-card editor-pick-card" data-open-series="${escapeHtml(pick.id)}">
             <div class="simple-card-top"><span class="hot-rank-badge">${L("版主推薦", "Editor's Pick")}</span></div>
-            <h4 class="series-title">${L("堅修法師《地藏經智慧》為什麼沒惡意，講話卻像在吵架？解開你的「膝蓋反應」（第28集）", "Ven. Jian Xiu: Why Do We Sound Like We're Arguing When We Mean No Harm? (Ep. 28)")}</h4>
+            <h4 class="series-title">${escapeHtml(pick.title)}</h4>
             <div class="card-action-row">
-              <span class="series-meta">${L("堅修法師 ・ 地藏經智慧系列", "Ven. Jian Xiu ・ Ksitigarbha Sutra Wisdom")}</span>
+              <span class="series-meta">${escapeHtml(master.name)} ・ ${L("精選開示", "Featured Talks")}</span>
               <span class="card-play-pill">${L("立即觀看", "Watch Now")}</span>
             </div>
-          </article>
+          </article>`;
+        })()}
         </div>
-        ${livePinCards ? `<div class="cards-grid" style="margin-bottom:14px;">${livePinCards}</div>` : ""}
         ${(() => {
           const groups = Array.isArray(window.DHARMA_LECTURES) ? window.DHARMA_LECTURES : [];
           const g2026 = groups.find((g) => g.title.includes("2026")) || groups[0];
@@ -2421,6 +2433,9 @@
       saveUserState();
     } catch (e) {}
   }
+  setInterval(() => {
+    if (appState.view === "lectures" && appState.lectureSubView === "hot" && !appState.searchQuery) renderCurrentView(true);
+  }, 6000);
   setInterval(() => {
     if (appState.view === "player" && ytPlayer && typeof ytPlayer.getPlayerState === "function") {
       try {
