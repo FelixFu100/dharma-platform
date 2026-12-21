@@ -576,17 +576,16 @@
 
     return `
       <section class="modern-hero" aria-label="法海講經閣導覽總覽">
-        <div>
-          <div class="hero-brand-row">
-            <img src="${getCurrentEmblemSrc()}" alt="法海講經閣專屬識別徽章" class="hero-brand-emblem" width="76" height="76" />
-            <div class="hero-brand-copy">
-              <span class="hero-eyebrow">${escapeHtml(tr("heroEyebrow"))}</span>
-              <div id="quote108Stage" class="quote-108-stage" title="每 20 秒自動不重複輪播，點擊換下一句，滑鼠移入暫停">
-                <h2 id="quote108Text" class="quote-108-text">「${escapeHtml(curQ.text)}」</h2>
-              </div>
+        <div class="hero-brand-row">
+          <img src="${getCurrentEmblemSrc()}" alt="法海講經閣專屬識別徽章" class="hero-brand-emblem" width="76" height="76" />
+          <div class="hero-brand-copy">
+            <span class="hero-eyebrow">${escapeHtml(tr("heroEyebrow"))}</span>
+            <div id="quote108Stage" class="quote-108-stage" title="每 20 秒自動不重複輪播，點擊換下一句，滑鼠移入暫停">
+              <h2 id="quote108Text" class="quote-108-text">「${escapeHtml(curQ.text)}」</h2>
             </div>
           </div>
-
+        </div>
+        <div class="hero-main-col">
           <div id="newsBoard" class="news-board" aria-label="最新動態公告">
             ${renderNewsBoardRows()}
           </div>
