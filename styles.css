@@ -3588,3 +3588,5 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   .tool-btn { padding: 6px 8px; font-size: 13px; }
   .header-inner { gap: 8px; padding: 10px 12px; }
 }
+
+.quote-108-label { display: block; font-size: 12.5px; letter-spacing: 0.22em; color: var(--gold, #c9a45c); opacity: 0.9; margin: 2px 0 4px; }

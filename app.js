@@ -696,6 +696,7 @@
           <img src="${getCurrentEmblemSrc()}" alt="${L("法海講經閣專屬識別徽章", "Dharma Ocean Lecture Hall emblem")}" class="hero-brand-emblem" width="76" height="76" />
           <div class="hero-brand-copy">
             <span class="hero-eyebrow">${escapeHtml(tr("heroEyebrow"))}</span>
+            <span class="quote-108-label">${L("聖嚴法師108自在語", "Master Sheng Yen's 108 Adages of Wisdom")}</span>
             <div id="quote108Stage" class="quote-108-stage" title="${L("每 20 秒自動不重複輪播，點擊換下一句，滑鼠移入暫停", "New adage every 20 seconds · Click for next · Hover to pause")}">
               <h2 id="quote108Text" class="quote-108-text">「${escapeHtml(curQ.text)}」</h2>
             </div>
