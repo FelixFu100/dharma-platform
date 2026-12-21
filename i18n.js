@@ -121,7 +121,7 @@
       navPractice: "Practice",
       navAi: "AI & Apps",
       navStudy: "Library",
-      tabHot: "🔥 Top 20",
+      tabHot: "🔥 Popular",
       footerPoeticHeadline: "Boundless Dharma Sea, One Lantern Pavilion.",
       footerPoeticMission: "Rooted in Chan & Pure Land Dual Practice, gathering classical Buddhist lectures and daily chanting,<br />so anyone may hear the Dharma anytime and cultivate peace anywhere.",
       footerPoeticDedication: "May this merit extend universally to all beings.<br />— Kuan-Zheng (寬證), Palms Joined",

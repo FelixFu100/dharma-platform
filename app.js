@@ -1026,7 +1026,7 @@
       return `
         ${topHeader}
         <div class="section-bar" style="margin:0 0 14px;">
-          <h3>${livePinCards ? `🔴 ${L("直播中", "Live Now")} ・ ` : ""}⭐ ${L("版主推薦", "Editor's Pick")}</h3>
+          <h3>${livePinCards ? `🔴 ${L("直播中", "Live Now")} ・ ` : ""}⭐ ${L("精選開示", "Featured Talks")}</h3>
           <span class="series-meta">${L("精選開示輪播", "Featured talks, rotating")}</span>
         </div>
         <div class="cards-grid" style="margin-bottom:14px;">
@@ -1043,7 +1043,7 @@
           const master = getMasterById(pick.masterId);
           return `
           <article class="simple-card editor-pick-card" data-open-series="${escapeHtml(pick.id)}">
-            <div class="simple-card-top"><span class="hot-rank-badge">${L("版主推薦", "Editor's Pick")}</span></div>
+            <div class="simple-card-top"><span class="hot-rank-badge">${L("精選開示", "Featured Talks")}</span></div>
             <h4 class="series-title">${escapeHtml(pick.title)}</h4>
             <div class="card-action-row">
               <span class="series-meta">${escapeHtml(master.name)} ・ ${L("精選開示", "Featured Talks")}</span>
