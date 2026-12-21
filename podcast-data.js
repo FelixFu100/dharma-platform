@@ -17,7 +17,7 @@ window.DHARMA_PODCASTS = [
     "year": "竺山禪院官方 Podcast",
     "featured": true,
     "rssUrl": "https://anchor.fm/s/1113b2a9c/podcast/rss",
-    "description": "繼程法師著作改編官方純音檔播客！探討面對困境的智慧、信仰的力量、轉負面為正面與盡心盡力，支援鎖屏與背景連續播放。",
+    "description": "繼程法師談面對困境、轉負面為正面與盡心盡力。",
     "episodes": [
       {
         "title": "《禅心修慧》EP 1 第一辑：面对困境的智慧 - 转被动为主动 | 继程法师著",
@@ -70,7 +70,7 @@ window.DHARMA_PODCASTS = [
     "year": "法鼓山・聖嚴法師經典學院 Podcast",
     "featured": true,
     "rssUrl": "https://feeds.soundon.fm/podcasts/5440c9b1-f88c-4d30-b493-8a1f3a941d35.xml",
-    "description": "聖嚴師父親聲講述《金剛經》官方純音檔！通勤、散步、運動時可關閉螢幕連續收聽，自動記住上次播放秒數。",
+    "description": "聖嚴法師親講《金剛經》，照見無相、離相修行。",
     "episodes": [
       {
         "title": "《金剛經》生活系列 第一集 (8之1)",
@@ -173,7 +173,7 @@ window.DHARMA_PODCASTS = [
     "year": "法鼓山・聖嚴法師經典學院 Podcast",
     "featured": true,
     "rssUrl": "https://feeds.soundon.fm/podcasts/5440c9b1-f88c-4d30-b493-8a1f3a941d35.xml",
-    "description": "聖嚴師父親聲講解《心經》12 集官方純音檔，深入淺出照見五蘊皆空，支援鎖屏背景連續播客播放。",
+    "description": "聖嚴法師講解《心經》，深入淺出照見五蘊皆空。",
     "episodes": [
       {
         "title": "《心經》生活系列  第一集 (3之1)",
@@ -251,7 +251,7 @@ window.DHARMA_PODCASTS = [
     "year": "法鼓山・聖嚴法師經典學院 Podcast",
     "featured": true,
     "rssUrl": "https://feeds.soundon.fm/podcasts/5440c9b1-f88c-4d30-b493-8a1f3a941d35.xml",
-    "description": "聖嚴法師親講禪宗千古名著《永嘉大師證道歌》全 36 集純音檔，最適合通勤運動時沉浸祖師悟道心境。",
+    "description": "聖嚴法師親講《永嘉大師證道歌》，體會祖師悟道心境。",
     "episodes": [
       {
         "title": "《永嘉大師證道歌》第一集 (36之1)",
@@ -449,7 +449,7 @@ window.DHARMA_PODCASTS = [
     "year": "法鼓山・聖嚴法師經典學院 Podcast",
     "featured": true,
     "rssUrl": "https://feeds.soundon.fm/podcasts/5440c9b1-f88c-4d30-b493-8a1f3a941d35.xml",
-    "description": "聖嚴法師完整 76 集《圓覺經》純音檔講記，直指離幻即覺與禪宗三觀修證，支援關螢幕斷點續聽。",
+    "description": "聖嚴法師完整講記《圓覺經》，直指離幻即覺。",
     "episodes": [
       {
         "title": "《大方廣圓覺經》第一集 (76之1)",
@@ -847,7 +847,7 @@ window.DHARMA_PODCASTS = [
     "year": "法鼓山・聖嚴法師經典學院 Podcast",
     "featured": true,
     "rssUrl": "https://feeds.soundon.fm/podcasts/5440c9b1-f88c-4d30-b493-8a1f3a941d35.xml",
-    "description": "完整收錄聖嚴法師《妙法蓮華經》與《法華經》55 集官方純音檔講記。",
+    "description": "聖嚴法師完整講記《妙法蓮華經》55集。",
     "episodes": [
       {
         "title": "《妙法蓮華經》第一集 (30之1)",
@@ -1140,7 +1140,7 @@ window.DHARMA_PODCASTS = [
     "year": "法鼓山・聖嚴法師經典學院 Podcast",
     "featured": false,
     "rssUrl": "https://feeds.soundon.fm/podcasts/5440c9b1-f88c-4d30-b493-8a1f3a941d35.xml",
-    "description": "聖嚴師父親講《維摩經》12 集官方純音檔，將佛法化作紅塵中的自在修行。",
+    "description": "聖嚴法師親講《維摩經》，佛法化作紅塵自在修行。",
     "episodes": [
       {
         "title": "《維摩經》生活  第一集(12之1)",
@@ -1218,7 +1218,7 @@ window.DHARMA_PODCASTS = [
     "year": "法鼓山・聖嚴法師經典學院 Podcast",
     "featured": true,
     "rssUrl": "https://feeds.soundon.fm/podcasts/5440c9b1-f88c-4d30-b493-8a1f3a941d35.xml",
-    "description": "一次收錄聖嚴師父親講《無量壽經》（9 集）與《佛說阿彌陀經》（6 集）官方純音檔。",
+    "description": "聖嚴法師親講《無量壽經》與《阿彌陀經》。",
     "episodes": [
       {
         "title": "《佛說阿彌陀經》第一集 (6之1)",
@@ -1311,7 +1311,7 @@ window.DHARMA_PODCASTS = [
     "year": "法鼓山・聖嚴法師經典學院 Podcast",
     "featured": false,
     "rssUrl": "https://feeds.soundon.fm/podcasts/5440c9b1-f88c-4d30-b493-8a1f3a941d35.xml",
-    "description": "聖嚴師父親講《地藏菩薩本願經》18 集官方純音檔，闡述孝道、懺悔與菩薩大願。",
+    "description": "聖嚴法師親講《地藏經》，闡述孝道、懺悔與大願。",
     "episodes": [
       {
         "title": "《地藏菩薩本願經》第一集 (18之1)",
@@ -1419,7 +1419,7 @@ window.DHARMA_PODCASTS = [
     "year": "法鼓山・聖嚴法師的有聲書 Podcast",
     "featured": true,
     "rssUrl": "https://feeds.soundon.fm/podcasts/cf8b0ee4-7d73-4849-8abb-b1cdc30f3524.xml",
-    "description": "專業播音清晰朗讀聖嚴師父經典禪修著作《禪的生活》（25 集）與《動靜皆自在》（17 集），散步運動必聽！",
+    "description": "朗讀《禪的生活》與《動靜皆自在》，日常禪修入門。",
     "episodes": [
       {
         "title": "《禪的生活》第一集 (25之1)",
@@ -1647,7 +1647,7 @@ window.DHARMA_PODCASTS = [
     "year": "法鼓山・聖嚴法師的有聲書 Podcast",
     "featured": false,
     "rssUrl": "https://feeds.soundon.fm/podcasts/cf8b0ee4-7d73-4849-8abb-b1cdc30f3524.xml",
-    "description": "收錄《禪與悟》（26 集）與《禪的世界》（22 集）官方有聲書純音檔，隨聽隨悟。",
+    "description": "朗讀《禪與悟》與《禪的世界》，隨聽隨悟。",
     "episodes": [
       {
         "title": "《禪與悟》第一集 (26之1)",
@@ -1905,7 +1905,7 @@ window.DHARMA_PODCASTS = [
     "year": "法鼓山・聖嚴法師的有聲書 Podcast",
     "featured": false,
     "rssUrl": "https://feeds.soundon.fm/podcasts/cf8b0ee4-7d73-4849-8abb-b1cdc30f3524.xml",
-    "description": "完整 25 集有聲書純音檔，由聖嚴師父教您如何在生活中修持念佛與人間淨土。",
+    "description": "聖嚴法師教念佛修持與人間淨土的實踐。",
     "episodes": [
       {
         "title": "《聖嚴法師教淨土法門》第一集 (25之1)",
@@ -2048,7 +2048,7 @@ window.DHARMA_PODCASTS = [
     "year": "法鼓山官方 Podcast",
     "featured": true,
     "rssUrl": "https://feeds.soundon.fm/podcasts/c9a1b7ae-37c4-49e6-8340-92a856c5f040.xml",
-    "description": "整合《聖嚴法師答客問》（14 集）與《正信的佛教》有聲書（17 集），解答所有學佛日常疑問。",
+    "description": "《答客問》與《正信的佛教》，解答學佛日常疑問。",
     "episodes": [
       {
         "title": "EP1－看破紅塵才學佛？/學佛就要放棄享受？/皈依三寶的意思 /幾歲才可以皈依？",
@@ -2209,6 +2209,242 @@ window.DHARMA_PODCASTS = [
     "episodeCount": 31
   },
   {
+    "id": "pod-shengyen-xuefo-qunyi",
+    "title": "🎧【純音檔有聲書】聖嚴法師《學佛群疑》（官方全20集）",
+    "masterId": "shengyen",
+    "sutraId": "life-buddhism",
+    "sect": "chan",
+    "ddmHall": true,
+    "type": "podcast",
+    "isPodcast": true,
+    "level": "關螢幕可聽・學佛解惑",
+    "year": "法鼓山・聖嚴法師的有聲書 Podcast",
+    "featured": true,
+    "rssUrl": "https://feeds.soundon.fm/podcasts/cf8b0ee4-7d73-4849-8abb-b1cdc30f3524.xml",
+    "description": "聖嚴法師解答學佛常見疑問，破除迷信、建立正信。",
+    "episodes": [
+      {
+        "title": "《學佛群疑》第一集 (20之1)",
+        "audioUrl": "https://track.fstry.me/p/3g93h9dx/rss.soundon.fm/rssf/cf8b0ee4-7d73-4849-8abb-b1cdc30f3524/feedurl/53c2818d-56ec-4fe0-bd28-ac2bcc09d123/rssFileVip.mp3?timestamp=1687904255933",
+        "duration": "00:30:45"
+      },
+      {
+        "title": "《學佛群疑》第二集 (20之2)",
+        "audioUrl": "https://track.fstry.me/p/3g93h9dx/rss.soundon.fm/rssf/cf8b0ee4-7d73-4849-8abb-b1cdc30f3524/feedurl/06c1e35a-2da5-48c4-9048-166b8cf89f1b/rssFileVip.mp3?timestamp=1687904268407",
+        "duration": "00:36:22"
+      },
+      {
+        "title": "《學佛群疑》第三集 (20之3)",
+        "audioUrl": "https://track.fstry.me/p/3g93h9dx/rss.soundon.fm/rssf/cf8b0ee4-7d73-4849-8abb-b1cdc30f3524/feedurl/1877d6bc-7d85-4585-8ce2-46212fb65b21/rssFileVip.mp3?timestamp=1687904265532",
+        "duration": "00:30:15"
+      },
+      {
+        "title": "《學佛群疑》第四集 (20之4)",
+        "audioUrl": "https://track.fstry.me/p/3g93h9dx/rss.soundon.fm/rssf/cf8b0ee4-7d73-4849-8abb-b1cdc30f3524/feedurl/902e6731-27d5-427e-90a5-80d0618b0f2d/rssFileVip.mp3?timestamp=1687904258610",
+        "duration": "00:31:49"
+      },
+      {
+        "title": "《學佛群疑》第五集 (20之5)",
+        "audioUrl": "https://track.fstry.me/p/3g93h9dx/rss.soundon.fm/rssf/cf8b0ee4-7d73-4849-8abb-b1cdc30f3524/feedurl/923c6cab-f3f5-488c-902d-440507b21e9b/rssFileVip.mp3?timestamp=1687904270845",
+        "duration": "00:32:14"
+      },
+      {
+        "title": "《學佛群疑》第六集 (20之6)",
+        "audioUrl": "https://track.fstry.me/p/3g93h9dx/rss.soundon.fm/rssf/cf8b0ee4-7d73-4849-8abb-b1cdc30f3524/feedurl/7efaeb89-5c67-4b4a-bc9c-52f3d3ea7229/rssFileVip.mp3?timestamp=1687904257393",
+        "duration": "00:28:42"
+      },
+      {
+        "title": "《學佛群疑》第七集 (20之7)",
+        "audioUrl": "https://track.fstry.me/p/3g93h9dx/rss.soundon.fm/rssf/cf8b0ee4-7d73-4849-8abb-b1cdc30f3524/feedurl/e17da41d-2f73-41e2-84ad-5d2f6a5f4bb5/rssFileVip.mp3?timestamp=1687904251813",
+        "duration": "00:29:08"
+      },
+      {
+        "title": "《學佛群疑》第八集 (20之8)",
+        "audioUrl": "https://track.fstry.me/p/3g93h9dx/rss.soundon.fm/rssf/cf8b0ee4-7d73-4849-8abb-b1cdc30f3524/feedurl/b5cc6c4b-2704-4101-b090-e621c7a266a6/rssFileVip.mp3?timestamp=1687904256025",
+        "duration": "00:31:08"
+      },
+      {
+        "title": "《學佛群疑》第九集 (20之9)",
+        "audioUrl": "https://track.fstry.me/p/3g93h9dx/rss.soundon.fm/rssf/cf8b0ee4-7d73-4849-8abb-b1cdc30f3524/feedurl/44a21bcc-3b76-4c12-979d-e7d4e743fe6c/rssFileVip.mp3?timestamp=1687904253116",
+        "duration": "00:34:04"
+      },
+      {
+        "title": "《學佛群疑》第十集 (20之10)",
+        "audioUrl": "https://track.fstry.me/p/3g93h9dx/rss.soundon.fm/rssf/cf8b0ee4-7d73-4849-8abb-b1cdc30f3524/feedurl/ed1ea3a6-271e-4c4d-8b14-ef851204b060/rssFileVip.mp3?timestamp=1687904261207",
+        "duration": "00:29:05"
+      },
+      {
+        "title": "《學佛群疑》第十一集 (20之11)",
+        "audioUrl": "https://track.fstry.me/p/3g93h9dx/rss.soundon.fm/rssf/cf8b0ee4-7d73-4849-8abb-b1cdc30f3524/feedurl/9e0ee0e8-1835-4007-bf24-8d3e87f2a867/rssFileVip.mp3?timestamp=1687904273151",
+        "duration": "00:35:04"
+      },
+      {
+        "title": "《學佛群疑》第十二集 (20之12)",
+        "audioUrl": "https://track.fstry.me/p/3g93h9dx/rss.soundon.fm/rssf/cf8b0ee4-7d73-4849-8abb-b1cdc30f3524/feedurl/0dcd2f2e-251b-4978-ae37-b2f0f56f0656/rssFileVip.mp3?timestamp=1687904256102",
+        "duration": "00:31:26"
+      },
+      {
+        "title": "《學佛群疑》第十三集 (20之13)",
+        "audioUrl": "https://track.fstry.me/p/3g93h9dx/rss.soundon.fm/rssf/cf8b0ee4-7d73-4849-8abb-b1cdc30f3524/feedurl/3799be6a-7738-4dc1-8127-26ad0d7ac76f/rssFileVip.mp3?timestamp=1687904270028",
+        "duration": "00:34:40"
+      },
+      {
+        "title": "《學佛群疑》第十四集 (20之14)",
+        "audioUrl": "https://track.fstry.me/p/3g93h9dx/rss.soundon.fm/rssf/cf8b0ee4-7d73-4849-8abb-b1cdc30f3524/feedurl/a43b4586-852d-4af4-b8f9-2a5ec58931fd/rssFileVip.mp3?timestamp=1687904262636",
+        "duration": "00:33:36"
+      },
+      {
+        "title": "《學佛群疑》第十五集 (20之15)",
+        "audioUrl": "https://track.fstry.me/p/3g93h9dx/rss.soundon.fm/rssf/cf8b0ee4-7d73-4849-8abb-b1cdc30f3524/feedurl/79f53717-ccb5-4e87-9268-69636b6b10dd/rssFileVip.mp3?timestamp=1687904259441",
+        "duration": "00:30:57"
+      },
+      {
+        "title": "《學佛群疑》第十六集 (20之16)",
+        "audioUrl": "https://track.fstry.me/p/3g93h9dx/rss.soundon.fm/rssf/cf8b0ee4-7d73-4849-8abb-b1cdc30f3524/feedurl/8c320ee6-47d5-4440-bedb-e4002d063372/rssFileVip.mp3?timestamp=1687904259361",
+        "duration": "00:31:01"
+      },
+      {
+        "title": "《學佛群疑》第十七集 (20之17)",
+        "audioUrl": "https://track.fstry.me/p/3g93h9dx/rss.soundon.fm/rssf/cf8b0ee4-7d73-4849-8abb-b1cdc30f3524/feedurl/31506fde-463d-4df4-b8c5-593a9409f788/rssFileVip.mp3?timestamp=1687904272375",
+        "duration": "00:28:20"
+      },
+      {
+        "title": "《學佛群疑》第十八集 (20之18)",
+        "audioUrl": "https://track.fstry.me/p/3g93h9dx/rss.soundon.fm/rssf/cf8b0ee4-7d73-4849-8abb-b1cdc30f3524/feedurl/a5ffef6b-95e0-43af-bd68-1da2e64fbb82/rssFileVip.mp3?timestamp=1687904268476",
+        "duration": "00:28:41"
+      },
+      {
+        "title": "《學佛群疑》第十九集 (20之19)",
+        "audioUrl": "https://track.fstry.me/p/3g93h9dx/rss.soundon.fm/rssf/cf8b0ee4-7d73-4849-8abb-b1cdc30f3524/feedurl/ca8b9cb6-4ea2-41d5-bf17-77a089c5766e/rssFileVip.mp3?timestamp=1687904260426",
+        "duration": "00:29:57"
+      },
+      {
+        "title": "《學佛群疑》第二十集 (20之20)",
+        "audioUrl": "https://track.fstry.me/p/3g93h9dx/rss.soundon.fm/rssf/cf8b0ee4-7d73-4849-8abb-b1cdc30f3524/feedurl/8a1288ae-8f8e-4b2d-9cac-15e2ddb2eede/rssFileVip.mp3?timestamp=1687904261702",
+        "duration": "00:32:22"
+      }
+    ],
+    "episodeCount": 20
+  },
+  {
+    "id": "pod-shengyen-fojiao-rumen",
+    "title": "🎧【純音檔有聲書】聖嚴法師《佛教入門》（官方全20集）",
+    "masterId": "shengyen",
+    "sutraId": "life-buddhism",
+    "sect": "chan",
+    "ddmHall": true,
+    "type": "podcast",
+    "isPodcast": true,
+    "level": "關螢幕可聽・初學入門",
+    "year": "法鼓山・聖嚴法師的有聲書 Podcast",
+    "featured": true,
+    "rssUrl": "https://feeds.soundon.fm/podcasts/cf8b0ee4-7d73-4849-8abb-b1cdc30f3524.xml",
+    "description": "聖嚴法師系統介紹佛教教理與修行，初學入門必聽。",
+    "episodes": [
+      {
+        "title": "《佛教入門》第一集 (20之1)",
+        "audioUrl": "https://track.fstry.me/p/3g93h9dx/rss.soundon.fm/rssf/cf8b0ee4-7d73-4849-8abb-b1cdc30f3524/feedurl/25fd4b8f-49ca-4de0-a4d0-21dc5e2392b6/rssFileVip.mp3?timestamp=1687904255783",
+        "duration": "00:42:24"
+      },
+      {
+        "title": "《佛教入門》第二集 (20之2)",
+        "audioUrl": "https://track.fstry.me/p/3g93h9dx/rss.soundon.fm/rssf/cf8b0ee4-7d73-4849-8abb-b1cdc30f3524/feedurl/39f9fe6c-a39d-4694-9c46-7f28ebc25f5e/rssFileVip.mp3?timestamp=1687904265868",
+        "duration": "00:45:19"
+      },
+      {
+        "title": "《佛教入門》第三集 (20之3)",
+        "audioUrl": "https://track.fstry.me/p/3g93h9dx/rss.soundon.fm/rssf/cf8b0ee4-7d73-4849-8abb-b1cdc30f3524/feedurl/5f2e63c2-7f08-49c9-874d-01dd4bb3af15/rssFileVip.mp3?timestamp=1687904275804",
+        "duration": "00:29:34"
+      },
+      {
+        "title": "《佛教入門》第四集 (20之4)",
+        "audioUrl": "https://track.fstry.me/p/3g93h9dx/rss.soundon.fm/rssf/cf8b0ee4-7d73-4849-8abb-b1cdc30f3524/feedurl/34bb19a9-e26b-4f9d-ae72-9d6ef90c9f2e/rssFileVip.mp3?timestamp=1687904258484",
+        "duration": "00:53:29"
+      },
+      {
+        "title": "《佛教入門》第五集 (20之5)",
+        "audioUrl": "https://track.fstry.me/p/3g93h9dx/rss.soundon.fm/rssf/cf8b0ee4-7d73-4849-8abb-b1cdc30f3524/feedurl/857afa67-0211-4800-b87c-90a14497e51e/rssFileVip.mp3?timestamp=1687904253655",
+        "duration": "00:46:34"
+      },
+      {
+        "title": "《佛教入門》第六集 (20之6)",
+        "audioUrl": "https://track.fstry.me/p/3g93h9dx/rss.soundon.fm/rssf/cf8b0ee4-7d73-4849-8abb-b1cdc30f3524/feedurl/252b232a-615b-40dc-bb9b-16c80fd5c94f/rssFileVip.mp3?timestamp=1687904260302",
+        "duration": "00:50:25"
+      },
+      {
+        "title": "《佛教入門》第七集 (20之7)",
+        "audioUrl": "https://track.fstry.me/p/3g93h9dx/rss.soundon.fm/rssf/cf8b0ee4-7d73-4849-8abb-b1cdc30f3524/feedurl/e0aadac0-4ad9-49f3-84c5-ee4535b19791/rssFileVip.mp3?timestamp=1687904265169",
+        "duration": "00:39:40"
+      },
+      {
+        "title": "《佛教入門》第八集 (20之8)",
+        "audioUrl": "https://track.fstry.me/p/3g93h9dx/rss.soundon.fm/rssf/cf8b0ee4-7d73-4849-8abb-b1cdc30f3524/feedurl/02d3cf92-5ff5-45d8-885f-5dfaf1855bf7/rssFileVip.mp3?timestamp=1687904273294",
+        "duration": "00:25:41"
+      },
+      {
+        "title": "《佛教入門》第九集 (20之9)",
+        "audioUrl": "https://track.fstry.me/p/3g93h9dx/rss.soundon.fm/rssf/cf8b0ee4-7d73-4849-8abb-b1cdc30f3524/feedurl/ee15f540-2b4e-4b24-933d-dc6feb720a52/rssFileVip.mp3?timestamp=1687904253791",
+        "duration": "00:33:38"
+      },
+      {
+        "title": "《佛教入門》第十集 (20之10)",
+        "audioUrl": "https://track.fstry.me/p/3g93h9dx/rss.soundon.fm/rssf/cf8b0ee4-7d73-4849-8abb-b1cdc30f3524/feedurl/11db8af7-02c1-4442-b7c3-1ad6d67769ec/rssFileVip.mp3?timestamp=1687904260562",
+        "duration": "00:40:00"
+      },
+      {
+        "title": "《佛教入門》第十一集 (20之11)",
+        "audioUrl": "https://track.fstry.me/p/3g93h9dx/rss.soundon.fm/rssf/cf8b0ee4-7d73-4849-8abb-b1cdc30f3524/feedurl/8f2aba7f-2705-427d-933d-202fd65d42a5/rssFileVip.mp3?timestamp=1687904257731",
+        "duration": "00:55:01"
+      },
+      {
+        "title": "《佛教入門》第十二集 (20之12)",
+        "audioUrl": "https://track.fstry.me/p/3g93h9dx/rss.soundon.fm/rssf/cf8b0ee4-7d73-4849-8abb-b1cdc30f3524/feedurl/a177bbdc-1024-49a4-a093-ffe9c52a26f4/rssFileVip.mp3?timestamp=1687904264254",
+        "duration": "00:39:30"
+      },
+      {
+        "title": "《佛教入門》第十三集 (20之13)",
+        "audioUrl": "https://track.fstry.me/p/3g93h9dx/rss.soundon.fm/rssf/cf8b0ee4-7d73-4849-8abb-b1cdc30f3524/feedurl/df0b7bc3-9332-47ac-98ae-27369b3e6270/rssFileVip.mp3?timestamp=1687904260363",
+        "duration": "00:45:03"
+      },
+      {
+        "title": "《佛教入門》第十四集 (20之14)",
+        "audioUrl": "https://track.fstry.me/p/3g93h9dx/rss.soundon.fm/rssf/cf8b0ee4-7d73-4849-8abb-b1cdc30f3524/feedurl/2098c6c2-d4f7-44fc-ab3b-ffa1a502f8b1/rssFileVip.mp3?timestamp=1687904274794",
+        "duration": "00:16:28"
+      },
+      {
+        "title": "《佛教入門》第十五集 (20之15)",
+        "audioUrl": "https://track.fstry.me/p/3g93h9dx/rss.soundon.fm/rssf/cf8b0ee4-7d73-4849-8abb-b1cdc30f3524/feedurl/b8e85173-2a3d-4a14-b5a6-764034ba0f9c/rssFileVip.mp3?timestamp=1687904259658",
+        "duration": "01:11:48"
+      },
+      {
+        "title": "《佛教入門》第十六集 (20之16)",
+        "audioUrl": "https://track.fstry.me/p/3g93h9dx/rss.soundon.fm/rssf/cf8b0ee4-7d73-4849-8abb-b1cdc30f3524/feedurl/d19ecaf6-b983-4069-af63-d928ef87fa09/rssFileVip.mp3?timestamp=1687904254054",
+        "duration": "00:26:32"
+      },
+      {
+        "title": "《佛教入門》第十七集 (20之17)",
+        "audioUrl": "https://track.fstry.me/p/3g93h9dx/rss.soundon.fm/rssf/cf8b0ee4-7d73-4849-8abb-b1cdc30f3524/feedurl/2f3d1ef0-afa2-48b4-93d0-9ee0a83a1111/rssFileVip.mp3?timestamp=1687904271185",
+        "duration": "00:37:31"
+      },
+      {
+        "title": "《佛教入門》第十八集 (20之18)",
+        "audioUrl": "https://track.fstry.me/p/3g93h9dx/rss.soundon.fm/rssf/cf8b0ee4-7d73-4849-8abb-b1cdc30f3524/feedurl/502c1178-fa7b-4d71-8d13-2e4df1ee6bd0/rssFileVip.mp3?timestamp=1687904266360",
+        "duration": "00:38:35"
+      },
+      {
+        "title": "《佛教入門》第十九集 (20之19)",
+        "audioUrl": "https://track.fstry.me/p/3g93h9dx/rss.soundon.fm/rssf/cf8b0ee4-7d73-4849-8abb-b1cdc30f3524/feedurl/ce1e1fad-5e57-43c4-a221-c5863136d206/rssFileVip.mp3?timestamp=1687904260162",
+        "duration": "00:45:49"
+      },
+      {
+        "title": "《佛教入門》第二十集 (20之20)",
+        "audioUrl": "https://track.fstry.me/p/3g93h9dx/rss.soundon.fm/rssf/cf8b0ee4-7d73-4849-8abb-b1cdc30f3524/feedurl/69a8dca9-0343-4865-9bb9-2ea7be96f1ea/rssFileVip.mp3?timestamp=1687904267503",
+        "duration": "00:34:56"
+      }
+    ],
+    "episodeCount": 20
+  },
+  {
     "id": "pod-ddm-chanbuchan",
     "title": "🎧【純音檔播客】法鼓山《心裡有軌：禪，不纏》日常禪修問答（精選30集）",
     "masterId": "ddm-sangha",
@@ -2221,7 +2457,7 @@ window.DHARMA_PODCASTS = [
     "year": "法鼓山・心裡有軌官方 Podcast",
     "featured": true,
     "rssUrl": "https://feeds.soundon.fm/podcasts/b0ee1496-91db-4cb3-a225-674628bdd0c0.xml",
-    "description": "法鼓山人氣官方 Podcast《禪，不纏》精選 30 集純音檔，輕鬆對話解答禪修與生活煩惱，極適合通勤聆聽！",
+    "description": "法鼓山法師對話，解答禪修與生活煩惱。",
     "episodes": [
       {
         "title": "【禪，不纏｜EP270】禪宗故事／慧空聖嚴．我們的師父",
@@ -2377,6 +2613,732 @@ window.DHARMA_PODCASTS = [
     "episodeCount": 30
   },
   {
+    "id": "pod-ddm-zizaiyu",
+    "title": "🎧【純音檔播客】《聖嚴法師自在語》國語版（最新108集）",
+    "masterId": "ddm-sangha",
+    "sutraId": "life-buddhism",
+    "sect": "chan",
+    "ddmHall": true,
+    "type": "podcast",
+    "isPodcast": true,
+    "level": "關螢幕可聽・每日一句",
+    "year": "法鼓山・心裡有軌官方 Podcast",
+    "featured": true,
+    "rssUrl": "https://feeds.soundon.fm/podcasts/b0ee1496-91db-4cb3-a225-674628bdd0c0.xml",
+    "description": "聖嚴法師108自在語國語朗讀，每集一句、約三分鐘。",
+    "episodes": [
+      {
+        "title": "【聖嚴法師自在語│EP280】國語版／不把一個現象或一樁事情當成是特別的、不得了的重要，也沒有把任何一樣事情看作是不重要的。",
+        "audioUrl": "https://rss.soundon.fm/rssf/b0ee1496-91db-4cb3-a225-674628bdd0c0/feedurl/c897f769-8a5b-492d-b202-c32076686162/rssFileVip.mp3?timestamp=1797666935635",
+        "duration": "00:04:31"
+      },
+      {
+        "title": "【聖嚴法師自在語│EP279】國語版／家庭的成員之間，是倫理關係的共同體，不應處處計較。",
+        "audioUrl": "https://rss.soundon.fm/rssf/b0ee1496-91db-4cb3-a225-674628bdd0c0/feedurl/e1dcbef2-2894-4772-a28e-e02457ea5046/rssFileVip.mp3?timestamp=1797061763008",
+        "duration": "00:02:32"
+      },
+      {
+        "title": "【聖嚴法師自在語│EP278】國語版／煩惱消歸自心就有智慧，利益分享他人便是慈悲。",
+        "audioUrl": "https://rss.soundon.fm/rssf/b0ee1496-91db-4cb3-a225-674628bdd0c0/feedurl/6688045a-e2a7-4264-91d4-338d471eb79e/rssFileVip.mp3?timestamp=1796456427564",
+        "duration": "00:04:40"
+      },
+      {
+        "title": "【聖嚴法師自在語│EP277】國語版／習氣是必然的，但是千萬不要把自己的舒服建立在別人的痛苦上。",
+        "audioUrl": "https://rss.soundon.fm/rssf/b0ee1496-91db-4cb3-a225-674628bdd0c0/feedurl/3b3f5a46-bacc-4781-b17f-5ce98088abd6/rssFileVip.mp3?timestamp=1796370582314",
+        "duration": "00:03:38"
+      },
+      {
+        "title": "【聖嚴法師自在語│EP276】國語版／任何現象都是無常的，無常就是剎那變化，生滅不已。",
+        "audioUrl": "https://rss.soundon.fm/rssf/b0ee1496-91db-4cb3-a225-674628bdd0c0/feedurl/4bd3fbd2-a7d3-44fc-988e-07f41d145594/rssFileVip.mp3?timestamp=1795248245530",
+        "duration": "00:03:28"
+      },
+      {
+        "title": "【聖嚴法師自在語│EP275】國語版／當問題發生、狀況出現時，要積極運用我們的資源與智慧來處理。",
+        "audioUrl": "https://rss.soundon.fm/rssf/b0ee1496-91db-4cb3-a225-674628bdd0c0/feedurl/20d68000-ac18-4628-a07a-1635c6f5e7ce/rssFileVip.mp3?timestamp=1794644733187",
+        "duration": "00:04:16"
+      },
+      {
+        "title": "【聖嚴法師自在語│EP274】國語版／家人都是需要你照顧的眾生，同時也是幫助你的菩薩。",
+        "audioUrl": "https://rss.soundon.fm/rssf/b0ee1496-91db-4cb3-a225-674628bdd0c0/feedurl/1036cceb-2f77-4a19-bf14-705895d433fa/rssFileVip.mp3?timestamp=1794209171181",
+        "duration": "00:02:44"
+      },
+      {
+        "title": "【聖嚴法師自在語│EP273】國語版／不要用壓抑來控制情緒，最好用觀想、用佛號、用祈禱，來化解情緒。",
+        "audioUrl": "https://rss.soundon.fm/rssf/b0ee1496-91db-4cb3-a225-674628bdd0c0/feedurl/8e21c3eb-57d5-4aec-8f23-363393c0b9a5/rssFileVip.mp3?timestamp=1793509110241",
+        "duration": "00:04:22"
+      },
+      {
+        "title": "【聖嚴法師自在語│EP272】國語版／不要擔心做不到，因為有願才會有前進的力量。",
+        "audioUrl": "https://rss.soundon.fm/rssf/b0ee1496-91db-4cb3-a225-674628bdd0c0/feedurl/5b85da54-0101-4dae-8f5a-50b85d8190c2/rssFileVip.mp3?timestamp=1792904559965",
+        "duration": "00:03:27"
+      },
+      {
+        "title": "【聖嚴法師自在語│EP271】國語版／因為他人的評斷，而使我們的心受牽動、被影響，就是沒有做好心靈環保。",
+        "audioUrl": "https://rss.soundon.fm/rssf/b0ee1496-91db-4cb3-a225-674628bdd0c0/feedurl/4350b49b-de82-44cb-b61e-a0085353a621/rssFileVip.mp3?timestamp=1792215132331",
+        "duration": "00:03:27"
+      },
+      {
+        "title": "【聖嚴法師自在語│EP270】國語版／布施是經營財富的價值，種福乃過手財富的原因。",
+        "audioUrl": "https://rss.soundon.fm/rssf/b0ee1496-91db-4cb3-a225-674628bdd0c0/feedurl/08408392-e19b-43e7-8085-5d9715282f90/rssFileVip.mp3?timestamp=1791604830879",
+        "duration": "00:03:52"
+      },
+      {
+        "title": "【聖嚴法師自在語│EP269】國語版／說話算話，用真心講實話，用好心講好話，就是立言。",
+        "audioUrl": "https://rss.soundon.fm/rssf/b0ee1496-91db-4cb3-a225-674628bdd0c0/feedurl/a8408e45-94fb-4499-adb0-11764d36f678/rssFileVip.mp3?timestamp=1791050717512",
+        "duration": "00:03:09"
+      },
+      {
+        "title": "【聖嚴法師自在語│EP268】國語版／隨時隨地心中保持沒有事，隨時隨地可以處理事。",
+        "audioUrl": "https://rss.soundon.fm/rssf/b0ee1496-91db-4cb3-a225-674628bdd0c0/feedurl/bb88918d-4198-4681-bd5e-8cac8ada8b49/rssFileVip.mp3?timestamp=1790445932737",
+        "duration": "00:04:09"
+      },
+      {
+        "title": "【聖嚴法師自在語│EP267】國語版／能體驗到因緣生滅的自然法則，便是有智慧的人。",
+        "audioUrl": "https://rss.soundon.fm/rssf/b0ee1496-91db-4cb3-a225-674628bdd0c0/feedurl/7860d37c-8875-4eba-897f-b8bde5357bb3/rssFileVip.mp3?timestamp=1789927655853",
+        "duration": "00:02:59"
+      },
+      {
+        "title": "【聖嚴法師自在語│EP266】國語版／家庭的溫暖在於互敬互愛，家庭的可貴在於互助互諒。",
+        "audioUrl": "https://rss.soundon.fm/rssf/b0ee1496-91db-4cb3-a225-674628bdd0c0/feedurl/598f7bb5-1abc-436a-b5bc-3dd351bd4a85/rssFileVip.mp3?timestamp=1789326790966",
+        "duration": "00:02:57"
+      },
+      {
+        "title": "【聖嚴法師自在語│EP265】國語版／如果我們都能做好事、說好話、存好心，淨土就在我們面前。",
+        "audioUrl": "https://rss.soundon.fm/rssf/b0ee1496-91db-4cb3-a225-674628bdd0c0/feedurl/136b7b7f-bb8a-4c87-8784-c447f29568ac/rssFileVip.mp3?timestamp=1788631627229",
+        "duration": "00:03:06"
+      },
+      {
+        "title": "【聖嚴法師自在語│EP264】國語版／如果我們都能做好事、說好話、存好心，淨土就在我們面前。",
+        "audioUrl": "https://rss.soundon.fm/rssf/b0ee1496-91db-4cb3-a225-674628bdd0c0/feedurl/c6cbcbbf-cadd-4df4-ac10-5c4a0ae02cb9/rssFileVip.mp3?timestamp=1788030139735",
+        "duration": "00:03:06"
+      },
+      {
+        "title": "【聖嚴法師自在語│EP263】國語版／觀念正確，懂得化解煩惱，是智慧財。",
+        "audioUrl": "https://rss.soundon.fm/rssf/b0ee1496-91db-4cb3-a225-674628bdd0c0/feedurl/ea3e429d-1d7a-4838-b9cf-8b0d6a932742/rssFileVip.mp3?timestamp=1787425295333",
+        "duration": "00:03:36"
+      },
+      {
+        "title": "【聖嚴法師自在語│EP262】國語版／只要保持心理的健康，身體的病就不會是問題、煩惱了。",
+        "audioUrl": "https://rss.soundon.fm/rssf/b0ee1496-91db-4cb3-a225-674628bdd0c0/feedurl/5e510adf-0006-4d75-9aad-59aa4456b05b/rssFileVip.mp3?timestamp=1787063114931",
+        "duration": "00:03:47"
+      },
+      {
+        "title": "【聖嚴法師自在語│EP261】國語版／不要因為對方表面的情緒反應，而讓自己產生煩惱。",
+        "audioUrl": "https://rss.soundon.fm/rssf/b0ee1496-91db-4cb3-a225-674628bdd0c0/feedurl/f2479241-d71d-4264-837d-89e8f8baf66b/rssFileVip.mp3?timestamp=1787063076099",
+        "duration": "00:02:50"
+      },
+      {
+        "title": "【聖嚴法師自在語│EP260】國語版／放鬆身心、體驗身心，才能夠與自我和平相處。",
+        "audioUrl": "https://rss.soundon.fm/rssf/b0ee1496-91db-4cb3-a225-674628bdd0c0/feedurl/e45f13ac-da4d-4e17-8d95-a6d8ac1abe76/rssFileVip.mp3?timestamp=1785006241009",
+        "duration": "00:03:38"
+      },
+      {
+        "title": "【聖嚴法師自在語│EP259】國語版／能有東西給別人的人，才是富有的人。",
+        "audioUrl": "https://rss.soundon.fm/rssf/b0ee1496-91db-4cb3-a225-674628bdd0c0/feedurl/6e6fade9-2ae6-4012-8da7-a6f40005a9a8/rssFileVip.mp3?timestamp=1784401121041",
+        "duration": "00:03:14"
+      },
+      {
+        "title": "【聖嚴法師自在語│EP258】國語版／不說無意義的話，所說必有益眾生。",
+        "audioUrl": "https://rss.soundon.fm/rssf/b0ee1496-91db-4cb3-a225-674628bdd0c0/feedurl/c2fab1bc-3525-4fe1-a168-41a7d69af0ce/rssFileVip.mp3?timestamp=1783811282843",
+        "duration": "00:03:03"
+      },
+      {
+        "title": "【聖嚴法師自在語│EP257】國語版／把病交給醫生，把命交給菩薩，如此一來，自己就是沒有事的健康人。",
+        "audioUrl": "https://rss.soundon.fm/rssf/b0ee1496-91db-4cb3-a225-674628bdd0c0/feedurl/61bacda7-560d-4f47-be27-5cbecb0110cc/rssFileVip.mp3?timestamp=1783204636856",
+        "duration": "00:03:04"
+      },
+      {
+        "title": "【聖嚴法師自在語│EP256】國語版／若希望人際關係相處得好，就要把心量放大，多接納人，多包容人。",
+        "audioUrl": "https://rss.soundon.fm/rssf/b0ee1496-91db-4cb3-a225-674628bdd0c0/feedurl/bf9ac36b-7fbf-448e-b5c2-aa415d65b370/rssFileVip.mp3?timestamp=1782586283652",
+        "duration": "00:03:05"
+      },
+      {
+        "title": "【聖嚴法師自在語│EP255】國語版／慚愧心增長福德，懺悔心消滅罪障。",
+        "audioUrl": "https://rss.soundon.fm/rssf/b0ee1496-91db-4cb3-a225-674628bdd0c0/feedurl/2ba53ba4-4fd5-4ba3-ac61-f82a8fa93d1b/rssFileVip.mp3?timestamp=1781982011285",
+        "duration": "00:03:28"
+      },
+      {
+        "title": "【聖嚴法師自在語│EP254】國語版／唯有能夠自我肯定，才可能不被他人牽著鼻子走。",
+        "audioUrl": "https://rss.soundon.fm/rssf/b0ee1496-91db-4cb3-a225-674628bdd0c0/feedurl/324d3e5d-5b0f-4a82-b082-18c3919bd216/rssFileVip.mp3?timestamp=1781376913713",
+        "duration": "00:02:51"
+      },
+      {
+        "title": "【聖嚴法師自在語│EP253】國語版／聽到流言，先要靜下心來反省自己，有則改之，無則勉之。如果心浮氣躁，流言的殺傷力會更大。",
+        "audioUrl": "https://rss.soundon.fm/rssf/b0ee1496-91db-4cb3-a225-674628bdd0c0/feedurl/96459ae4-c4ad-4992-99e0-ba6dfdf70e9c/rssFileVip.mp3?timestamp=1780772372188",
+        "duration": "00:03:05"
+      },
+      {
+        "title": "【聖嚴法師自在語│EP252】國語版／觀想自己和外在的環境是一體的，不是對立的，就是自我與外在環境的統一。",
+        "audioUrl": "https://rss.soundon.fm/rssf/b0ee1496-91db-4cb3-a225-674628bdd0c0/feedurl/e8b5038e-1d1e-4d4c-b0bd-42226431f36f/rssFileVip.mp3?timestamp=1780167547364",
+        "duration": "00:04:07"
+      },
+      {
+        "title": "【聖嚴法師自在語│EP251】國語版／有錢是福報，沒錢是智慧。",
+        "audioUrl": "https://rss.soundon.fm/rssf/b0ee1496-91db-4cb3-a225-674628bdd0c0/feedurl/f2affe10-5fdf-4b78-8ab2-a63c3a7ad9a9/rssFileVip.mp3?timestamp=1779562806185",
+        "duration": "00:03:11"
+      },
+      {
+        "title": "【聖嚴法師自在語│EP250】國語版／用平常心面對不平常之事。",
+        "audioUrl": "https://rss.soundon.fm/rssf/b0ee1496-91db-4cb3-a225-674628bdd0c0/feedurl/42dbe27d-23df-4207-8a07-723a85a10631/rssFileVip.mp3?timestamp=1778973451387",
+        "duration": "00:03:49"
+      },
+      {
+        "title": "【聖嚴法師自在語│EP249】國語版／逢人結恩不結怨，必能和諧相處、生活愉快。",
+        "audioUrl": "https://rss.soundon.fm/rssf/b0ee1496-91db-4cb3-a225-674628bdd0c0/feedurl/ec8037d1-cabc-46d8-9ded-6326fb43974e/rssFileVip.mp3?timestamp=1778368992314",
+        "duration": "00:02:46"
+      },
+      {
+        "title": "【聖嚴法師自在語│EP248】國語版／任何事情的成功與幸運，不要太興奮，也無須驕傲。",
+        "audioUrl": "https://rss.soundon.fm/rssf/b0ee1496-91db-4cb3-a225-674628bdd0c0/feedurl/149c71e7-659f-4ab5-983f-28dd553a8712/rssFileVip.mp3?timestamp=1777763368159",
+        "duration": "00:03:44"
+      },
+      {
+        "title": "【聖嚴法師自在語│EP247】國語版／無常的觀念，讓人接受事實、安於現狀，隨時為困境做好準備，對生命抱持無窮的希望。",
+        "audioUrl": "https://rss.soundon.fm/rssf/b0ee1496-91db-4cb3-a225-674628bdd0c0/feedurl/cfd42539-b947-4a40-b075-ec4c834bd9ac/rssFileVip.mp3?timestamp=1777159217241",
+        "duration": "00:04:06"
+      },
+      {
+        "title": "【聖嚴法師自在語│EP246】國語版／心中能夠沒有負擔，就是真正的快樂。",
+        "audioUrl": "https://rss.soundon.fm/rssf/b0ee1496-91db-4cb3-a225-674628bdd0c0/feedurl/200f7bb4-fb77-4dab-b4c8-5ac0f2af4c10/rssFileVip.mp3?timestamp=1776554280362",
+        "duration": "00:02:53"
+      },
+      {
+        "title": "【聖嚴法師自在語│EP245】國語版／如果觀念正確，知道生老病死都是自然現象，就不會怨天尤人。",
+        "audioUrl": "https://rss.soundon.fm/rssf/b0ee1496-91db-4cb3-a225-674628bdd0c0/feedurl/eb39ab47-79c7-40fd-95a4-95ca184645f6/rssFileVip.mp3?timestamp=1775949498876",
+        "duration": "00:04:23"
+      },
+      {
+        "title": "【聖嚴法師自在語│EP244】國語版／要知福惜福，也要植福培福，不能老是享福。",
+        "audioUrl": "https://rss.soundon.fm/rssf/b0ee1496-91db-4cb3-a225-674628bdd0c0/feedurl/8eb2d153-eabc-45dd-b20a-cb3f9d90afe7/rssFileVip.mp3?timestamp=1775344282611",
+        "duration": "00:03:22"
+      },
+      {
+        "title": "【聖嚴法師自在語│EP243】國語版／真正懂得因果的人，是能知苦、受苦，並且不再製造苦因。",
+        "audioUrl": "https://rss.soundon.fm/rssf/b0ee1496-91db-4cb3-a225-674628bdd0c0/feedurl/8d2e114f-9158-4a24-b5f9-c2775a49ddf8/rssFileVip.mp3?timestamp=1774740053940",
+        "duration": "00:03:05"
+      },
+      {
+        "title": "【聖嚴法師自在語│EP242】國語版／你家有事，他家有事，我家沒有事。",
+        "audioUrl": "https://rss.soundon.fm/rssf/b0ee1496-91db-4cb3-a225-674628bdd0c0/feedurl/bb51f536-22b6-4ee4-858e-d1b3d49a04e2/rssFileVip.mp3?timestamp=1774134197034",
+        "duration": "00:03:08"
+      },
+      {
+        "title": "【聖嚴法師自在語│EP241】國語版／當你體認到自己的智慧不足時，智慧已經在無形中增長了。",
+        "audioUrl": "https://rss.soundon.fm/rssf/b0ee1496-91db-4cb3-a225-674628bdd0c0/feedurl/3dae527f-6962-446e-9017-159d057603fb/rssFileVip.mp3?timestamp=1773529641496",
+        "duration": "00:03:48"
+      },
+      {
+        "title": "【聖嚴法師自在語│EP240】國語版／如果凡事依賴算命，便是自己困擾自己。",
+        "audioUrl": "https://rss.soundon.fm/rssf/b0ee1496-91db-4cb3-a225-674628bdd0c0/feedurl/b05481fb-5da6-4431-abf0-c75239f5cdc2/rssFileVip.mp3?timestamp=1772924229514",
+        "duration": "00:03:11"
+      },
+      {
+        "title": "【聖嚴法師自在語│EP239】國語版／時時承受現在，努力於現在而期待著未來。",
+        "audioUrl": "https://rss.soundon.fm/rssf/b0ee1496-91db-4cb3-a225-674628bdd0c0/feedurl/30ef19b9-62c6-4c96-8cdf-73d18ace765e/rssFileVip.mp3?timestamp=1772319172704",
+        "duration": "00:04:21"
+      },
+      {
+        "title": "【聖嚴法師自在語│EP238】國語版／把心情放輕鬆，生病時還是一樣地生活，一樣地做該做的事，就能病得很健康。",
+        "audioUrl": "https://rss.soundon.fm/rssf/b0ee1496-91db-4cb3-a225-674628bdd0c0/feedurl/b940d497-e28d-4e5f-8202-8ad32d57e029/rssFileVip.mp3?timestamp=1771713367035",
+        "duration": "00:03:14"
+      },
+      {
+        "title": "【聖嚴法師自在語│EP237】國語版／每人每天多說一句好話，多做一件好事，所有小小的好，就會成為一個大大的好。",
+        "audioUrl": "https://rss.soundon.fm/rssf/b0ee1496-91db-4cb3-a225-674628bdd0c0/feedurl/2355a46f-0fab-40e6-a7cd-0dcb480ffc1c/rssFileVip.mp3?timestamp=1771108744891",
+        "duration": "00:03:59"
+      },
+      {
+        "title": "【聖嚴法師自在語│EP236】國語版／以積極主動的態度，把境遇轉化超越，讓自己從中得到學習成長的機會。",
+        "audioUrl": "https://rss.soundon.fm/rssf/b0ee1496-91db-4cb3-a225-674628bdd0c0/feedurl/96d7b998-4b6b-41e8-9d3c-f8375a1c4985/rssFileVip.mp3?timestamp=1770504090406",
+        "duration": "00:03:02"
+      },
+      {
+        "title": "【聖嚴法師自在語│EP235】國語版／理性與感性的調和，使人安和樂利。",
+        "audioUrl": "https://rss.soundon.fm/rssf/b0ee1496-91db-4cb3-a225-674628bdd0c0/feedurl/7ce6f7c7-3f3e-4126-9ba9-f39e7310108a/rssFileVip.mp3?timestamp=1769900494530",
+        "duration": "00:04:12"
+      },
+      {
+        "title": "【聖嚴法師自在語│EP234】國語版／世界上的東西，沒有絕對的好，也沒有絕對的壞；沒有絕對的需要，也沒有絕對的不需要。",
+        "audioUrl": "https://rss.soundon.fm/rssf/b0ee1496-91db-4cb3-a225-674628bdd0c0/feedurl/8208da09-c085-4045-b1ac-8f5e3413174d/rssFileVip.mp3?timestamp=1769399365645",
+        "duration": "00:03:22"
+      },
+      {
+        "title": "【聖嚴法師自在語│EP233】國語版／「活著」比「什麼都沒有」還要重要。",
+        "audioUrl": "https://rss.soundon.fm/rssf/b0ee1496-91db-4cb3-a225-674628bdd0c0/feedurl/b61ed850-77da-437f-b181-f222621e12c6/rssFileVip.mp3?timestamp=1768758702037",
+        "duration": "00:02:36"
+      },
+      {
+        "title": "【聖嚴法師自在語│EP232】國語版／後悔是煩惱，懺悔是修行。",
+        "audioUrl": "https://rss.soundon.fm/rssf/b0ee1496-91db-4cb3-a225-674628bdd0c0/feedurl/483989d0-ccf4-4f97-8da6-6aff3ae1931b/rssFileVip.mp3?timestamp=1768758701365",
+        "duration": "00:03:33"
+      },
+      {
+        "title": "【聖嚴法師自在語│EP231】國語版／我們每一個行為與念頭，都在生滅，每一個行為都會製造業因。",
+        "audioUrl": "https://rss.soundon.fm/rssf/b0ee1496-91db-4cb3-a225-674628bdd0c0/feedurl/be373ab2-4163-4663-a5d0-5504e0e52f10/rssFileVip.mp3?timestamp=1767479735790",
+        "duration": "00:04:33"
+      },
+      {
+        "title": "【聖嚴法師自在語│EP230】國語版／人生的價值在於奉獻，在奉獻之中成長，廣結善緣。",
+        "audioUrl": "https://rss.soundon.fm/rssf/b0ee1496-91db-4cb3-a225-674628bdd0c0/feedurl/0a14dd5c-b321-4544-aaef-c34eb24050ae/rssFileVip.mp3?timestamp=1766875130459",
+        "duration": "00:04:13"
+      },
+      {
+        "title": "【聖嚴法師自在語│EP229】國語版／生命的提昇，首先是不造惡業，要造善業。",
+        "audioUrl": "https://rss.soundon.fm/rssf/b0ee1496-91db-4cb3-a225-674628bdd0c0/feedurl/894b3085-c6f9-4e68-afd9-49ff26d97a2b/rssFileVip.mp3?timestamp=1766269695591",
+        "duration": "00:04:09"
+      },
+      {
+        "title": "【聖嚴法師自在語│EP228】國語版／人生的價值，是自利利人，成己成人，多積功德，增長福慧。",
+        "audioUrl": "https://rss.soundon.fm/rssf/b0ee1496-91db-4cb3-a225-674628bdd0c0/feedurl/ca5cb17f-50fd-41c2-b399-73af57491c2b/rssFileVip.mp3?timestamp=1765666280446",
+        "duration": "00:03:40"
+      },
+      {
+        "title": "【聖嚴法師自在語│EP227】國語版／愛你的孩子，與其擔心，不如祝福吧！",
+        "audioUrl": "https://rss.soundon.fm/rssf/b0ee1496-91db-4cb3-a225-674628bdd0c0/feedurl/fccd7603-e8df-4f9c-9208-938d4337b71c/rssFileVip.mp3?timestamp=1765059402815",
+        "duration": "00:02:36"
+      },
+      {
+        "title": "【聖嚴法師自在語│EP226】國語版／忍耐不是沒有理由、沒有原則的事事退讓。",
+        "audioUrl": "https://rss.soundon.fm/rssf/b0ee1496-91db-4cb3-a225-674628bdd0c0/feedurl/c0b539e2-9818-43f3-94ec-facdc6490fed/rssFileVip.mp3?timestamp=1764454732279",
+        "duration": "00:03:05"
+      },
+      {
+        "title": "【聖嚴法師自在語│EP225】國語版／命運是由自己擁有的各項條件所組成的，條件具足，努力正確，才能成功。",
+        "audioUrl": "https://rss.soundon.fm/rssf/b0ee1496-91db-4cb3-a225-674628bdd0c0/feedurl/6c8db84e-4aae-4d25-a789-31994be78500/rssFileVip.mp3?timestamp=1763851589593",
+        "duration": "00:03:04"
+      },
+      {
+        "title": "【聖嚴法師自在語│EP224】國語版／腳踏實地，一步一腳印，我們的心才不會受到外在影響。",
+        "audioUrl": "https://rss.soundon.fm/rssf/b0ee1496-91db-4cb3-a225-674628bdd0c0/feedurl/c0390b97-e9bb-4fbe-859b-cdafc2b3922d/rssFileVip.mp3?timestamp=1763246994408",
+        "duration": "00:03:01"
+      },
+      {
+        "title": "【聖嚴法師自在語│EP223】國語版／父母應該多關心孩子，多花點時間陪伴他，才能真正瞭解孩子的需要和想法。",
+        "audioUrl": "https://rss.soundon.fm/rssf/b0ee1496-91db-4cb3-a225-674628bdd0c0/feedurl/f9b4da75-1b98-46cb-9c53-66738f7cf513/rssFileVip.mp3?timestamp=1762639739430",
+        "duration": "00:02:49"
+      },
+      {
+        "title": "【聖嚴法師自在語│EP222】國語版／「運」是主觀認定，不是客觀的標準。",
+        "audioUrl": "https://rss.soundon.fm/rssf/b0ee1496-91db-4cb3-a225-674628bdd0c0/feedurl/144846e0-2cc6-43fc-a51c-5eb97d8b696a/rssFileVip.mp3?timestamp=1762037315564",
+        "duration": "00:02:43"
+      },
+      {
+        "title": "【聖嚴法師自在語│EP221】國語版／事不順遂而不生煩惱，即算心理健康。",
+        "audioUrl": "https://rss.soundon.fm/rssf/b0ee1496-91db-4cb3-a225-674628bdd0c0/feedurl/8276d5aa-cff4-41d4-9134-4a802f3fc0b3/rssFileVip.mp3?timestamp=1761430522389",
+        "duration": "00:03:23"
+      },
+      {
+        "title": "【聖嚴法師自在語│EP220】國語版／身心常放鬆，逢人面帶笑；放鬆能使 我們身心健康，帶笑容易增進彼此友誼。",
+        "audioUrl": "https://rss.soundon.fm/rssf/b0ee1496-91db-4cb3-a225-674628bdd0c0/feedurl/da91fe2c-f364-4693-8481-c1e0f3c18ec7/rssFileVip.mp3?timestamp=1760824845725",
+        "duration": "00:03:05"
+      },
+      {
+        "title": "【聖嚴法師自在語│EP219】國語版／做人一定要有大志向，才會有未來。",
+        "audioUrl": "https://rss.soundon.fm/rssf/b0ee1496-91db-4cb3-a225-674628bdd0c0/feedurl/4220522a-e820-4c53-be9c-72d8ed551d9c/rssFileVip.mp3?timestamp=1760221571170",
+        "duration": "00:02:41"
+      },
+      {
+        "title": "【聖嚴法師自在語│EP218】國語版／衝突的產生，往往是因為過度強調自我中心。",
+        "audioUrl": "https://rss.soundon.fm/rssf/b0ee1496-91db-4cb3-a225-674628bdd0c0/feedurl/2cc5cf6f-abd8-4f7b-b2d8-25bc6f70d5b2/rssFileVip.mp3?timestamp=1759617349410",
+        "duration": "00:02:58"
+      },
+      {
+        "title": "【聖嚴法師自在語│EP217】國語版／和孩子做朋友，讓孩子理解父母的用心，孩子才會想要跟你們在一起。",
+        "audioUrl": "https://rss.soundon.fm/rssf/b0ee1496-91db-4cb3-a225-674628bdd0c0/feedurl/74421e52-c967-4f53-81ed-dcc6500e512c/rssFileVip.mp3?timestamp=1759014029045",
+        "duration": "00:02:35"
+      },
+      {
+        "title": "【聖嚴法師自在語│EP216】國語版／如實的瞭解自我，就能適時調整，充分發揮潛能。",
+        "audioUrl": "https://rss.soundon.fm/rssf/b0ee1496-91db-4cb3-a225-674628bdd0c0/feedurl/8774f2ee-e4c9-4c7c-bfce-15305f61b9ea/rssFileVip.mp3?timestamp=1758407732441",
+        "duration": "00:02:41"
+      },
+      {
+        "title": "【聖嚴法師自在語│EP215】國語版／「亂」不容易避免，能化解「亂」就是智慧。",
+        "audioUrl": "https://rss.soundon.fm/rssf/b0ee1496-91db-4cb3-a225-674628bdd0c0/feedurl/abe53918-4baa-4f01-a352-e14166304f47/rssFileVip.mp3?timestamp=1757728169597",
+        "duration": "00:03:14"
+      },
+      {
+        "title": "【聖嚴法師自在語│EP214】國語版／日日是好日，事事是好事，人人是好人。",
+        "audioUrl": "https://rss.soundon.fm/rssf/b0ee1496-91db-4cb3-a225-674628bdd0c0/feedurl/6d7ec845-b425-493a-97f1-a33367d6a126/rssFileVip.mp3?timestamp=1757123297852",
+        "duration": "00:03:26"
+      },
+      {
+        "title": "【聖嚴法師自在語│EP213】國語版／有也好，沒有也好，都只是因緣而已。",
+        "audioUrl": "https://rss.soundon.fm/rssf/b0ee1496-91db-4cb3-a225-674628bdd0c0/feedurl/b43e435d-9af0-4400-bbe2-de0c0f63cb24/rssFileVip.mp3?timestamp=1756516022085",
+        "duration": "00:02:44"
+      },
+      {
+        "title": "【聖嚴法師自在語│EP212】國語版／有智慧的人，不會被煩惱所困擾，不會把別人的煩惱當成自己的煩惱。",
+        "audioUrl": "https://rss.soundon.fm/rssf/b0ee1496-91db-4cb3-a225-674628bdd0c0/feedurl/f7e66efc-fccc-4910-ac62-d476e8d379e3/rssFileVip.mp3?timestamp=1755913611786",
+        "duration": "00:03:12"
+      },
+      {
+        "title": "【聖嚴法師自在語│EP211】國語版／合作一定要有技巧，要有溝通協調的過程，溝通以後才能夠互相諒解。",
+        "audioUrl": "https://rss.soundon.fm/rssf/b0ee1496-91db-4cb3-a225-674628bdd0c0/feedurl/f24badd6-e78c-4596-b073-7e1cd9ce829c/rssFileVip.mp3?timestamp=1755306474696",
+        "duration": "00:04:10"
+      },
+      {
+        "title": "【聖嚴法師自在語│EP210】國語版／生命的價值，在於止惡修善、自利利他。",
+        "audioUrl": "https://rss.soundon.fm/rssf/b0ee1496-91db-4cb3-a225-674628bdd0c0/feedurl/369d108d-5e1d-4e8a-97c4-88a40d5ae4f1/rssFileVip.mp3?timestamp=1754704257515",
+        "duration": "00:03:40"
+      },
+      {
+        "title": "【聖嚴法師自在語│EP209】國語版／唯有承受得住與親愛的人分離，放下層層的自我執著，才能使我們在人生的道路上走得更灑脫自在。",
+        "audioUrl": "https://rss.soundon.fm/rssf/b0ee1496-91db-4cb3-a225-674628bdd0c0/feedurl/a9b95510-7664-46d7-926c-7001330672bd/rssFileVip.mp3?timestamp=1754101692672",
+        "duration": "00:03:38"
+      },
+      {
+        "title": "【聖嚴法師自在語│EP208】國語版／如果你自己尊重自己，也尊重對方的話，他也會一樣尊重你。",
+        "audioUrl": "https://rss.soundon.fm/rssf/b0ee1496-91db-4cb3-a225-674628bdd0c0/feedurl/84f3740a-34ef-420d-a79e-08ee5b0bacab/rssFileVip.mp3?timestamp=1753492667594",
+        "duration": "00:03:48"
+      },
+      {
+        "title": "【聖嚴法師自在語│EP207】國語版／百年相守，相互尊敬感恩，相互學習所長，相互原諒缺失，相互關愛扶持。",
+        "audioUrl": "https://rss.soundon.fm/rssf/b0ee1496-91db-4cb3-a225-674628bdd0c0/feedurl/aa43fe5c-c495-4723-aed6-ffa9f1ea31d9/rssFileVip.mp3?timestamp=1752892145229",
+        "duration": "00:03:14"
+      },
+      {
+        "title": "【聖嚴法師自在語│EP206】國語版／人與人之間的相處之道，需要溝通，溝通不成就原諒和容忍他吧！",
+        "audioUrl": "https://rss.soundon.fm/rssf/b0ee1496-91db-4cb3-a225-674628bdd0c0/feedurl/a0227188-70cf-4c27-b1d7-413738e4e223/rssFileVip.mp3?timestamp=1752592649000",
+        "duration": "00:03:07"
+      },
+      {
+        "title": "【聖嚴法師自在語│EP205】國語版／超越死亡三原則：不要尋死、不要怕死、不要等死。",
+        "audioUrl": "https://rss.soundon.fm/rssf/b0ee1496-91db-4cb3-a225-674628bdd0c0/feedurl/bad65e34-1ee2-4575-aafd-508013ec50ec/rssFileVip.mp3?timestamp=1751680216438",
+        "duration": "00:02:54"
+      },
+      {
+        "title": "【聖嚴法師自在語│EP204】國語版／過去已成虛幻，未來尚是夢想，把握現在最重要。",
+        "audioUrl": "https://rss.soundon.fm/rssf/b0ee1496-91db-4cb3-a225-674628bdd0c0/feedurl/375e6179-eedc-4cd9-98c5-d2fa8dab1159/rssFileVip.mp3?timestamp=1751075339429",
+        "duration": "00:03:25"
+      },
+      {
+        "title": "【聖嚴法師自在語│EP203】國語版／多一分奉獻心，少一點自私自利，就有平安，就會快樂。",
+        "audioUrl": "https://rss.soundon.fm/rssf/b0ee1496-91db-4cb3-a225-674628bdd0c0/feedurl/5cefe7f2-7b97-4861-80c7-d78cb0ad9dbf/rssFileVip.mp3?timestamp=1750468127931",
+        "duration": "00:05:14"
+      },
+      {
+        "title": "【聖嚴法師自在語│EP202】國語版／有了煩惱根本不需要丟，只要坦然面對，小心處理就行了。",
+        "audioUrl": "https://rss.soundon.fm/rssf/b0ee1496-91db-4cb3-a225-674628bdd0c0/feedurl/32dddbdc-c4f5-4f1f-9584-310769dac0db/rssFileVip.mp3?timestamp=1749863285921",
+        "duration": "00:03:57"
+      },
+      {
+        "title": "【聖嚴法師自在語│EP201】國語版／為人子女者，不要認為老人家理所當然就應該帶孫子。",
+        "audioUrl": "https://rss.soundon.fm/rssf/b0ee1496-91db-4cb3-a225-674628bdd0c0/feedurl/6ae37833-4719-4267-9148-f451c20d8d66/rssFileVip.mp3?timestamp=1749258522297",
+        "duration": "00:03:11"
+      },
+      {
+        "title": "【聖嚴法師自在語│EP200】國語版／心中有阻礙時，眼中的世界皆不平；心中無困擾時，眼前的世界都美好。",
+        "audioUrl": "https://rss.soundon.fm/rssf/b0ee1496-91db-4cb3-a225-674628bdd0c0/feedurl/602dfa36-67a3-4d77-9a1b-f74fe57ec1a1/rssFileVip.mp3?timestamp=1748653781275",
+        "duration": "00:03:39"
+      },
+      {
+        "title": "【聖嚴法師自在語│EP199】國語版／世界上沒有人不生病，有病是正常的；既是正常的，就不需要對病產生恐懼、害怕或怨恨。",
+        "audioUrl": "https://rss.soundon.fm/rssf/b0ee1496-91db-4cb3-a225-674628bdd0c0/feedurl/2ecf7e2b-0bb1-489b-84b0-50e77dbe0731/rssFileVip.mp3?timestamp=1748048887951",
+        "duration": "00:04:12"
+      },
+      {
+        "title": "【聖嚴法師自在語│EP198】國語版／人與人的關係不是專講道理、專講公平的，而是要講倫理。",
+        "audioUrl": "https://rss.soundon.fm/rssf/b0ee1496-91db-4cb3-a225-674628bdd0c0/feedurl/99d9937d-106e-4d60-84e7-e57726b76cf6/rssFileVip.mp3?timestamp=1747444016338",
+        "duration": "00:02:53"
+      },
+      {
+        "title": "【聖嚴法師自在語│EP197】國語版／隨時隨地謙下尊上，不與人爭意見、鬥意氣。",
+        "audioUrl": "https://rss.soundon.fm/rssf/b0ee1496-91db-4cb3-a225-674628bdd0c0/feedurl/30c30b34-e734-452d-a0f7-58a1830420ca/rssFileVip.mp3?timestamp=1746839937629",
+        "duration": "00:03:31"
+      },
+      {
+        "title": "【聖嚴法師自在語│EP196】國語版／要重視善因的培育，不要只期待美果的享受。",
+        "audioUrl": "https://rss.soundon.fm/rssf/b0ee1496-91db-4cb3-a225-674628bdd0c0/feedurl/6dd378b2-f736-449b-b21c-ef245c4e3f8d/rssFileVip.mp3?timestamp=1746236563939",
+        "duration": "00:03:22"
+      },
+      {
+        "title": "【聖嚴法師自在語│EP195】國語版／時時是好時，分分是好分，秒秒是好秒。",
+        "audioUrl": "https://rss.soundon.fm/rssf/b0ee1496-91db-4cb3-a225-674628bdd0c0/feedurl/1e4eb5d7-1dce-43f7-b7d3-04e591c94c8d/rssFileVip.mp3?timestamp=1745631823323",
+        "duration": "00:03:45"
+      },
+      {
+        "title": "【聖嚴法師自在語│EP194】國語版／所有的生命只是一個過程，在死亡之前我們是活著的，死亡之後則是另一生的開始。",
+        "audioUrl": "https://rss.soundon.fm/rssf/b0ee1496-91db-4cb3-a225-674628bdd0c0/feedurl/13857f94-9551-4a83-9401-2ab6db9f0091/rssFileVip.mp3?timestamp=1745025003755",
+        "duration": "00:03:39"
+      },
+      {
+        "title": "【聖嚴法師自在語│EP193】國語版／孝順的表現是要尊敬、體諒父母。",
+        "audioUrl": "https://rss.soundon.fm/rssf/b0ee1496-91db-4cb3-a225-674628bdd0c0/feedurl/752320c0-83bd-43a8-89e4-b54740774ac5/rssFileVip.mp3?timestamp=1744420406514",
+        "duration": "00:02:59"
+      },
+      {
+        "title": "【聖嚴法師自在語│EP192】國語版／把心念轉過來，命運也就好轉過來。",
+        "audioUrl": "https://rss.soundon.fm/rssf/b0ee1496-91db-4cb3-a225-674628bdd0c0/feedurl/4608fbea-82c4-4c26-9cd5-aad9ba7d7f8e/rssFileVip.mp3?timestamp=1743815474128",
+        "duration": "00:02:44"
+      },
+      {
+        "title": "【聖嚴法師自在語│EP191】國語版／「無常」就是「如意」。",
+        "audioUrl": "https://rss.soundon.fm/rssf/b0ee1496-91db-4cb3-a225-674628bdd0c0/feedurl/0961838e-e41d-45a7-a5d6-89f367a79535/rssFileVip.mp3?timestamp=1743212298254",
+        "duration": "00:02:53"
+      },
+      {
+        "title": "【聖嚴法師自在語│EP190】國語版／做世間事，沒有一樣沒有困難，只要抱著信心和耐心去做，至少可以做出一些成績。",
+        "audioUrl": "https://rss.soundon.fm/rssf/b0ee1496-91db-4cb3-a225-674628bdd0c0/feedurl/69f3f5e3-a7cd-4889-a371-575596ab05e9/rssFileVip.mp3?timestamp=1742607421454",
+        "duration": "00:03:07"
+      },
+      {
+        "title": "【聖嚴法師自在語│EP189】國語版／不需要和別人比較，人比人一定是不公平的，只會氣死人。",
+        "audioUrl": "https://rss.soundon.fm/rssf/b0ee1496-91db-4cb3-a225-674628bdd0c0/feedurl/e07d8140-fd0e-41f7-bbfc-19f967aba49e/rssFileVip.mp3?timestamp=1742002579387",
+        "duration": "00:02:44"
+      },
+      {
+        "title": "【聖嚴法師自在語│EP188】國語版／如果能體會到一切都是無常的，那麼不愉快的事很快就會過去了。",
+        "audioUrl": "https://rss.soundon.fm/rssf/b0ee1496-91db-4cb3-a225-674628bdd0c0/feedurl/4e2a2bb5-40f6-4bfc-b1fa-3ed9bd7e27a7/rssFileVip.mp3?timestamp=1741397826786",
+        "duration": "00:03:24"
+      },
+      {
+        "title": "【聖嚴法師自在語│EP187】國語版／現在所得，過去所造；未來所得，現在所作。",
+        "audioUrl": "https://rss.soundon.fm/rssf/b0ee1496-91db-4cb3-a225-674628bdd0c0/feedurl/752b6732-cc3d-4d5b-aea3-a1655c54c3c3/rssFileVip.mp3?timestamp=1740793202912",
+        "duration": "00:03:17"
+      },
+      {
+        "title": "【聖嚴法師自在語│EP186】國語版／夫婦之間，最重要的是彼此尊重與感謝。",
+        "audioUrl": "https://rss.soundon.fm/rssf/b0ee1496-91db-4cb3-a225-674628bdd0c0/feedurl/dc6da2ad-b4ff-4dfb-82d4-8f94c196f06a/rssFileVip.mp3?timestamp=1740188165204",
+        "duration": "00:02:49"
+      },
+      {
+        "title": "【聖嚴法師自在語│EP185】國語版／孩子有多高，你就站在和孩子一樣的高度，去瞭解他。",
+        "audioUrl": "https://rss.soundon.fm/rssf/b0ee1496-91db-4cb3-a225-674628bdd0c0/feedurl/620cbc56-cfa4-4a8b-80a6-73be52cbccb6/rssFileVip.mp3?timestamp=1739583326594",
+        "duration": "00:03:46"
+      },
+      {
+        "title": "【聖嚴法師自在語│EP184】國語版／不用牽掛過去，不必擔心未來，踏實於現在，就與過去和未來同在。",
+        "audioUrl": "https://rss.soundon.fm/rssf/b0ee1496-91db-4cb3-a225-674628bdd0c0/feedurl/1ca2196a-73a0-4f5e-9b14-5deb2786f23d/rssFileVip.mp3?timestamp=1738978513854",
+        "duration": "00:03:57"
+      },
+      {
+        "title": "【聖嚴法師自在語│EP183】國語版／所謂情操，是基於內在的道德修養，是發自內在的心甘情願。",
+        "audioUrl": "https://rss.soundon.fm/rssf/b0ee1496-91db-4cb3-a225-674628bdd0c0/feedurl/413d3da2-1466-4501-9550-1f268f2be112/rssFileVip.mp3?timestamp=1738373821554",
+        "duration": "00:03:26"
+      },
+      {
+        "title": "【聖嚴法師自在語│EP182】國語版／用感恩的心、用報恩的心，來做服務的工作，便不會感到倦怠與疲累。",
+        "audioUrl": "https://rss.soundon.fm/rssf/b0ee1496-91db-4cb3-a225-674628bdd0c0/feedurl/0dcd425c-8c99-4e91-8cf9-adf0fe7f37fa/rssFileVip.mp3?timestamp=1737769109803",
+        "duration": "00:04:20"
+      },
+      {
+        "title": "【聖嚴法師自在語│EP181】國語版／減輕壓力的好辦法，就是少存一些得失心，多用一點欣賞心。",
+        "audioUrl": "https://rss.soundon.fm/rssf/b0ee1496-91db-4cb3-a225-674628bdd0c0/feedurl/b061c253-1cb2-4efd-8400-14c3b66756a5/rssFileVip.mp3?timestamp=1737164221524",
+        "duration": "00:03:11"
+      },
+      {
+        "title": "【聖嚴法師自在語│EP180】國語版／對人應該要謹言慎行，經常以尊敬的態度來對待。",
+        "audioUrl": "https://rss.soundon.fm/rssf/b0ee1496-91db-4cb3-a225-674628bdd0c0/feedurl/65254f60-3e14-44ec-96cd-e846a916c809/rssFileVip.mp3?timestamp=1736562301729",
+        "duration": "00:03:20"
+      },
+      {
+        "title": "【聖嚴法師自在語│EP179】國語版／所謂禮儀環保，就是要從語言、表情與動作、內心深處，都要表現出對他人的尊重與感恩。",
+        "audioUrl": "https://rss.soundon.fm/rssf/b0ee1496-91db-4cb3-a225-674628bdd0c0/feedurl/25475712-33cf-47fc-b135-9425414a8014/rssFileVip.mp3?timestamp=1735954649617",
+        "duration": "00:03:15"
+      },
+      {
+        "title": "【聖嚴法師自在語│EP178】國語版／心靈環保，就是打內心起徹底做環保，要從每個人的觀念、信仰、習慣改變起。",
+        "audioUrl": "https://rss.soundon.fm/rssf/b0ee1496-91db-4cb3-a225-674628bdd0c0/feedurl/7f6fecaa-af07-45f6-a4bc-039b54614d4e/rssFileVip.mp3?timestamp=1735349889514",
+        "duration": "00:03:42"
+      },
+      {
+        "title": "【聖嚴法師自在語│EP177】國語版／當煩惱現前，不要對抗，要用慚愧心、懺悔心、感恩心來消融。",
+        "audioUrl": "https://rss.soundon.fm/rssf/b0ee1496-91db-4cb3-a225-674628bdd0c0/feedurl/36986f6b-d38d-4da3-bbe3-1ad2c65c6d03/rssFileVip.mp3?timestamp=1734743407248",
+        "duration": "00:04:12"
+      },
+      {
+        "title": "【聖嚴法師自在語│EP176】國語版／生命的價值，則在於止惡修善、自利利他。",
+        "audioUrl": "https://rss.soundon.fm/rssf/b0ee1496-91db-4cb3-a225-674628bdd0c0/feedurl/4fcee7e2-99d7-46f5-a8b1-a0b0d5d89bc6/rssFileVip.mp3?timestamp=1734313160763",
+        "duration": "00:03:25"
+      },
+      {
+        "title": "【聖嚴法師自在語│EP175】國語版／人要站穩現在而往未來看。",
+        "audioUrl": "https://rss.soundon.fm/rssf/b0ee1496-91db-4cb3-a225-674628bdd0c0/feedurl/8fd46687-ac21-482c-b67d-f3c74bb935ad/rssFileVip.mp3?timestamp=1733535423986",
+        "duration": "00:03:16"
+      },
+      {
+        "title": "【聖嚴法師自在語│EP174】國語版／凡事都要恰到好處，這對於父母教養孩子來講，尤其重要。",
+        "audioUrl": "https://rss.soundon.fm/rssf/b0ee1496-91db-4cb3-a225-674628bdd0c0/feedurl/3206d69b-c34d-4f57-92fd-d93cf429c94f/rssFileVip.mp3?timestamp=1732933509934",
+        "duration": "00:04:04"
+      },
+      {
+        "title": "【聖嚴法師自在語│EP173】國語版／如果能超越個人的利害得失，便會把整體社會、全人類的利害得失，當成是自己的利害得失。",
+        "audioUrl": "https://rss.soundon.fm/rssf/b0ee1496-91db-4cb3-a225-674628bdd0c0/feedurl/d5a29a86-4b9f-4bb5-9dcd-d754a45a7297/rssFileVip.mp3?timestamp=1732325883421",
+        "duration": "00:04:06"
+      }
+    ],
+    "episodeCount": 108
+  },
+  {
+    "id": "pod-ddm-wuliao",
+    "title": "🎧【純音檔播客】法鼓山《吾聊有聊》法師對談（最新30集）",
+    "masterId": "ddm-sangha",
+    "sutraId": "life-buddhism",
+    "sect": "chan",
+    "ddmHall": true,
+    "type": "podcast",
+    "isPodcast": true,
+    "level": "關螢幕可聽・法師對談",
+    "year": "法鼓山・心裡有軌官方 Podcast",
+    "featured": false,
+    "rssUrl": "https://feeds.soundon.fm/podcasts/b0ee1496-91db-4cb3-a225-674628bdd0c0.xml",
+    "description": "法鼓山法師輕鬆對談，聊修行、生活與法鼓山故事。",
+    "episodes": [
+      {
+        "title": "【吾聊有聊│EP125】走進《法鼓山故事》之四",
+        "audioUrl": "https://rss.soundon.fm/rssf/b0ee1496-91db-4cb3-a225-674628bdd0c0/feedurl/784aae93-a657-41e5-ba39-62b9840fa795/rssFileVip.mp3?timestamp=1794730948533",
+        "duration": "00:38:44"
+      },
+      {
+        "title": "【吾聊有聊│EP124】走進《法鼓山故事》之三",
+        "audioUrl": "https://rss.soundon.fm/rssf/b0ee1496-91db-4cb3-a225-674628bdd0c0/feedurl/76836365-60b4-477e-8cd5-64021068c809/rssFileVip.mp3?timestamp=1793174479381",
+        "duration": "00:41:17"
+      },
+      {
+        "title": "【吾聊有聊│EP123】走進《法鼓山故事》之二",
+        "audioUrl": "https://rss.soundon.fm/rssf/b0ee1496-91db-4cb3-a225-674628bdd0c0/feedurl/24ab2590-1821-4c72-908d-e9b8f5ea01b3/rssFileVip.mp3?timestamp=1793174653714",
+        "duration": "00:38:52"
+      },
+      {
+        "title": "【吾聊有聊│EP122】走進《法鼓山故事》之一",
+        "audioUrl": "https://rss.soundon.fm/rssf/b0ee1496-91db-4cb3-a225-674628bdd0c0/feedurl/f7e96700-0b52-4709-a80f-d0e9a6ec95b7/rssFileVip.mp3?timestamp=1790045116850",
+        "duration": "00:49:20"
+      },
+      {
+        "title": "【吾聊有聊│EP121】《歡喜看生死》改寫生命劇本的每一天",
+        "audioUrl": "https://rss.soundon.fm/rssf/b0ee1496-91db-4cb3-a225-674628bdd0c0/feedurl/259f4ae5-c032-454b-8e34-951dee3de195/rssFileVip.mp3?timestamp=1787511748600",
+        "duration": "00:53:24"
+      },
+      {
+        "title": "【吾聊有聊│EP120】換個心情不再內耗《工作好修行》",
+        "audioUrl": "https://rss.soundon.fm/rssf/b0ee1496-91db-4cb3-a225-674628bdd0c0/feedurl/900847ed-52ef-45c6-b923-e0c24d5bf992/rssFileVip.mp3?timestamp=1786129339327",
+        "duration": "00:50:59"
+      },
+      {
+        "title": "【吾聊有聊│EP119】今天不煩心！《帶著禪心去上班》",
+        "audioUrl": "https://rss.soundon.fm/rssf/b0ee1496-91db-4cb3-a225-674628bdd0c0/feedurl/4b0be03b-aa60-4989-b382-a88185698356/rssFileVip.mp3?timestamp=1784919714792",
+        "duration": "00:39:17"
+      },
+      {
+        "title": "【吾聊有聊│EP118】翻開《心靈環保50問》轉個念，心就軟了！",
+        "audioUrl": "https://rss.soundon.fm/rssf/b0ee1496-91db-4cb3-a225-674628bdd0c0/feedurl/75c6fb2d-1ecf-431d-a82e-123a7da93ed8/rssFileVip.mp3?timestamp=1783646266612",
+        "duration": "00:46:21"
+      },
+      {
+        "title": "【吾聊有聊│EP117】回「家」!",
+        "audioUrl": "https://rss.soundon.fm/rssf/b0ee1496-91db-4cb3-a225-674628bdd0c0/feedurl/ab4b3d49-a08f-4ffa-af79-1185f21765ec/rssFileVip.mp3?timestamp=1772404950551",
+        "duration": "00:40:47"
+      },
+      {
+        "title": "【吾聊有聊│EP116】水月道場農禪寺新春派對，歡喜過新年!",
+        "audioUrl": "https://rss.soundon.fm/rssf/b0ee1496-91db-4cb3-a225-674628bdd0c0/feedurl/bf3a4e9f-721c-452d-94d3-72d18490d27e/rssFileVip.mp3?timestamp=1771194508366",
+        "duration": "00:42:41"
+      },
+      {
+        "title": "【吾聊有聊│EP115】放鬆不是一種操作，而是一種覺察(下)",
+        "audioUrl": "https://rss.soundon.fm/rssf/b0ee1496-91db-4cb3-a225-674628bdd0c0/feedurl/6c5188da-af6d-4270-acf7-cedc978cbe54/rssFileVip.mp3?timestamp=1769728715154",
+        "duration": "00:32:24"
+      },
+      {
+        "title": "【吾聊有聊│EP114】放鬆不是一種操作，而是一種覺察",
+        "audioUrl": "https://rss.soundon.fm/rssf/b0ee1496-91db-4cb3-a225-674628bdd0c0/feedurl/cd7b7bbc-39fe-4c51-a1a8-00db96aebb9c/rssFileVip.mp3?timestamp=1769649541746",
+        "duration": "00:38:34"
+      },
+      {
+        "title": "【吾聊有聊│EP113】佛菩薩的搖籃~法鼓山寶雲寺",
+        "audioUrl": "https://rss.soundon.fm/rssf/b0ee1496-91db-4cb3-a225-674628bdd0c0/feedurl/cc95c6a1-b603-4191-beb9-d4618110152c/rssFileVip.mp3?timestamp=1764974007541",
+        "duration": "00:36:54"
+      },
+      {
+        "title": "【吾聊有聊│EP112】農禪家風，不是傳說",
+        "audioUrl": "https://rss.soundon.fm/rssf/b0ee1496-91db-4cb3-a225-674628bdd0c0/feedurl/9df7ddb7-46ac-4259-bc9d-0cb4b10ff3fc/rssFileVip.mp3?timestamp=1765765119198",
+        "duration": "00:59:21"
+      },
+      {
+        "title": "【吾聊有聊│EP111】不斷地想跳出去的生命探索",
+        "audioUrl": "https://rss.soundon.fm/rssf/b0ee1496-91db-4cb3-a225-674628bdd0c0/feedurl/9253dab6-39e0-42d3-b6db-04c51e5c449f/rssFileVip.mp3?timestamp=1761614822459",
+        "duration": "00:48:40"
+      },
+      {
+        "title": "【吾聊有聊│EP110】「勁愛海洋」動起來!",
+        "audioUrl": "https://rss.soundon.fm/rssf/b0ee1496-91db-4cb3-a225-674628bdd0c0/feedurl/b62e248d-17fd-4157-a762-fb66234678b4/rssFileVip.mp3?timestamp=1766850213862",
+        "duration": "00:19:36"
+      },
+      {
+        "title": "【吾聊有聊│EP109】蘭陽分院仁愛水田的心靈畫布",
+        "audioUrl": "https://rss.soundon.fm/rssf/b0ee1496-91db-4cb3-a225-674628bdd0c0/feedurl/650d759a-c2be-404d-89bc-fe745ff327b1/rssFileVip.mp3?timestamp=1759912361874",
+        "duration": "00:26:00"
+      },
+      {
+        "title": "【吾聊有聊│EP108】「心靈環保經濟學」的探索之旅",
+        "audioUrl": "https://rss.soundon.fm/rssf/b0ee1496-91db-4cb3-a225-674628bdd0c0/feedurl/96ed30d1-f0bb-49dc-b3cc-0f39c2c63eac/rssFileVip.mp3?timestamp=1765765172451",
+        "duration": "00:54:13"
+      },
+      {
+        "title": "【吾聊有聊│EP107】散播友善環境知能的光源地「法鼓心靈環保教育園地」",
+        "audioUrl": "https://rss.soundon.fm/rssf/b0ee1496-91db-4cb3-a225-674628bdd0c0/feedurl/541be6de-2af6-4f7a-ab27-e5c84f6b3193/rssFileVip.mp3?timestamp=1755215314434",
+        "duration": "01:02:12"
+      },
+      {
+        "title": "【吾聊有聊│EP106】海外弘法「多元即是美麗」",
+        "audioUrl": "https://rss.soundon.fm/rssf/b0ee1496-91db-4cb3-a225-674628bdd0c0/feedurl/bf28d5d3-5685-469b-b54c-862c6c315d46/rssFileVip.mp3?timestamp=1754005708383",
+        "duration": "00:49:16"
+      },
+      {
+        "title": "【吾聊有聊│EP105】緬甸地震災後重建，沙礫中也能開出美麗的花",
+        "audioUrl": "https://rss.soundon.fm/rssf/b0ee1496-91db-4cb3-a225-674628bdd0c0/feedurl/69698fd4-6115-4184-95c4-f136f673e74d/rssFileVip.mp3?timestamp=1752798504546",
+        "duration": "01:04:04"
+      },
+      {
+        "title": "【吾聊有聊│EP104】禪修即生活(下)",
+        "audioUrl": "https://rss.soundon.fm/rssf/b0ee1496-91db-4cb3-a225-674628bdd0c0/feedurl/8bf4d335-3ccb-4194-a6e7-fc24790827dd/rssFileVip.mp3?timestamp=1751588903217",
+        "duration": "00:50:44"
+      },
+      {
+        "title": "【吾聊有聊│EP103】禪修即生活(上)",
+        "audioUrl": "https://rss.soundon.fm/rssf/b0ee1496-91db-4cb3-a225-674628bdd0c0/feedurl/52469cdf-a7da-4058-9f46-6afa74ce4b28/rssFileVip.mp3?timestamp=1750374573120",
+        "duration": "01:12:51"
+      },
+      {
+        "title": "【吾聊有聊│EP102】把握修行因緣的每一步-茶禪篇",
+        "audioUrl": "https://rss.soundon.fm/rssf/b0ee1496-91db-4cb3-a225-674628bdd0c0/feedurl/c6cbaddd-18a3-49a5-a772-506b4934196b/rssFileVip.mp3?timestamp=1750040570217",
+        "duration": "00:58:47"
+      },
+      {
+        "title": "【吾聊有聊│EP101】把握修行因緣的每一步--到日本交流修學篇",
+        "audioUrl": "https://rss.soundon.fm/rssf/b0ee1496-91db-4cb3-a225-674628bdd0c0/feedurl/7c3a2df4-4b0f-46e7-828e-0c95780b4eb3/rssFileVip.mp3?timestamp=1747955346722",
+        "duration": "00:47:48"
+      },
+      {
+        "title": "【吾聊有聊│EP100】把握修行因緣的每一步-出離篇",
+        "audioUrl": "https://rss.soundon.fm/rssf/b0ee1496-91db-4cb3-a225-674628bdd0c0/feedurl/3844e3bd-a306-4f6c-b298-316c6ef56c7c/rssFileVip.mp3?timestamp=1747891887938",
+        "duration": "01:07:29"
+      },
+      {
+        "title": "【吾聊有聊│EP099】是「愛」還是「礙」？",
+        "audioUrl": "https://rss.soundon.fm/rssf/b0ee1496-91db-4cb3-a225-674628bdd0c0/feedurl/67a93483-edd0-4479-b1ee-46dd7336b9bd/rssFileVip.mp3?timestamp=1745538269263",
+        "duration": "00:34:18"
+      },
+      {
+        "title": "【吾聊有聊│EP098】覺有情— 從不同「關係」裡，認識「愛」的本質",
+        "audioUrl": "https://rss.soundon.fm/rssf/b0ee1496-91db-4cb3-a225-674628bdd0c0/feedurl/8a83b08b-6385-4a6e-8818-bb92d958b1e4/rssFileVip.mp3?timestamp=1744331618898",
+        "duration": "00:57:01"
+      },
+      {
+        "title": "【吾聊有聊│EP097】改變自我的內建程式",
+        "audioUrl": "https://rss.soundon.fm/rssf/b0ee1496-91db-4cb3-a225-674628bdd0c0/feedurl/935b9557-5b67-42dd-9a95-d225d0b487a5/rssFileVip.mp3?timestamp=1743121493778",
+        "duration": "00:37:47"
+      },
+      {
+        "title": "【吾聊有聊│EP096】「孤獨」是一種幻覺，「連結」一直都在",
+        "audioUrl": "https://rss.soundon.fm/rssf/b0ee1496-91db-4cb3-a225-674628bdd0c0/feedurl/8e14bef5-b55b-406e-a970-4de46c1c1f75/rssFileVip.mp3?timestamp=1742465789827",
+        "duration": "00:53:45"
+      }
+    ],
+    "episodeCount": 30
+  },
+  {
     "id": "pod-jianhui-zhiguan",
     "title": "🎧【純音檔播客】見輝法師《秒懂止觀禪修》＆《楞嚴精進禪七》（官方全47集）",
     "masterId": "jian-hui",
@@ -2388,7 +3350,7 @@ window.DHARMA_PODCASTS = [
     "year": "見輝法師・禪門修證旨要 Podcast",
     "featured": true,
     "rssUrl": "https://feed.firstory.me/rss/user/cl6be8u7p01wu01w24syp8u2f",
-    "description": "見輝法師官方純音檔播客：整合《秒懂止觀禪修》（25 集）與《楞嚴精進禪七》開示（22 集），支援鎖屏背景收聽。",
+    "description": "《秒懂止觀禪修》與《楞嚴精進禪七》開示合集。",
     "episodes": [
       {
         "title": "【秒懂止觀禪修】04 數息觀 六妙門 參禪的先決條件 秒懂佛經系列 見輝法師",
@@ -2640,7 +3602,7 @@ window.DHARMA_PODCASTS = [
     "year": "見輝法師讀誦經典 Podcast",
     "featured": false,
     "rssUrl": "https://feed.firstory.me/rss/user/ckoed02l2f0zl089911lck2cx",
-    "description": "收錄見輝法師恭誦《金剛經》、《心經》、《觀世音菩薩普門品》與《大佛頂首楞嚴經》十卷純音檔，可關螢幕隨身聽經。",
+    "description": "見輝法師恭誦金剛經、心經、普門品與楞嚴經。",
     "episodes": [
       {
         "title": "《般若波羅蜜多心經》見輝法師讀誦",
@@ -2722,7 +3684,7 @@ window.DHARMA_PODCASTS = [
     "year": "國際佛光會官方 Podcast",
     "rssUrl": "https://anchor.fm/s/6ac12360/podcast/rss",
     "featured": true,
-    "description": "國際佛光會秘書長覺培法師親自主講！前 10 集暢談無常、無我、空性、緣起、中道、般若與涅槃，第 11–24 集深入解析《金剛經》十二大問，每集 5–15 分鐘，最適合通勤與運動關螢幕收聽。",
+    "description": "前段講佛法精要，後段解析《金剛經》十二大問。",
     "episodes": [
       {
         "title": "佛法精要 EP1：無常",
@@ -2858,7 +3820,7 @@ window.DHARMA_PODCASTS = [
     "year": "佛光山南屏別院官方 Podcast",
     "rssUrl": "https://feed.firstory.me/rss/user/ckqd5zj813bvb0855ztnblqqy",
     "featured": true,
-    "description": "精選佛光山南屏之音官方純音檔：收錄佛光山副住持慧昭法師、住持心保和尚與常務副住持慧傳法師於孝道月、藥師與彌陀佛七法會之親切開示。",
+    "description": "慧昭法師、心保和尚、慧傳法師法會開示精選。",
     "episodes": [
       {
         "title": "燄口法會-慧昭法師開示🌟2026孝道月祈安報恩法會✨成就他人就是在完成自己",
@@ -2949,7 +3911,7 @@ window.DHARMA_PODCASTS = [
     "year": "佛光山南屏別院官方 Podcast",
     "rssUrl": "https://feed.firstory.me/rss/user/ckqd5zj813bvb0855ztnblqqy",
     "featured": false,
-    "description": "佛光山人間佛教研究院副院長妙光法師親講〈佛菩薩如何護佑我們？〉與〈如何使自己進步〉純音檔。",
+    "description": "妙光法師藥師法會開示：護佑與自我進步。",
     "episodes": [
       {
         "title": "妙光法師開示🌿2026藥師法會🌿佛菩薩如何護佑我們？",
@@ -2975,7 +3937,7 @@ window.DHARMA_PODCASTS = [
     "year": "佛光山南屏別院官方 Podcast",
     "rssUrl": "https://feed.firstory.me/rss/user/ckqd5zj813bvb0855ztnblqqy",
     "featured": true,
-    "description": "佛光山南屏別院《南屏之音》最新 30 集法師開示，涵蓋慧傳、慧昭、妙光、心保、慧讓、妙南、慧知、滿益等諸位法師之生活修持與法會精華。",
+    "description": "《南屏之音》最新30集，佛光山法師群開示。",
     "episodes": [
       {
         "title": "慧傳法師開示🌿2026藥師法會🌿做自己與他人生命中的藥師如來",
@@ -3141,7 +4103,7 @@ window.DHARMA_PODCASTS = [
     "year": "佛光山彰化福山寺官方 SoundOn",
     "rssUrl": "https://feeds.soundon.fm/podcasts/08217a7c-0873-4f54-88a1-66f421de4223.xml",
     "featured": false,
-    "description": "佛光山彰化福山寺官方播客，每集 8–16 分鐘深入淺出介紹星雲大師人間佛教精神、四威儀、共修、朝山、水陸法會與佛門智慧。",
+    "description": "星雲大師人間佛教與佛門行儀，深入淺出。",
     "episodes": [
       {
         "title": "161鬼",
@@ -3357,7 +4319,7 @@ window.DHARMA_PODCASTS = [
     "year": "佛光山板橋講堂官方 SoundOn",
     "rssUrl": "https://feeds.soundon.fm/podcasts/1d207db3-fba3-4f77-bc57-d34d7e8f556e.xml",
     "featured": false,
-    "description": "佛光山板橋講堂 20 集溫暖短開示（每集約 5 分鐘），探討耳根修行、命運我作主、突破困境與轉念自在。",
+    "description": "板橋講堂短開示：轉念自在、突破困境。",
     "episodes": [
       {
         "title": "適合的人生",
@@ -3473,7 +4435,7 @@ window.DHARMA_PODCASTS = [
     "year": "國際佛光會官方 SoundOn",
     "rssUrl": "https://feeds.soundon.fm/podcasts/0b1924c6-9a24-4a51-bd41-45e589bee705.xml",
     "featured": false,
-    "description": "國際佛光會傳燈分會製作，深度回顧星雲大師「乘願再來、直下承擔、給人因緣、行佛人生」之悲智行誼（全 6 集）。",
+    "description": "回顧星雲大師悲智行誼的深度長講。",
     "episodes": [
       {
         "title": "EP01. 乘願再來",
@@ -3508,6 +4470,568 @@ window.DHARMA_PODCASTS = [
     ]
   },
   {
+    "id": "pod-fgs-chanyue",
+    "title": "【佛光山純音】《禪悅之聲》導讀星雲大師著作（全76集）",
+    "masterId": "hsing-yun",
+    "sutraId": "life-buddhism",
+    "sect": "chan",
+    "type": "podcast",
+    "level": "佛光山播客",
+    "year": "佛光文化官方 SoundOn",
+    "featured": false,
+    "rssUrl": "https://feeds.soundon.fm/podcasts/4a6a157a-3764-4f54-ab89-41acf83bbdb7.xml",
+    "description": "佛光文化導讀星雲大師著作，短篇聆聽人間佛教智慧。",
+    "episodes": [
+      {
+        "title": "導讀#001-《畫說水陸法會》鄭羽書 主講ep1",
+        "audioUrl": "https://chtbl.com/track/GDFBB9/track.fstry.me/p/dzm9mcm6/rss.soundon.fm/rssf/4a6a157a-3764-4f54-ab89-41acf83bbdb7/feedurl/c30366cb-26b2-4a3a-a41c-6ed21439ae68/rssFileVip.mp3?timestamp=1687887289999",
+        "duration": "00:11:50"
+      },
+      {
+        "title": "導讀#002-《1969邂逅菩提》鄭羽書 主講ep2",
+        "audioUrl": "https://chtbl.com/track/GDFBB9/track.fstry.me/p/dzm9mcm6/rss.soundon.fm/rssf/4a6a157a-3764-4f54-ab89-41acf83bbdb7/feedurl/5d61699b-534d-4d78-8efc-17e440bedada/rssFileVip.mp3?timestamp=1687887293720",
+        "duration": "00:08:54"
+      },
+      {
+        "title": "導讀#003-《參學瑣憶》鄭羽書 主講ep3",
+        "audioUrl": "https://chtbl.com/track/GDFBB9/track.fstry.me/p/dzm9mcm6/rss.soundon.fm/rssf/4a6a157a-3764-4f54-ab89-41acf83bbdb7/feedurl/4b98c97f-e82d-4f2f-8f46-c7a3be758ebb/rssFileVip.mp3?timestamp=1687887291372",
+        "duration": "00:13:07"
+      },
+      {
+        "title": "導讀#004-《甘露》《過站》《潮汐》鄭羽書 主講ep4",
+        "audioUrl": "https://chtbl.com/track/GDFBB9/track.fstry.me/p/dzm9mcm6/rss.soundon.fm/rssf/4a6a157a-3764-4f54-ab89-41acf83bbdb7/feedurl/a222a333-0c3c-407e-91ee-a32077afa91d/rssFileVip.mp3?timestamp=1687887291047",
+        "duration": "00:15:37"
+      },
+      {
+        "title": "導讀#005-《六祖壇經講話》鄭羽書 主講ep5",
+        "audioUrl": "https://chtbl.com/track/GDFBB9/track.fstry.me/p/dzm9mcm6/rss.soundon.fm/rssf/4a6a157a-3764-4f54-ab89-41acf83bbdb7/feedurl/593e187e-ac3b-4fb3-91c7-5e3c6e899abb/rssFileVip.mp3?timestamp=1687887290905",
+        "duration": "00:12:50"
+      },
+      {
+        "title": "導讀#006-《佛法真義》鄭羽書 主講ep6",
+        "audioUrl": "https://chtbl.com/track/GDFBB9/track.fstry.me/p/dzm9mcm6/rss.soundon.fm/rssf/4a6a157a-3764-4f54-ab89-41acf83bbdb7/feedurl/f36f59f1-5f92-4583-ab80-41308283142e/rssFileVip.mp3?timestamp=1687887292714",
+        "duration": "00:08:16"
+      },
+      {
+        "title": "導讀#007-《淨地菩提子》鄭羽書 主講ep7",
+        "audioUrl": "https://chtbl.com/track/GDFBB9/track.fstry.me/p/dzm9mcm6/rss.soundon.fm/rssf/4a6a157a-3764-4f54-ab89-41acf83bbdb7/feedurl/21d6afbf-7deb-4ca4-80fd-dafc7a8eebc9/rssFileVip.mp3?timestamp=1687887289658",
+        "duration": "00:25:37"
+      },
+      {
+        "title": "導讀#008-《異方便淨土傳燈—《歸元鏡》》鄭羽書 主講ep8",
+        "audioUrl": "https://chtbl.com/track/GDFBB9/track.fstry.me/p/dzm9mcm6/rss.soundon.fm/rssf/4a6a157a-3764-4f54-ab89-41acf83bbdb7/feedurl/ca9da6ce-a80e-408c-895d-9c7f27b95c20/rssFileVip.mp3?timestamp=1687887295154",
+        "duration": "00:15:38"
+      },
+      {
+        "title": "導讀#009-《遠觀山有色》鄭羽書 主講ep9",
+        "audioUrl": "https://chtbl.com/track/GDFBB9/track.fstry.me/p/dzm9mcm6/rss.soundon.fm/rssf/4a6a157a-3764-4f54-ab89-41acf83bbdb7/feedurl/a20aa741-5c31-429d-90d2-e5b190eb1788/rssFileVip.mp3?timestamp=1687887289579",
+        "duration": "00:15:18"
+      },
+      {
+        "title": "導讀#010-《追星沐雲》鄭羽書 主講ep10",
+        "audioUrl": "https://chtbl.com/track/GDFBB9/track.fstry.me/p/dzm9mcm6/rss.soundon.fm/rssf/4a6a157a-3764-4f54-ab89-41acf83bbdb7/feedurl/5a9a6354-7842-4053-b05e-a809e9a56b85/rssFileVip.mp3?timestamp=1687887289833",
+        "duration": "00:17:23"
+      },
+      {
+        "title": "導讀#011-《追星沐雲》慧屏法師 主講ep11",
+        "audioUrl": "https://chtbl.com/track/GDFBB9/track.fstry.me/p/dzm9mcm6/rss.soundon.fm/rssf/4a6a157a-3764-4f54-ab89-41acf83bbdb7/feedurl/3d476b58-27e5-4d33-99f1-6543dee2f39c/rssFileVip.mp3?timestamp=1687887291924",
+        "duration": "00:10:11"
+      },
+      {
+        "title": "導讀#012-《遠觀山有色》心保和尚 主講ep12",
+        "audioUrl": "https://chtbl.com/track/GDFBB9/track.fstry.me/p/dzm9mcm6/rss.soundon.fm/rssf/4a6a157a-3764-4f54-ab89-41acf83bbdb7/feedurl/4e471690-33ee-4d10-acd3-59096cb1dde9/rssFileVip.mp3?timestamp=1687887293559",
+        "duration": "00:09:50"
+      },
+      {
+        "title": "導讀#013-《遇見彌陀》鄭羽書 主講ep13",
+        "audioUrl": "https://chtbl.com/track/GDFBB9/track.fstry.me/p/dzm9mcm6/rss.soundon.fm/rssf/4a6a157a-3764-4f54-ab89-41acf83bbdb7/feedurl/a62f960c-556f-404e-bbb1-72ff0c214973/rssFileVip.mp3?timestamp=1687887290738",
+        "duration": "00:18:27"
+      },
+      {
+        "title": "導讀#014-《醒悟》鄭羽書 主講ep14",
+        "audioUrl": "https://chtbl.com/track/GDFBB9/track.fstry.me/p/dzm9mcm6/rss.soundon.fm/rssf/4a6a157a-3764-4f54-ab89-41acf83bbdb7/feedurl/f92cb7c4-3375-42af-bcff-22d4b92016ea/rssFileVip.mp3?timestamp=1655395788000",
+        "duration": "00:16:16"
+      },
+      {
+        "title": "導讀#015-《不只中國文學家》鄭羽書 主講ep15",
+        "audioUrl": "https://chtbl.com/track/GDFBB9/track.fstry.me/p/dzm9mcm6/rss.soundon.fm/rssf/4a6a157a-3764-4f54-ab89-41acf83bbdb7/feedurl/827707fa-1714-4bdd-bd38-71557773b2f2/rssFileVip.mp3?timestamp=1687887290348",
+        "duration": "00:16:54"
+      },
+      {
+        "title": "導讀#016-《佛教管理學》鄭羽書 主講ep16",
+        "audioUrl": "https://chtbl.com/track/GDFBB9/track.fstry.me/p/dzm9mcm6/rss.soundon.fm/rssf/4a6a157a-3764-4f54-ab89-41acf83bbdb7/feedurl/fa471e3d-ae60-42a6-a3d1-7911d458092d/rssFileVip.mp3?timestamp=1687887290816",
+        "duration": "00:20:13"
+      },
+      {
+        "title": "導讀#017-《大地的滋味》鄭羽書 主講ep17",
+        "audioUrl": "https://chtbl.com/track/GDFBB9/track.fstry.me/p/dzm9mcm6/rss.soundon.fm/rssf/4a6a157a-3764-4f54-ab89-41acf83bbdb7/feedurl/ccb3b264-c874-4cff-a865-0bcfc0921fc8/rssFileVip.mp3?timestamp=1655395785796",
+        "duration": "00:20:30"
+      },
+      {
+        "title": "導讀#018-《人間佛陀》鄭羽書 主講ep18",
+        "audioUrl": "https://chtbl.com/track/GDFBB9/track.fstry.me/p/dzm9mcm6/rss.soundon.fm/rssf/4a6a157a-3764-4f54-ab89-41acf83bbdb7/feedurl/f967435b-90c5-44d7-a97c-d9b7b4ebccd1/rssFileVip.mp3?timestamp=1655395791288",
+        "duration": "00:14:33"
+      },
+      {
+        "title": "導讀#019-《發光的人》鄭羽書 主講ep19",
+        "audioUrl": "https://chtbl.com/track/GDFBB9/track.fstry.me/p/dzm9mcm6/rss.soundon.fm/rssf/4a6a157a-3764-4f54-ab89-41acf83bbdb7/feedurl/bf1451ae-51fa-4571-a0f5-3718ee9cc510/rssFileVip.mp3?timestamp=1687887291611",
+        "duration": "00:15:35"
+      },
+      {
+        "title": "導讀#020-《發光的人》鄭羽書 主講ep20",
+        "audioUrl": "https://chtbl.com/track/GDFBB9/track.fstry.me/p/dzm9mcm6/rss.soundon.fm/rssf/4a6a157a-3764-4f54-ab89-41acf83bbdb7/feedurl/00e479db-b787-411e-9a58-654daa8ad494/rssFileVip.mp3?timestamp=1655395608249",
+        "duration": "00:16:29"
+      },
+      {
+        "title": "導讀#021-《全露法王身》鄭羽書 主講ep21",
+        "audioUrl": "https://chtbl.com/track/GDFBB9/track.fstry.me/p/dzm9mcm6/rss.soundon.fm/rssf/4a6a157a-3764-4f54-ab89-41acf83bbdb7/feedurl/9d34a413-6f13-475d-900e-73b960a105e8/rssFileVip.mp3?timestamp=1687887293635",
+        "duration": "00:21:58"
+      },
+      {
+        "title": "導讀#022-《啟動斜槓人生》鄭羽書 主講ep22",
+        "audioUrl": "https://chtbl.com/track/GDFBB9/track.fstry.me/p/dzm9mcm6/rss.soundon.fm/rssf/4a6a157a-3764-4f54-ab89-41acf83bbdb7/feedurl/cf3861fd-8df1-45d2-9442-c134a2a74e06/rssFileVip.mp3?timestamp=1655395681320",
+        "duration": "00:21:40"
+      },
+      {
+        "title": "導讀#023-《生活唯識》鄭羽書 主講ep23",
+        "audioUrl": "https://chtbl.com/track/GDFBB9/track.fstry.me/p/dzm9mcm6/rss.soundon.fm/rssf/4a6a157a-3764-4f54-ab89-41acf83bbdb7/feedurl/2f334e8d-b015-45b8-85de-15d06c65ec2a/rssFileVip.mp3?timestamp=1687887291774",
+        "duration": "00:15:01"
+      },
+      {
+        "title": "導讀#024-《我不是「呷教」的和尚》鄭羽書 主講ep24",
+        "audioUrl": "https://chtbl.com/track/GDFBB9/track.fstry.me/p/dzm9mcm6/rss.soundon.fm/rssf/4a6a157a-3764-4f54-ab89-41acf83bbdb7/feedurl/1b565170-243d-467f-a4f4-f626f8996b28/rssFileVip.mp3?timestamp=1687887294406",
+        "duration": "00:15:11"
+      },
+      {
+        "title": "導讀#025-《自覺人生‧莊嚴身行》鄭羽書 主講ep25",
+        "audioUrl": "https://chtbl.com/track/GDFBB9/track.fstry.me/p/dzm9mcm6/rss.soundon.fm/rssf/4a6a157a-3764-4f54-ab89-41acf83bbdb7/feedurl/046311b2-3959-4ee7-a673-b95a03379411/rssFileVip.mp3?timestamp=1687887291690",
+        "duration": "00:25:24"
+      },
+      {
+        "title": "導讀#026-《奮起飛揚在人間》鄭羽書 主講ep26",
+        "audioUrl": "https://chtbl.com/track/GDFBB9/track.fstry.me/p/dzm9mcm6/rss.soundon.fm/rssf/4a6a157a-3764-4f54-ab89-41acf83bbdb7/feedurl/4ed1ca08-4e88-4d42-80e2-52d2729da412/rssFileVip.mp3?timestamp=1687887292165",
+        "duration": "00:21:28"
+      },
+      {
+        "title": "導讀#027-《人間淨土與田園城市》鄭羽書 主講ep27",
+        "audioUrl": "https://chtbl.com/track/GDFBB9/track.fstry.me/p/dzm9mcm6/rss.soundon.fm/rssf/4a6a157a-3764-4f54-ab89-41acf83bbdb7/feedurl/ef24d028-159d-45d0-9268-ed8650e3b93d/rssFileVip.mp3?timestamp=1687887290663",
+        "duration": "00:22:36"
+      },
+      {
+        "title": "導讀#028-《佛教禪定學》鄭羽書 主講ep28",
+        "audioUrl": "https://chtbl.com/track/GDFBB9/track.fstry.me/p/dzm9mcm6/rss.soundon.fm/rssf/4a6a157a-3764-4f54-ab89-41acf83bbdb7/feedurl/e40dfbf4-bc9c-4c47-853e-46c0c12081d1/rssFileVip.mp3?timestamp=1687887294831",
+        "duration": "00:18:44"
+      },
+      {
+        "title": "導讀#029-《無盡燈─星雲大師全集讀後》鄭羽書 主講ep29",
+        "audioUrl": "https://chtbl.com/track/GDFBB9/track.fstry.me/p/dzm9mcm6/rss.soundon.fm/rssf/4a6a157a-3764-4f54-ab89-41acf83bbdb7/feedurl/14b8f963-e1ab-478a-881e-7b7b1f336bda/rssFileVip.mp3?timestamp=1687887292635",
+        "duration": "00:19:46"
+      },
+      {
+        "title": "導讀#030-《釋門千里駒—玄奘大師》鄭羽書 主講ep30",
+        "audioUrl": "https://chtbl.com/track/GDFBB9/track.fstry.me/p/dzm9mcm6/rss.soundon.fm/rssf/4a6a157a-3764-4f54-ab89-41acf83bbdb7/feedurl/2b923e90-6e2b-43b6-9bca-8c1f5512924d/rssFileVip.mp3?timestamp=1687887294321",
+        "duration": "00:20:29"
+      },
+      {
+        "title": "導讀#031-《人間佛教的實踐—使者的紀錄》鄭羽書 主講ep31",
+        "audioUrl": "https://chtbl.com/track/GDFBB9/track.fstry.me/p/dzm9mcm6/rss.soundon.fm/rssf/4a6a157a-3764-4f54-ab89-41acf83bbdb7/feedurl/9acad2a8-8c79-4e96-a688-291c1830dd66/rssFileVip.mp3?timestamp=1687887294002",
+        "duration": "00:24:49"
+      },
+      {
+        "title": "導讀#032-《怎樣做個佛光人》鄭羽書 主講ep32",
+        "audioUrl": "https://chtbl.com/track/GDFBB9/track.fstry.me/p/dzm9mcm6/rss.soundon.fm/rssf/4a6a157a-3764-4f54-ab89-41acf83bbdb7/feedurl/50119879-ae1f-4029-a6bb-0ed71c49a5aa/rssFileVip.mp3?timestamp=1687887294998",
+        "duration": "00:23:11"
+      },
+      {
+        "title": "導讀#033-《佛教海線絲綢之路》鄭羽書 主講ep33",
+        "audioUrl": "https://chtbl.com/track/GDFBB9/track.fstry.me/p/dzm9mcm6/rss.soundon.fm/rssf/4a6a157a-3764-4f54-ab89-41acf83bbdb7/feedurl/10d80d53-e0de-4c53-aef9-815cbd33b39d/rssFileVip.mp3?timestamp=1687887293099",
+        "duration": "00:20:24"
+      },
+      {
+        "title": "導讀#034-《向星雲大師學管理》鄭羽書 主講ep34",
+        "audioUrl": "https://chtbl.com/track/GDFBB9/track.fstry.me/p/dzm9mcm6/rss.soundon.fm/rssf/4a6a157a-3764-4f54-ab89-41acf83bbdb7/feedurl/40a80e84-b626-40c7-af83-015be6cb7a77/rssFileVip.mp3?timestamp=1687887290583",
+        "duration": "00:30:56"
+      },
+      {
+        "title": "導讀#035-《長城內外-農耕民族與遊牧民族的戰爭與和平》鄭羽書 主講ep35",
+        "audioUrl": "https://chtbl.com/track/GDFBB9/track.fstry.me/p/dzm9mcm6/rss.soundon.fm/rssf/4a6a157a-3764-4f54-ab89-41acf83bbdb7/feedurl/ddf37014-6bb7-45d1-a6e0-8d6c5403c52d/rssFileVip.mp3?timestamp=1687887290503",
+        "duration": "00:28:32"
+      },
+      {
+        "title": "導讀#036-《角落微光-小鎮醫師的故事》鄭羽書 主講ep36",
+        "audioUrl": "https://chtbl.com/track/GDFBB9/track.fstry.me/p/dzm9mcm6/rss.soundon.fm/rssf/4a6a157a-3764-4f54-ab89-41acf83bbdb7/feedurl/ae8cdd50-137b-47e4-842c-1bcd6c8050b2/rssFileVip.mp3?timestamp=1687887291531",
+        "duration": "00:26:23"
+      },
+      {
+        "title": "導讀#037-《漢唐時期文殊菩薩信仰研究》鄭羽書 主講ep37",
+        "audioUrl": "https://chtbl.com/track/GDFBB9/track.fstry.me/p/dzm9mcm6/rss.soundon.fm/rssf/4a6a157a-3764-4f54-ab89-41acf83bbdb7/feedurl/9979f39a-04ac-4e2f-a54f-cbb5d3197f6e/rssFileVip.mp3?timestamp=1687887290258",
+        "duration": "00:20:18"
+      },
+      {
+        "title": "導讀#038-悅讀《星雲日記》小娮 主講ep1",
+        "audioUrl": "https://chtbl.com/track/GDFBB9/track.fstry.me/p/dzm9mcm6/rss.soundon.fm/rssf/4a6a157a-3764-4f54-ab89-41acf83bbdb7/feedurl/9c1e5cfc-2716-4ae1-86c3-395de84c6edb/rssFileVip.mp3?timestamp=1687887293492",
+        "duration": "00:00:55"
+      },
+      {
+        "title": "導讀#039-悅讀《星雲日記》小娮 主講ep2",
+        "audioUrl": "https://chtbl.com/track/GDFBB9/track.fstry.me/p/dzm9mcm6/rss.soundon.fm/rssf/4a6a157a-3764-4f54-ab89-41acf83bbdb7/feedurl/93a0b073-dc7b-4922-9c4c-b01d9691dce2/rssFileVip.mp3?timestamp=1687887294484",
+        "duration": "00:01:32"
+      },
+      {
+        "title": "導讀#040-悅讀《星雲日記》小娮 主講ep3",
+        "audioUrl": "https://chtbl.com/track/GDFBB9/track.fstry.me/p/dzm9mcm6/rss.soundon.fm/rssf/4a6a157a-3764-4f54-ab89-41acf83bbdb7/feedurl/d67b7999-e4c6-4071-bed2-b75aa9b7d674/rssFileVip.mp3?timestamp=1687887292849",
+        "duration": "00:01:11"
+      },
+      {
+        "title": "導讀#041-悅讀《星雲日記》小娮 主講ep4",
+        "audioUrl": "https://chtbl.com/track/GDFBB9/track.fstry.me/p/dzm9mcm6/rss.soundon.fm/rssf/4a6a157a-3764-4f54-ab89-41acf83bbdb7/feedurl/08d900a2-38be-48ca-80fb-6f4a46a21b48/rssFileVip.mp3?timestamp=1687887294634",
+        "duration": "00:01:18"
+      },
+      {
+        "title": "導讀#042-悅讀《星雲日記》小娮 主講ep5",
+        "audioUrl": "https://chtbl.com/track/GDFBB9/track.fstry.me/p/dzm9mcm6/rss.soundon.fm/rssf/4a6a157a-3764-4f54-ab89-41acf83bbdb7/feedurl/0fe64b71-b099-4bf3-9cd7-36e1eadaacdc/rssFileVip.mp3?timestamp=1687887293929",
+        "duration": "00:01:07"
+      },
+      {
+        "title": "導讀#043-悅讀《星雲日記》小娮 主講ep6",
+        "audioUrl": "https://chtbl.com/track/GDFBB9/track.fstry.me/p/dzm9mcm6/rss.soundon.fm/rssf/4a6a157a-3764-4f54-ab89-41acf83bbdb7/feedurl/c7c4d69f-a8a3-4618-9db1-5f195ba2da38/rssFileVip.mp3?timestamp=1687887294168",
+        "duration": "00:01:12"
+      },
+      {
+        "title": "導讀#044-悅讀《星雲日記》小娮 主講ep7",
+        "audioUrl": "https://chtbl.com/track/GDFBB9/track.fstry.me/p/dzm9mcm6/rss.soundon.fm/rssf/4a6a157a-3764-4f54-ab89-41acf83bbdb7/feedurl/816cee12-27de-4b84-a863-df8aa1965c1e/rssFileVip.mp3?timestamp=1687887293177",
+        "duration": "00:01:00"
+      },
+      {
+        "title": "導讀#045-悅讀《星雲日記》小娮 主講ep8",
+        "audioUrl": "https://chtbl.com/track/GDFBB9/track.fstry.me/p/dzm9mcm6/rss.soundon.fm/rssf/4a6a157a-3764-4f54-ab89-41acf83bbdb7/feedurl/e8837c21-34f1-4b2e-b22b-a1675ccfc93b/rssFileVip.mp3?timestamp=1687887294914",
+        "duration": "00:00:58"
+      },
+      {
+        "title": "導讀#046-悅讀《星雲日記》小娮 主講ep9",
+        "audioUrl": "https://chtbl.com/track/GDFBB9/track.fstry.me/p/dzm9mcm6/rss.soundon.fm/rssf/4a6a157a-3764-4f54-ab89-41acf83bbdb7/feedurl/9a85e304-9346-46e6-be9a-ee9f867db6aa/rssFileVip.mp3?timestamp=1687887292493",
+        "duration": "00:01:05"
+      },
+      {
+        "title": "導讀#047-悅讀《星雲日記》小娮 主講ep10",
+        "audioUrl": "https://chtbl.com/track/GDFBB9/track.fstry.me/p/dzm9mcm6/rss.soundon.fm/rssf/4a6a157a-3764-4f54-ab89-41acf83bbdb7/feedurl/fb72cf32-f342-4419-affc-58227e799ed8/rssFileVip.mp3?timestamp=1687887292033",
+        "duration": "00:01:04"
+      },
+      {
+        "title": "導讀#048-悅讀《星雲日記》小娮 主講ep11",
+        "audioUrl": "https://chtbl.com/track/GDFBB9/track.fstry.me/p/dzm9mcm6/rss.soundon.fm/rssf/4a6a157a-3764-4f54-ab89-41acf83bbdb7/feedurl/a71fa1dc-5198-4f16-8099-40140c7c6f0c/rssFileVip.mp3?timestamp=1687887290419",
+        "duration": "00:01:14"
+      },
+      {
+        "title": "導讀#049-悅讀《星雲日記》小娮 主講ep12",
+        "audioUrl": "https://chtbl.com/track/GDFBB9/track.fstry.me/p/dzm9mcm6/rss.soundon.fm/rssf/4a6a157a-3764-4f54-ab89-41acf83bbdb7/feedurl/510f2657-d21c-4919-8afa-081d037217c9/rssFileVip.mp3?timestamp=1687887292336",
+        "duration": "00:01:17"
+      },
+      {
+        "title": "導讀#050-悅讀《星雲日記》小娮 主講ep13",
+        "audioUrl": "https://chtbl.com/track/GDFBB9/track.fstry.me/p/dzm9mcm6/rss.soundon.fm/rssf/4a6a157a-3764-4f54-ab89-41acf83bbdb7/feedurl/f3b80855-0ce8-4863-a36e-80add09e97c7/rssFileVip.mp3?timestamp=1687887289916",
+        "duration": "00:01:09"
+      },
+      {
+        "title": "導讀#051-悅讀《星雲日記》小娮 主講ep14",
+        "audioUrl": "https://chtbl.com/track/GDFBB9/track.fstry.me/p/dzm9mcm6/rss.soundon.fm/rssf/4a6a157a-3764-4f54-ab89-41acf83bbdb7/feedurl/6a4a0fa7-2ef9-4341-8ce9-11b86a8a1d75/rssFileVip.mp3?timestamp=1687887291133",
+        "duration": "00:01:04"
+      },
+      {
+        "title": "導讀#052-悅讀《星雲日記》小娮 主講ep15",
+        "audioUrl": "https://chtbl.com/track/GDFBB9/track.fstry.me/p/dzm9mcm6/rss.soundon.fm/rssf/4a6a157a-3764-4f54-ab89-41acf83bbdb7/feedurl/9764b6ca-6f17-49d3-8c38-490bd6fae78f/rssFileVip.mp3?timestamp=1687887292929",
+        "duration": "00:01:26"
+      },
+      {
+        "title": "導讀#053-悅讀《星雲日記》小娮 主講ep16",
+        "audioUrl": "https://chtbl.com/track/GDFBB9/track.fstry.me/p/dzm9mcm6/rss.soundon.fm/rssf/4a6a157a-3764-4f54-ab89-41acf83bbdb7/feedurl/724a38da-e2fb-432c-a4fb-2e63da0093a5/rssFileVip.mp3?timestamp=1687887294083",
+        "duration": "00:00:56"
+      },
+      {
+        "title": "導讀#054-悅讀《星雲日記》小娮 主講ep17",
+        "audioUrl": "https://chtbl.com/track/GDFBB9/track.fstry.me/p/dzm9mcm6/rss.soundon.fm/rssf/4a6a157a-3764-4f54-ab89-41acf83bbdb7/feedurl/5bffc6f4-4f25-47f6-92a4-1d573eb85f43/rssFileVip.mp3?timestamp=1687887292565",
+        "duration": "00:01:16"
+      },
+      {
+        "title": "導讀#055-悅讀《星雲日記》小娮 主講ep18",
+        "audioUrl": "https://chtbl.com/track/GDFBB9/track.fstry.me/p/dzm9mcm6/rss.soundon.fm/rssf/4a6a157a-3764-4f54-ab89-41acf83bbdb7/feedurl/1f4960cc-ddef-4c32-a179-73e966c11a68/rssFileVip.mp3?timestamp=1687887291215",
+        "duration": "00:01:10"
+      },
+      {
+        "title": "導讀#056-悅讀《星雲日記》小娮 主講ep19",
+        "audioUrl": "https://chtbl.com/track/GDFBB9/track.fstry.me/p/dzm9mcm6/rss.soundon.fm/rssf/4a6a157a-3764-4f54-ab89-41acf83bbdb7/feedurl/1162be47-5c57-4bd5-b194-913f02056f75/rssFileVip.mp3?timestamp=1687887294247",
+        "duration": "00:01:08"
+      },
+      {
+        "title": "導讀#057-悅讀《星雲日記》小娮 主講ep20",
+        "audioUrl": "https://chtbl.com/track/GDFBB9/track.fstry.me/p/dzm9mcm6/rss.soundon.fm/rssf/4a6a157a-3764-4f54-ab89-41acf83bbdb7/feedurl/c83d9650-702f-47db-b555-48c39cc5703b/rssFileVip.mp3?timestamp=1687887293798",
+        "duration": "00:01:01"
+      },
+      {
+        "title": "導讀#058-悅讀《星雲日記》小娮 主講ep21",
+        "audioUrl": "https://chtbl.com/track/GDFBB9/track.fstry.me/p/dzm9mcm6/rss.soundon.fm/rssf/4a6a157a-3764-4f54-ab89-41acf83bbdb7/feedurl/6903283b-89ba-4514-a1f1-4cebe33a7a73/rssFileVip.mp3?timestamp=1687887293259",
+        "duration": "00:00:58"
+      },
+      {
+        "title": "導讀#059-悅讀《星雲日記》小娮 主講ep22",
+        "audioUrl": "https://chtbl.com/track/GDFBB9/track.fstry.me/p/dzm9mcm6/rss.soundon.fm/rssf/4a6a157a-3764-4f54-ab89-41acf83bbdb7/feedurl/08a2e99f-5576-41ed-9222-39ef1167d41a/rssFileVip.mp3?timestamp=1687887293007",
+        "duration": "00:01:00"
+      },
+      {
+        "title": "導讀#060-悅讀《星雲日記》小娮 主講ep23",
+        "audioUrl": "https://chtbl.com/track/GDFBB9/track.fstry.me/p/dzm9mcm6/rss.soundon.fm/rssf/4a6a157a-3764-4f54-ab89-41acf83bbdb7/feedurl/3a414ea5-631d-4aa1-be72-d8eb7bfbbb6a/rssFileVip.mp3?timestamp=1687887294762",
+        "duration": "00:00:59"
+      },
+      {
+        "title": "導讀#061-悅讀《星雲日記》小娮 主講ep24",
+        "audioUrl": "https://chtbl.com/track/GDFBB9/track.fstry.me/p/dzm9mcm6/rss.soundon.fm/rssf/4a6a157a-3764-4f54-ab89-41acf83bbdb7/feedurl/527102ee-5572-4ef3-8061-87bd019a28bc/rssFileVip.mp3?timestamp=1687887291451",
+        "duration": "00:00:55"
+      },
+      {
+        "title": "導讀#062-悅讀《星雲日記》小娮 主講ep25",
+        "audioUrl": "https://chtbl.com/track/GDFBB9/track.fstry.me/p/dzm9mcm6/rss.soundon.fm/rssf/4a6a157a-3764-4f54-ab89-41acf83bbdb7/feedurl/4bcd1f69-61a9-433d-aa54-a285d77a9b58/rssFileVip.mp3?timestamp=1687887291298",
+        "duration": "00:01:31"
+      },
+      {
+        "title": "導讀#063-悅讀《星雲日記》小娮 主講ep26",
+        "audioUrl": "https://chtbl.com/track/GDFBB9/track.fstry.me/p/dzm9mcm6/rss.soundon.fm/rssf/4a6a157a-3764-4f54-ab89-41acf83bbdb7/feedurl/0971e38a-af33-44a5-aea4-15ce94dba7c5/rssFileVip.mp3?timestamp=1687887291852",
+        "duration": "00:00:50"
+      },
+      {
+        "title": "導讀#064-悅讀《星雲日記》小娮 主講ep27",
+        "audioUrl": "https://chtbl.com/track/GDFBB9/track.fstry.me/p/dzm9mcm6/rss.soundon.fm/rssf/4a6a157a-3764-4f54-ab89-41acf83bbdb7/feedurl/220f4c06-a5af-4bb4-b6f4-5d0e7f4687e7/rssFileVip.mp3?timestamp=1687887295076",
+        "duration": "00:00:55"
+      },
+      {
+        "title": "導讀#065-悅讀《星雲日記》小娮 主講ep28",
+        "audioUrl": "https://chtbl.com/track/GDFBB9/track.fstry.me/p/dzm9mcm6/rss.soundon.fm/rssf/4a6a157a-3764-4f54-ab89-41acf83bbdb7/feedurl/f09fe4cf-18ea-48d3-b439-46dd75fe231e/rssFileVip.mp3?timestamp=1687887294554",
+        "duration": "00:01:13"
+      },
+      {
+        "title": "導讀#066-悅讀《星雲日記》小娮 主講ep29",
+        "audioUrl": "https://chtbl.com/track/GDFBB9/track.fstry.me/p/dzm9mcm6/rss.soundon.fm/rssf/4a6a157a-3764-4f54-ab89-41acf83bbdb7/feedurl/a86c7f40-efd1-40d2-80ba-073d9382670a/rssFileVip.mp3?timestamp=1687887290076",
+        "duration": "00:00:48"
+      },
+      {
+        "title": "導讀#067-悅讀《星雲日記》小娮 主講ep30",
+        "audioUrl": "https://chtbl.com/track/GDFBB9/track.fstry.me/p/dzm9mcm6/rss.soundon.fm/rssf/4a6a157a-3764-4f54-ab89-41acf83bbdb7/feedurl/e41e49cb-f346-4416-89df-c25e14c5a815/rssFileVip.mp3?timestamp=1687887289739",
+        "duration": "00:00:59"
+      },
+      {
+        "title": "EP68《從《金剛經》探討原始佛教與大乘佛教的關係》-心定和尚 #鄭羽書 主講",
+        "audioUrl": "https://chtbl.com/track/GDFBB9/track.fstry.me/p/dzm9mcm6/rss.soundon.fm/rssf/4a6a157a-3764-4f54-ab89-41acf83bbdb7/feedurl/df2c5e15-3514-4e30-a3ee-c1c0130e7ee4/rssFileVip.mp3?timestamp=1687887293407",
+        "duration": "00:29:21"
+      },
+      {
+        "title": "EP69《禪學與淨土》-星雲大師 #鄭羽書 主講",
+        "audioUrl": "https://chtbl.com/track/GDFBB9/track.fstry.me/p/dzm9mcm6/rss.soundon.fm/rssf/4a6a157a-3764-4f54-ab89-41acf83bbdb7/feedurl/4c0fb966-1f9e-4cc2-bf04-4856fb993bde/rssFileVip.mp3?timestamp=1687887292411",
+        "duration": "00:22:11"
+      },
+      {
+        "title": "EP70《人間與實踐》-星雲大師 #鄭羽書 主講",
+        "audioUrl": "https://chtbl.com/track/GDFBB9/track.fstry.me/p/dzm9mcm6/rss.soundon.fm/rssf/4a6a157a-3764-4f54-ab89-41acf83bbdb7/feedurl/f4e653a3-2b56-4ef6-88e0-439942cbf95a/rssFileVip.mp3?timestamp=1689683487858",
+        "duration": "00:20:12"
+      },
+      {
+        "title": "EP71《謝潤德寺廟建築設計之人文脈絡研究》-星雲大師 #鄭羽書 主講",
+        "audioUrl": "https://chtbl.com/track/GDFBB9/track.fstry.me/p/dzm9mcm6/rss.soundon.fm/rssf/4a6a157a-3764-4f54-ab89-41acf83bbdb7/feedurl/a12280f9-9542-49eb-b95e-432271f10ce6/rssFileVip.mp3?timestamp=1701079996517",
+        "duration": "00:16:41"
+      },
+      {
+        "title": "EP72《追星沐雲：一位弟子的隨侍心聲》-慧屏法師 #小娮 主講",
+        "audioUrl": "https://chtbl.com/track/GDFBB9/track.fstry.me/p/dzm9mcm6/rss.soundon.fm/rssf/4a6a157a-3764-4f54-ab89-41acf83bbdb7/feedurl/d6eabf8b-1301-4cd9-a62e-b35b6baa3d3e/rssFileVip.mp3?timestamp=1707963660664",
+        "duration": "00:21:51"
+      },
+      {
+        "title": "佛陀只能說 I am sorry了~~【佛光文化】",
+        "audioUrl": "https://chtbl.com/track/GDFBB9/track.fstry.me/p/dzm9mcm6/rss.soundon.fm/rssf/4a6a157a-3764-4f54-ab89-41acf83bbdb7/feedurl/852a9dad-36b0-4014-8a81-6a54012ced9b/rssFileVip.mp3?timestamp=1720639163318",
+        "duration": "00:03:14"
+      },
+      {
+        "title": "漸修頓悟【佛光文化】",
+        "audioUrl": "https://chtbl.com/track/GDFBB9/track.fstry.me/p/dzm9mcm6/rss.soundon.fm/rssf/4a6a157a-3764-4f54-ab89-41acf83bbdb7/feedurl/d62ccb2c-49e6-4de4-9cde-36cd501ba5d3/rssFileVip.mp3?timestamp=1719087124490",
+        "duration": "00:03:49"
+      },
+      {
+        "title": "面對煩惱  解脫自在【佛光文化】",
+        "audioUrl": "https://chtbl.com/track/GDFBB9/track.fstry.me/p/dzm9mcm6/rss.soundon.fm/rssf/4a6a157a-3764-4f54-ab89-41acf83bbdb7/feedurl/ff2764cb-f7a1-4d18-8022-4874ba7fdb83/rssFileVip.mp3?timestamp=1718266333431",
+        "duration": "00:02:48"
+      },
+      {
+        "title": "修行也要發心，不然沒有力量！【佛光文化】",
+        "audioUrl": "https://chtbl.com/track/GDFBB9/track.fstry.me/p/dzm9mcm6/rss.soundon.fm/rssf/4a6a157a-3764-4f54-ab89-41acf83bbdb7/feedurl/c61f4706-569a-420b-8614-45c780edbd8a/rssFileVip.mp3?timestamp=1718266334148",
+        "duration": "00:03:24"
+      }
+    ],
+    "episodeCount": 76
+  },
+  {
+    "id": "pod-fgs-conglai",
+    "title": "【佛光山純音】《叢來沒聽過》佛光山叢林學院（最新30集）",
+    "masterId": "hsing-yun",
+    "sutraId": "life-buddhism",
+    "sect": "chan",
+    "type": "podcast",
+    "level": "佛光山播客",
+    "year": "佛光山叢林學院官方 SoundOn",
+    "featured": false,
+    "rssUrl": "https://feeds.soundon.fm/podcasts/7b770702-4ade-4bff-916e-bfeffd1fc7ac.xml",
+    "description": "叢林學院學僧分享出家修學生活，認識叢林教育。",
+    "episodes": [
+      {
+        "title": "【遇見叢林】當軟體工程師遇見叢林",
+        "audioUrl": "https://rss.soundon.fm/rssf/7b770702-4ade-4bff-916e-bfeffd1fc7ac/feedurl/514b48b4-f0e6-4c1a-90d9-dd52804dd7c6/rssFileVip.mp3?timestamp=1789927573717",
+        "duration": "00:08:09"
+      },
+      {
+        "title": "【遇見叢林】當咖啡師遇見叢林",
+        "audioUrl": "https://rss.soundon.fm/rssf/7b770702-4ade-4bff-916e-bfeffd1fc7ac/feedurl/0f1f7dac-38fa-4b9b-a169-9acdda51455e/rssFileVip.mp3?timestamp=1789442425312",
+        "duration": "00:08:13"
+      },
+      {
+        "title": "【遇見叢林】當記者遇見叢林",
+        "audioUrl": "https://rss.soundon.fm/rssf/7b770702-4ade-4bff-916e-bfeffd1fc7ac/feedurl/acc733e4-115e-4401-9303-ba3c9949aa6b/rssFileVip.mp3?timestamp=1789066072902",
+        "duration": "00:08:42"
+      },
+      {
+        "title": "【遇見叢林】當廚師遇見叢林",
+        "audioUrl": "https://rss.soundon.fm/rssf/7b770702-4ade-4bff-916e-bfeffd1fc7ac/feedurl/92971bc4-c7cb-4a08-a94c-086daf2c8c69/rssFileVip.mp3?timestamp=1788631548490",
+        "duration": "00:02:41"
+      },
+      {
+        "title": "【遇見叢林】當會計師遇見叢林",
+        "audioUrl": "https://rss.soundon.fm/rssf/7b770702-4ade-4bff-916e-bfeffd1fc7ac/feedurl/7d484c60-edb3-43b2-a7fa-67e721f3e760/rssFileVip.mp3?timestamp=1788115656934",
+        "duration": "00:02:02"
+      },
+      {
+        "title": "【遇見叢林】人生的起飛—當空姐遇見叢林",
+        "audioUrl": "https://rss.soundon.fm/rssf/7b770702-4ade-4bff-916e-bfeffd1fc7ac/feedurl/4b20f619-4cef-4e76-bcab-42c2842fd62c/rssFileVip.mp3?timestamp=1784516260410",
+        "duration": "00:07:24"
+      },
+      {
+        "title": "【遇見叢林】每個人都是最佳主角，當最佳女主角，遇見叢林",
+        "audioUrl": "https://rss.soundon.fm/rssf/7b770702-4ade-4bff-916e-bfeffd1fc7ac/feedurl/ac15ceaa-44cd-4dc2-81a4-e70a145f3a9a/rssFileVip.mp3?timestamp=1784150151642",
+        "duration": "00:08:21"
+      },
+      {
+        "title": "【醒來】🌿給自己一個醒來的機會｜#秋季班0823招生中🌿",
+        "audioUrl": "https://rss.soundon.fm/rssf/7b770702-4ade-4bff-916e-bfeffd1fc7ac/feedurl/c0a7d3b8-3f31-404f-a8ad-f63281ca6f87/rssFileVip.mp3?timestamp=1783641685364",
+        "duration": "00:01:08"
+      },
+      {
+        "title": "【醒來】🌿讓心找到落腳處｜#秋季班0823招生中🌿",
+        "audioUrl": "https://rss.soundon.fm/rssf/7b770702-4ade-4bff-916e-bfeffd1fc7ac/feedurl/cd5c15fc-2d34-4e2d-b761-741eeb6f96c1/rssFileVip.mp3?timestamp=1783374831490",
+        "duration": "00:01:38"
+      },
+      {
+        "title": "【醒來】🌿讓心真正自由｜#秋季班0823招生中🌿",
+        "audioUrl": "https://rss.soundon.fm/rssf/7b770702-4ade-4bff-916e-bfeffd1fc7ac/feedurl/e20f1743-6208-4b60-81b7-1a7e22a0f843/rssFileVip.mp3?timestamp=1782845019044",
+        "duration": "00:01:32"
+      },
+      {
+        "title": "【醒來】🌿讓心醒來的地方｜#秋季班招生中🌿",
+        "audioUrl": "https://rss.soundon.fm/rssf/7b770702-4ade-4bff-916e-bfeffd1fc7ac/feedurl/aeac8ee5-dcd5-47d0-8f36-24b4583f1400/rssFileVip.mp3?timestamp=1782413022751",
+        "duration": "00:01:14"
+      },
+      {
+        "title": "【醒來】🌿找回真正的快樂｜#秋季班0823招生中🌿",
+        "audioUrl": "https://rss.soundon.fm/rssf/7b770702-4ade-4bff-916e-bfeffd1fc7ac/feedurl/59a8ddb5-c59c-4f98-9bb0-b3f40d4eeda4/rssFileVip.mp3?timestamp=1781981064159",
+        "duration": "00:01:18"
+      },
+      {
+        "title": "✨佛光山叢林學院｜#0823招生中 #醒來",
+        "audioUrl": "https://rss.soundon.fm/rssf/7b770702-4ade-4bff-916e-bfeffd1fc7ac/feedurl/6f2a1572-3b2e-43eb-8ae5-e1e50f3a410f/rssFileVip.mp3?timestamp=1781894778651",
+        "duration": "00:04:00"
+      },
+      {
+        "title": "【遇見叢林】穿Prada的女白領赤手攀登佛法的101— 當白領遇見叢林",
+        "audioUrl": "https://rss.soundon.fm/rssf/7b770702-4ade-4bff-916e-bfeffd1fc7ac/feedurl/cf5a6b5e-a360-4f9d-aa0b-a76bd510097a/rssFileVip.mp3?timestamp=1781548539685",
+        "duration": "00:09:43"
+      },
+      {
+        "title": "【遇見叢林】來自佛陀的處方箋 — 當藥師遇見叢林",
+        "audioUrl": "https://rss.soundon.fm/rssf/7b770702-4ade-4bff-916e-bfeffd1fc7ac/feedurl/6def12db-605e-4137-9b8e-102729dd43f5/rssFileVip.mp3?timestamp=1781117206861",
+        "duration": "00:10:53"
+      },
+      {
+        "title": "【遇見叢林】一諾千金的代表 - 當單車美少女遇見叢林 （下）",
+        "audioUrl": "https://rss.soundon.fm/rssf/7b770702-4ade-4bff-916e-bfeffd1fc7ac/feedurl/58c2b896-92d8-4eba-97d5-be73d01ed749/rssFileVip.mp3?timestamp=1780685677380",
+        "duration": "00:07:54"
+      },
+      {
+        "title": "【遇見叢林】一諾千金的代表 - 當單車美少女遇見叢林 （上）",
+        "audioUrl": "https://rss.soundon.fm/rssf/7b770702-4ade-4bff-916e-bfeffd1fc7ac/feedurl/b809405c-50c5-47ce-a70e-9ab598473288/rssFileVip.mp3?timestamp=1780169435579",
+        "duration": "00:07:56"
+      },
+      {
+        "title": "【遇見叢林】生命不能後製剪輯 – 當編導遇見叢林(下)",
+        "audioUrl": "https://rss.soundon.fm/rssf/7b770702-4ade-4bff-916e-bfeffd1fc7ac/feedurl/bb50b00f-4d1b-45d5-a964-24dc7914b4ce/rssFileVip.mp3?timestamp=1779734663175",
+        "duration": "00:08:54"
+      },
+      {
+        "title": "【遇見叢林】生命不能後製剪輯 – 當編導遇見叢林(上)",
+        "audioUrl": "https://rss.soundon.fm/rssf/7b770702-4ade-4bff-916e-bfeffd1fc7ac/feedurl/2d7c50f3-8481-4c94-9456-234f620ff6a1/rssFileVip.mp3?timestamp=1779302736561",
+        "duration": "00:08:05"
+      },
+      {
+        "title": "【遇見叢林】當市場營銷管理遇見叢林",
+        "audioUrl": "https://rss.soundon.fm/rssf/7b770702-4ade-4bff-916e-bfeffd1fc7ac/feedurl/19f93def-5e66-46a4-a82a-a63a9eed082d/rssFileVip.mp3?timestamp=1779302737050",
+        "duration": "00:10:32"
+      },
+      {
+        "title": "【遇見叢林】當漫畫家遇見叢林",
+        "audioUrl": "https://rss.soundon.fm/rssf/7b770702-4ade-4bff-916e-bfeffd1fc7ac/feedurl/a079a89b-e18c-49ec-bbfe-f26016718fc1/rssFileVip.mp3?timestamp=1778379306851",
+        "duration": "00:11:22"
+      },
+      {
+        "title": "【遇見叢林】當劇場工作者遇見叢林",
+        "audioUrl": "https://rss.soundon.fm/rssf/7b770702-4ade-4bff-916e-bfeffd1fc7ac/feedurl/3d7f82ae-4cd9-4dfc-ab8a-25d48d4dfe64/rssFileVip.mp3?timestamp=1777946238910",
+        "duration": "00:15:03"
+      },
+      {
+        "title": "【遇見叢林】當財經顧問遇見叢林",
+        "audioUrl": "https://rss.soundon.fm/rssf/7b770702-4ade-4bff-916e-bfeffd1fc7ac/feedurl/84615ff5-d661-47a5-ab0b-27c04f275c65/rssFileVip.mp3?timestamp=1777515105145",
+        "duration": "00:12:05"
+      },
+      {
+        "title": "【遇見叢林】當城鄉規劃師遇見叢林",
+        "audioUrl": "https://rss.soundon.fm/rssf/7b770702-4ade-4bff-916e-bfeffd1fc7ac/feedurl/24db4ece-415b-4b1f-b6a0-f94de581c7a7/rssFileVip.mp3?timestamp=1777080986717",
+        "duration": "00:09:05"
+      },
+      {
+        "title": "【遇見叢林】當財務管理遇見叢林",
+        "audioUrl": "https://rss.soundon.fm/rssf/7b770702-4ade-4bff-916e-bfeffd1fc7ac/feedurl/a18e9b1c-72fc-4a97-b74d-9841b19a4981/rssFileVip.mp3?timestamp=1776809422347",
+        "duration": "00:13:08"
+      },
+      {
+        "title": "【遇見叢林】當美妝博主遇見叢林",
+        "audioUrl": "https://rss.soundon.fm/rssf/7b770702-4ade-4bff-916e-bfeffd1fc7ac/feedurl/19a45c44-0863-42fc-b533-d926fb04d0ce/rssFileVip.mp3?timestamp=1776220250143",
+        "duration": "00:09:28"
+      },
+      {
+        "title": "【遇見叢林】當律師遇見叢林",
+        "audioUrl": "https://rss.soundon.fm/rssf/7b770702-4ade-4bff-916e-bfeffd1fc7ac/feedurl/8f0f4188-7a00-479d-b6b5-d740138ed39e/rssFileVip.mp3?timestamp=1775787641681",
+        "duration": "00:11:10"
+      },
+      {
+        "title": "【遇見叢林】當心理諮商師遇見叢林",
+        "audioUrl": "https://rss.soundon.fm/rssf/7b770702-4ade-4bff-916e-bfeffd1fc7ac/feedurl/976a986d-b702-454e-9895-3254d1e86fd3/rssFileVip.mp3?timestamp=1775339490456",
+        "duration": "00:12:44"
+      },
+      {
+        "title": "叢林有文殊3 正片｜#遇見文殊後的世界 #淨土在哪裡 #開悟",
+        "audioUrl": "https://rss.soundon.fm/rssf/7b770702-4ade-4bff-916e-bfeffd1fc7ac/feedurl/dca231ee-5cea-4b8c-a18d-c05aacec3d62/rssFileVip.mp3?timestamp=1721485134661",
+        "duration": "00:26:24"
+      },
+      {
+        "title": "叢林有文殊2 正片｜#遇見文殊 #與般若相應 #用汗水灑淨",
+        "audioUrl": "https://rss.soundon.fm/rssf/7b770702-4ade-4bff-916e-bfeffd1fc7ac/feedurl/ffb79f63-b71a-4ecf-8013-2dcee2f8ac12/rssFileVip.mp3?timestamp=1721482819191",
+        "duration": "00:21:54"
+      }
+    ],
+    "episodeCount": 30
+  },
+  {
     "id": "pod-practice-nianfo",
     "title": "【純音念佛】優美配樂・華樂六字佛號・慧律法師四字念佛",
     "masterId": "practice-sangha",
@@ -3520,7 +5044,7 @@ window.DHARMA_PODCASTS = [
     "year": "純音 MP3 播客・支援循環",
     "rssUrl": "https://feed.firstory.me/rss/user/ckm97ryrvy4fz0807jtp2c1h5",
     "featured": true,
-    "description": "經抽樣試聽排除含商業廣告頻道之清淨純音念佛合集，收錄優美配樂、華樂六字佛號及慧律法師四字阿彌陀佛唱誦，支援單集循環與關螢幕收聽。",
+    "description": "優美配樂六字佛號與慧律法師四字念佛合集。",
     "episodes": [
       {
         "title": "【優美配樂】祥林黃昏 南無阿彌陀佛",
@@ -3552,7 +5076,7 @@ window.DHARMA_PODCASTS = [
     "year": "純音 MP3 播客・支援循環",
     "rssUrl": "https://feed.firstory.me/rss/user/ckc9tv1bgesal0918m818m980",
     "featured": true,
-    "description": "通勤散步皆可關螢幕持咒：收錄靈巖山寺《楞嚴咒》七遍、清淨《大悲咒》、《六字大明咒》以及《楞嚴咒》全咒與五會分段跟讀音檔。",
+    "description": "楞嚴咒、大悲咒、六字大明咒與分段跟讀。",
     "episodes": [
       {
         "title": "《大佛頂首楞嚴咒》共七遍 — 台灣靈巖山寺唱誦",
@@ -3664,7 +5188,7 @@ window.DHARMA_PODCASTS = [
     "year": "純音 MP3 播客",
     "rssUrl": "https://feed.firstory.me/rss/user/ckm4plmv58pa50915exn7vy6g",
     "featured": true,
-    "description": "純音版早晚定課：收錄早課（楞嚴咒、十小咒、大悲咒、心經）、法鼓山《心經》108遍、國／台語《阿彌陀經》與舒緩懺悔文。",
+    "description": "早課楞嚴大悲、心經108遍與阿彌陀經晚課。",
     "episodes": [
       {
         "title": "【早課】楞嚴咒・十小咒・大悲咒・心經（慧律法師領誦）",
@@ -3716,7 +5240,7 @@ window.DHARMA_PODCASTS = [
     "year": "純音 MP3 播客",
     "rssUrl": "https://feed.firstory.me/rss/user/ckoed02l2f0zl089911lck2cx",
     "featured": true,
-    "description": "純音版經典共修合集：文殊講堂《八十八佛大懺悔文》、法鼓山《金剛經》與《普門品》、見輝法師恭誦經典、國台語《地藏經》及觀音地藏聖號。",
+    "description": "八十八佛、金剛經、普門品、地藏經等共修合集。",
     "episodes": [
       {
         "title": "《八十八佛大懺悔文》高雄文殊講堂唱誦版",
@@ -3794,7 +5318,7 @@ window.DHARMA_PODCASTS = [
     "year": "法鼓山官方 SoundOn 純音",
     "rssUrl": "https://feeds.soundon.fm/podcasts/b0ee1496-91db-4cb3-a225-674628bdd0c0.xml",
     "featured": true,
-    "description": "法鼓山官方純音播客精選：溫和引導身心放鬆、覺察呼吸與生活禪修，睡前或靜坐時關螢幕聆聽最安心。",
+    "description": "法鼓山引導身心放鬆、覺察呼吸的生活禪。",
     "episodes": [
       {
         "title": "【聖嚴法師自在語│EP260】台語版／放鬆身心、體驗身心，才能夠與自我和平相處。",
@@ -3855,7 +5379,7 @@ window.DHARMA_PODCASTS = [
     "year": "五台山原聲典藏",
     "featured": true,
     "rssUrl": "https://feed.firstory.me/rss/user/ckcl80gw02xap0918tqstglj0",
-    "description": "夢參老和尚原聲宣講《佛說阿彌陀經》，語氣親切平實，直指信願持名與臨終正念要旨。",
+    "description": "夢參老和尚原聲講《阿彌陀經》，信願持名要旨。",
     "episodes": [
       {
         "title": "夢參老和尚《佛說阿彌陀經》(1/8)",
@@ -3912,7 +5436,7 @@ window.DHARMA_PODCASTS = [
     "year": "五台山原聲典藏",
     "featured": false,
     "rssUrl": "https://feed.firstory.me/rss/user/ckcl80gw02xap0918tqstglj0",
-    "description": "夢參老和尚原聲講解《華嚴經・普賢行願品》，以十大願王導歸極樂，圓融華嚴與淨土。",
+    "description": "夢參老和尚原聲講《普賢行願品》，十大願王導歸極樂。",
     "episodes": [
       {
         "title": "夢參老和尚《普賢行願品》(1/5)",
@@ -3954,7 +5478,7 @@ window.DHARMA_PODCASTS = [
     "year": "蓮萼標名有聲流通",
     "featured": true,
     "rssUrl": "https://anchor.fm/s/112d1aef8/podcast/rss",
-    "description": "釋源恆法師擷錄、景從居士恭誦《印光大師全集》精華法語，闡明老實念佛與敦倫盡分之道。",
+    "description": "恭誦印光大師法語精華，老實念佛、敦倫盡分。",
     "episodes": [
       {
         "title": "第01集｜《印光大师全集撷录》｜景从居士恭诵",
@@ -4191,7 +5715,7 @@ window.DHARMA_PODCASTS = [
     "year": "淨土教觀學苑",
     "featured": true,
     "rssUrl": "https://anchor.fm/s/62a55778/podcast/rss",
-    "description": "淨界法師於淨律學佛院完整宣講蕅益大師《阿彌陀經要解》，結合天台教觀深入淨土心要。",
+    "description": "淨界法師講蕅益大師《阿彌陀經要解》。",
     "episodes": [
       {
         "title": "155佛說阿彌陀經要解(淨律學佛院)1/38淨土教觀學苑 淨界法師",
@@ -4398,7 +5922,7 @@ window.DHARMA_PODCASTS = [
     "year": "高雄文殊講堂",
     "featured": false,
     "rssUrl": "https://anchor.fm/s/62a55778/podcast/rss",
-    "description": "慧律法師系統宣講馬鳴菩薩《大乘起信論》，闡明一心開二門與真如緣起修證次第。",
+    "description": "慧律法師系統宣講《大乘起信論》修證次第。",
     "episodes": [
       {
         "title": "大乘起信論講義1/26",
@@ -4545,7 +6069,7 @@ window.DHARMA_PODCASTS = [
     "year": "高雄文殊講堂",
     "featured": false,
     "rssUrl": "https://anchor.fm/s/62a55778/podcast/rss",
-    "description": "慧律法師宣講禪宗《六祖壇經》明心見性與無相頌核心要義，直指本心。",
+    "description": "慧律法師宣講《六祖壇經》明心見性要義。",
     "episodes": [
       {
         "title": "六祖壇經1/15",
