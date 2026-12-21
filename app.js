@@ -2221,8 +2221,9 @@
         rel: 0,
         modestbranding: 1,
         playsinline: 1,
-        hl: "zh-TW",
-        cc_lang_pref: "zh-TW",
+        hl: isEn() ? "en" : "zh-TW",
+        cc_lang_pref: isEn() ? "en" : "zh-TW",
+        cc_load_policy: isEn() ? 1 : 0,
         origin: window.location.origin
       };
 
@@ -2234,6 +2235,7 @@
           onReady: (ev) => {
             try {
               ev.target.setPlaybackRate(appState.playbackRate);
+              applyEnglishCaptions(ev.target);
               syncFromPlayer(series, ev.target);
             } catch (e) {}
           },
@@ -2241,6 +2243,7 @@
             try {
               if (ev.data === window.YT.PlayerState.PLAYING || ev.data === window.YT.PlayerState.CUED) {
                 syncFromPlayer(series, ev.target);
+                applyEnglishCaptions(ev.target);
               }
               if (ev.data === window.YT.PlayerState.ENDED) {
                 markEpisodeCompleted(series.id, appState.activeEpisode, true);
@@ -2273,17 +2276,39 @@
     renderFallbackIframe(mountEl, series, episode);
   }
 
+
+  // 英文介面：自動開啟字幕並即時翻譯為英文（無英文字幕時用中文自動字幕翻譯）
+  function applyEnglishCaptions(player) {
+    if (!isEn() || !player || typeof player.loadModule !== "function") return;
+    try {
+      player.loadModule("captions");
+      setTimeout(() => {
+        try {
+          const tracks = player.getOption("captions", "tracklist") || [];
+          const enTrack = tracks.find((x) => (x.languageCode || "").startsWith("en"));
+          const zhTrack = tracks.find((x) => (x.languageCode || "").startsWith("zh")) || tracks[0];
+          if (enTrack) {
+            player.setOption("captions", "track", { languageCode: enTrack.languageCode });
+          } else if (zhTrack) {
+            player.setOption("captions", "track", { languageCode: zhTrack.languageCode, translationLanguage: { languageCode: "en", languageName: "English" } });
+          }
+          player.setOption("captions", "fontSize", 1);
+        } catch (e) {}
+      }, 800);
+    } catch (e) {}
+  }
+
   function renderFallbackIframe(mountEl, series, episode) {
     let src = "";
     if (series.type === "collection") {
       const epObj = getCollectionEpisode(series, episode);
       if (epObj && epObj.videoId) {
-        src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(epObj.videoId)}?playsinline=1&rel=0&hl=zh-TW`;
+        src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(epObj.videoId)}?playsinline=1&rel=0&hl=${isEn() ? "en" : "zh-TW"}${isEn() ? "&cc_load_policy=1&cc_lang_pref=en" : ""}`;
       }
     } else if (series.type === "playlist" && series.playlistId) {
-      src = `https://www.youtube-nocookie.com/embed/videoseries?list=${encodeURIComponent(series.playlistId)}&index=${Math.max(1, episode || 1)}&playsinline=1&rel=0&hl=zh-TW`;
+      src = `https://www.youtube-nocookie.com/embed/videoseries?list=${encodeURIComponent(series.playlistId)}&index=${Math.max(1, episode || 1)}&playsinline=1&rel=0&hl=${isEn() ? "en" : "zh-TW"}${isEn() ? "&cc_load_policy=1&cc_lang_pref=en" : ""}`;
     } else if (series.videoId) {
-      src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(series.videoId)}?playsinline=1&rel=0&hl=zh-TW`;
+      src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(series.videoId)}?playsinline=1&rel=0&hl=${isEn() ? "en" : "zh-TW"}${isEn() ? "&cc_load_policy=1&cc_lang_pref=en" : ""}`;
     }
     if (!src) return;
     mountEl.innerHTML = `<iframe src="${src}" title="${escapeHtml(series.title)}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`;
