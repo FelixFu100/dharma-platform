@@ -168,8 +168,8 @@
       g.episodes.forEach((ep) => {
         let base = ep.title, session = 0, m;
         if ((m = ep.title.match(/^(.*?)（第(\d+)場）$/))) { base = m[1]; session = Number(m[2]); }
-        else if ((m = ep.title.match(/^(.*?)\s*[(（]([一二三四五六七八九十上下])[)）]\s*(.*)$/)) && CN[m[2]]) { base = (m[1] + (m[3] ? ` ${m[3]}` : "")).trim(); session = CN[m[2]]; }
         else if ((m = ep.title.match(/^《(.+?)（([一二三四五六七八九十])）》$/))) { base = `《${m[1]}》`; session = CN[m[2]]; }
+        else if ((m = ep.title.match(/^(.*?)\s*[(（]([一二三四五六七八九十上下])[)）]\s*(.*)$/)) && CN[m[2]]) { base = (m[1] + (m[3] ? ` ${m[3]}` : "")).trim(); session = CN[m[2]]; }
         if (!byBase.has(base)) byBase.set(base, []);
         byBase.get(base).push({ ...ep, session });
       });
