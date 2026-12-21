@@ -3590,3 +3590,8 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 }
 
 .quote-108-label { display: block; font-size: 12.5px; letter-spacing: 0.22em; color: var(--gold, #c9a45c); opacity: 0.9; margin: 2px 0 4px; }
+
+/* 日常修持分類磚：長輩大字大按鈕 */
+.practice-tiles-compact { display: grid; grid-template-columns: repeat(auto-fit, minmax(118px, 1fr)); gap: 10px; }
+.practice-tile-simple { min-height: 64px; padding: 12px 8px; }
+.practice-tile-simple strong { font-size: 1.12rem; letter-spacing: 0.06em; }

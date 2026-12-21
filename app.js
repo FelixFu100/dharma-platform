@@ -742,22 +742,30 @@
     });
 
     const tiles = [
+      { id: "all", seal: "全", title: L("全部", "All") },
       { id: "nianfo", seal: "念", title: tr("tileNianfo") },
-      { id: "shurangama-mantra", seal: "咒", title: tr("tileMantra") },
       { id: "morning-evening", seal: "課", title: tr("tileMorning") },
+      { id: "shurangama-mantra", seal: "咒", title: tr("tileMantra") },
       { id: "puja", seal: "懺", title: tr("tilePuja") },
       { id: "ddm-meditation", seal: "禪", title: tr("tileMeditation") },
       { id: "zen-music", seal: "樂", title: tr("tileMusic") }
     ];
 
+    const groupOrder = ["nianfo", "morning-evening", "shurangama-mantra", "puja", "ddm-meditation", "zen-music"];
+    const orderedGroups = [...groups].sort((a, b) => groupOrder.indexOf(a.id) - groupOrder.indexOf(b.id));
     const selectedGroups =
       appState.practiceSubFilter === "all"
-        ? groups
-        : groups.filter((g) => g.id === appState.practiceSubFilter);
+        ? orderedGroups
+        : orderedGroups.filter((g) => g.id === appState.practiceSubFilter);
 
     const groupsHtml = selectedGroups
       .map((g) => {
-        const items = allPractice.filter((s) => s.practiceGroup === g.id);
+        const itemPriority = ["practice-nianfo-6char","practice-nianfo-4char","practice-morning-evening-ddm","practice-morning-evening-fgs","practice-lengyan-ddm","practice-lengyan-fgs","practice-dabeizhou-ddm","practice-dabeizhou-fgs","practice-88buddhas","practice-puja-amitabha","practice-puja-diamond","practice-puja-medicine","practice-puja-other","practice-ddm-8form-sitting-pl","practice-ddm-8form-playlist","practice-ddm-meditation-guide","practice-ddm-heartbreath-pl","ddmtv-morning-relax-practice"];
+        const items = allPractice.filter((s) => s.practiceGroup === g.id)
+          .sort((a, b) => {
+            const ia = itemPriority.indexOf(a.id), ib = itemPriority.indexOf(b.id);
+            return (ia === -1 ? 99 : ia) - (ib === -1 ? 99 : ib);
+          });
         if (items.length === 0) return "";
         const meta = tiles.find((t) => t.id === g.id);
         return `
