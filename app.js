@@ -954,7 +954,7 @@
     // 分頁 0：熱門影片 Top 12（全站點閱最高前 12 名，含法鼓山 6 部＋諸山大德 6 部）
     if (appState.lectureSubView === "hot") {
       const hotList = Array.isArray(window.DHARMA_HOT_TOP12) ? window.DHARMA_HOT_TOP12 : [];
-      const hotCards = hotList.slice(0, 10)
+      const hotCards = hotList.slice(0, 6)
         .map((entry, idx) => {
           const series = videoLectures.find((s) => s.id === entry.id);
           if (!series) return "";
@@ -967,7 +967,6 @@
               <div class="simple-card-top">
                 <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
                   <span class="hot-rank-badge">TOP ${idx + 1}</span>
-                  <span class="hot-views-badge">🔥 ${escapeHtml(isEn() ? String(entry.label).replace(/([\d.]+)萬次觀看/, (m, n) => `${Math.round(parseFloat(n) * 10)}K views`).replace(/次觀看/g, " views") : entry.label)}</span>
                 </div>
                 <button type="button" class="fav-heart-btn ${fav ? "is-fav" : ""}" data-fav-id="${escapeHtml(series.id)}" aria-label="${L(L("收藏", "Favorite"), "Favorite")}">
                   ${fav ? "★" : "☆"}
@@ -1039,7 +1038,7 @@
         </div>`;
         })()}
         <div class="podcast-banner-box">
-          ${isEn() ? "<strong>Most Watched (Top 10)</strong>: The 10 most-viewed classic lectures on this platform." : "<strong>全站熱門點閱榜（Top 10）</strong>：依本平台所收錄影音實際點閱人氣精選前 10 部經典講記。"}
+          ${isEn() ? "<strong>Most Watched (Top 6)</strong>: The 6 most-viewed classic lectures on this platform." : "<strong>全站熱門點閱榜（Top 6）</strong>：依本平台所收錄影音實際點閱人氣精選前 6 部經典講記。"}
         </div>
         <div class="cards-grid">${hotCards}</div>
         ${endedCards ? `
