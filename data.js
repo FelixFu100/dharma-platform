@@ -3521,19 +3521,17 @@ window.DHARMA_DATA = {
     // --- 慧開法師（佛光山副住持・生死學與淨土權威） ---
     {
       id: "huikai-shengsi-jingtu",
-      title: "【佛光山】慧開法師《阿彌陀經・無量壽經與生死自在》（6集經典長講）",
+      title: "【佛光山】慧開法師《生死自在》（4集經典長講）",
       masterId: "hui-kai",
       sutraId: "pureland-teachings",
       sect: "pureland",
       type: "collection",
-      episodeCount: 6,
+      episodeCount: 4,
       level: "生死淨土",
       year: "佛光山各道場經典講座",
       featured: true,
-      description: "精選慧開法師最受歡迎之淨土與生死學長篇講座：解析《阿彌陀經》修持密碼、《無量壽經》現代解讀、「生命的永續經營」及臨終親情陪伴智慧。",
+      description: "精選慧開法師生死學長篇講座：「生命的永續經營」、臨終親情陪伴智慧。《阿彌陀經》《無量壽經》講座已整合至系列講座。",
       episodes: [
-        { title: "《佛說阿彌陀經》的修持密碼與往生心法（潮州講堂）", videoId: "OtEhn9PpNDE", duration: "2:05:05", channel: "佛光山潮州講堂" },
-        { title: "《佛說無量壽經》現代解讀與修持心法（桃園講堂）", videoId: "huaEKv_lmto", duration: "1:49:39", channel: "佛光山桃園講堂" },
         { title: "生死自在，瀟灑走一回：臨終關懷與往生資糧（金光明寺）", videoId: "auStqOfbVgg", duration: "1:52:27", channel: "佛光山金光明寺" },
         { title: "生命的永續經營：從今生到來世的無縫接軌（普賢寺）", videoId: "XGUo0fHUH7A", duration: "1:31:32", channel: "佛光山普賢寺" },
         { title: "人間佛教的生死達觀：生命永續經營的心法秘笈（普賢寺）", videoId: "j_ibt_vp9SY", duration: "1:41:57", channel: "佛光山普賢寺" },
@@ -3656,19 +3654,18 @@ window.DHARMA_DATA = {
     },
     {
       id: "miaoguang-lectures",
-      title: "【佛光山】妙光法師佛學講座：《十住經》菩薩道・隨緣不變與譬喻人間（5集長講）",
+      title: "【佛光山】妙光法師佛學講座：《十住經》菩薩道・隨緣不變（4集長講）",
       masterId: "miao-guang",
       sutraId: "life-buddhism",
       sect: "chan",
       type: "collection",
-      episodeCount: 5,
+      episodeCount: 4,
       level: "人間佛教",
       year: "佛光山惠中寺・月光寺・屏東講堂・多倫多",
       featured: false,
       description: "集結妙光法師近年最受好評之五場專題演講，涵蓋《十住經》菩薩道、佛教譬喻故事、隨緣不變的智慧及隨侍翻譯眼中的星雲大師。",
       episodes: [
         { title: "《十住經》菩薩道的修行指南（佛光山月光寺）", videoId: "dARnalv39Ic", duration: "1:39:50", channel: "佛光山月光寺" },
-        { title: "譬喻人間：那些說中我們心事的佛教故事（惠中寺）", videoId: "8iFgz__vypY", duration: "1:53:30", channel: "佛光山惠中寺" },
         { title: "隨緣，真能不變？！（惠中寺未來與希望講座）", videoId: "OZ-mUe0yfd4", duration: "1:38:46", channel: "佛光山惠中寺" },
         { title: "走進《邂逅佛教》：品讀人間佛教體證（屏東講堂）", videoId: "VYqT8Urqq70", duration: "1:37:31", channel: "釋妙光Miao Guang" },
         { title: "獻給開燈的人：隨侍翻譯眼中的星雲大師（多倫多佛光山）", videoId: "OEg2WX9iSjU", duration: "1:35:00", channel: "多倫多佛光山" }
@@ -3708,19 +3705,18 @@ window.DHARMA_DATA = {
     },
     {
       id: "huikuan-selected-talks",
-      title: "【佛光山】慧寬法師：《四十二章經》生活修行・情緒管理與光明在望（5集長講）",
+      title: "【佛光山】慧寬法師：《四十二章經》生活修行・情緒管理（4集長講）",
       masterId: "hui-kuan",
       sutraId: "mahayana-sutras",
       sect: "chan",
       type: "collection",
-      episodeCount: 5,
+      episodeCount: 4,
       level: "經典生活化",
       year: "佛光山台北道場・惠中寺・西班牙佛光山",
       featured: false,
       description: "精選慧寬法師《佛說四十二章經》生活修行、〈光明在望：遇見更好的自己〉、情緒管理與面對病痛之修持分享。",
       episodes: [
         { title: "《佛說四十二章經》的生活修行（佛光山台北道場）", videoId: "8OAkPfHGSWQ", duration: "1:56:56", channel: "佛光山台北道場" },
-        { title: "光明在望：遇見更好的自己（佛光山惠中寺）", videoId: "HezJY5dLzkU", duration: "2:02:21", channel: "佛光山惠中寺" },
         { title: "面對情緒，提升自我（佛光山惠中寺）", videoId: "xaBwEkcVHik", duration: "1:53:18", channel: "佛光山惠中寺" },
         { title: "解析情緒管理：開創智慧人生（西班牙佛光山）", videoId: "qZHiavuhG68", duration: "1:54:24", channel: "IBPS SPAIN" },
         { title: "發現金鑰，解除病痛：《藥師經》修持心路（金光明寺）", videoId: "Uu8-KR6l_ZU", duration: "10:08", channel: "佛光山金光明寺" }
@@ -4783,14 +4779,6 @@ window.DHARMA_DATA = {
 {"id": "mengcan-jingang-2009", "title": "夢參老和尚-金剛經（2009年版）", "masterId": "meng-can", "sutraId": "prajna", "sect": "dual", "type": "playlist", "playlistId": "PLZqOXBWKjFMnHlaafgjpnTd8qoDMi18ID", "episodeCount": 13, "level": "大眾入門", "year": "YouTube 播放清單", "featured": false, "description": "2009 年《金剛經》講座全輯。", "youtubeSearchQuery": "夢參老和尚-金剛經（2009年版）"},
 {"id": "miaoguang-jiangzuo", "title": "妙光法師佛學講座及座談", "masterId": "miao-guang", "sutraId": "life-buddhism", "sect": "dual", "type": "playlist", "playlistId": "PLzx_IVzoDGjSBAECfb0al9FWdD0UzI4CF", "episodeCount": 13, "level": "大眾入門", "year": "YouTube 播放清單", "featured": false, "description": "妙光法師近年佛學講座與座談合輯。", "youtubeSearchQuery": "妙光法師佛學講座及座談"},
 {"id": "miaoguang-english-talks", "title": "Dharma Talks by Ven. Miao Guang in English 英文講座", "masterId": "miao-guang", "sutraId": "life-buddhism", "sect": "dual", "type": "playlist", "playlistId": "PLzx_IVzoDGjRdTxuQfbyom8tsPyVBtlO0", "episodeCount": 15, "level": "大眾入門", "year": "YouTube 播放清單", "featured": false, "description": "英文長講系列（Buddhist Encounters 等）。", "youtubeSearchQuery": "Dharma Talks by Ven. Miao Guang in English 英文講座"},
-{"id": "ddm-lecture-xinling", "title": "人文講座｜心靈環保講座", "masterId": "ddm-lectures", "sutraId": "humanistic-lectures", "sect": "dual", "type": "playlist", "playlistId": "PLiM2OMddDTrKiiOm_P29JBegTHhJP1PsR", "episodeCount": 14, "level": "大眾入門", "year": "系列講座", "featured": false, "description": "DDMTV 心靈環保主題系列，法師與居士學者主講，生活化的人間佛教講座。", "youtubeSearchQuery": "人文講座｜心靈環保講座"},
-{"id": "ddm-lecture-fahua", "title": "人文講座｜法華智慧系列講座", "masterId": "ddm-lectures", "sutraId": "humanistic-lectures", "sect": "dual", "type": "playlist", "playlistId": "PLiM2OMddDTrIfAyTlh1D0gVsNAoxFCbVe", "episodeCount": 12, "level": "大眾入門", "year": "系列講座", "featured": false, "description": "「活出絕妙人生」系列，以法華智慧談人生風景與慈悲的力量。", "youtubeSearchQuery": "人文講座｜法華智慧系列講座"},
-{"id": "ddm-lecture-world", "title": "法鼓講堂特別講座：世界佛教系列", "masterId": "ddm-lectures", "sutraId": "humanistic-lectures", "sect": "dual", "type": "playlist", "playlistId": "PLDuDoO_3m4cYsAr-Yg2eym6ypvDF1iAP0", "episodeCount": 12, "level": "大眾入門", "year": "系列講座", "featured": false, "description": "法鼓講堂特別講座，海外弘法經驗與人文分享。", "youtubeSearchQuery": "法鼓講堂特別講座：世界佛教系列"},
-{"id": "ddm-lecture-111", "title": "111 心靈環保講座－心靈環保跨領域探討", "masterId": "ddm-lectures", "sutraId": "humanistic-lectures", "sect": "dual", "type": "playlist", "playlistId": "PLc97FwnatHrkUXGOIR1rXMmRxZ8EoEomx", "episodeCount": 7, "level": "大眾入門", "year": "系列講座", "featured": false, "description": "心靈環保研究中心跨領域探討，法師與學者對談。", "youtubeSearchQuery": "111 心靈環保講座－心靈環保跨領域探討"},
-{"id": "fgs-lecture-2026", "title": "2026「未來與希望」系列講座（佛光山惠中寺）", "masterId": "fgs-lectures", "sutraId": "humanistic-lectures", "sect": "dual", "type": "playlist", "playlistId": "PLVoNZtST6YtAgdIZpXEsvQdTXviXYL4BY", "episodeCount": 15, "level": "大眾入門", "year": "系列講座", "featured": false, "description": "惠中寺 2026 未來與希望系列講座，嚴長壽、心保和尚等各界講者。", "youtubeSearchQuery": "2026「未來與希望」系列講座（佛光山惠中寺）"},
-{"id": "fgs-lecture-2025", "title": "2025「未來與希望」系列講座【向前有路】", "masterId": "fgs-lectures", "sutraId": "humanistic-lectures", "sect": "dual", "type": "playlist", "playlistId": "PLVoNZtST6YtDemo0eNvKkp04Wjg5-k7H9", "episodeCount": 13, "level": "大眾入門", "year": "系列講座", "featured": false, "description": "惠中寺未來與希望系列，名人居士與法師主講。", "youtubeSearchQuery": "2025「未來與希望」系列講座【向前有路】"},
-{"id": "fgs-lecture-taoyuan", "title": "佛光山桃園講堂【人間佛教經典論壇】", "masterId": "fgs-lectures", "sutraId": "humanistic-lectures", "sect": "dual", "type": "playlist", "playlistId": "PL5ngfTniiOSF6BtaCb8tvugv1NESkld9L", "episodeCount": 15, "level": "大眾入門", "year": "系列講座", "featured": false, "description": "法師與學者論壇，以經典談生活智慧。", "youtubeSearchQuery": "佛光山桃園講堂【人間佛教經典論壇】"},
-{"id": "fgs-lecture-chaozhou", "title": "2024 年人間佛教系列講座（潮州講堂）", "masterId": "fgs-lectures", "sutraId": "humanistic-lectures", "sect": "dual", "type": "playlist", "playlistId": "PLFLBUErj9WxhEhCqB3KAZTurKbUBIQUMA", "episodeCount": 6, "level": "大眾入門", "year": "系列講座", "featured": false, "description": "法師與大學校長主講的人間佛教生活講座。", "youtubeSearchQuery": "2024 年人間佛教系列講座（潮州講堂）"},
 {"id": "fgs-lecture-fabao", "title": "第 55 季法寶講座（佛光山法寶堂）", "masterId": "fgs-lectures", "sutraId": "humanistic-lectures", "sect": "dual", "type": "playlist", "playlistId": "PLyilhPtp2PMKPsrs9T2fUWUbJjSoAMmv3", "episodeCount": 8, "level": "大眾入門", "year": "系列講座", "featured": false, "description": "法師與居士與談的人間生活禪講座。", "youtubeSearchQuery": "第 55 季法寶講座（佛光山法寶堂）"}
   ]
 };
