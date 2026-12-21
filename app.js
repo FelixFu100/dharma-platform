@@ -1001,10 +1001,10 @@
           const groups = Array.isArray(window.DHARMA_LECTURES) ? window.DHARMA_LECTURES : [];
           const g2026 = groups.find((g) => g.title.includes("2026")) || groups[0];
           if (!g2026) return "";
-          const top3 = g2026.episodes.slice(0, 3);
+          const top3 = g2026.episodes.slice(0, 10);
           return `
         <div class="section-bar" style="margin-top:22px;">
-          <h3>🎤 ${L("系列講座 Top 3", "Lecture Series Top 3")}</h3>
+          <h3>🎤 ${L("系列講座 Top 10", "Lecture Series Top 10")}</h3>
           <span class="series-meta">${escapeHtml(g2026.title)}</span>
         </div>
         <div class="lecture-tiles">
