@@ -3337,7 +3337,10 @@
       });
     }
 
-    document.getElementById("openInstallBtn").addEventListener("click", openInstallModal);
+    const installBtn = document.getElementById("openInstallBtn");
+    const isInstalledApp = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true || document.referrer.startsWith("android-app://");
+    if (isInstalledApp && installBtn) installBtn.style.display = "none";
+    if (installBtn) installBtn.addEventListener("click", openInstallModal);
     document.getElementById("closeInstallModalBtn").addEventListener("click", closeInstallModal);
     document.getElementById("okInstallModalBtn").addEventListener("click", closeInstallModal);
     document.getElementById("installModal").addEventListener("click", (e) => {
