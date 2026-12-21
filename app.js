@@ -829,9 +829,15 @@
               </h3>
               <span class="series-meta">${isEn() ? `${items.length} series` : `共 ${items.length} 組`}</span>
             </div>
-            <div class="cards-grid">
-              ${items.map(renderSimpleCard).join("")}
-            </div>
+            ${["nianfo", "morning-evening", "shurangama-mantra", "puja"].includes(g.id)
+              ? [["ddm", L("法鼓山", "Dharma Drum Mountain")], ["fgs", L("佛光山", "Fo Guang Shan")], ["other", L("其他", "Others")]]
+                  .map(([org, label]) => {
+                    const sub = items.filter((s) => (s.masterId === "ddm-sangha" ? "ddm" : s.masterId === "fgs-chant" ? "fgs" : "other") === org);
+                    if (!sub.length) return "";
+                    return `<div class="practice-org-head"><h4>${label}</h4><span class="series-meta">${sub.length} ${L("組", "series")}</span></div>
+                    <div class="cards-grid">${sub.map(renderSimpleCard).join("")}</div>`;
+                  }).join("")
+              : `<div class="cards-grid">${items.map(renderSimpleCard).join("")}</div>`}
           </section>
         `;
       })
