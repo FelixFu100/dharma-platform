@@ -2145,7 +2145,7 @@
       showToast(L("已取消睡眠定時", "Sleep timer off"));
     } else {
       appState.sleepTimerEndAt = Date.now() + next * 60 * 1000;
-      showToast(`已設定 ${next} 分鐘後自動暫停播放`);
+      showToast(L(`已設定 ${next} 分鐘後自動暫停播放`, `Sleep timer: pause in ${next} min`));
       sleepInterval = setInterval(() => {
         if (Date.now() >= appState.sleepTimerEndAt) {
           const audio = getAudioEl();
@@ -2338,7 +2338,7 @@
       p.completedEpisodes.push(episode);
       p.completedEpisodes.sort((a, b) => a - b);
       saveUserState();
-      if (!silent) showToast(`已完成第 ${episode} 集 ✓`);
+      if (!silent) showToast(L(`已完成第 ${episode} 集 ✓`, `Episode ${episode} finished ✓`));
     }
     if (appState.view === "player" && appState.activeSeriesId === seriesId) {
       renderCurrentView(true);
@@ -2913,7 +2913,7 @@
         if (ytPlayer && typeof ytPlayer.setPlaybackRate === "function") {
           try { ytPlayer.setPlaybackRate(rate); } catch (e) {}
         }
-        showToast(`播放速度已設為 ${rate}x`);
+        showToast(L(`播放速度已設為 ${rate}x`, `Speed set to ${rate}x`));
       });
     });
 
@@ -3286,11 +3286,11 @@
       });
     }
 
-    const themeToasts = {
-      dark: "已切換為「深夜流光」夜間風格",
-      light: "已切換為「新中式水墨」日間風格",
-      nordic: "已切換為「北歐療癒」柔和風格"
-    };
+    const themeToasts = () => ({
+      dark: L("已切換為「深夜流光」夜間風格", "Night style on"),
+      light: L("已切換為「新中式水墨」日間風格", "Day style on"),
+      nordic: L("已切換為「北歐療癒」柔和風格", "Calm style on")
+    });
 
     document.querySelectorAll(".theme-chip[data-set-theme]").forEach((chip) => {
       chip.addEventListener("click", () => {
@@ -3299,7 +3299,7 @@
         appState.user.themeV2Migrated = true;
         saveUserState();
         applyAppearance();
-        showToast(themeToasts[next] || L("已切換介面風格", "Style switched"));
+        showToast(themeToasts()[next] || L("已切換介面風格", "Style switched"));
       });
     });
 
@@ -3311,7 +3311,7 @@
       appState.user.themeV2Migrated = true;
       saveUserState();
       applyAppearance();
-      showToast(themeToasts[next] || L("已切換介面風格", "Style switched"));
+      showToast(themeToasts()[next] || L("已切換介面風格", "Style switched"));
     });
 
     document.addEventListener("keydown", (e) => {
