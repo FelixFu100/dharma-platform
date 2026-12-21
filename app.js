@@ -3403,7 +3403,7 @@
 
     const INFO_CONTENT = {
       origin: {
-        title: L("關於「法海講經閣」命名與大寶廣博樓閣意象", "About the Name: Dharma Ocean Lecture Hall"),
+        titleZh: "關於「法海講經閣」命名與大寶廣博樓閣意象", titleEn: "About the Name: Dharma Ocean Lecture Hall",
         html: `
           <p><strong>「法海講經閣｜DHARMA OCEAN」</strong>以佛典《大寶廣博樓閣》為建築與標誌原型，融合東方極簡美學，呈現<strong>「法海之上，一閣傳燈」</strong>的清淨意境：</p>
           <p>• <strong>雙層飛簷</strong>：取法大寶廣博樓閣莊嚴飛簷，象徵攝受十方聞法大眾。<br />
@@ -3420,7 +3420,7 @@
         `
       },
       copyright: {
-        title: L("影音來源與版權聲明", "Sources & Copyright"),
+        titleZh: "影音來源與版權聲明", titleEn: "Sources & Copyright",
         html: `
           <p>本站所有 YouTube 講經影音、線上直播與原生純音播客，皆直接連結或內嵌自法鼓山、佛光山、文殊講堂、淨土教觀學苑、大悲菩提寺等各正信弘法道場之公開官方頻道，<strong>版權均歸原道場與主講法師所有</strong>。</p>
           <p>本平台純屬公益發心整理，不販售課程、不置入任何站方商業廣告。如各道場或版權方對收錄內容有任何異議，歡迎來信 <strong>yusiang.felix@gmail.com</strong>，我們將立即配合調整或下架。</p>
@@ -3431,7 +3431,7 @@
         `
       },
       privacy: {
-        title: L("隱私權說明", "Privacy"),
+        titleZh: "隱私權說明", titleEn: "Privacy",
         html: `
           <p>「法海講經閣」為純靜態前端公益網站，<strong>不設會員登入、不使用商業追蹤 Cookie、不蒐集任何個人識別資料</strong>。</p>
           <p>您的「我的收藏」、觀看集數進度、主題偏好與語言設定，皆僅儲存於您自己手機或電腦瀏覽器的本機空間（localStorage）內，並可隨時透過「我的收藏 → 匯出備份」自行備份或清除。</p>
@@ -3448,7 +3448,7 @@
         const key = btn.getAttribute("data-open-info");
         const data = INFO_CONTENT[key];
         if (!data || !infoModal) return;
-        infoTitle.textContent = data.title;
+        infoTitle.textContent = isEn() && data.titleEn ? data.titleEn : data.titleZh;
         infoBody.innerHTML = isEn() && data.htmlEn ? data.htmlEn : data.html;
         if (appState.user.lang === "zh-Hans" && window.DHARMA_I18N) {
           window.DHARMA_I18N.convertDomToSimplified(infoModal);
