@@ -3569,3 +3569,22 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   .header-tools { gap: 3px; margin-left: auto; }
   .tool-btn { font-size: 12.5px; min-height: 40px; padding: 5px 6px; }
 }
+
+/* 桌機英文介面頂部列縮排：安裝／字體按鈕不被擠出畫面 */
+@media (min-width: 641px) {
+  html[lang="en"] .header-inner { gap: 10px; padding: 10px 14px; }
+  html[lang="en"] .brand-text h1 { font-size: 16.5px; letter-spacing: 0.01em; }
+  html[lang="en"] .brand-en-sub { font-size: 9px; letter-spacing: 0.14em; }
+  html[lang="en"] .desktop-nav { gap: 2px; }
+  html[lang="en"] .nav-tab { padding: 8px 10px; font-size: 15px; }
+  html[lang="en"] .header-tools { gap: 5px; }
+  html[lang="en"] .tool-btn { padding: 6px 9px; font-size: 13px; }
+  html[lang="en"] .lang-chip, html[lang="en"] .theme-chip { padding: 5px 9px; font-size: 13px; }
+}
+@media (min-width: 641px) and (max-width: 1180px) {
+  .brand-en-sub { display: none; }
+  .brand-text h1 { font-size: 16px; }
+  .nav-tab { padding: 8px 9px; font-size: 15px; }
+  .tool-btn { padding: 6px 8px; font-size: 13px; }
+  .header-inner { gap: 8px; padding: 10px 12px; }
+}
