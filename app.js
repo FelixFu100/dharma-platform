@@ -172,11 +172,11 @@
 
   function getSectBadgeHtml(sectId) {
     const map = {
-      chan: { cls: "badge-chan", label: "禪宗" },
-      pureland: { cls: "badge-pureland", label: "淨土宗" },
-      dual: { cls: "badge-dual", label: "禪淨雙修" }
+      chan: { cls: "badge-chan", label: L("禪宗", "Chan") },
+      pureland: { cls: "badge-pureland", label: L("淨土宗", "Pure Land") },
+      dual: { cls: "badge-dual", label: L("禪淨雙修", "Chan & Pure Land") }
     };
-    const item = map[sectId] || { cls: "badge-neutral", label: "漢傳" };
+    const item = map[sectId] || { cls: "badge-neutral", label: L("漢傳", "Chinese Buddhism") };
     return `<span class="badge ${item.cls}">${item.label}</span>`;
   }
 
@@ -229,10 +229,10 @@
     const idx = appState.user.favorites.indexOf(seriesId);
     if (idx >= 0) {
       appState.user.favorites.splice(idx, 1);
-      showToast("已取消收藏");
+      showToast(L("已取消收藏", "Removed from favorites"));
     } else {
       appState.user.favorites.push(seriesId);
-      showToast("已加入「★ 我的收藏」");
+      showToast(L("已加入「★ 我的收藏」", "Added to ★ My Favorites"));
     }
     saveUserState();
     renderCurrentView(appState.view === "player");
@@ -349,8 +349,9 @@
     const isPractice = Boolean(series.practiceGroup);
     const isPod = series.type === "podcast";
 
-    const countLabel =
-      isPod
+    const countLabel = isEn()
+      ? series.type === "video" ? "Single video" : series.type === "channel" ? "Channel" : `${prog.total} episodes`
+      : isPod
         ? `${prog.total} 集`
         : series.type === "collection"
         ? `${prog.total} 首`
@@ -362,17 +363,17 @@
 
     const cta =
       series.type === "channel"
-        ? "前往頻道 →"
+        ? L("前往頻道 →", "Visit Channel →")
         : isPod
-        ? "收聽純音 →"
-        : "開始播放 →";
+        ? L("收聽純音 →", "Listen (Audio) →")
+        : L("開始播放 →", "Watch Now →");
 
     const tag1 = isPod
-      ? `<span class="badge badge-podcast">純音・可關螢幕</span>`
+      ? `<span class="badge badge-podcast">${L("純音・可關螢幕", "Audio · Screen-Off OK")}</span>`
       : series.level && series.level.includes("優美")
-      ? `<span class="badge badge-pureland">優美版本</span>`
+      ? `<span class="badge badge-pureland">${L("優美版本", "Melodic Version")}</span>`
       : isPractice
-      ? `<span class="badge badge-neutral">影音修持</span>`
+      ? `<span class="badge badge-neutral">${L("影音修持", "Practice Video")}</span>`
       : getSectBadgeHtml(series.sect);
 
     return `
@@ -380,9 +381,9 @@
         <div class="card-top">
           <div class="card-badges">
             ${tag1}
-            ${prog.doneCount > 0 ? `<span class="badge badge-done">已聽 ${prog.doneCount}/${prog.total}</span>` : ""}
+            ${prog.doneCount > 0 ? `<span class="badge badge-done">${L("已聽", "Listened")} ${prog.doneCount}/${prog.total}</span>` : ""}
           </div>
-          <button type="button" class="fav-toggle ${fav ? "active" : ""}" data-fav-id="${escapeHtml(series.id)}" aria-label="${fav ? "取消收藏" : "加入收藏"}">
+          <button type="button" class="fav-toggle ${fav ? "active" : ""}" data-fav-id="${escapeHtml(series.id)}" aria-label="${fav ? L("取消收藏", "Remove from favorites") : L("加入收藏", "Add to favorites")}">
             ${fav ? "★" : "☆"}
           </button>
         </div>
@@ -400,6 +401,14 @@
   function tr(key) {
     const lang = (appState && appState.user && appState.user.lang) || "zh-Hant";
     return window.DHARMA_I18N ? window.DHARMA_I18N.t(key, lang) : key;
+  }
+
+  // 介面雙語字串：英文介面用英文，其餘用中文（簡體由既有轉換處理主要區塊）
+  function isEn() {
+    return ((appState && appState.user && appState.user.lang) || "zh-Hant") === "en";
+  }
+  function L(zh, en) {
+    return isEn() ? en : zh;
   }
 
   function shuffleArray(arr) {
@@ -429,7 +438,7 @@
   }
 
   function formatQuoteText(q) {
-    if (!q) return { text: "慈悲沒有敵人，智慧不起煩惱。", meta: "聖嚴法師《108自在語》" };
+    if (!q) return isEn() ? { text: "With compassion, there are no enemies; with wisdom, no vexations arise.", meta: "Master Sheng Yen · 108 Adages of Wisdom" } : { text: "慈悲沒有敵人，智慧不起煩惱。", meta: "聖嚴法師《108自在語》" };
     const lang = (appState.user && appState.user.lang) || "zh-Hant";
     const volNames = ["", "第一集", "第二集", "第三集", "第四集"];
     let t = q.t;
@@ -438,6 +447,7 @@
       t = window.DHARMA_I18N.toSimplified(t);
       m = window.DHARMA_I18N.toSimplified(m);
     } else if (lang === "en") {
+      t = q.en || q.t;
       m = `Master Sheng Yen · 108 Adages of Wisdom (Vol. ${q.v}, #${q.n} of 432)`;
     }
     return { text: t, meta: m };
@@ -458,11 +468,11 @@
         const status = liveEventStatus(ev, now);
         const hhmm = formatLiveTime(ev.startTime).slice(-5);
         return {
-          tag: status === "live" ? "LIVE 直播中" : "今日直播",
+          tag: status === "live" ? L("LIVE 直播中", "LIVE NOW") : L("今日直播", "Today's Live"),
           type: "live",
           text: status === "live"
-            ? `🔴 正在直播：${ev.organizer || ""}《${ev.title}》點此進入直播共修`
-            : `📺 今日 ${hhmm} 直播：${ev.organizer || ""}《${ev.title}》點此查看`,
+            ? L(`🔴 正在直播：${ev.organizer || ""}《${ev.title}》點此進入直播共修`, `🔴 Live now: ${ev.organizer || ""} — ${ev.title} · Tap to join`)
+            : L(`📺 今日 ${hhmm} 直播：${ev.organizer || ""}《${ev.title}》點此查看`, `📺 Today ${hhmm} live: ${ev.organizer || ""} — ${ev.title} · Tap to view`),
           targetView: "live",
           targetLiveId: ev.id
         };
@@ -477,25 +487,25 @@
   }
 
   function getVisibleNewsItems() {
-    const items = appState.newsItems.length
+    const items = !isEn() && appState.newsItems.length
       ? appState.newsItems
       : [
           {
-            tag: "公告",
+            tag: L("公告", "Notice"),
             type: "notice",
-            text: "「法海講經閣｜DHARMA OCEAN」v2.1 正式上線！新增 108 自在語輪播、熱門 12 榜、直播大廳、AI 佛法釋疑與精選佛法 App",
+            text: L("「法海講經閣」新版上線！108 自在語輪播、熱門榜、直播共修大廳、AI 佛法釋疑與精選佛法 App", "Dharma Ocean Lecture Hall — 108 Adages, Top Lectures, Live Practice Hall, AI Dharma Q&A and curated Buddhist apps"),
             targetView: "lectures"
           },
           {
-            tag: "直播",
+            tag: L("直播", "Live"),
             type: "live",
-            text: "法鼓山・佛光山官方線上共修與法會直播排程已上線，點進「直播共修」可設 🔔 小鈴鐺提醒",
+            text: L("法鼓山・佛光山官方線上共修與法會直播排程已上線，點進「直播共修」可設 🔔 小鈴鐺提醒", "Official live practice & ceremony streams from Dharma Drum Mountain and Fo Guang Shan — open Live Practice to set a 🔔 reminder"),
             targetView: "live"
           },
           {
             tag: "App",
             type: "ai",
-            text: "全新「精選佛法 App」專區上線：收錄法鼓全集、禪門日課、佛光山金剛經講話與星雲文集，一鍵直達商店下載",
+            text: L("全新「精選佛法 App」專區上線：收錄法鼓全集、禪門日課、佛光山金剛經講話與星雲文集，一鍵直達商店下載", "Curated Buddhist apps: Master Sheng Yen Complete Works, Daily Chan Practice, Diamond Sutra and Master Hsing Yun Complete Works"),
             targetView: "ai",
             targetAiSub: "apps"
           }
@@ -519,7 +529,7 @@
       .map(
         (n, idx) => `
         <button type="button" class="news-row" data-news-idx="${idx}">
-          <span class="news-ticker-badge type-${escapeHtml(n.type || "notice")}">${escapeHtml(n.tag || "最新")}</span>
+          <span class="news-ticker-badge type-${escapeHtml(n.type || "notice")}">${escapeHtml(n.tag || L("最新", "News"))}</span>
           <span class="news-row-text">${escapeHtml(n.text || "")}</span>
         </button>`
       )
@@ -608,18 +618,18 @@
     ];
 
     return `
-      <section class="modern-hero" aria-label="法海講經閣導覽總覽">
+      <section class="modern-hero" aria-label="${L("法海講經閣導覽總覽", "Dharma Ocean Lecture Hall overview")}">
         <div class="hero-brand-row">
-          <img src="${getCurrentEmblemSrc()}" alt="法海講經閣專屬識別徽章" class="hero-brand-emblem" width="76" height="76" />
+          <img src="${getCurrentEmblemSrc()}" alt="${L("法海講經閣專屬識別徽章", "Dharma Ocean Lecture Hall emblem")}" class="hero-brand-emblem" width="76" height="76" />
           <div class="hero-brand-copy">
             <span class="hero-eyebrow">${escapeHtml(tr("heroEyebrow"))}</span>
-            <div id="quote108Stage" class="quote-108-stage" title="每 20 秒自動不重複輪播，點擊換下一句，滑鼠移入暫停">
+            <div id="quote108Stage" class="quote-108-stage" title="${L("每 20 秒自動不重複輪播，點擊換下一句，滑鼠移入暫停", "New adage every 20 seconds · Click for next · Hover to pause")}">
               <h2 id="quote108Text" class="quote-108-text">「${escapeHtml(curQ.text)}」</h2>
             </div>
           </div>
         </div>
         <div class="hero-main-col">
-          <div id="newsBoard" class="news-board" aria-label="最新動態公告">
+          <div id="newsBoard" class="news-board" aria-label="${L("最新動態公告", "Latest announcements")}">
             ${renderNewsBoardRows()}
           </div>
 
@@ -683,7 +693,7 @@
                 <span class="chapter-seal" style="width:32px;height:32px;font-size:0.88rem;">${meta ? meta.seal : "修"}</span>
                 ${escapeHtml(meta ? meta.title : g.title)}
               </h3>
-              <span class="series-meta">共 ${items.length} 組</span>
+              <span class="series-meta">${isEn() ? `${items.length} series` : `共 ${items.length} 組`}</span>
             </div>
             <div class="cards-grid">
               ${items.map(renderSimpleCard).join("")}
@@ -699,13 +709,13 @@
         ${appState.practiceSubFilter !== "all" ? `<button type="button" class="btn-secondary" id="showAllPracticeBtn" style="min-height:38px;padding:6px 14px;">${escapeHtml(tr("btnShowAll"))}</button>` : ""}
       </div>
 
-      <div class="mode-tabs-3" role="tablist" aria-label="修持格式切換">
+      <div class="mode-tabs-3" role="tablist" aria-label="${L("修持格式切換", "Practice format")}">
         <button type="button" class="mode-tab-btn ${appState.practiceFormat === "all" ? "active" : ""}" data-practice-format="all">${escapeHtml(tr("fmtAll"))}</button>
         <button type="button" class="mode-tab-btn mode-tab-pod ${appState.practiceFormat === "podcast" ? "active" : ""}" data-practice-format="podcast">${escapeHtml(tr("fmtPodcast"))}</button>
         <button type="button" class="mode-tab-btn ${appState.practiceFormat === "video" ? "active" : ""}" data-practice-format="video">${escapeHtml(tr("fmtVideo"))}</button>
       </div>
 
-      <div class="practice-tiles-compact" aria-label="日常修持六大分類">
+      <div class="practice-tiles-compact" aria-label="${L("日常修持六大分類", "Six daily practice categories")}">
         ${tiles
           .map(
             (t) => `
@@ -717,7 +727,7 @@
           .join("")}
       </div>
 
-      ${groupsHtml || `<div class="empty-state"><p>此分類尚無項目</p></div>`}
+      ${groupsHtml || `<div class="empty-state"><p>${L("此分類尚無項目", "Nothing in this category yet")}</p></div>`}
     `;
   }
 
@@ -738,7 +748,7 @@
     const topHeader = `
       ${renderModernHero()}
 
-      <div class="mode-tabs-4" role="tablist" aria-label="講經分類方式">
+      <div class="mode-tabs-4" role="tablist" aria-label="${L("講經分類方式", "Lecture browsing")}">
         <button type="button" class="mode-tab-btn ${appState.lectureSubView === "hot" ? "active" : ""}" data-lecture-sub="hot">${escapeHtml(tr("tabHot"))}</button>
         <button type="button" class="mode-tab-btn ${appState.lectureSubView === "sutras" ? "active" : ""}" data-lecture-sub="sutras">${escapeHtml(tr("tabSutras"))}</button>
         <button type="button" class="mode-tab-btn ${appState.lectureSubView === "masters" ? "active" : ""}" data-lecture-sub="masters">${escapeHtml(tr("tabMasters"))}</button>
@@ -771,12 +781,12 @@
         return hay.includes(q);
       });
       if (matched.length === 0) {
-        return `${topHeader}<div class="empty-state"><p>找不到「${escapeHtml(appState.searchQuery)}」相關內容</p><button type="button" class="btn-secondary" id="clearLectureSearchBtn2">清除搜尋</button></div>`;
+        return `${topHeader}<div class="empty-state"><p>${isEn() ? `No results for “${escapeHtml(appState.searchQuery)}”` : `找不到「${escapeHtml(appState.searchQuery)}」相關內容`}</p><button type="button" class="btn-secondary" id="clearLectureSearchBtn2">${L("清除搜尋", "Clear Search")}</button></div>`;
       }
       return `
         ${topHeader}
         <div class="drill-header">
-          <h3>檢索結果（共 ${matched.length} 部）</h3>
+          <h3>${isEn() ? `Search Results (${matched.length})` : `檢索結果（共 ${matched.length} 部）`}</h3>
         </div>
         <div class="cards-grid">${matched.map(renderSimpleCard).join("")}</div>
       `;
@@ -800,14 +810,14 @@
                   <span class="hot-rank-badge">TOP ${idx + 1}</span>
                   <span class="hot-views-badge">🔥 ${escapeHtml(entry.label)}</span>
                 </div>
-                <button type="button" class="fav-heart-btn ${fav ? "is-fav" : ""}" data-fav-id="${escapeHtml(series.id)}" aria-label="收藏">
+                <button type="button" class="fav-heart-btn ${fav ? "is-fav" : ""}" data-fav-id="${escapeHtml(series.id)}" aria-label="${L(L("收藏", "Favorite"), "Favorite")}">
                   ${fav ? "★" : "☆"}
                 </button>
               </div>
               <h4 class="series-title">${escapeHtml(series.title)}</h4>
               <div class="card-action-row">
-                <span class="series-meta">${escapeHtml(master.name)} ・ ${escapeHtml(sutra.tagline || sutra.shortTitle)} ・ ${prog.total} 集</span>
-                <span class="card-play-pill">立即觀看</span>
+                <span class="series-meta">${escapeHtml(master.name)} ・ ${escapeHtml(isEn() && window.DHARMA_I18N && window.DHARMA_I18N.TOPIC_EN[sutra.id] ? window.DHARMA_I18N.TOPIC_EN[sutra.id] : (sutra.tagline || sutra.shortTitle))} ・ ${prog.total} ${L("集", "episodes")}</span>
+                <span class="card-play-pill">${L("立即觀看", "Watch Now")}</span>
               </div>
             </article>
           `;
@@ -817,7 +827,7 @@
       return `
         ${topHeader}
         <div class="podcast-banner-box">
-          <strong>全站熱門點閱榜（Top 20）</strong>：依本平台所收錄影音實際點閱人氣精選前 20 部經典講記。
+          ${isEn() ? "<strong>Most Watched (Top 20)</strong>: The 20 most-viewed classic lectures on this platform." : "<strong>全站熱門點閱榜（Top 20）</strong>：依本平台所收錄影音實際點閱人氣精選前 20 部經典講記。"}
         </div>
         <div class="cards-grid">${hotCards}</div>
       `;
@@ -854,7 +864,7 @@
               <section class="group-block">
                 <div class="group-block-head">
                   <h3>${escapeHtml(m.name)}</h3>
-                  <span class="badge badge-podcast">${items.length} 部</span>
+                  <span class="badge badge-podcast">${items.length} ${L("部", "series")}</span>
                 </div>
                 <div class="cards-grid">${items.map(renderSimpleCard).join("")}</div>
               </section>
@@ -884,10 +894,10 @@
         return `
           ${topHeader}
           <div class="drill-header">
-            <button type="button" class="btn-secondary" id="backToTopicsBtn" style="min-height:40px;padding:6px 14px;">← 返回書目</button>
+            <button type="button" class="btn-secondary" id="backToTopicsBtn" style="min-height:40px;padding:6px 14px;">${L("← 返回書目", "← All Topics")}</button>
             <div class="drill-header-title">
               <span class="chapter-seal" style="width:34px;height:34px;font-size:0.9rem;">${escapeHtml(sutra.seal || "經")}</span>
-              <h3>${escapeHtml(sutra.shortTitle)}（${items.length} 部）</h3>
+              <h3>${escapeHtml(isEn() && window.DHARMA_I18N && window.DHARMA_I18N.TOPIC_EN[sutra.id] ? window.DHARMA_I18N.TOPIC_EN[sutra.id] : sutra.shortTitle)} (${items.length})</h3>
             </div>
           </div>
           <div class="cards-grid">${items.map(renderSimpleCard).join("")}</div>
@@ -925,10 +935,10 @@
       return `
         ${topHeader}
         <div class="drill-header">
-          <button type="button" class="btn-secondary" id="backToMastersBtn" style="min-height:40px;padding:6px 14px;">← 返回名錄</button>
+          <button type="button" class="btn-secondary" id="backToMastersBtn" style="min-height:40px;padding:6px 14px;">${L("← 返回名錄", "← All Masters")}</button>
           <div class="drill-header-title">
             <span class="master-seal" style="width:36px;height:36px;font-size:0.82rem;">${escapeHtml(m.seal)}</span>
-            <h3>${escapeHtml(m.name)}（${items.length} 部）</h3>
+            <h3>${escapeHtml(m.name)} (${items.length})</h3>
           </div>
         </div>
         <div class="cards-grid">${items.map(renderSimpleCard).join("")}</div>
@@ -936,7 +946,7 @@
     }
 
     const lineageBar = `
-      <div class="lineage-pills" role="tablist" aria-label="道場篩選">
+      <div class="lineage-pills" role="tablist" aria-label="${L("道場篩選", "Filter by monastery")}">
         <button type="button" class="lineage-pill ${appState.masterGroupFilter === "all" ? "active" : ""}" data-master-group="all">${escapeHtml(tr("allMasters"))}</button>
         <button type="button" class="lineage-pill ${appState.masterGroupFilter === "ddm" ? "active" : ""}" data-master-group="ddm">${escapeHtml(tr("groupDdm"))}</button>
         <button type="button" class="lineage-pill ${appState.masterGroupFilter === "fgs" ? "active" : ""}" data-master-group="fgs">${escapeHtml(tr("groupFgs"))}</button>
@@ -957,7 +967,7 @@
               <div class="master-dir-name">${escapeHtml(m.name)}</div>
               <div class="master-dir-role">${escapeHtml(shortRole)}</div>
             </div>
-            <span class="master-dir-count">${items.length} 部 →</span>
+            <span class="master-dir-count">${items.length} ${L("部", "series")} →</span>
           </button>
         `;
       })
@@ -979,6 +989,10 @@
       const hh = String(d.getHours()).padStart(2, "0");
       const mm = String(d.getMinutes()).padStart(2, "0");
       const weekdays = ["日", "一", "二", "三", "四", "五", "六"];
+      if (isEn()) {
+        const wd = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"][d.getDay()];
+        return `${y}/${m}/${day} (${wd}) ${hh}:${mm}`;
+      }
       return `${y}/${m}/${day}（週${weekdays[d.getDay()]}）${hh}:${mm}`;
     } catch (e) {
       return isoStr;
@@ -1021,7 +1035,7 @@
     a.download = `${ev.id || "dharma-live"}.ics`;
     a.click();
     setTimeout(() => URL.revokeObjectURL(a.href), 1500);
-    showToast("已下載行事曆提醒檔（開播前 15 分鐘提醒）");
+    showToast(L("已下載行事曆提醒檔（開播前 15 分鐘提醒）", "Calendar reminder downloaded (15 min before)"));
   }
 
   function openLiveMeetingModal(ev) {
@@ -1029,18 +1043,18 @@
     const titleEl = document.getElementById("liveMeetingTitle");
     const bodyEl = document.getElementById("liveMeetingBody");
     if (!modal || !bodyEl) return;
-    titleEl.textContent = ev.title || "線上共修會議室";
+    titleEl.textContent = ev.title || L("線上共修會議室", "Online practice room");
     const safeUrl = safeHttpUrl(ev.url);
     bodyEl.innerHTML = `
       <div class="live-time-box">🕒 直播時間：${escapeHtml(formatLiveTime(ev.startTime))}${ev.recurrence ? `<br /><span style="font-size:12px;opacity:0.85;">${escapeHtml(ev.recurrence)}</span>` : ""}</div>
       <p style="font-size:0.88rem;color:var(--text-secondary);line-height:1.65;">${escapeHtml(ev.description || "")}</p>
       <div class="meeting-cred-box">
         <div class="meeting-cred-row">
-          <span><strong>會議室帳號／ID：</strong>${escapeHtml(ev.meetingId || "無需輸入")}</span>
+          <span><strong>會議室帳號／ID：</strong>${escapeHtml(ev.meetingId || L("無需輸入", "Not needed"))}</span>
           ${ev.meetingId ? `<button type="button" class="tool-btn" data-copy-text="${escapeHtml(ev.meetingId)}">複製 ID</button>` : ""}
         </div>
         <div class="meeting-cred-row">
-          <span><strong>會議室密碼：</strong>${escapeHtml(ev.passcode || "無需密碼")}</span>
+          <span><strong>會議室密碼：</strong>${escapeHtml(ev.passcode || L("無需密碼", "No passcode"))}</span>
           ${ev.passcode ? `<button type="button" class="tool-btn" data-copy-text="${escapeHtml(ev.passcode)}">複製密碼</button>` : ""}
         </div>
       </div>
@@ -1052,7 +1066,7 @@
     bodyEl.querySelectorAll("[data-copy-text]").forEach((btn) => {
       btn.addEventListener("click", () => {
         const txt = btn.getAttribute("data-copy-text") || "";
-        if (navigator.clipboard) navigator.clipboard.writeText(txt).then(() => showToast("已複製：" + txt));
+        if (navigator.clipboard) navigator.clipboard.writeText(txt).then(() => showToast(L("已複製：", "Copied: ") + txt));
       });
     });
     const icsBtn = document.getElementById("modalDownloadIcsBtn");
@@ -1076,13 +1090,13 @@
 
   function renderLiveView() {
     const now = new Date();
-    const platLabel = { youtube: "YouTube 直播", facebook: "Facebook 直播", zoom: "Zoom / Meet 會議室" };
-    const statusLabel = { upcoming: "即將開始", live: "🔴 直播中", ended: "已直播結束" };
+    const platLabel = { youtube: L("YouTube 直播", "YouTube Live"), facebook: L("Facebook 直播", "Facebook Live"), zoom: L("Zoom / Meet 會議室", "Zoom / Meet Room") };
+    const statusLabel = { upcoming: L("即將開始", "Upcoming"), live: L("🔴 直播中", "🔴 Live Now"), ended: L("已直播結束", "Ended · Replay") };
 
     // 每個道場單位最多列 3 筆：優先最近的即將開始／直播中，其餘名額給最近結束的回放
     const byUnit = new Map();
     (appState.liveEvents || []).forEach((ev) => {
-      const unit = ev.organizer || "其他道場";
+      const unit = ev.organizer || L("其他道場", "Other Temples");
       if (!byUnit.has(unit)) byUnit.set(unit, []);
       byUnit.get(unit).push(ev);
     });
@@ -1127,13 +1141,13 @@
               pKey === "zoom" && status !== "ended"
                 ? `<button type="button" class="btn-primary" style="min-height:38px;padding:7px 14px;" data-open-meeting="${escapeHtml(ev.id)}">開啟會議室資訊</button>`
                 : safeUrl
-                  ? `<a href="${escapeHtml(safeUrl)}" target="_blank" rel="noopener noreferrer" class="btn-primary" style="min-height:38px;padding:7px 14px;">${status === "ended" ? "觀看回放 ↗" : status === "live" ? "進入直播 ↗" : "前往直播頁 ↗"}</a>`
+                  ? `<a href="${escapeHtml(safeUrl)}" target="_blank" rel="noopener noreferrer" class="btn-primary" style="min-height:38px;padding:7px 14px;">${status === "ended" ? L("觀看回放 ↗", "Watch Replay ↗") : status === "live" ? L("進入直播 ↗", "Join Live ↗") : L("前往直播頁 ↗", "Open Stream Page ↗")}</a>`
                   : ""
             }
             ${
               status !== "ended"
-                ? `<a href="${escapeHtml(gcal)}" target="_blank" rel="noopener noreferrer" class="bell-btn" title="加入 Google 日曆提醒">🔔 Google 提醒</a>
-                   <button type="button" class="bell-btn" data-ics-id="${escapeHtml(ev.id)}" title="下載手機行事曆提醒">📅 .ics 提醒</button>`
+                ? `<a href="${escapeHtml(gcal)}" target="_blank" rel="noopener noreferrer" class="bell-btn" title="${L("加入 Google 日曆提醒", "Add Google Calendar reminder")}">🔔 ${L("Google 提醒", "Google Reminder")}</a>
+                   <button type="button" class="bell-btn" data-ics-id="${escapeHtml(ev.id)}" title="${L("下載手機行事曆提醒", "Download calendar reminder")}">📅 ${L(".ics 提醒", ".ics Reminder")}</button>`
                 : ""
             }
           </div>
@@ -1145,7 +1159,7 @@
       <section class="live-section">
         <div class="group-block-head">
           <h3>${title}</h3>
-          <span class="badge">${list.length} 場</span>
+          <span class="badge">${list.length} ${L("場", "streams")}</span>
         </div>
         ${list.length ? `<div class="live-grid">${list.map(renderCard).join("")}</div>` : `<div class="empty-state"><p>${emptyText}</p></div>`}
       </section>
@@ -1153,14 +1167,14 @@
 
     return `
       <div class="section-bar">
-        <h3>🔴 直播共修大廳</h3>
-        <span class="series-meta">每日自動同步各道場官方頻道・結束自動轉至回放區</span>
+        <h3>🔴 ${L("直播共修大廳", "Live Practice Hall")}</h3>
+        <span class="series-meta">${L("每日自動同步各道場官方頻道・結束自動轉至回放區", "Synced daily from official temple channels · Ended streams move to replays")}</span>
       </div>
       <div class="podcast-banner-box">
-        彙整<strong>法鼓山、佛光山及各分院分寺</strong>之 YouTube／Facebook 真實直播場次，每個道場為獨立單位、最多列最近 3 筆；直播結束後自動移至「已直播結束」回放區。點選 <strong>🔔 提醒</strong> 可於開播前準時通知。
+        ${isEn() ? "Real YouTube / Facebook live streams from <strong>Dharma Drum Mountain, Fo Guang Shan and their branch temples</strong>. Each temple is listed separately, up to 3 recent streams; ended streams move to the replay section automatically. Tap <strong>🔔 Reminder</strong> to be notified before a stream starts." : "彙整<strong>法鼓山、佛光山及各分院分寺</strong>之 YouTube／Facebook 真實直播場次，每個道場為獨立單位、最多列最近 3 筆；直播結束後自動移至「已直播結束」回放區。點選 <strong>🔔 提醒</strong> 可於開播前準時通知。"}
       </div>
-      ${renderSection("即將開始（含直播中）", upcomingList, "目前沒有已驗證的即將開始直播；有新場次公布時會自動同步上來。")}
-      ${renderSection("已直播結束", endedList, "目前尚無可回放的已結束直播。")}
+      ${renderSection(L("即將開始（含直播中）", "Upcoming (including Live Now)"), upcomingList, L("目前沒有已驗證的即將開始直播；有新場次公布時會自動同步上來。", "No verified upcoming streams right now; new ones will appear here automatically."))}
+      ${renderSection(L("已直播結束", "Ended · Replays"), endedList, L("目前尚無可回放的已結束直播。", "No ended streams available for replay yet."))}
     `;
   }
 
@@ -1207,7 +1221,7 @@
     const pf = appState.appPlatformFilter || "all";
 
     const subTabsHtml = `
-      <div class="mode-tabs-2" role="tablist" aria-label="智慧工具分類">
+      <div class="mode-tabs-2" role="tablist" aria-label="${L("智慧工具分類", "AI tools")}">
         <button type="button" class="mode-tab-btn ${!isApps ? "active" : ""}" data-ai-sub="ai">✨ AI 佛法釋疑</button>
         <button type="button" class="mode-tab-btn mode-tab-pod ${isApps ? "active" : ""}" data-ai-sub="apps">📱 精選佛法 App</button>
       </div>
@@ -1251,7 +1265,7 @@
           <h3>📱 精選佛法 App 推薦</h3>
         </div>
         ${subTabsHtml}
-        <div class="lineage-pills" role="tablist" aria-label="手機系統篩選">
+        <div class="lineage-pills" role="tablist" aria-label="${L("手機系統篩選", "Phone system")}">
           <button type="button" class="lineage-pill ${pf === "all" ? "active" : ""}" data-app-plat="all">全部平台（iOS・Android）</button>
           <button type="button" class="lineage-pill ${pf === "ios" ? "active" : ""}" data-app-plat="ios"> iOS (App Store)</button>
           <button type="button" class="lineage-pill ${pf === "android" ? "active" : ""}" data-app-plat="android">▶ Android (Google Play)</button>
@@ -1282,7 +1296,7 @@
           就能開始提問。
         </p>
         <div class="ai-embed-frame-wrap">
-          <iframe class="ai-embed-frame" src="https://ask.shengyen.org/" title="問問聖嚴師父 AI 問答系統" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+          <iframe class="ai-embed-frame" src="https://ask.shengyen.org/" title="${L("問問聖嚴師父 AI 問答系統", "Ask Master Sheng Yen AI")}" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
         </div>
       </section>
 
@@ -1425,13 +1439,13 @@
       })
       .join("");
 
-    const sleepLabel = appState.sleepTimerMinutes > 0 ? `${appState.sleepTimerMinutes}分後停` : "定時關閉";
+    const sleepLabel = appState.sleepTimerMinutes > 0 ? `${appState.sleepTimerMinutes}分後停` : L("定時關閉", "Sleep timer");
 
     return `
       <div class="player-top-bar">
         <button type="button" class="btn-secondary" id="backToBrowseBtn">← 返回</button>
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
-          <button type="button" class="btn-secondary" data-fav-id="${escapeHtml(series.id)}">${fav ? "★ 已收藏" : "☆ 收藏"}</button>
+          <button type="button" class="btn-secondary" data-fav-id="${escapeHtml(series.id)}">${fav ? L("★ 已收藏", "★ Favorited") : L("☆ 收藏", "☆ Favorite")}</button>
           ${safeHttpUrl(series.rssUrl) ? `<a href="${escapeHtml(safeHttpUrl(series.rssUrl))}" target="_blank" rel="noopener noreferrer" class="btn-secondary">官方 RSS</a>` : ""}
         </div>
       </div>
@@ -1450,7 +1464,7 @@
               </div>
 
               <div class="audio-progress-area">
-                <input type="range" id="audioSeekSlider" class="audio-seek-slider" min="0" max="${durSec > 0 ? Math.floor(durSec) : 100}" value="${Math.floor(curSec)}" aria-label="音檔播放進度" />
+                <input type="range" id="audioSeekSlider" class="audio-seek-slider" min="0" max="${durSec > 0 ? Math.floor(durSec) : 100}" value="${Math.floor(curSec)}" aria-label="${L("音檔播放進度", "Audio progress")}" />
                 <div class="audio-time-row">
                   <span id="audioCurrentTime">${formatAudioTime(curSec)}</span>
                   <span id="audioDurationTime">${durSec > 0 ? formatAudioTime(durSec) : escapeHtml((epObj && epObj.duration) || "--:--")}</span>
@@ -1459,15 +1473,15 @@
 
               <div class="audio-main-transport">
                 <button type="button" class="audio-skip-btn" id="audioBack15Btn">-15秒</button>
-                <button type="button" class="audio-play-big-btn" id="audioPlayPauseBtn" aria-label="播放或暫停">${isPlaying ? "⏸" : "▶"}</button>
+                <button type="button" class="audio-play-big-btn" id="audioPlayPauseBtn" aria-label="${L("播放或暫停", "Play or pause")}">${isPlaying ? "⏸" : "▶"}</button>
                 <button type="button" class="audio-skip-btn" id="audioFwd30Btn">+30秒</button>
               </div>
 
-              <div class="audio-volume-row" aria-label="純音音量調整">
-                <button type="button" class="audio-vol-btn" id="audioMuteBtn" aria-label="靜音或恢復音量">${(audioEl && audioEl.muted) || (appState.user.audioVolume ?? 100) === 0 ? "靜" : "音"}</button>
-                <button type="button" class="audio-vol-btn" id="audioVolDownBtn" aria-label="降低音量">－</button>
-                <input type="range" id="audioVolumeSlider" class="audio-vol-slider" min="0" max="100" step="5" value="${audioEl && audioEl.muted ? 0 : (appState.user.audioVolume ?? 100)}" aria-label="音量滑桿" />
-                <button type="button" class="audio-vol-btn" id="audioVolUpBtn" aria-label="提高音量">＋</button>
+              <div class="audio-volume-row" aria-label="${L("純音音量調整", "Audio volume")}">
+                <button type="button" class="audio-vol-btn" id="audioMuteBtn" aria-label="${L("靜音或恢復音量", "Mute or unmute")}">${(audioEl && audioEl.muted) || (appState.user.audioVolume ?? 100) === 0 ? "靜" : "音"}</button>
+                <button type="button" class="audio-vol-btn" id="audioVolDownBtn" aria-label="${L("降低音量", "Volume down")}">－</button>
+                <input type="range" id="audioVolumeSlider" class="audio-vol-slider" min="0" max="100" step="5" value="${audioEl && audioEl.muted ? 0 : (appState.user.audioVolume ?? 100)}" aria-label="${L("音量滑桿", "Volume slider")}" />
+                <button type="button" class="audio-vol-btn" id="audioVolUpBtn" aria-label="${L("提高音量", "Volume up")}">＋</button>
                 <span class="audio-vol-pct" id="audioVolPct">${audioEl && audioEl.muted ? "0%" : `${appState.user.audioVolume ?? 100}%`}</span>
               </div>
             </div>
@@ -1481,13 +1495,13 @@
 
               <div class="controls-row">
                 <button type="button" class="btn-secondary ${appState.audioLoopOne ? "btn-loop-active" : ""}" id="toggleLoopOneBtn">
-                  ${appState.audioLoopOne ? "單集循環中" : "單集循環"}
+                  ${appState.audioLoopOne ? L("單集循環中", "Looping this episode") : L("單集循環", "Loop episode")}
                 </button>
                 <button type="button" class="btn-secondary" id="sleepTimerBtn">${sleepLabel}</button>
                 <button type="button" class="${isEpDone ? "btn-primary" : "btn-secondary"}" id="toggleEpDoneBtn">
-                  ${isEpDone ? "✓ 已聽完" : "標記聽完"}
+                  ${isEpDone ? L("✓ 已聽完", "✓ Finished") : L("標記聽完", "Mark finished")}
                 </button>
-                <div class="speed-pills" title="調整語速">
+                <div class="speed-pills" title="${L("調整語速", "Playback speed")}">
                   ${[0.75, 1, 1.25, 1.5]
                     .map((r) => `<button type="button" class="speed-btn ${appState.playbackRate === r ? "active" : ""}" data-speed="${r}">${r}x</button>`)
                     .join("")}
@@ -1503,9 +1517,9 @@
 
           <details class="notes-details">
             <summary>聞思筆記（點擊展開記錄心得）</summary>
-            <textarea id="lectureNoteInput" class="notes-textarea" placeholder="記下法語或修持心得（自動存檔）……">${escapeHtml(noteObj.text)}</textarea>
+            <textarea id="lectureNoteInput" class="notes-textarea" placeholder="${L("記下法語或修持心得（自動存檔）……", "Write down a teaching or practice note (auto-saved)…")}">${escapeHtml(noteObj.text)}</textarea>
             <div style="margin-top:8px;font-size:0.78rem;color:var(--text-muted);" id="noteSavedStatus">
-              ${noteObj.updatedAt ? `上次儲存：${formatDate(noteObj.updatedAt)}` : "輸入後自動儲存"}
+              ${noteObj.updatedAt ? `上次儲存：${formatDate(noteObj.updatedAt)}` : L("輸入後自動儲存", "Auto-saves as you type")}
             </div>
           </details>
         </div>
@@ -1601,7 +1615,7 @@
       <div class="player-top-bar">
         <button type="button" class="btn-secondary" id="backToBrowseBtn">← 返回</button>
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
-          <button type="button" class="btn-secondary" data-fav-id="${escapeHtml(series.id)}">${fav ? "★ 已收藏" : "☆ 收藏"}</button>
+          <button type="button" class="btn-secondary" data-fav-id="${escapeHtml(series.id)}">${fav ? L("★ 已收藏", "★ Favorited") : L("☆ 收藏", "☆ Favorite")}</button>
           <a id="openYoutubeLink" href="${escapeHtml(safeHttpUrl(watchUrl) || "#")}" target="_blank" rel="noopener noreferrer" class="btn-primary">
             於 YouTube 開啟
           </a>
@@ -1626,7 +1640,7 @@
                 <span>需要純聽省電或關螢幕背景收聽？</span>
                 <div style="display:flex;gap:8px;flex-wrap:wrap;">
                   <button type="button" class="tool-btn" id="togglePodcastModeBtn">
-                    ${appState.podcastMode ? "恢復影片" : "純聽省電"}
+                    ${appState.podcastMode ? L("恢復影片", "Show Video") : L("純聽省電", "Audio Only")}
                   </button>
                   <button type="button" class="tool-btn tool-btn-accent" id="openPodcastGuideBtn">
                     關螢幕說明
@@ -1643,9 +1657,9 @@
 
                 <div class="controls-row">
                   <button type="button" class="${isEpDone ? "btn-primary" : "btn-secondary"}" id="toggleEpDoneBtn">
-                    ${isEpDone ? "✓ 已聽完" : "標記聽完"}
+                    ${isEpDone ? L("✓ 已聽完", "✓ Finished") : L("標記聽完", "Mark finished")}
                   </button>
-                  <div class="speed-pills" title="調整語速">
+                  <div class="speed-pills" title="${L("調整語速", "Playback speed")}">
                     ${[0.75, 1, 1.25, 1.5]
                       .map((r) => `<button type="button" class="speed-btn ${appState.playbackRate === r ? "active" : ""}" data-speed="${r}">${r}x</button>`)
                       .join("")}
@@ -1664,16 +1678,16 @@
 
           <details class="notes-details">
             <summary>聞思筆記（點擊展開記錄心得）</summary>
-            <textarea id="lectureNoteInput" class="notes-textarea" placeholder="記下喜歡的法語或修持心得（會自動存檔）……">${escapeHtml(noteObj.text)}</textarea>
+            <textarea id="lectureNoteInput" class="notes-textarea" placeholder="${L("記下喜歡的法語或修持心得（會自動存檔）……", "Write down a favorite teaching or practice note (auto-saved)…")}">${escapeHtml(noteObj.text)}</textarea>
             <div style="margin-top:8px;font-size:0.78rem;color:var(--text-muted);" id="noteSavedStatus">
-              ${noteObj.updatedAt ? `上次儲存：${formatDate(noteObj.updatedAt)}` : "輸入後自動儲存"}
+              ${noteObj.updatedAt ? `上次儲存：${formatDate(noteObj.updatedAt)}` : L("輸入後自動儲存", "Auto-saves as you type")}
             </div>
           </details>
         </div>
 
         <aside class="episode-panel">
           <div class="episode-panel-head">
-            <h3>${series.type === "collection" ? "點選版本切換播放" : "點選集數切換"}</h3>
+            <h3>${series.type === "collection" ? L("點選版本切換播放", "Tap a version to switch") : L("點選集數切換", "Tap an episode to switch")}</h3>
             <span class="badge badge-done">已完成 ${prog.doneCount}/${totalEps}</span>
           </div>
 
@@ -1729,7 +1743,7 @@
       } catch (e) {}
       // iPhone Safari 系統限制網頁直接修改 audio.volume，若偵測未生效給予友善提醒
       if (fromUser && clamped > 0 && clamped < 100 && Math.abs(audio.volume - targetVol) > 0.05) {
-        showToast("iPhone 請同步按機身側邊音量鍵調整大小聲");
+        showToast(L("iPhone 請同步按機身側邊音量鍵調整大小聲", "On iPhone, use the side volume buttons"));
       }
     }
 
@@ -1761,7 +1775,7 @@
     const titleEl = document.getElementById("miniAudioTitle");
     const ppBtn = document.getElementById("miniPlayPauseBtn");
     if (titleEl) titleEl.textContent = (epObj && epObj.title) || series.title;
-    if (ppBtn) ppBtn.textContent = audio.paused ? "播放" : "暫停";
+    if (ppBtn) ppBtn.textContent = audio.paused ? L("播放", "Play") : L("暫停", "Pause");
   }
 
   function updatePodcastMediaSession(series, episode) {
@@ -1894,7 +1908,7 @@
       const curEl = document.getElementById("audioCurrentTime");
       const durEl = document.getElementById("audioDurationTime");
       const slider = document.getElementById("audioSeekSlider");
-      if (ppBtn) ppBtn.textContent = audio.paused ? "播放" : "暫停";
+      if (ppBtn) ppBtn.textContent = audio.paused ? L("播放", "Play") : L("暫停", "Pause");
       if (curEl) curEl.textContent = formatAudioTime(audio.currentTime || 0);
       if (Number.isFinite(audio.duration) && audio.duration > 0) {
         if (durEl) durEl.textContent = formatAudioTime(audio.duration);
@@ -2007,7 +2021,7 @@
 
     if (next === 0) {
       appState.sleepTimerEndAt = 0;
-      showToast("已取消睡眠定時");
+      showToast(L("已取消睡眠定時", "Sleep timer off"));
     } else {
       appState.sleepTimerEndAt = Date.now() + next * 60 * 1000;
       showToast(`已設定 ${next} 分鐘後自動暫停播放`);
@@ -2018,15 +2032,15 @@
           appState.sleepTimerMinutes = 0;
           appState.sleepTimerEndAt = 0;
           clearInterval(sleepInterval);
-          showToast("定時時間已到，已自動暫停播放");
+          showToast(L("定時時間已到，已自動暫停播放", "Sleep timer reached — playback paused"));
           const btn = document.getElementById("sleepTimerBtn");
-          if (btn) btn.textContent = "定時關閉";
+          if (btn) btn.textContent = L("定時關閉", "Sleep timer");
         }
       }, 5000);
     }
 
     const btn = document.getElementById("sleepTimerBtn");
-    if (btn) btn.textContent = next > 0 ? `${next}分後停` : "定時關閉";
+    if (btn) btn.textContent = next > 0 ? `${next}分後停` : L("定時關閉", "Sleep timer");
   }
 
   /* ========================================================================
@@ -2215,11 +2229,11 @@
     const idx = p.completedEpisodes.indexOf(episode);
     if (idx >= 0) {
       p.completedEpisodes.splice(idx, 1);
-      showToast("已取消完成標記");
+      showToast(L("已取消完成標記", "Finished mark removed"));
     } else {
       p.completedEpisodes.push(episode);
       p.completedEpisodes.sort((a, b) => a - b);
-      showToast("隨喜功德！已標記聽完 ✓");
+      showToast(L("隨喜功德！已標記聽完 ✓", "Marked as finished ✓"));
     }
     saveUserState();
     renderCurrentView(true);
@@ -2321,7 +2335,7 @@
         if (prevBtn) prevBtn.disabled = currentEp <= 1;
         if (nextBtn) nextBtn.disabled = currentEp >= prog.total;
         if (toggleDoneBtn) {
-          toggleDoneBtn.textContent = isDone ? "✓ 已聽完" : "○ 標記聽完";
+          toggleDoneBtn.textContent = isDone ? L("✓ 已聽完", "✓ Finished") : L("○ 標記聽完", "○ Mark finished");
           toggleDoneBtn.className = isDone ? "btn-primary" : "btn-secondary";
         }
         if (nowLine) {
@@ -2331,7 +2345,7 @@
               : `目前播放：第 ${currentEp} 集${appState.liveVideoTitle ? ` — ${appState.liveVideoTitle}` : ""}`;
         }
         if (ytLink) ytLink.href = buildYouTubeWatchUrl(series, currentEp);
-        if (favBtn) favBtn.textContent = isFavorite(series.id) ? "★ 已收藏" : "☆ 收藏";
+        if (favBtn) favBtn.textContent = isFavorite(series.id) ? L("★ 已收藏", "★ Favorited") : L("☆ 收藏", "☆ Favorite");
 
         const strongLabel = root.querySelector(".player-controls strong");
         if (strongLabel) {
@@ -2487,9 +2501,9 @@
       if (ytPlayer && typeof ytPlayer.getCurrentTime === "function" && typeof ytPlayer.seekTo === "function") {
         const cur = ytPlayer.getCurrentTime() || 0;
         ytPlayer.seekTo(Math.max(0, cur + delta), true);
-        showToast(delta < 0 ? "已倒轉 15 秒" : "已快轉 15 秒");
+        showToast(delta < 0 ? L("已倒轉 15 秒", "Back 15 seconds") : L("已快轉 15 秒", "Forward 15 seconds"));
       } else {
-        showToast("請先按下影片播放後再使用快慢轉");
+        showToast(L("請先按下影片播放後再使用快慢轉", "Press play first, then use seek"));
       }
     };
     if (ytBack) ytBack.addEventListener("click", () => seekYtBy(-15));
@@ -2738,15 +2752,15 @@
         const cur = appState.user.audioVolume ?? 100;
         if (cur === 0 || (audio && audio.muted)) {
           applyAudioVolume(cur > 0 ? cur : 80, false);
-          showToast("已恢復聲音");
+          showToast(L("已恢復聲音", "Sound on"));
         } else {
           if (audio) audio.muted = true;
           const slider = document.getElementById("audioVolumeSlider");
           const pct = document.getElementById("audioVolPct");
           if (slider) slider.value = "0";
-          if (pct) pct.textContent = "靜音";
+          if (pct) pct.textContent = L("靜音", "Mute");
           muteBtn.textContent = "靜";
-          showToast("已靜音");
+          showToast(L("已靜音", "Muted"));
         }
       });
     }
@@ -2761,8 +2775,8 @@
       loopBtn.addEventListener("click", () => {
         appState.audioLoopOne = !appState.audioLoopOne;
         loopBtn.classList.toggle("btn-loop-active", appState.audioLoopOne);
-        loopBtn.textContent = appState.audioLoopOne ? "單集循環中" : "單集循環";
-        showToast(appState.audioLoopOne ? "已開啟單集循環（念佛／持咒不斷播）" : "已切換為自動播下一集");
+        loopBtn.textContent = appState.audioLoopOne ? L("單集循環中", "Looping this episode") : L("單集循環", "Loop episode");
+        showToast(appState.audioLoopOne ? L("已開啟單集循環（念佛／持咒不斷播）", "Episode loop on (continuous chanting)") : L("已切換為自動播下一集", "Auto-play next episode on"));
       });
     }
 
@@ -2788,7 +2802,7 @@
       appState.podcastMode = !appState.podcastMode;
       const card = document.getElementById("playerCard");
       if (card) card.classList.toggle("podcast-mode", appState.podcastMode);
-      if (togglePodcast) togglePodcast.textContent = appState.podcastMode ? "恢復影片" : "純聽省電";
+      if (togglePodcast) togglePodcast.textContent = appState.podcastMode ? L("恢復影片", "Show Video") : L("純聽省電", "Audio Only");
     };
     if (togglePodcast) togglePodcast.addEventListener("click", togglePodcastFn);
     if (exitPodcast) exitPodcast.addEventListener("click", togglePodcastFn);
@@ -2834,7 +2848,7 @@
         a.click();
         document.body.removeChild(a);
         setTimeout(() => URL.revokeObjectURL(url), 1000);
-        showToast("已匯出備份檔");
+        showToast(L("已匯出備份檔", "Backup exported"));
       });
     }
 
@@ -2868,9 +2882,9 @@
             saveUserState();
             applyAppearance();
             renderCurrentView();
-            showToast("備份還原成功！");
+            showToast(L("備份還原成功！", "Backup restored!"));
           } catch (err) {
-            showToast("備份檔格式錯誤");
+            showToast(L("備份檔格式錯誤", "Invalid backup file"));
           }
         };
         reader.readAsText(file, "utf-8");
@@ -2883,7 +2897,7 @@
         appState.user.customSeries = appState.user.customSeries.filter((s) => s.id !== id);
         appState.user.favorites = appState.user.favorites.filter((fid) => fid !== id);
         saveUserState();
-        showToast("已移除該自訂項目");
+        showToast(L("已移除該自訂項目", "Custom item removed"));
         renderCurrentView();
       });
     });
@@ -2932,6 +2946,19 @@
     });
     document.querySelectorAll("[data-i18n-html]").forEach((el) => {
       el.innerHTML = tr(el.getAttribute("data-i18n-html"));
+    });
+    // 靜態彈窗／安裝說明等元素：英文介面換英文，回到中文還原原文
+    document.querySelectorAll("[data-en]").forEach((el) => {
+      if (!el.dataset.zhText) el.dataset.zhText = el.textContent;
+      el.textContent = lang === "en" ? el.getAttribute("data-en") : el.dataset.zhText;
+    });
+    document.querySelectorAll("[data-en-html]").forEach((el) => {
+      if (!el.dataset.zhHtml) el.dataset.zhHtml = el.innerHTML;
+      el.innerHTML = lang === "en" ? el.getAttribute("data-en-html") : el.dataset.zhHtml;
+    });
+    document.querySelectorAll("[data-en-placeholder]").forEach((el) => {
+      if (!el.dataset.zhPlaceholder) el.dataset.zhPlaceholder = el.getAttribute("placeholder") || "";
+      el.setAttribute("placeholder", lang === "en" ? el.getAttribute("data-en-placeholder") : el.dataset.zhPlaceholder);
     });
 
     document.querySelectorAll(".lang-chip[data-set-lang]").forEach((chip) => {
@@ -3047,14 +3074,14 @@
 
       const { videoId, playlistId } = parseYouTubeUrl(urlVal);
       if (!videoId && !playlistId) {
-        showToast("無法辨識 YouTube 連結，請重新貼上");
+        showToast(L("無法辨識 YouTube 連結，請重新貼上", "Could not recognize that YouTube link — please paste again"));
         return;
       }
 
       const isPrac = sutraVal === "__practice__";
       const newSeries = {
         id: "custom-" + Date.now(),
-        title: titleVal || "自訂收錄影音",
+        title: titleVal || L("自訂收錄影音", "Add your own video"),
         masterId: masterVal === "__other__" ? masterOther || "自訂" : masterVal,
         sutraId: isPrac ? "treatises" : sutraVal,
         practiceGroup: isPrac ? "puja" : undefined,
@@ -3074,7 +3101,7 @@
       closeCustomModal();
       e.target.reset();
       preview.classList.remove("visible");
-      showToast("新增成功！");
+      showToast(L("新增成功！", "Added successfully!"));
       openSeries(newSeries.id, 1);
     });
   }
@@ -3107,7 +3134,7 @@
       appState.user.fontSize = next;
       saveUserState();
       applyAppearance();
-      showToast(next === "xlarge" ? "已切換為特大字體" : next === "large" ? "已切換為大字體" : "已切換為標準大字");
+      showToast(next === "xlarge" ? L("已切換為特大字體", "Extra-large text on") : next === "large" ? L("已切換為大字體", "Large text on") : L("已切換為標準大字", "Standard text size"));
     });
 
     function switchLang(nextLang) {
@@ -3144,7 +3171,7 @@
         appState.user.themeV2Migrated = true;
         saveUserState();
         applyAppearance();
-        showToast(themeToasts[next] || "已切換介面風格");
+        showToast(themeToasts[next] || L("已切換介面風格", "Style switched"));
       });
     });
 
@@ -3156,7 +3183,7 @@
       appState.user.themeV2Migrated = true;
       saveUserState();
       applyAppearance();
-      showToast(themeToasts[next] || "已切換介面風格");
+      showToast(themeToasts[next] || L("已切換介面風格", "Style switched"));
     });
 
     document.addEventListener("keydown", (e) => {

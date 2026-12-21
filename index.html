@@ -36,7 +36,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;600;700&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="styles.css?v=28" />
+  <link rel="stylesheet" href="styles.css?v=29" />
 </head>
 <body>
   <!-- 現代雙色動態頂部導覽列（款式 1：法海講經閣 ＋ DHARMA OCEAN） -->
@@ -46,7 +46,7 @@
         <img id="headerBrandLogo" src="./icons/emblem-dark.png?v=23" alt="法海講經閣標誌" class="brand-logo-img" width="44" height="44" />
         <div class="brand-text">
           <h1 data-i18n="brandTitle">法海講經閣</h1>
-          <p class="brand-en-sub">DHARMA OCEAN</p>
+          <p class="brand-en-sub" data-i18n="brandSubtitle">DHARMA OCEAN</p>
         </div>
       </div>
 
@@ -185,16 +185,16 @@
         <div class="stats-metrics">
           <div class="stats-visits">
             <span class="stats-label" data-i18n="statsVisitsLabel">累計聞法瀏覽人次</span>
-            <strong id="visitorCountVal" class="stats-number">載入中…</strong>
+            <strong id="visitorCountVal" class="stats-number" data-en="Loading…">載入中…</strong>
           </div>
           <div class="stats-countries" id="topCountriesList">
-            <span class="country-pill"><em class="c-dot c-dot-1"></em>台灣 <strong>64%</strong></span>
-            <span class="country-pill"><em class="c-dot c-dot-2"></em>美國 <strong>21%</strong></span>
-            <span class="country-pill"><em class="c-dot c-dot-3"></em>馬來西亞 <strong>15%</strong></span>
+            <span class="country-pill"><em class="c-dot c-dot-1"></em><span data-en="Taiwan">台灣</span> <strong>64%</strong></span>
+            <span class="country-pill"><em class="c-dot c-dot-2"></em><span data-en="USA">美國</span> <strong>21%</strong></span>
+            <span class="country-pill"><em class="c-dot c-dot-3"></em><span data-en="Malaysia">馬來西亞</span> <strong>15%</strong></span>
           </div>
         </div>
         <div class="stats-version">
-          <span class="version-badge">v2.3.0</span>
+          <span class="version-badge">v2.4.0</span>
           <span class="version-date">2026.12.21</span>
         </div>
       </div>
@@ -245,11 +245,11 @@
     <div class="modal-box">
       <div class="modal-head">
         <h3 id="infoModalTitle">法海講經閣</h3>
-        <button type="button" id="closeInfoModalBtn" class="btn-ghost" aria-label="關閉">關閉</button>
+        <button type="button" id="closeInfoModalBtn" class="btn-ghost" aria-label="關閉" data-en="Close">關閉</button>
       </div>
       <div id="infoModalBody" class="info-modal-body"></div>
       <div class="modal-actions">
-        <button type="button" id="okInfoModalBtn" class="btn-primary btn-block">我知道了</button>
+        <button type="button" id="okInfoModalBtn" class="btn-primary btn-block" data-en="Got it">我知道了</button>
       </div>
     </div>
   </div>
@@ -259,7 +259,7 @@
     <div class="modal-box">
       <div class="modal-head">
         <h3 id="liveMeetingTitle">線上共修會議室</h3>
-        <button type="button" id="closeLiveMeetingBtn" class="btn-ghost" aria-label="關閉">關閉</button>
+        <button type="button" id="closeLiveMeetingBtn" class="btn-ghost" aria-label="關閉" data-en="Close">關閉</button>
       </div>
       <div id="liveMeetingBody" class="live-meeting-body"></div>
     </div>
@@ -269,42 +269,42 @@
   <div id="installModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="installModalTitle">
     <div class="modal-box">
       <div class="modal-head">
-        <h3 id="installModalTitle">安裝為手機／平板 App 與關螢幕收聽</h3>
-        <button type="button" id="closeInstallModalBtn" class="btn-ghost" aria-label="關閉">關閉</button>
+        <h3 id="installModalTitle" data-en="Install as an App &amp; Screen-Off Listening">安裝為手機／平板 App 與關螢幕收聽</h3>
+        <button type="button" id="closeInstallModalBtn" class="btn-ghost" aria-label="關閉" data-en="Close">關閉</button>
       </div>
 
       <div id="nativeInstallWrap" style="display:none;margin-bottom:16px;">
         <button type="button" id="nativeInstallBtn" class="btn-primary btn-block">
-          一鍵安裝「法海講經閣」到桌面
+          <span data-en="Install Dharma Ocean Lecture Hall">一鍵安裝「法海講經閣」到桌面</span>
         </button>
       </div>
 
       <div class="guide-section">
-        <h4>iPhone 加入主畫面（2 步驟）</h4>
+        <h4 data-en="iPhone: Add to Home Screen (2 steps)">iPhone 加入主畫面（2 步驟）</h4>
         <ol>
-          <li>用 <strong>Safari</strong>（或 <strong>Brave 瀏覽器</strong>）開啟本頁。</li>
-          <li>點螢幕下方中央的 <strong>「分享」</strong> 圖示 → 往下滑選 <strong>「加入主畫面」</strong> → 點「新增」，桌面即可像一般 App 直接開啟。</li>
+          <li data-en-html="Open this page in &lt;strong&gt;Safari&lt;/strong&gt; (or &lt;strong&gt;Brave&lt;/strong&gt;).">用 <strong>Safari</strong>（或 <strong>Brave 瀏覽器</strong>）開啟本頁。</li>
+          <li data-en-html="Tap the &lt;strong&gt;Share&lt;/strong&gt; icon at the bottom, scroll down and choose &lt;strong&gt;Add to Home Screen&lt;/strong&gt;, then tap Add.">點螢幕下方中央的 <strong>「分享」</strong> 圖示 → 往下滑選 <strong>「加入主畫面」</strong> → 點「新增」，桌面即可像一般 App 直接開啟。</li>
         </ol>
       </div>
 
       <div class="guide-section">
-        <h4>安卓平板／手機安裝（2 步驟）</h4>
+        <h4 data-en="Android Phone / Tablet (2 steps)">安卓平板／手機安裝（2 步驟）</h4>
         <ol>
-          <li>用 <strong>Chrome</strong>（或 <strong>Brave 瀏覽器</strong>）開啟本頁。</li>
-          <li>點右上角 <strong>「⋮」選單</strong> → 選 <strong>「安裝應用程式」</strong> 或 <strong>「加到主畫面」</strong>。</li>
+          <li data-en-html="Open this page in &lt;strong&gt;Chrome&lt;/strong&gt; (or &lt;strong&gt;Brave&lt;/strong&gt;).">用 <strong>Chrome</strong>（或 <strong>Brave 瀏覽器</strong>）開啟本頁。</li>
+          <li data-en-html="Tap the &lt;strong&gt;⋮ menu&lt;/strong&gt; at the top right, then choose &lt;strong&gt;Install app&lt;/strong&gt; or &lt;strong&gt;Add to Home screen&lt;/strong&gt;.">點右上角 <strong>「⋮」選單</strong> → 選 <strong>「安裝應用程式」</strong> 或 <strong>「加到主畫面」</strong>。</li>
         </ol>
       </div>
 
       <div class="guide-section guide-podcast">
-        <h4>關螢幕・通勤運動背景收聽說明</h4>
+        <h4 data-en="Screen-Off &amp; Background Listening">關螢幕・通勤運動背景收聽說明</h4>
         <ol>
-          <li><strong>最簡單（免裝任何軟體）</strong>：直接點選站內 <strong>「純音播客」</strong>（講經與日常修持皆有純音版），不經過 YouTube，按下播放即可關閉螢幕、放口袋，並支援單集循環、音量調整與定時關閉。</li>
-          <li><strong>YouTube 影音也想關螢幕聽</strong>：可免費下載 <strong>Brave 瀏覽器</strong>（設定中開啟「背景播放」）開啟本頁並加入主畫面；或於播放頁點「用 YouTube App 開啟」（YouTube Premium 會員適用）。</li>
+          <li data-en-html="&lt;strong&gt;Easiest (nothing to install)&lt;/strong&gt;: use the built-in &lt;strong&gt;Audio Podcasts&lt;/strong&gt; — press play, turn the screen off, and listen with loop, volume and sleep-timer controls."><strong>最簡單（免裝任何軟體）</strong>：直接點選站內 <strong>「純音播客」</strong>（講經與日常修持皆有純音版），不經過 YouTube，按下播放即可關閉螢幕、放口袋，並支援單集循環、音量調整與定時關閉。</li>
+          <li data-en-html="&lt;strong&gt;YouTube with screen off&lt;/strong&gt;: use the free &lt;strong&gt;Brave browser&lt;/strong&gt; with background play enabled, or open in the YouTube app (Premium)."><strong>YouTube 影音也想關螢幕聽</strong>：可免費下載 <strong>Brave 瀏覽器</strong>（設定中開啟「背景播放」）開啟本頁並加入主畫面；或於播放頁點「用 YouTube App 開啟」（YouTube Premium 會員適用）。</li>
         </ol>
       </div>
 
       <div class="modal-actions">
-        <button type="button" id="okInstallModalBtn" class="btn-primary btn-block">我知道了</button>
+        <button type="button" id="okInstallModalBtn" class="btn-primary btn-block" data-en="Got it">我知道了</button>
       </div>
     </div>
   </div>
@@ -313,71 +313,71 @@
   <div id="customModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="customModalTitle">
     <div class="modal-box">
       <div class="modal-head">
-        <h3 id="customModalTitle">自行新增 YouTube 影音或清單</h3>
-        <button type="button" id="closeCustomModalBtn" class="btn-ghost" aria-label="關閉">關閉</button>
+        <h3 id="customModalTitle" data-en="Add a YouTube Video or Playlist">自行新增 YouTube 影音或清單</h3>
+        <button type="button" id="closeCustomModalBtn" class="btn-ghost" aria-label="關閉" data-en="Close">關閉</button>
       </div>
 
       <form id="customSeriesForm">
         <div class="form-group">
-          <label for="customUrlInput">YouTube 影片或播放清單網址 *</label>
+          <label for="customUrlInput" data-en="YouTube video or playlist URL *">YouTube 影片或播放清單網址 *</label>
           <input
             type="url"
             id="customUrlInput"
             required
-            placeholder="貼上 YouTube 連結（watch?v=... 或 playlist?list=...）"
+            placeholder="貼上 YouTube 連結（watch?v=... 或 playlist?list=...）" data-en-placeholder="Paste a YouTube link (watch?v=... or playlist?list=...)"
           />
           <div id="urlParsePreview" class="parse-preview"></div>
         </div>
 
         <div class="form-group">
-          <label for="customTitleInput">標題 *</label>
+          <label for="customTitleInput" data-en="Title *">標題 *</label>
           <input
             type="text"
             id="customTitleInput"
             required
-            placeholder="例如：法鼓山晚課、見輝法師開示……"
+            placeholder="例如：法鼓山晚課、見輝法師開示……" data-en-placeholder="e.g. Evening chanting, a Dharma talk…"
           />
         </div>
 
         <div class="form-row">
           <div class="form-group">
-            <label for="customMasterSelect">法師／道場</label>
+            <label for="customMasterSelect" data-en="Master / Temple">法師／道場</label>
             <select id="customMasterSelect"></select>
           </div>
           <div class="form-group">
-            <label for="customSutraSelect">分類</label>
+            <label for="customSutraSelect" data-en="Category">分類</label>
             <select id="customSutraSelect"></select>
           </div>
         </div>
 
         <div class="form-group" id="customMasterOtherWrap" style="display:none;">
-          <label for="customMasterOtherInput">自行輸入法師或道場名稱</label>
-          <input type="text" id="customMasterOtherInput" placeholder="例如：廣欽老和尚、法鼓山……" />
+          <label for="customMasterOtherInput" data-en="Enter master or temple name">自行輸入法師或道場名稱</label>
+          <input type="text" id="customMasterOtherInput" placeholder="例如：廣欽老和尚、法鼓山……" data-en-placeholder="e.g. Master Guang Qin, Dharma Drum Mountain…" />
         </div>
 
         <div class="form-row">
           <div class="form-group">
-            <label for="customSectSelect">宗派</label>
+            <label for="customSectSelect" data-en="Tradition">宗派</label>
             <select id="customSectSelect">
-              <option value="chan">禪宗</option>
-              <option value="pureland">淨土宗</option>
-              <option value="dual" selected>禪淨雙修</option>
+              <option value="chan" data-en="Chan">禪宗</option>
+              <option value="pureland" data-en="Pure Land">淨土宗</option>
+              <option value="dual" selected data-en="Chan &amp; Pure Land">禪淨雙修</option>
             </select>
           </div>
           <div class="form-group">
-            <label for="customEpCountInput">預估集數</label>
+            <label for="customEpCountInput" data-en="Estimated episodes">預估集數</label>
             <input type="number" id="customEpCountInput" min="1" max="1000" value="10" />
           </div>
         </div>
 
         <div class="form-group">
-          <label for="customDescInput">備註（選填）</label>
-          <textarea id="customDescInput" rows="2" placeholder="簡短備註……"></textarea>
+          <label for="customDescInput" data-en="Note (optional)">備註（選填）</label>
+          <textarea id="customDescInput" rows="2" placeholder="簡短備註……" data-en-placeholder="Short note…"></textarea>
         </div>
 
         <div class="modal-actions">
-          <button type="button" id="cancelCustomModalBtn" class="btn-secondary">取消</button>
-          <button type="submit" class="btn-primary">確認新增</button>
+          <button type="button" id="cancelCustomModalBtn" class="btn-secondary" data-en="Cancel">取消</button>
+          <button type="submit" class="btn-primary" data-en="Add">確認新增</button>
         </div>
       </form>
     </div>
@@ -389,12 +389,12 @@
   <!-- 迷你背景播放條 -->
   <div id="miniAudioBar" class="mini-audio-bar" style="display:none;" role="region" aria-label="背景純音播放器">
     <button type="button" id="miniOpenPlayerBtn" class="mini-audio-info">
-      <span class="mini-audio-badge">純音背景播放中</span>
+      <span class="mini-audio-badge" data-en="Audio playing">純音背景播放中</span>
       <span id="miniAudioTitle" class="mini-audio-title"></span>
     </button>
     <div class="mini-audio-actions">
       <button type="button" id="miniPlayPauseBtn" class="mini-ctrl-btn" aria-label="播放或暫停">暫停</button>
-      <button type="button" id="miniNextBtn" class="mini-ctrl-btn" aria-label="下一集">下首</button>
+      <button type="button" id="miniNextBtn" class="mini-ctrl-btn" aria-label="下一集" data-en="Next">下首</button>
       <button type="button" id="miniCloseBtn" class="mini-ctrl-btn mini-close" aria-label="停止並關閉">✕</button>
     </div>
   </div>
@@ -402,10 +402,10 @@
   <!-- 輕量提示 -->
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-  <script src="data.js?v=28"></script>
-  <script src="podcast-data.js?v=28"></script>
-  <script src="quotes-108.js?v=28"></script>
-  <script src="i18n.js?v=28"></script>
-  <script src="app.js?v=28"></script>
+  <script src="data.js?v=29"></script>
+  <script src="podcast-data.js?v=29"></script>
+  <script src="quotes-108.js?v=29"></script>
+  <script src="i18n.js?v=29"></script>
+  <script src="app.js?v=29"></script>
 </body>
 </html>
