@@ -12,7 +12,9 @@ const CHANNELS = [
   { unit: "佛光山台北道場", streamsUrl: "https://www.youtube.com/@fgutaipei/streams" },
   { unit: "佛光山金光明寺", streamsUrl: "https://www.youtube.com/channel/UCfxWftXYypPktwGTtoHVyQw/streams" },
   { unit: "法鼓山網路直播", streamsUrl: "https://www.youtube.com/@%E6%B3%95%E9%BC%93%E5%B1%B1%E7%B6%B2%E8%B7%AF%E7%9B%B4%E6%92%AD-d3w/streams" },
-  { unit: "法鼓山花蓮分院", streamsUrl: "https://www.youtube.com/@%E6%B3%95%E9%BC%93%E5%B1%B1%E8%8A%B1%E8%93%AE%E5%88%86%E9%99%A2/streams" }
+  { unit: "法鼓山花蓮分院", streamsUrl: "https://www.youtube.com/@%E6%B3%95%E9%BC%93%E5%B1%B1%E8%8A%B1%E8%93%AE%E5%88%86%E9%99%A2/streams" },
+  { unit: "佛光山西來寺", streamsUrl: "https://www.youtube.com/@hsilaitemple/streams" },
+  { unit: "馬來西亞佛光文教中心", streamsUrl: "https://www.youtube.com/@pjfgs/streams" }
 ];
 
 const UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36";

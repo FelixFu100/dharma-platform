@@ -167,8 +167,74 @@
       "timeLabel": "2026/08/17（播放清單第 1 集）",
       "title": "1/5《農禪好時光》導讀--概說：感恩與感動--果毅法師 (2026.8.17.)",
       "url": "https://www.youtube.com/watch?v=q4HQ7p4PCWY&list=PLB4yUT3nkZDU"
+    },
+    {
+      "id": "fgs-hsilai-20261221-am",
+      "title": "2026.12.21【彌陀佛七：上午香 Amitabha Buddha Dharma Service: Morning Session】佛光山西來寺",
+      "organizer": "佛光山西來寺",
+      "platform": "youtube",
+      "startTime": "2026-12-22T01:30:00+08:00",
+      "durationMinutes": 150,
+      "url": "https://www.youtube.com/watch?v=nj0KEA8TA44",
+      "channel": "Fo Guang Shan Hsi Lai Temple 佛光山西來寺",
+      "description": "美國洛杉磯西來寺彌陀佛七上午香（洛杉磯時間 12/21 09:30，台灣時間 12/22 01:30）。"
+    },
+    {
+      "id": "fgs-hsilai-20261221-pm",
+      "title": "2026.12.21【彌陀佛七：下午香 Amitabha Buddha Dharma Service: Afternoon Session】佛光山西來寺",
+      "organizer": "佛光山西來寺",
+      "platform": "youtube",
+      "startTime": "2026-12-22T06:00:00+08:00",
+      "durationMinutes": 150,
+      "url": "https://www.youtube.com/watch?v=1wyOtvlDYjo",
+      "channel": "Fo Guang Shan Hsi Lai Temple 佛光山西來寺",
+      "description": "美國洛杉磯西來寺彌陀佛七下午香（洛杉磯時間 12/21 14:00，台灣時間 12/22 06:00）。"
+    },
+    {
+      "id": "fgs-hsilai-20261221-eve",
+      "title": "2026.12.21【彌陀佛七：晚課香 Amitabha Buddha Dharma Service: Evening Session】佛光山西來寺",
+      "organizer": "佛光山西來寺",
+      "platform": "youtube",
+      "startTime": "2026-12-22T11:30:00+08:00",
+      "durationMinutes": 90,
+      "url": "https://www.youtube.com/watch?v=Oe0HY_LNVl0",
+      "channel": "Fo Guang Shan Hsi Lai Temple 佛光山西來寺",
+      "description": "美國洛杉磯西來寺彌陀佛七晚課香（洛杉磯時間 12/21 19:30，台灣時間 12/22 11:30）。"
+    },
+    {
+      "id": "fgs-pjfgs-20261226-1545",
+      "title": "2026 馬來西亞佛光文教中心 彌陀法會｜禪淨共修【線上共修】",
+      "organizer": "馬來西亞佛光文教中心",
+      "platform": "youtube",
+      "startTime": "2026-12-26T15:45:00+08:00",
+      "durationMinutes": 120,
+      "url": "https://www.youtube.com/watch?v=sJCqb38Ty5c",
+      "channel": "马来西亚佛光文教中心 PJFGS",
+      "description": "馬來西亞佛光文教中心彌陀法會禪淨共修線上直播（馬來西亞／台灣時間 12/26 15:45）。"
+    },
+    {
+      "id": "fgs-pjfgs-20261226-1915",
+      "title": "2026 馬來西亞佛光文教中心 彌陀法會｜禪淨共修【線上共修】",
+      "organizer": "馬來西亞佛光文教中心",
+      "platform": "youtube",
+      "startTime": "2026-12-26T19:15:00+08:00",
+      "durationMinutes": 120,
+      "url": "https://www.youtube.com/watch?v=6R0Ck5DRm_A",
+      "channel": "马来西亚佛光文教中心 PJFGS",
+      "description": "馬來西亞佛光文教中心彌陀法會禪淨共修線上直播（馬來西亞／台灣時間 12/26 19:15）。"
+    },
+    {
+      "id": "fgs-pjfgs-20261227-1315",
+      "title": "2026 馬來西亞佛光文教中心 彌陀法會｜三時繫念【線上共修】",
+      "organizer": "馬來西亞佛光文教中心",
+      "platform": "youtube",
+      "startTime": "2026-12-27T13:15:00+08:00",
+      "durationMinutes": 180,
+      "url": "https://www.youtube.com/watch?v=60rr40nh0FI",
+      "channel": "马来西亚佛光文教中心 PJFGS",
+      "description": "馬來西亞佛光文教中心彌陀法會三時繫念線上直播（馬來西亞／台灣時間 12/27 13:15）。"
     }
   ],
   "note": "僅列逐一驗證過的真實直播場次；每個道場單位最多 3 筆。前端依 endTime（無則 startTime+durationMinutes）自動區分即將開始（含直播中）與已直播結束。",
-  "updatedAt": "2026-12-21T07:45:00+08:00"
+  "updatedAt": "2026-12-21T09:15:00+08:00"
 }

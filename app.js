@@ -481,7 +481,10 @@
     "法鼓山舊金山道場": "Dharma Drum Mountain San Francisco Center",
     "法鼓山花蓮分院": "Dharma Drum Mountain Hualien Branch",
     "法鼓山農禪寺": "Nung Chan Monastery (DDM)",
-    "法鼓山齋明寺": "Chai Ming Monastery (DDM)"
+    "法鼓山齋明寺": "Chai Ming Monastery (DDM)",
+    "佛光山西來寺": "Fo Guang Shan Hsi Lai Temple (Los Angeles)",
+    "馬來西亞佛光文教中心": "Fo Guang Shan Malaysia (PJFGS)",
+    "佛光山東禪寺": "Fo Guang Shan Dong Zen Temple (Malaysia)"
   };
   function liveOrgName(ev) {
     return isEn() ? LIVE_ORG_EN[ev.organizer] || ev.organizer || "" : ev.organizer || "";
