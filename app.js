@@ -1234,12 +1234,13 @@
       selected.push(...upcoming.slice(0, 3), ...ended.slice(0, Math.max(0, 3 - Math.min(upcoming.length, 3))));
     });
 
+    const isDdm = (ev) => (ev.organizer || "").includes("法鼓山");
     const upcomingList = selected
       .filter((ev) => liveEventStatus(ev, now) !== "ended")
-      .sort((a, b) => new Date(a.startTime) - new Date(b.startTime));
+      .sort((a, b) => (isDdm(b) - isDdm(a)) || (new Date(a.startTime) - new Date(b.startTime)));
     const endedList = selected
       .filter((ev) => liveEventStatus(ev, now) === "ended")
-      .sort((a, b) => new Date(b.startTime) - new Date(a.startTime));
+      .sort((a, b) => (isDdm(b) - isDdm(a)) || (new Date(b.startTime) - new Date(a.startTime)));
 
     const renderCard = (ev) => {
       const status = liveEventStatus(ev, now);
