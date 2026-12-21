@@ -655,6 +655,7 @@ window.DHARMA_DATA = {
       officialChannelUrl: "https://www.youtube.com/@GCBPTemple",
       officialChannelName: "加拿大大悲菩提寺官方頻道"
     }
+  ],
   series: [
     // =========================================================================
     // 一、日常修持共修專區（自我修持・早晚課・不混入法師講經開示）
