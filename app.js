@@ -948,7 +948,7 @@
     // 分頁 0：熱門影片 Top 12（全站點閱最高前 12 名，含法鼓山 6 部＋諸山大德 6 部）
     if (appState.lectureSubView === "hot") {
       const hotList = Array.isArray(window.DHARMA_HOT_TOP12) ? window.DHARMA_HOT_TOP12 : [];
-      const hotCards = hotList.slice(0, 15)
+      const hotCards = hotList.slice(0, 10)
         .map((entry, idx) => {
           const series = videoLectures.find((s) => s.id === entry.id);
           if (!series) return "";
@@ -1033,7 +1033,7 @@
         </div>`;
         })()}
         <div class="podcast-banner-box">
-          ${isEn() ? "<strong>Most Watched (Top 15)</strong>: The 15 most-viewed classic lectures on this platform." : "<strong>全站熱門點閱榜（Top 15）</strong>：依本平台所收錄影音實際點閱人氣精選前 15 部經典講記。"}
+          ${isEn() ? "<strong>Most Watched (Top 10)</strong>: The 10 most-viewed classic lectures on this platform." : "<strong>全站熱門點閱榜（Top 10）</strong>：依本平台所收錄影音實際點閱人氣精選前 10 部經典講記。"}
         </div>
         <div class="cards-grid">${hotCards}</div>
         ${endedCards ? `
