@@ -3601,3 +3601,10 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .live-tab-btn { min-height: 60px; padding: 12px 10px; font-size: 1.08rem; font-weight: 700; letter-spacing: 0.04em; border-radius: 14px; border: 2px solid var(--border, #3a4356); background: var(--surface, #141a26); color: var(--text, #e8e4d8); cursor: pointer; }
 .live-tab-btn.active { background: #8c2b1d; border-color: #c0392b; color: #fff; }
 @media (max-width: 640px) { .live-tab-switch { top: 56px; } .live-tab-btn { font-size: 1rem; min-height: 64px; } }
+
+/* 系列講座子項小格 */
+.lecture-tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 10px; }
+.lecture-tile { display: flex; flex-direction: column; justify-content: space-between; gap: 8px; padding: 12px 14px; min-height: 76px; border-radius: 12px; border: 1px solid var(--border, #3a4356); background: var(--surface, #141a26); color: var(--text, #e8e4d8); text-decoration: none; }
+.lecture-tile:hover { border-color: var(--gold, #c9a45c); }
+.lecture-tile-title { font-size: 1rem; line-height: 1.5; }
+.lecture-tile-play { font-size: 0.88rem; color: var(--gold, #c9a45c); font-weight: 700; }

@@ -876,20 +876,24 @@
       `;
     }
 
-    // 分頁：系列講座・人間佛教（法鼓山在前、佛光山在後，不列入依主題講經）
+    // 分頁：系列講座・人間佛教（攤開子項小格，法鼓山在前、佛光山在後）
     if (appState.lectureSubView === "series-lectures") {
-      const items = videoLectures.filter((s) => s.sutraId === "humanistic-lectures");
-      const ddmItems = items.filter((s) => s.masterId === "ddm-lectures");
-      const fgsItems = items.filter((s) => s.masterId !== "ddm-lectures");
-      const section = (title, list) => list.length ? `
+      const groups = Array.isArray(window.DHARMA_LECTURES) ? window.DHARMA_LECTURES : [];
+      const renderGroup = (g) => `
         <section class="group-block">
-          <div class="group-block-head"><h3>${title}</h3><span class="series-meta">${isEn() ? `${list.length} series` : `共 ${list.length} 組`}</span></div>
-          <div class="cards-grid">${list.map(renderSimpleCard).join("")}</div>
-        </section>` : "";
+          <div class="group-block-head"><h3>${escapeHtml(g.title)}</h3><span class="series-meta">${g.episodes.length} ${L("講", "talks")}</span></div>
+          <div class="lecture-tiles">
+            ${g.episodes.map((ep) => `
+              <a class="lecture-tile" href="https://www.youtube.com/watch?v=${encodeURIComponent(ep.videoId)}&list=${encodeURIComponent(g.playlistId)}" target="_blank" rel="noopener noreferrer">
+                <span class="lecture-tile-title">${escapeHtml(ep.title)}</span>
+                <span class="lecture-tile-play">▶ ${L("觀看", "Watch")}</span>
+              </a>`).join("")}
+          </div>
+        </section>`;
       return `${topHeader}
-        <div class="podcast-banner-box">${L("人間佛教生活講座：主講者含法師、在家居士與各界專業人士，不是生硬講經，輕鬆聽、生活用。", "Humanistic Buddhism lectures by monastics, lay practitioners and professionals — practical wisdom for daily life.")}</div>
-        ${section(L("法鼓山系列講座", "Dharma Drum Mountain Lecture Series"), ddmItems)}
-        ${section(L("佛光山系列講座", "Fo Guang Shan Lecture Series"), fgsItems)}`;
+        <div class="podcast-banner-box">${L("人間佛教生活講座：主講者含法師、在家居士與各界專業人士，不是生硬講經，輕鬆聽、生活用。點任一講直接觀看。", "Humanistic Buddhism lectures by monastics, lay practitioners and professionals. Tap any talk to watch.")}</div>
+        ${groups.filter((g) => g.org === "ddm").map(renderGroup).join("")}
+        ${groups.filter((g) => g.org !== "ddm").map(renderGroup).join("")}`;
     }
 
     // 分頁 0：熱門影片 Top 12（全站點閱最高前 12 名，含法鼓山 6 部＋諸山大德 6 部）
