@@ -3595,3 +3595,9 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .practice-tiles-compact { display: grid; grid-template-columns: repeat(auto-fit, minmax(118px, 1fr)); gap: 10px; }
 .practice-tile-simple { min-height: 64px; padding: 12px 8px; }
 .practice-tile-simple strong { font-size: 1.12rem; letter-spacing: 0.06em; }
+
+/* 直播大廳狀態切換大按鈕（長輩好按、手機不用滑到底） */
+.live-tab-switch { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 14px 0 18px; position: sticky; top: 64px; z-index: 20; }
+.live-tab-btn { min-height: 60px; padding: 12px 10px; font-size: 1.08rem; font-weight: 700; letter-spacing: 0.04em; border-radius: 14px; border: 2px solid var(--border, #3a4356); background: var(--surface, #141a26); color: var(--text, #e8e4d8); cursor: pointer; }
+.live-tab-btn.active { background: #8c2b1d; border-color: #c0392b; color: #fff; }
+@media (max-width: 640px) { .live-tab-switch { top: 56px; } .live-tab-btn { font-size: 1rem; min-height: 64px; } }

@@ -23,7 +23,8 @@
   const appState = {
     view: "lectures",             // 預設開啟「法師講經」
     previousBrowseView: "lectures",
-    practiceSubFilter: "all",     // 'all' | 'nianfo' | 'shurangama-mantra' | 'morning-evening' | 'puja' | 'ddm-meditation' | 'zen-music'
+    practiceSubFilter: "all",
+    liveTab: "upcoming", // upcoming | ended     // 'all' | 'nianfo' | 'shurangama-mantra' | 'morning-evening' | 'puja' | 'ddm-meditation' | 'zen-music'
     practiceFormat: "all",        // 'all' | 'podcast' | 'video'
     lectureSubView: "hot",        // 預設為「熱門影片」：'hot' | 'sutras' | 'masters' | 'podcasts'
     aiSubView: "ai",              // 'ai'(AI佛法釋疑) | 'apps'(精選佛法App)
@@ -1295,8 +1296,13 @@
       <div class="podcast-banner-box">
         ${isEn() ? "Real YouTube / Facebook live streams from <strong>Dharma Drum Mountain, Fo Guang Shan and their branch temples</strong>. Ended streams move to the replay section automatically. Tap <strong>🔔 Reminder</strong> to be notified before a stream starts." : "彙整<strong>法鼓山、佛光山及各分院分寺</strong>之 YouTube／Facebook 真實直播場次；直播結束後自動移至「已直播結束」回放區。點選 <strong>🔔 提醒</strong> 可於開播前準時通知。"}
       </div>
-      ${renderSection(L("即將開始（含直播中）", "Upcoming (including Live Now)"), upcomingList, L("目前沒有已驗證的即將開始直播；有新場次公布時會自動同步上來。", "No verified upcoming streams right now; new ones will appear here automatically."))}
-      ${renderSection(L("已直播結束", "Ended · Replays"), endedList, L("目前尚無可回放的已結束直播。", "No ended streams available for replay yet."))}
+      <div class="live-tab-switch" role="tablist" aria-label="${L("直播狀態切換", "Stream status")}">
+        <button type="button" class="live-tab-btn ${appState.liveTab !== "ended" ? "active" : ""}" data-live-tab="upcoming">🔴 ${L("即將開始（含直播中）", "Upcoming / Live")}（${upcomingList.length}）</button>
+        <button type="button" class="live-tab-btn ${appState.liveTab === "ended" ? "active" : ""}" data-live-tab="ended">▶ ${L("已直播結束（觀看回放）", "Ended · Replays")}（${endedList.length}）</button>
+      </div>
+      ${appState.liveTab === "ended"
+        ? renderSection(L("已直播結束（觀看回放）", "Ended · Replays"), endedList, L("目前尚無可回放的已結束直播。", "No ended streams available for replay yet."))
+        : renderSection(L("即將開始（含直播中）", "Upcoming (including Live Now)"), upcomingList, L("目前沒有已驗證的即將開始直播；有新場次公布時會自動同步上來。", "No verified upcoming streams right now; new ones will appear here automatically."))}
     `;
   }
 
@@ -2577,6 +2583,7 @@
           appState.view = cur.targetView;
           if (cur.targetSub) appState.lectureSubView = cur.targetSub;
           if (cur.targetAiSub) appState.aiSubView = cur.targetAiSub;
+          if (cur.targetLiveId) appState.liveTab = "upcoming";
           renderCurrentView();
           if (cur.targetLiveId) {
             const card = document.querySelector(`[data-live-card-id="${cur.targetLiveId}"]`);
@@ -2673,6 +2680,14 @@
     root.querySelectorAll("[data-practice-format]").forEach((btn) => {
       btn.addEventListener("click", () => {
         appState.practiceFormat = btn.getAttribute("data-practice-format") || "all";
+        renderCurrentView();
+      });
+    });
+
+    // 直播大廳狀態切換
+    root.querySelectorAll("[data-live-tab]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        appState.liveTab = btn.getAttribute("data-live-tab") || "upcoming";
         renderCurrentView();
       });
     });
