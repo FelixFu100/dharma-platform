@@ -1,6 +1,12 @@
 {
-  "updatedAt": "2026-12-21T20:25:00+08:00",
+  "updatedAt": "2026-12-21T20:50:00+08:00",
   "items": [
+    {
+      "tag": "進版",
+      "type": "notice",
+      "text": "進版 v3.10：直播站內播放、常護法師《慢活禪五》與繼程法師竺山開示上線、修復播不了的系列",
+      "targetView": "lectures"
+    },
     {
       "tag": "進版",
       "type": "notice",
@@ -33,12 +39,6 @@
       "text": "純音播客新增：聖嚴法師《學佛群疑》《佛教入門》《自在語》、吾聊有聊、禪悅之聲、叢來沒聽過",
       "targetView": "lectures",
       "targetSub": "podcasts"
-    },
-    {
-      "tag": "修持",
-      "type": "notice",
-      "text": "日常修持新增佛光山梵唄持咒、靈巖六度彌陀、聖嚴法師佛號與實錄頌缽，並依道場分區（法鼓山優先）",
-      "targetView": "home"
     }
   ]
 }

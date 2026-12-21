@@ -452,6 +452,20 @@ window.DHARMA_DATA = {
       officialChannelName: "法鼓講堂官方頻道 (@ddmtv03)"
     },
     {
+      id: "chang-hu",
+      name: "常護法師",
+      title: "法鼓山法師・竺山禪院禪修指導法師",
+      era: "竺山禪院 (@ZhuShanFoundation)",
+      sect: "chan",
+      group: "ddm",
+      lineage: "法鼓山僧團・中華禪法鼓宗（繼程法師法脈）",
+      monastery: "馬來西亞竺山禪院",
+      seal: "常護",
+      bio: "自2015年起協助帶領禪修，2022年獲繼程法師印可傳法，於竺山禪院主講《慢活禪五》禪修開示。",
+      officialChannelUrl: "https://www.youtube.com/@ZhuShanFoundation/playlists",
+      officialChannelName: "竺山禪院 (@ZhuShanFoundation)"
+    },
+    {
       id: "ddm-sangha",
       name: "法鼓山僧團／傳燈院法師群",
       title: "果光・果慨・果舫・果毅・果興・常格・常鐘・常悅・常慧・常遠法師（合集）",
@@ -910,7 +924,7 @@ window.DHARMA_DATA = {
       featured: true,
       description: "法鼓山早晚課：大悲早課、阿彌陀經與懺悔文晚課。",
       episodes: [
-        { title: "法鼓山早課：大悲咒十小咒早課（有字幕版）", videoId: "A80SNDxLXvg", duration: "34:47", channel: "法鼓山僧團 / DDMCeremony" },
+        { title: "法鼓山大悲早課", videoId: "bSkt3zjnE7U", channel: "DDMTV法鼓山網路電視台" },
         { title: "法鼓山早課：大悲早課（2018 官方版）", videoId: "bSkt3zjnE7U", duration: "34:41", channel: "DDMTV法鼓山網路電視台" },
         { title: "法鼓山晚課：佛說阿彌陀經晚課（2018 官方版）", videoId: "2BqNVut7d34", duration: "28:47", channel: "DDMTV法鼓山網路電視台" },
         { title: "法鼓山晚課：禮佛大懺悔文晚課（2018 官方版）", videoId: "nCrTyh4PQko", duration: "31:14", channel: "DDMTV法鼓山網路電視台" }
@@ -1017,7 +1031,7 @@ window.DHARMA_DATA = {
       episodes: [
         { title: "法鼓山《金剛般若波羅蜜經》清淨念誦", videoId: "RquHJ4jzXKs", duration: "25:58", channel: "DDMTV法鼓山網路電視台" },
         { title: "佛光山梵唄《金剛經》莊嚴讀誦版", videoId: "ATOWBwCcXgk", duration: "1:02:00", channel: "佛光山梵唄讚頌團-如是我聞" },
-        { title: "佛光山台北道場《金剛經》線上共修法會", videoId: "tPze9NQtt2w", duration: "1:56:00", channel: "佛光山台北道場" },
+        { title: "佛光山梵唄《法音清流》金剛經完整課誦", videoId: "sqY7lltXF-Q", channel: "佛光山梵唄讚頌團" },
         { title: "慧律法師《金剛經》領眾唱誦共修版", videoId: "XWNV49hzf90", duration: "30:00", channel: "文殊講堂共修" }
       ],
       youtubeSearchQuery: "金剛經 共修 法鼓山 佛光山"
@@ -1400,7 +1414,7 @@ window.DHARMA_DATA = {
     },
     {
       id: "chichern-signature-talks",
-      title: "人氣專題演講精選（人間煙火・擔柴荷水・金剛心・禪話人生｜8場）",
+      title: "人氣專題演講精選（有情與無情・千江水月・金剛心・禪話人生｜8場）",
       masterId: "chi-chern",
       sutraId: "life-buddhism",
       sect: "chan",
@@ -1413,8 +1427,8 @@ window.DHARMA_DATA = {
       description: "嚴選繼程法師最膾炙人口的 8 場大型佛學與人生演講，不限特定經文，從日常生活、工作忙碌到老病生死，幽默溫暖直指禪心！",
       episodes: [
         { title: "2026《人間禪心菩提行》（法鼓山寶雲寺）", videoId: "YO-Bow-vFRU", duration: "1:51:28", channel: "法鼓山寶雲寺" },
-        { title: "《人間煙火》（心靈環保學習中心）", videoId: "hDUj9WO0Hwk", duration: "1:40:19", channel: "心靈環保學習中心" },
-        { title: "《擔柴荷水話禪心》（心靈環保學習中心）", videoId: "HLc1ir6xW7g", duration: "1:48:10", channel: "心靈環保學習中心" },
+        { title: "《有情與無情》（安和分院）", videoId: "FBsauzrD8K8", channel: "法鼓山安和分院" },
+        { title: "《千江水月菩薩行》（安和分院）", videoId: "GzmLXUTJu-Q", channel: "法鼓山安和分院" },
         { title: "《金剛心菩提情》（法鼓山安和分院）", videoId: "BCfTBvxZGwQ", duration: "2:14:21", channel: "安和直播" },
         { title: "《千江水月菩薩行》（法鼓山安和分院）", videoId: "GzmLXUTJu-Q", duration: "完整講座", channel: "安和直播" },
         { title: "《禪話人生，生死自在》專題演講", videoId: "SDAXpUwTSno", duration: "2:12:12", channel: "法鼓澄心社" },
@@ -1812,21 +1826,33 @@ window.DHARMA_DATA = {
       description: "法鼓山官方有聲書完整朗讀經典名著《聖嚴說禪》，極適合當播客靜靜聆聽、無閱讀壓力。",
       youtubeSearchQuery: "聖嚴法師有聲書 聖嚴說禪"
     },
-    {
+{
       id: "shengyen-audiobook-theory",
-      title: "《禪的理論與實踐》（純聽播客首選・全13集）",
+      title: "聖嚴法師《禪的理論與實踐》（全11集）",
       masterId: "shengyen",
       sutraId: "life-buddhism",
       sect: "chan",
       ddmHall: true,
-      type: "playlist",
-      playlistId: "PLDCDvXh2hyEwb9Hd5-dCeECVOn1k-HDeM",
-      episodeCount: 13,
-      level: "有聲書播客",
-      year: "聖嚴法師的有聲書 (@podcastDDM-01)",
+      type: "collection",
+      episodeCount: 11,
+      level: "禪修實修",
+      year: "法鼓山香港道場",
       featured: true,
-      description: "法鼓山官方製作《聖嚴法師的有聲書》，字正腔圓朗讀《禪的理論與實踐》，極適合長輩當播客閉目靜聽。",
-      youtubeSearchQuery: "聖嚴法師有聲書 禪的理論與實踐"
+      description: "聖嚴法師講禪的理論與實踐，法鼓山香港道場官方版。",
+      episodes: [
+        { title: "聖嚴法師《禪的理論與實踐》直覺、直觀、絕觀", videoId: "OaBRowI-6Vs", channel: "法鼓山香港道場" },
+        { title: "聖嚴法師《禪的理論與實踐》頓悟？漸悟？", videoId: "_7pgp68P6iM", channel: "法鼓山香港道場" },
+        { title: "聖嚴法師《禪的理論與實踐》大乘禪定與小乘禪定", videoId: "lSV3OBceaz4", channel: "法鼓山香港道場" },
+        { title: "聖嚴法師《禪的理論與實踐》夢中有夢夢中夢", videoId: "SzHa7PWRp5k", channel: "法鼓山香港道場" },
+        { title: "聖嚴法師《禪的理論與實踐》守護現在心", videoId: "C527zPy4ju0", channel: "法鼓山香港道場" },
+        { title: "聖嚴法師《禪的理論與實踐》逆境禪修", videoId: "ScyB3L7GCEc", channel: "法鼓山香港道場" },
+        { title: "聖嚴法師《禪的理論與實踐》心靈環保就是禪修", videoId: "Vtr6FO1oyEU", channel: "法鼓山香港道場" },
+        { title: "聖嚴法師《禪的理論與實踐》禪與慈悲", videoId: "PEmFeTqoS1Q", channel: "法鼓山香港道場" },
+        { title: "聖嚴法師《禪的理論與實踐》無常與死", videoId: "_etzHGvOMRA", channel: "法鼓山香港道場" },
+        { title: "聖嚴法師《禪的理論與實踐》修行十年，工夫該到什麼程度？", videoId: "TpZRS8hpoWU", channel: "法鼓山香港道場" },
+        { title: "聖嚴法師《禪的理論與實踐》禪語釋疑", videoId: "UHn0hUzCp0E", channel: "法鼓山香港道場" }
+      ],
+      youtubeSearchQuery: "聖嚴法師 禪的理論與實踐 法鼓山香港道場"
     },
     {
       id: "shengyen-audiobook-enlightenment",
@@ -2776,14 +2802,14 @@ window.DHARMA_DATA = {
     },
     {
       id: "jingjie-shurangama",
-      title: "《大佛頂首楞嚴經》完整講記（淨土教觀學苑）",
+      title: "淨界法師《大佛頂首楞嚴經》完整講記（全134集）",
       masterId: "jing-jie",
       sutraId: "shurangama",
       sect: "dual",
       type: "playlist",
-      playlistId: "PLzu_IlG_LARhUa4l0i8a4H9YkzX74mfW1",
-      videoId: "frECdWJwNGE",
-      episodeCount: 160,
+      playlistId: "PLpbsMW2RjOKCRaFhwH21u-l-Nu9rxiRu8",
+      videoId: "WsW41dX60-w",
+      episodeCount: 134,
       level: "深度系統",
       year: "淨土教觀學苑完整版",
       featured: true,
@@ -2792,14 +2818,14 @@ window.DHARMA_DATA = {
     },
     {
       id: "jingjie-guanwuliangshou",
-      title: "《佛說觀無量壽佛經》導讀",
+      title: "淨界法師《佛說觀無量壽佛經》導讀（全20集）",
       masterId: "jing-jie",
       sutraId: "pureland-teachings",
       sect: "pureland",
       type: "playlist",
-      playlistId: "PLzu_IlG_LARjY2DtDAPRKPqilqo53Xxap1",
-      videoId: "vj0Wc2docRM",
-      episodeCount: 24,
+      playlistId: "PLpbsMW2RjOKDSauwq2DeJFKWiitMSARex",
+      videoId: "4qn7rULXa4o",
+      episodeCount: 20,
       level: "進階推薦",
       year: "淨土教觀學苑",
       featured: false,
@@ -3587,8 +3613,8 @@ window.DHARMA_DATA = {
       description: "精選慧開法師生死學長篇講座：「生命的永續經營」、臨終親情陪伴智慧。《阿彌陀經》《無量壽經》講座已整合至系列講座。",
       episodes: [
         { title: "生死自在，瀟灑走一回：臨終關懷與往生資糧（金光明寺）", videoId: "auStqOfbVgg", duration: "1:52:27", channel: "佛光山金光明寺" },
-        { title: "生命的永續經營：從今生到來世的無縫接軌（普賢寺）", videoId: "XGUo0fHUH7A", duration: "1:31:32", channel: "佛光山普賢寺" },
-        { title: "人間佛教的生死達觀：生命永續經營的心法秘笈（普賢寺）", videoId: "j_ibt_vp9SY", duration: "1:41:57", channel: "佛光山普賢寺" },
+        { title: "生命的永續經營：從今生到來世的無縫接軌（渥太華佛光山）", videoId: "QqpROuxPWDM", channel: "渥太華佛光山" },
+        { title: "如何自在善終：瀟灑往生的心法秘笈（普門寺）", videoId: "9SkaUl0hFGg", channel: "佛光山普門寺" },
         { title: "生命終極關懷：末期與臨終親情陪伴分享（西來寺）", videoId: "nbcV5h-opEI", duration: "2:21:34", channel: "佛光山西來寺" }
       ]
     },
@@ -4513,7 +4539,7 @@ window.DHARMA_DATA = {
       sect: "chan",
       ddmHall: true,
       type: "playlist",
-      playlistId: "PL5NuawHAehVSU1Zics7cZ0JskUp5ighJR",
+      playlistId: "PLQYHfrBXMN9-xRAOWUed-zRMPAqCGZnM0",
       episodeCount: 8,
       level: "生活應用",
       year: "DDMMalaysia・2023",
@@ -4672,19 +4698,19 @@ window.DHARMA_DATA = {
     },
     {
       id: "practice-gcbp-instruments",
-      title: "清淨佛教器樂與冥想背景音（全14集）",
-      masterId: "dabei-puti",
+      title: "佛光山梵唄讚頌團《法喜充滿》佛教音樂演奏專輯（全12集）",
+      masterId: "fgs-chant",
       sutraId: "chan-mozhao-huatou",
       sect: "dual",
       practiceGroup: "zen-music",
       type: "playlist",
-      playlistId: "PL1O63qOXQjbun-BIJLX8dKgtfNh8aGfdJ",
-      episodeCount: 14,
+      playlistId: "PLWysaQWs6cQzDfeO-AGxnX2EgLjeug9IZ",
+      episodeCount: 12,
       level: "靜心器樂",
-      year: "加拿大大悲菩提寺",
+      year: "佛光山梵唄讚頌團",
       featured: false,
-      description: "佛教法器與靜心器樂，適合打坐讀經與睡前放鬆。",
-      youtubeSearchQuery: "大悲菩提寺 Buddhist Instrument"
+      description: "絲竹器樂演奏佛教音樂，適合打坐讀經與睡前放鬆。",
+      youtubeSearchQuery: "佛光山梵唄讚頌團 法喜充滿 佛教音樂"
     },
     {
       id: "practice-ai-xingzhehuo-sutras",
@@ -4863,6 +4889,9 @@ window.DHARMA_DATA = {
 {"id": "featured-27", "title": "大安法師《念佛為什麼能治病》", "masterId": "da-an", "sutraId": "featured-talks", "sect": "dual", "type": "video", "videoId": "WlZxBUZ47ns", "episodeCount": 1, "level": "精選開示", "year": "精選開示", "featured": false, "description": "健康焦慮切入念佛。"},
 {"id": "featured-28", "title": "常啟法師《看待煩惱的四個層次》", "masterId": "chang-qi", "sutraId": "featured-talks", "sect": "dual", "type": "video", "videoId": "oCovah9kG24", "episodeCount": 1, "level": "精選開示", "year": "精選開示", "featured": false, "description": "煩惱主題四層次解析。"},
 {"id": "featured-29", "title": "妙淨法師《起煩惱怎麼辦？修行遇到壓力覺得苦，為何是好事？》", "masterId": "dabei-puti", "sutraId": "featured-talks", "sect": "dual", "type": "video", "videoId": "I32fJHwjn-c", "episodeCount": 1, "level": "精選開示", "year": "精選開示", "featured": false, "description": "壓力覺得苦，為何是好事。"},
+{"id": "changhu-manhuo-chanwu-2026", "title": "常護法師《慢活禪五》第二屆禪修開示（全8集）", "masterId": "chang-hu", "sutraId": "chan-mozhao-huatou", "sect": "chan", "type": "collection", "episodeCount": 8, "level": "禪修實修", "year": "2026年・竺山禪院", "featured": false, "description": "五天慢活禪修開示，放下匆忙、回到當下。", "episodes": [{"title": "常護法師《慢活禪五》開示（一）", "videoId": "ABjaSWWEzJA", "duration": "58:38", "channel": "竺山禪院"}, {"title": "常護法師《慢活禪五》開示（二）", "videoId": "V0uJir9zMt4", "duration": "1:06:58", "channel": "竺山禪院"}, {"title": "常護法師《慢活禪五》開示（三）", "videoId": "S0yHU8ayhdo", "duration": "52:29", "channel": "竺山禪院"}, {"title": "常護法師《慢活禪五》開示（四）", "videoId": "wx8ReURL1MQ", "duration": "53:13", "channel": "竺山禪院"}, {"title": "常護法師《慢活禪五》開示（五）", "videoId": "i5BWYnn0Vgo", "duration": "47:30", "channel": "竺山禪院"}, {"title": "常護法師《慢活禪五》開示（六）", "videoId": "xVEG2-q2e1s", "duration": "1:09:28", "channel": "竺山禪院"}, {"title": "常護法師《慢活禪五》開示（七）", "videoId": "mZqnhbGTDDQ", "duration": "50:59", "channel": "竺山禪院"}, {"title": "常護法師《慢活禪五》開示（八）", "videoId": "IF2n3VzlcbM", "duration": "58:09", "channel": "竺山禪院"}], "youtubeSearchQuery": "常護法師 慢活禪五 竺山禪院"},
+{"id": "changhu-manhuo-chanwu-2025", "title": "常護法師《慢活禪五》第一屆禪修開示（全4集）", "masterId": "chang-hu", "sutraId": "chan-mozhao-huatou", "sect": "chan", "type": "collection", "episodeCount": 4, "level": "禪修實修", "year": "2025年・竺山禪院", "featured": false, "description": "首屆慢活禪五開示，慢活禪心、安住當下。", "episodes": [{"title": "常護法師《慢活禪五》開示（一）", "videoId": "rRlHM3IBnFU", "duration": "48:38", "channel": "竺山禪院"}, {"title": "常護法師《慢活禪五》開示（二）", "videoId": "4ggDUE0l7QY", "duration": "46:39", "channel": "竺山禪院"}, {"title": "常護法師《慢活禪五》開示（三）", "videoId": "ewIlsO8rfXA", "duration": "54:04", "channel": "竺山禪院"}, {"title": "常護法師《慢活禪五》開示（四）", "videoId": "OGtHS2-r9bM", "duration": "1:00:21", "channel": "竺山禪院"}], "youtubeSearchQuery": "常護法師 慢活禪五 竺山禪院"},
+{"id": "chichern-zhushan-manhuo", "title": "繼程法師《慢活禪五》竺山禪院開示與對談（全3集）", "masterId": "chi-chern", "sutraId": "chan-mozhao-huatou", "sect": "chan", "type": "collection", "episodeCount": 3, "level": "禪修實修", "year": "2025年・竺山禪院", "featured": false, "description": "繼程法師於竺山禪院慢活禪五開示與緣起理念對談。", "episodes": [{"title": "繼程法師《慢活禪五》開示（一）", "videoId": "WZ9OlOVHZps", "duration": "59:31", "channel": "竺山禪院"}, {"title": "繼程法師《慢活禪五》開示（二）", "videoId": "pg2cBQIujPk", "duration": "1:02:36", "channel": "竺山禪院"}, {"title": "繼程法師《竺山禪院緣起和理念》對談", "videoId": "w_fgT4Bdp6o", "duration": "25:49", "channel": "竺山禪院"}], "youtubeSearchQuery": "繼程法師 慢活禪五 竺山禪院"},
   ]
 };
 

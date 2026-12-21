@@ -998,29 +998,29 @@
         .slice(0, 3);
       const livePinCards = liveNowList
         .map((ev) => `
-            <a class="simple-card hot-live-pin" href="${escapeHtml(safeHttpUrl(ev.url) || "#")}" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">
+            <article class="simple-card hot-live-pin" data-open-live="${escapeHtml(ev.id)}" style="cursor:pointer;">
               <div class="simple-card-top">
                 <span class="live-now-badge"><span class="live-now-dot"></span>${L("LIVE 直播中", "LIVE NOW")}</span>
               </div>
               <h4 class="series-title">${escapeHtml(liveTitleName(ev))}</h4>
               <div class="card-action-row">
                 <span class="series-meta">${escapeHtml(liveOrgName(ev))} ・ ${escapeHtml(formatLiveTime(ev.startTime))}</span>
-                <span class="card-play-pill">${L("進入直播 ↗", "Join Live ↗")}</span>
+                <span class="card-play-pill">${L("進入直播", "Join Live")}</span>
               </div>
-            </a>`)
+            </article>`)
         .join("");
       const endedCards = endedTop3
         .map((ev, idx) => `
-            <a class="simple-card" href="${escapeHtml(safeHttpUrl(ev.url) || "#")}" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">
+            <article class="simple-card" data-open-live="${escapeHtml(ev.id)}" style="cursor:pointer;">
               <div class="simple-card-top">
                 <span class="hot-rank-badge">${L("回放", "Replay")} TOP ${idx + 1}</span>
               </div>
               <h4 class="series-title">${escapeHtml(liveTitleName(ev))}</h4>
               <div class="card-action-row">
                 <span class="series-meta">${escapeHtml(liveOrgName(ev))} ・ ${escapeHtml(formatLiveTime(ev.startTime))}</span>
-                <span class="card-play-pill">${L("觀看回放 ↗", "Watch Replay ↗")}</span>
+                <span class="card-play-pill">${L("觀看回放", "Watch Replay")}</span>
               </div>
-            </a>`)
+            </article>`)
         .join("");
 
       return `
@@ -1038,7 +1038,7 @@
           const featured = videoLectures.filter((s) => s.sutraId === "featured-talks")
             .sort((a, b) => (a.id === "featured-29" ? -1 : b.id === "featured-29" ? 1 : orgRank(a) - orgRank(b)));
           if (!featured.length) return "";
-          const idx = Math.floor(Date.now() / 6000) % featured.length;
+          const cycleSec = 30 + (featured.length - 1) * 10; const posSec = Math.floor(Date.now() / 1000) % cycleSec; const idx = posSec < 30 ? 0 : 1 + Math.floor((posSec - 30) / 10);
           const pick = featured[idx];
           const master = getMasterById(pick.masterId);
           return `
@@ -1393,7 +1393,7 @@
               pKey === "zoom" && status !== "ended"
                 ? `<button type="button" class="btn-primary" style="min-height:38px;padding:7px 14px;" data-open-meeting="${escapeHtml(ev.id)}">開啟會議室資訊</button>`
                 : safeUrl
-                  ? `<a href="${escapeHtml(safeUrl)}" target="_blank" rel="noopener noreferrer" class="btn-primary" style="min-height:38px;padding:7px 14px;">${status === "ended" ? L("觀看回放 ↗", "Watch Replay ↗") : status === "live" ? L("進入直播 ↗", "Join Live ↗") : L("前往直播頁 ↗", "Open Stream Page ↗")}</a>`
+                  ? `<button type="button" class="btn-primary" style="min-height:38px;padding:7px 14px;" data-open-live="${escapeHtml(ev.id)}">${status === "ended" ? L("觀看回放", "Watch Replay") : status === "live" ? L("進入直播", "Join Live") : L("前往直播頁", "Open Stream")}</button>`
                   : ""
             }
             ${
@@ -2434,8 +2434,12 @@
     } catch (e) {}
   }
   setInterval(() => {
-    if (appState.view === "lectures" && appState.lectureSubView === "hot" && !appState.searchQuery) renderCurrentView(true);
-  }, 6000);
+    if (appState.view === "lectures" && appState.lectureSubView === "hot" && !appState.searchQuery) {
+      const cycleSec = 30 + 28 * 10; const posSec = Math.floor(Date.now() / 1000) % cycleSec;
+      const idx = posSec < 30 ? 0 : 1 + Math.floor((posSec - 30) / 10);
+      if (idx !== window.__featuredIdx) { window.__featuredIdx = idx; renderCurrentView(true); }
+    }
+  }, 1000);
   setInterval(() => {
     if (appState.view === "player" && ytPlayer && typeof ytPlayer.getPlayerState === "function") {
       try {
@@ -2583,6 +2587,37 @@
     }
     saveUserState();
     renderCurrentView(true);
+  }
+
+
+  // 直播共修站內播放（嵌入影片，不跳出網站）
+  function openLivePlayer(ev) {
+    const url = safeHttpUrl(ev.url) || "";
+    let embed = "";
+    const vid = (url.match(/[?&]v=([\w-]{6,})/) || url.match(/youtu\.be\/([\w-]{6,})/) || url.match(/youtube\.com\/live\/([\w-]{6,})/) || [])[1];
+    const list = (url.match(/[?&]list=([\w-]+)/) || [])[1];
+    if (vid) embed = `https://www.youtube-nocookie.com/embed/${vid}?playsinline=1&rel=0&autoplay=1&hl=${isEn() ? "en" : "zh-TW"}${isEn() ? "&cc_load_policy=1&cc_lang_pref=en" : ""}`;
+    else if (list) embed = `https://www.youtube-nocookie.com/embed/videoseries?list=${list}&playsinline=1&rel=0&autoplay=1`;
+    else if (url.includes("facebook.com")) embed = `https://www.facebook.com/plugins/video.php?href=${encodeURIComponent(url)}&show_text=false&autoplay=true`;
+    if (!embed) { openLiveMeetingModal(ev); return; }
+    closeLecturePlayer();
+    const wrap = document.createElement("div");
+    wrap.id = "lecturePlayerModal"; wrap.className = "modal-backdrop open"; wrap.setAttribute("role", "dialog");
+    wrap.innerHTML = `
+      <div class="modal-box" style="max-width:920px;width:94vw;">
+        <div class="modal-head">
+          <h3>${escapeHtml(liveTitleName(ev))}</h3>
+          <button type="button" class="btn-ghost" id="closeLecturePlayerBtn">${L("關閉", "Close")}</button>
+        </div>
+        <p class="series-meta" style="margin:0 0 10px;">${escapeHtml(liveOrgName(ev))} ・ ${escapeHtml(formatLiveTime(ev.startTime))}</p>
+        <div style="position:relative;padding-top:56.25%;background:#000;border-radius:12px;overflow:hidden;">
+          <iframe src="${embed}" title="${escapeHtml(liveTitleName(ev))}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen style="position:absolute;inset:0;width:100%;height:100%;border:0;"></iframe>
+        </div>
+      </div>`;
+    document.body.appendChild(wrap);
+    wrap.addEventListener("click", (e) => { if (e.target === wrap) closeLecturePlayer(); });
+    const btn = document.getElementById("closeLecturePlayerBtn");
+    if (btn) btn.addEventListener("click", closeLecturePlayer);
   }
 
   // 系列講座站內播放（嵌入 YouTube，不跳出網站）
@@ -2876,6 +2911,12 @@
         const id = btn.getAttribute("data-open-meeting");
         const ev = (appState.liveEvents || []).find((x) => x.id === id);
         if (ev) openLiveMeetingModal(ev);
+      });
+    });
+    root.querySelectorAll("[data-open-live]").forEach((el) => {
+      el.addEventListener("click", () => {
+        const ev = (appState.liveEvents || []).find((x) => x.id === el.getAttribute("data-open-live"));
+        if (ev) openLivePlayer(ev);
       });
     });
     root.querySelectorAll("[data-ics-id]").forEach((btn) => {
