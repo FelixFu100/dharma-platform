@@ -149,9 +149,32 @@
     return en ? { ...s, shortTitle: en.title, title: en.title, tagline: en.tagline, summary: "" } : s;
   }
 
+  const LECTURE_DESCS = {
+    "法鼓講堂特別講座：世界佛教系列": "法鼓講堂邀請各國佛教領袖與學者，分享世界佛教的多元面貌與慈悲實踐。",
+    "111 心靈環保講座－跨領域探討": "法鼓山心靈環保講座，跨領域探討教育、關懷與生命議題，落實心靈環保於生活。",
+    "2026「未來與希望」系列講座・佛光山惠中寺": "佛光山惠中寺年度名人講座，邀請各界專業人士分享人生智慧與未來展望。",
+    "2025「未來與希望」系列講座【向前有路】・佛光山惠中寺": "佛光山惠中寺「向前有路」名人講座，各界講者分享光明在望的人生方向。",
+    "人間佛教經典論壇・佛光山桃園講堂": "佛光山桃園講堂人間佛教經典論壇，以經典智慧回應現代生活的煩惱與抉擇。",
+    "2024 年人間佛教系列講座・佛光山潮州講堂": "佛光山潮州講堂人間佛教系列講座，法師與居士分享佛法生活化。",
+    "第 55 季法寶講座・佛光山法寶堂": "佛光山法寶堂法寶講座，法師主講人間佛教與修行生活。"
+  };
+  function lectureSeriesList() {
+    const groups = Array.isArray(window.DHARMA_LECTURES) ? window.DHARMA_LECTURES : [];
+    return groups.map((g, gi) => ({
+      id: `lecture-group-${gi}`,
+      title: g.title,
+      masterId: g.org === "ddm" ? "ddm-lectures" : "fgs-lectures",
+      sutraId: "humanistic-lectures",
+      type: "collection",
+      lectureSeries: true,
+      year: "系列講座",
+      description: LECTURE_DESCS[g.title] || "人間佛教系列講座，法師、在家居士與各界專業人士主講。",
+      episodes: g.episodes.map((ep) => ({ title: ep.title, videoId: ep.videoId, channel: g.title }))
+    }));
+  }
   function getAllSeries() {
     const pods = Array.isArray(window.DHARMA_PODCASTS) ? window.DHARMA_PODCASTS : [];
-    return [...pods, ...window.DHARMA_DATA.series, ...appState.user.customSeries].map(localizeSeries);
+    return [...pods, ...window.DHARMA_DATA.series.filter((s) => s.sutraId !== "humanistic-lectures"), ...lectureSeriesList(), ...appState.user.customSeries].map(localizeSeries);
   }
 
   function getPracticeSeries() {
@@ -883,8 +906,8 @@
         <section class="group-block">
           <div class="group-block-head"><h3>${escapeHtml(g.title)}</h3><span class="series-meta">${g.episodes.length} ${L("講", "talks")}</span></div>
           <div class="lecture-tiles">
-            ${g.episodes.map((ep) => `
-              <button type="button" class="lecture-tile" data-lecture-video="${escapeHtml(ep.videoId)}" data-lecture-title="${escapeHtml(ep.title)}" data-lecture-group="${escapeHtml(g.title)}">
+            ${g.episodes.map((ep, epIdx) => `
+              <button type="button" class="lecture-tile" data-open-series="lecture-group-${groups.indexOf(g)}" data-open-ep="${epIdx + 1}">
                 <span class="lecture-tile-title">${escapeHtml(ep.title)}</span>
                 <span class="lecture-tile-play">▶ ${L("觀看", "Watch")}</span>
               </button>`).join("")}
@@ -986,7 +1009,7 @@
         </div>
         <div class="lecture-tiles">
           ${top3.map((ep, idx) => `
-            <button type="button" class="lecture-tile" data-lecture-video="${escapeHtml(ep.videoId)}" data-lecture-title="${escapeHtml(ep.title)}" data-lecture-group="${escapeHtml(g2026.title)}">
+            <button type="button" class="lecture-tile" data-open-series="lecture-group-${groups.indexOf(g2026)}" data-open-ep="${idx + 1}">
               <span class="hot-rank-badge">TOP ${idx + 1}</span>
               <span class="lecture-tile-title">${escapeHtml(ep.title)}</span>
               <span class="lecture-tile-play">▶ ${L("觀看", "Watch")}</span>
@@ -1829,7 +1852,7 @@
               <div class="player-controls">
                 <div class="controls-row">
                   <button type="button" class="btn-secondary" id="prevEpBtn" ${currentEp <= 1 ? "disabled" : ""}>${L("上一集", "← Previous")}</button>
-                  <strong style="font-size:0.95rem;">${isEn() ? `Episode ${currentEp} / ${totalEps}` : `第 ${currentEp} / ${totalEps} ${series.type === "collection" ? "首" : "集"}`}</strong>
+                  <strong style="font-size:0.95rem;">${isEn() ? `Episode ${currentEp} / ${totalEps}` : `第 ${currentEp} / ${totalEps} ${series.type === "collection" && !series.lectureSeries ? "首" : "集"}`}</strong>
                   <button type="button" class="btn-secondary" id="nextEpBtn" ${currentEp >= totalEps ? "disabled" : ""}>${L("下一集", "Next →")}</button>
                 </div>
 
@@ -1865,7 +1888,7 @@
 
         <aside class="episode-panel">
           <div class="episode-panel-head">
-            <h3>${series.type === "collection" ? L("點選版本切換播放", "Tap a version to switch") : L("點選集數切換", "Tap an episode to switch")}</h3>
+            <h3>${series.type === "collection" && !series.lectureSeries ? L("點選版本切換播放", "Tap a version to switch") : L("點選集數切換", "Tap an episode to switch")}</h3>
             <span class="badge badge-done">${L("已完成", "Finished")} ${prog.doneCount}/${totalEps}</span>
           </div>
 
