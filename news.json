@@ -1,6 +1,12 @@
 {
-  "updatedAt": "2026-12-21T13:10:00+08:00",
+  "updatedAt": "2026-12-21T13:25:00+08:00",
   "items": [
+    {
+      "tag": "新片",
+      "type": "new",
+      "text": "堅修法師《地藏經智慧》全28集上線，熱門頁新增「版主推薦」；進版 v3.8",
+      "targetView": "lectures"
+    },
     {
       "tag": "進版",
       "type": "notice",
@@ -33,12 +39,6 @@
       "type": "ai",
       "text": "Android 版 App 免費下載：點右上角「安裝」即可下載 APK；英文介面自動英文字幕，歡迎分享給海外朋友",
       "targetView": "lectures"
-    },
-    {
-      "tag": "直播",
-      "type": "live",
-      "text": "直播共修每日自動同步：即將開始與已直播結束分區，法鼓山優先，結束自動轉回放，不可觀看的回放自動移除",
-      "targetView": "live"
     }
   ]
 }

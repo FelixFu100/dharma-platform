@@ -1025,6 +1025,20 @@
 
       return `
         ${topHeader}
+        <div class="section-bar" style="margin:0 0 14px;">
+          <h3>⭐ ${L("版主推薦", "Editor's Pick")}</h3>
+          <span class="series-meta">${L("堅修法師《地藏經智慧》", "Ven. Jian Xiu — Wisdom of the Ksitigarbha Sutra")}</span>
+        </div>
+        <div class="cards-grid" style="margin-bottom:14px;">
+          <article class="simple-card" data-open-series="jianxiu-dizang-wisdom" data-open-ep="28">
+            <div class="simple-card-top"><span class="hot-rank-badge">${L("版主推薦", "Editor's Pick")}</span></div>
+            <h4 class="series-title">${L("堅修法師《地藏經智慧》為什麼沒惡意，講話卻像在吵架？解開你的「膝蓋反應」（第28集）", "Ven. Jian Xiu: Why Do We Sound Like We're Arguing When We Mean No Harm? (Ep. 28)")}</h4>
+            <div class="card-action-row">
+              <span class="series-meta">${L("堅修法師 ・ 地藏經智慧系列", "Ven. Jian Xiu ・ Ksitigarbha Sutra Wisdom")}</span>
+              <span class="card-play-pill">${L("立即觀看", "Watch Now")}</span>
+            </div>
+          </article>
+        </div>
         ${livePinCards ? `<div class="cards-grid" style="margin-bottom:14px;">${livePinCards}</div>` : ""}
         ${(() => {
           const groups = Array.isArray(window.DHARMA_LECTURES) ? window.DHARMA_LECTURES : [];
