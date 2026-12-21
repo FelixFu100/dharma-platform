@@ -832,6 +832,7 @@
       ${renderModernHero()}
 
       <div class="mode-tabs-4" role="tablist" aria-label="${L("講經分類方式", "Lecture browsing")}">
+        <button type="button" class="mode-tab-btn ${appState.lectureSubView === "series-lectures" ? "active" : ""}" data-lecture-sub="series-lectures">${L("系列講座", "Lecture Series")}</button>
         <button type="button" class="mode-tab-btn ${appState.lectureSubView === "hot" ? "active" : ""}" data-lecture-sub="hot">${escapeHtml(tr("tabHot"))}</button>
         <button type="button" class="mode-tab-btn ${appState.lectureSubView === "sutras" ? "active" : ""}" data-lecture-sub="sutras">${escapeHtml(tr("tabSutras"))}</button>
         <button type="button" class="mode-tab-btn ${appState.lectureSubView === "masters" ? "active" : ""}" data-lecture-sub="masters">${escapeHtml(tr("tabMasters"))}</button>
@@ -873,6 +874,22 @@
         </div>
         <div class="cards-grid">${matched.map(renderSimpleCard).join("")}</div>
       `;
+    }
+
+    // 分頁：系列講座・人間佛教（法鼓山在前、佛光山在後，不列入依主題講經）
+    if (appState.lectureSubView === "series-lectures") {
+      const items = videoLectures.filter((s) => s.sutraId === "humanistic-lectures");
+      const ddmItems = items.filter((s) => s.masterId === "ddm-lectures");
+      const fgsItems = items.filter((s) => s.masterId !== "ddm-lectures");
+      const section = (title, list) => list.length ? `
+        <section class="group-block">
+          <div class="group-block-head"><h3>${title}</h3><span class="series-meta">${isEn() ? `${list.length} series` : `共 ${list.length} 組`}</span></div>
+          <div class="cards-grid">${list.map(renderSimpleCard).join("")}</div>
+        </section>` : "";
+      return `${topHeader}
+        <div class="podcast-banner-box">${L("人間佛教生活講座：主講者含法師、在家居士與各界專業人士，不是生硬講經，輕鬆聽、生活用。", "Humanistic Buddhism lectures by monastics, lay practitioners and professionals — practical wisdom for daily life.")}</div>
+        ${section(L("法鼓山系列講座", "Dharma Drum Mountain Lecture Series"), ddmItems)}
+        ${section(L("佛光山系列講座", "Fo Guang Shan Lecture Series"), fgsItems)}`;
     }
 
     // 分頁 0：熱門影片 Top 12（全站點閱最高前 12 名，含法鼓山 6 部＋諸山大德 6 部）
@@ -1028,7 +1045,7 @@
       }
 
       const isEnLang = (appState.user.lang || "zh-Hant") === "en";
-      const tilesHtml = window.DHARMA_DATA.sutras.map(localizeSutra)
+      const tilesHtml = window.DHARMA_DATA.sutras.filter((s) => s.id !== "humanistic-lectures").map(localizeSutra)
         .map((s) => {
           const cnt = videoLectures.filter((item) => item.sutraId === s.id).length;
           if (cnt === 0) return "";
