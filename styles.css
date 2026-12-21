@@ -3453,3 +3453,21 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
   .series-card:hover, .live-card:hover { transform: none; }
 }
+
+/* 熱門影片卡片收藏星號：透明底，避免夜間模式出現白色方塊 */
+.fav-heart-btn {
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  min-width: 48px;
+  min-height: 48px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  font-size: 1.35rem;
+  line-height: 1;
+  flex-shrink: 0;
+}
+.fav-heart-btn:hover { color: var(--text-primary); }
+.fav-heart-btn.is-fav { color: var(--seal-red); }
