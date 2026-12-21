@@ -894,12 +894,52 @@
         })
         .join("");
 
+      const nowHot = new Date();
+      const liveNowList = (appState.liveEvents || []).filter((ev) => liveEventStatus(ev, nowHot) === "live");
+      const endedTop3 = (appState.liveEvents || [])
+        .filter((ev) => liveEventStatus(ev, nowHot) === "ended")
+        .sort((a, b) => new Date(b.startTime) - new Date(a.startTime))
+        .slice(0, 3);
+      const livePinCards = liveNowList
+        .map((ev) => `
+            <a class="simple-card hot-live-pin" href="${escapeHtml(safeHttpUrl(ev.url) || "#")}" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">
+              <div class="simple-card-top">
+                <span class="live-now-badge"><span class="live-now-dot"></span>${L("LIVE 直播中", "LIVE NOW")}</span>
+              </div>
+              <h4 class="series-title">${escapeHtml(liveTitleName(ev))}</h4>
+              <div class="card-action-row">
+                <span class="series-meta">${escapeHtml(liveOrgName(ev))} ・ ${escapeHtml(formatLiveTime(ev.startTime))}</span>
+                <span class="card-play-pill">${L("進入直播 ↗", "Join Live ↗")}</span>
+              </div>
+            </a>`)
+        .join("");
+      const endedCards = endedTop3
+        .map((ev, idx) => `
+            <a class="simple-card" href="${escapeHtml(safeHttpUrl(ev.url) || "#")}" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">
+              <div class="simple-card-top">
+                <span class="hot-rank-badge">${L("回放", "Replay")} TOP ${idx + 1}</span>
+              </div>
+              <h4 class="series-title">${escapeHtml(liveTitleName(ev))}</h4>
+              <div class="card-action-row">
+                <span class="series-meta">${escapeHtml(liveOrgName(ev))} ・ ${escapeHtml(formatLiveTime(ev.startTime))}</span>
+                <span class="card-play-pill">${L("觀看回放 ↗", "Watch Replay ↗")}</span>
+              </div>
+            </a>`)
+        .join("");
+
       return `
         ${topHeader}
+        ${livePinCards ? `<div class="cards-grid" style="margin-bottom:14px;">${livePinCards}</div>` : ""}
         <div class="podcast-banner-box">
           ${isEn() ? "<strong>Most Watched (Top 20)</strong>: The 20 most-viewed classic lectures on this platform." : "<strong>全站熱門點閱榜（Top 20）</strong>：依本平台所收錄影音實際點閱人氣精選前 20 部經典講記。"}
         </div>
         <div class="cards-grid">${hotCards}</div>
+        ${endedCards ? `
+        <div class="section-bar" style="margin-top:22px;">
+          <h3>📺 ${L("已直播結束 Top 3", "Recent Livestream Replays Top 3")}</h3>
+          <span class="series-meta">${L("每週日固定確認更新", "Reviewed every Sunday")}</span>
+        </div>
+        <div class="cards-grid">${endedCards}</div>` : ""}
       `;
     }
 
@@ -1241,7 +1281,7 @@
         <span class="series-meta">${L("每日自動同步各道場官方頻道・結束自動轉至回放區", "Synced daily from official temple channels · Ended streams move to replays")}</span>
       </div>
       <div class="podcast-banner-box">
-        ${isEn() ? "Real YouTube / Facebook live streams from <strong>Dharma Drum Mountain, Fo Guang Shan and their branch temples</strong>. Each temple is listed separately, up to 3 recent streams; ended streams move to the replay section automatically. Tap <strong>🔔 Reminder</strong> to be notified before a stream starts." : "彙整<strong>法鼓山、佛光山及各分院分寺</strong>之 YouTube／Facebook 真實直播場次，每個道場為獨立單位、最多列最近 3 筆；直播結束後自動移至「已直播結束」回放區。點選 <strong>🔔 提醒</strong> 可於開播前準時通知。"}
+        ${isEn() ? "Real YouTube / Facebook live streams from <strong>Dharma Drum Mountain, Fo Guang Shan and their branch temples</strong>. Ended streams move to the replay section automatically. Tap <strong>🔔 Reminder</strong> to be notified before a stream starts." : "彙整<strong>法鼓山、佛光山及各分院分寺</strong>之 YouTube／Facebook 真實直播場次；直播結束後自動移至「已直播結束」回放區。點選 <strong>🔔 提醒</strong> 可於開播前準時通知。"}
       </div>
       ${renderSection(L("即將開始（含直播中）", "Upcoming (including Live Now)"), upcomingList, L("目前沒有已驗證的即將開始直播；有新場次公布時會自動同步上來。", "No verified upcoming streams right now; new ones will appear here automatically."))}
       ${renderSection(L("已直播結束", "Ended · Replays"), endedList, L("目前尚無可回放的已結束直播。", "No ended streams available for replay yet."))}
@@ -3328,7 +3368,7 @@
           updateLiveNowBadges();
           const board = document.getElementById("newsBoard");
           if (board) board.innerHTML = renderNewsBoardRows();
-          if (appState.view === "live") renderCurrentView();
+          if (appState.view === "live" || (appState.view === "lectures" && appState.lectureSubView === "hot")) renderCurrentView();
         }
       })
       .catch(() => {});
@@ -3448,7 +3488,7 @@
       updateLiveNowBadges();
       const board = document.getElementById("newsBoard");
       if (board) board.innerHTML = renderNewsBoardRows();
-      if (appState.view === "live") renderCurrentView();
+      if (appState.view === "live" || (appState.view === "lectures" && appState.lectureSubView === "hot")) renderCurrentView();
     }, 60000);
   });
 })();
