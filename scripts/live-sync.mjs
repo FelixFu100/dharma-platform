@@ -107,13 +107,25 @@ async function main() {
   }
 
   const now = new Date();
+  // 已結束場次逐一確認回放仍可公開觀看；私人/已刪除影片直接移除，不留死連結。
+  const playable = [];
+  for (const ev of [...existing, ...newlyFound]) {
+    if (eventEnd(ev) <= now && /youtube\.com\/watch/.test(ev.url || "")) {
+      const html = await fetchHtml(ev.url);
+      if (html.includes('"reason":"Private video"') || html.includes("這是私人影片")) {
+        console.log(`Removed unavailable replay: ${ev.title}`);
+        continue;
+      }
+    }
+    playable.push(ev);
+  }
   // 自動同步場次結束超過 14 天後移除，避免回放區被舊場次佔滿；人工驗證場次保留。
-  const merged = [...existing, ...newlyFound].filter(
+  const merged = playable.filter(
     (ev) => !(ev.autoSynced && eventEnd(ev) < new Date(now.getTime() - 14 * 86400000))
   );
   const capped = capPerUnit(merged, now);
 
-  if (newlyFound.length > 0 || capped.length !== existing.length) {
+  if (newlyFound.length > 0 || capped.length !== existing.length || playable.length !== existing.length + newlyFound.length) {
     liveJson.updatedAt = now.toISOString();
     liveJson.events = capped;
     fs.writeFileSync(liveFile, JSON.stringify(liveJson, null, 2) + "\n", "utf8");
