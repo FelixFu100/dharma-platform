@@ -6,7 +6,7 @@
 window.DHARMA_PODCASTS = [
   {
     "id": "pod-chichern-zhushan",
-    "title": "🎧【純音檔播客】《禪心修慧》面對困境的智慧（繼程法師著・竺山禪院）",
+    "title": "《禪心修慧》面對困境的智慧（繼程法師著・竺山禪院）",
     "masterId": "chi-chern",
     "sutraId": "life-buddhism",
     "sect": "chan",
@@ -59,7 +59,7 @@ window.DHARMA_PODCASTS = [
   },
   {
     "id": "pod-shengyen-diamond",
-    "title": "🎧【純音檔播客】聖嚴法師《金剛經》講記（官方經典學院・全17集）",
+    "title": "聖嚴法師《金剛經》講記（官方經典學院・全17集）",
     "masterId": "shengyen",
     "sutraId": "prajna",
     "sect": "chan",
@@ -162,7 +162,7 @@ window.DHARMA_PODCASTS = [
   },
   {
     "id": "pod-shengyen-heart",
-    "title": "🎧【純音檔播客】聖嚴法師《心經》講記（官方經典學院・全12集）",
+    "title": "聖嚴法師《心經》講記（官方經典學院・全12集）",
     "masterId": "shengyen",
     "sutraId": "prajna",
     "sect": "chan",
@@ -240,7 +240,7 @@ window.DHARMA_PODCASTS = [
   },
   {
     "id": "pod-shengyen-zhengdaoge",
-    "title": "🎧【純音檔播客】聖嚴法師《永嘉大師證道歌》（官方經典學院・全36集）",
+    "title": "聖嚴法師《永嘉大師證道歌》（官方經典學院・全36集）",
     "masterId": "shengyen",
     "sutraId": "chan-patriarchs",
     "sect": "chan",
@@ -438,7 +438,7 @@ window.DHARMA_PODCASTS = [
   },
   {
     "id": "pod-shengyen-yuanjue",
-    "title": "🎧【純音檔播客】聖嚴法師《大方廣圓覺經》（官方經典學院・全76集）",
+    "title": "聖嚴法師《大方廣圓覺經》（官方經典學院・全76集）",
     "masterId": "shengyen",
     "sutraId": "huayan-yuanjue",
     "sect": "chan",
@@ -836,7 +836,7 @@ window.DHARMA_PODCASTS = [
   },
   {
     "id": "pod-shengyen-lotus",
-    "title": "🎧【純音檔播客】聖嚴法師《妙法蓮華經》講記（官方經典學院・全55集）",
+    "title": "聖嚴法師《妙法蓮華經》講記（官方經典學院・全55集）",
     "masterId": "shengyen",
     "sutraId": "mahayana-sutras",
     "sect": "chan",
@@ -1129,7 +1129,7 @@ window.DHARMA_PODCASTS = [
   },
   {
     "id": "pod-shengyen-vimalakirti",
-    "title": "🎧【純音檔播客】聖嚴法師《維摩經》講記（官方經典學院・全12集）",
+    "title": "聖嚴法師《維摩經》講記（官方經典學院・全12集）",
     "masterId": "shengyen",
     "sutraId": "mahayana-sutras",
     "sect": "chan",
@@ -1207,7 +1207,7 @@ window.DHARMA_PODCASTS = [
   },
   {
     "id": "pod-shengyen-pureland-sutras",
-    "title": "🎧【純音檔播客】聖嚴法師《無量壽經》與《阿彌陀經》講記（官方全15集）",
+    "title": "聖嚴法師《無量壽經》與《阿彌陀經》講記（官方全15集）",
     "masterId": "shengyen",
     "sutraId": "pureland-teachings",
     "sect": "dual",
@@ -1300,7 +1300,7 @@ window.DHARMA_PODCASTS = [
   },
   {
     "id": "pod-shengyen-ksitigarbha",
-    "title": "🎧【純音檔播客】聖嚴法師《地藏菩薩本願經》（官方經典學院・全18集）",
+    "title": "聖嚴法師《地藏菩薩本願經》（官方經典學院・全18集）",
     "masterId": "shengyen",
     "sutraId": "bodhisattva-vows",
     "sect": "dual",
@@ -1408,7 +1408,7 @@ window.DHARMA_PODCASTS = [
   },
   {
     "id": "pod-shengyen-chan-life",
-    "title": "🎧【純音檔有聲書】聖嚴法師《禪的生活》與《動靜皆自在》（官方全42集）",
+    "title": "聖嚴法師《禪的生活》與《動靜皆自在》（官方全42集）",
     "masterId": "shengyen",
     "sutraId": "chan-mozhao-huatou",
     "sect": "chan",
@@ -1636,7 +1636,7 @@ window.DHARMA_PODCASTS = [
   },
   {
     "id": "pod-shengyen-chan-wu",
-    "title": "🎧【純音檔有聲書】聖嚴法師《禪與悟》與《禪的世界》（官方全48集）",
+    "title": "聖嚴法師《禪與悟》與《禪的世界》（官方全48集）",
     "masterId": "shengyen",
     "sutraId": "chan-mozhao-huatou",
     "sect": "chan",
@@ -1894,7 +1894,7 @@ window.DHARMA_PODCASTS = [
   },
   {
     "id": "pod-shengyen-teach-pureland",
-    "title": "🎧【純音檔有聲書】《聖嚴法師教淨土法門》（官方全25集）",
+    "title": "《聖嚴法師教淨土法門》（官方全25集）",
     "masterId": "shengyen",
     "sutraId": "pureland-teachings",
     "sect": "dual",
@@ -2037,7 +2037,7 @@ window.DHARMA_PODCASTS = [
   },
   {
     "id": "pod-shengyen-qa-intro",
-    "title": "🎧【純音檔播客】聖嚴法師《答客問》與《正信的佛教》（官方全31集）",
+    "title": "聖嚴法師《答客問》與《正信的佛教》（官方全31集）",
     "masterId": "shengyen",
     "sutraId": "life-buddhism",
     "sect": "chan",
@@ -2210,7 +2210,7 @@ window.DHARMA_PODCASTS = [
   },
   {
     "id": "pod-shengyen-xuefo-qunyi",
-    "title": "🎧【純音檔有聲書】聖嚴法師《學佛群疑》（官方全20集）",
+    "title": "聖嚴法師《學佛群疑》（官方全20集）",
     "masterId": "shengyen",
     "sutraId": "life-buddhism",
     "sect": "chan",
@@ -2328,7 +2328,7 @@ window.DHARMA_PODCASTS = [
   },
   {
     "id": "pod-shengyen-fojiao-rumen",
-    "title": "🎧【純音檔有聲書】聖嚴法師《佛教入門》（官方全20集）",
+    "title": "聖嚴法師《佛教入門》（官方全20集）",
     "masterId": "shengyen",
     "sutraId": "life-buddhism",
     "sect": "chan",
@@ -2446,7 +2446,7 @@ window.DHARMA_PODCASTS = [
   },
   {
     "id": "pod-ddm-chanbuchan",
-    "title": "🎧【純音檔播客】法鼓山《心裡有軌：禪，不纏》日常禪修問答（精選30集）",
+    "title": "法鼓山《心裡有軌：禪，不纏》日常禪修問答（精選30集）",
     "masterId": "ddm-sangha",
     "sutraId": "chan-mozhao-huatou",
     "sect": "chan",
@@ -2614,7 +2614,7 @@ window.DHARMA_PODCASTS = [
   },
   {
     "id": "pod-ddm-zizaiyu",
-    "title": "🎧【純音檔播客】《聖嚴法師自在語》國語版（最新108集）",
+    "title": "《聖嚴法師自在語》國語版（最新108集）",
     "masterId": "ddm-sangha",
     "sutraId": "life-buddhism",
     "sect": "chan",
@@ -3172,7 +3172,7 @@ window.DHARMA_PODCASTS = [
   },
   {
     "id": "pod-ddm-wuliao",
-    "title": "🎧【純音檔播客】法鼓山《吾聊有聊》法師對談（最新30集）",
+    "title": "法鼓山《吾聊有聊》法師對談（最新30集）",
     "masterId": "ddm-sangha",
     "sutraId": "life-buddhism",
     "sect": "chan",
@@ -3340,7 +3340,7 @@ window.DHARMA_PODCASTS = [
   },
   {
     "id": "pod-jianhui-zhiguan",
-    "title": "🎧【純音檔播客】見輝法師《秒懂止觀禪修》＆《楞嚴精進禪七》（官方全47集）",
+    "title": "見輝法師《秒懂止觀禪修》＆《楞嚴精進禪七》（官方全47集）",
     "masterId": "jian-hui",
     "sutraId": "chan-mozhao-huatou",
     "sect": "chan",
@@ -3592,7 +3592,7 @@ window.DHARMA_PODCASTS = [
   },
   {
     "id": "pod-jianhui-chant",
-    "title": "🎧【純音檔播客】見輝法師讀誦經典（金剛經・心經・普門品・楞嚴經｜13集）",
+    "title": "見輝法師讀誦經典（金剛經・心經・普門品・楞嚴經｜13集）",
     "masterId": "jian-hui",
     "sutraId": "prajna",
     "sect": "chan",
@@ -3674,7 +3674,7 @@ window.DHARMA_PODCASTS = [
   },
   {
     "id": "pod-fgs-juepei-distance",
-    "title": "【純音播客】覺培法師《我們與佛的距離：佛法精要＆金剛經》（全24集）",
+    "title": "覺培法師《我們與佛的距離：佛法精要＆金剛經》（全24集）",
     "masterId": "jue-pei",
     "sutraId": "prajna",
     "sect": "chan",
@@ -3810,7 +3810,7 @@ window.DHARMA_PODCASTS = [
   },
   {
     "id": "pod-fgs-huizhao-masters",
-    "title": "【佛光山純音】慧昭法師・心保和尚・慧傳法師法會開示（15集）",
+    "title": "慧昭法師・心保和尚・慧傳法師法會開示（15集）",
     "masterId": "hui-zhao",
     "sutraId": "life-buddhism",
     "sect": "chan",
@@ -3901,7 +3901,7 @@ window.DHARMA_PODCASTS = [
   },
   {
     "id": "pod-fgs-miaoguang",
-    "title": "【佛光山純音】妙光法師藥師法會開示精選（2集）",
+    "title": "妙光法師藥師法會開示精選（2集）",
     "masterId": "miao-guang",
     "sutraId": "life-buddhism",
     "sect": "chan",
@@ -3927,7 +3927,7 @@ window.DHARMA_PODCASTS = [
   },
   {
     "id": "pod-fgs-nanping-all",
-    "title": "【佛光山純音】《南屏之音》佛光山法師群佛法開示（30集）",
+    "title": "《南屏之音》佛光山法師群佛法開示（30集）",
     "masterId": "hsing-yun",
     "sutraId": "life-buddhism",
     "sect": "chan",
@@ -4093,7 +4093,7 @@ window.DHARMA_PODCASTS = [
   },
   {
     "id": "pod-fgs-fushansi-full",
-    "title": "【佛光山純音】彰化福山寺《就是FuLL》人間佛教與佛門行儀（40集）",
+    "title": "彰化福山寺《就是FuLL》人間佛教與佛門行儀（40集）",
     "masterId": "hsing-yun",
     "sutraId": "life-buddhism",
     "sect": "chan",
@@ -4309,7 +4309,7 @@ window.DHARMA_PODCASTS = [
   },
   {
     "id": "pod-fgs-banqiao-turn",
-    "title": "【佛光山純音】板橋講堂《轉角・轉念・轉機》生活佛法（全20集）",
+    "title": "板橋講堂《轉角・轉念・轉機》生活佛法（全20集）",
     "masterId": "hsing-yun",
     "sutraId": "life-buddhism",
     "sect": "chan",
@@ -4425,7 +4425,7 @@ window.DHARMA_PODCASTS = [
   },
   {
     "id": "pod-fgs-xingyun-star",
-    "title": "【佛光山純音】《永恆的星：話說星雲大師》（全6集深度長講）",
+    "title": "《永恆的星：話說星雲大師》（全6集深度長講）",
     "masterId": "hsing-yun",
     "sutraId": "life-buddhism",
     "sect": "chan",
@@ -4471,7 +4471,7 @@ window.DHARMA_PODCASTS = [
   },
   {
     "id": "pod-fgs-chanyue",
-    "title": "【佛光山純音】《禪悅之聲》導讀星雲大師著作（全76集）",
+    "title": "《禪悅之聲》導讀星雲大師著作（全76集）",
     "masterId": "hsing-yun",
     "sutraId": "life-buddhism",
     "sect": "chan",
@@ -4867,7 +4867,7 @@ window.DHARMA_PODCASTS = [
   },
   {
     "id": "pod-fgs-conglai",
-    "title": "【佛光山純音】《叢來沒聽過》佛光山叢林學院（最新30集）",
+    "title": "《叢來沒聽過》佛光山叢林學院（最新30集）",
     "masterId": "hsing-yun",
     "sutraId": "life-buddhism",
     "sect": "chan",
@@ -5033,7 +5033,7 @@ window.DHARMA_PODCASTS = [
   },
   {
     "id": "pod-practice-nianfo",
-    "title": "【純音念佛】優美配樂・華樂六字佛號・慧律法師四字念佛",
+    "title": "優美配樂・華樂六字佛號・慧律法師四字念佛",
     "masterId": "practice-sangha",
     "sutraId": "pureland-teachings",
     "sect": "pureland",
@@ -5065,7 +5065,7 @@ window.DHARMA_PODCASTS = [
   },
   {
     "id": "pod-practice-mantra",
-    "title": "【純音持咒】楞嚴咒七遍・漢傳大悲咒・六字大明咒・分段背誦",
+    "title": "楞嚴咒七遍・漢傳大悲咒・六字大明咒・分段背誦",
     "masterId": "practice-sangha",
     "sutraId": "shurangama",
     "sect": "dual",
@@ -5177,7 +5177,7 @@ window.DHARMA_PODCASTS = [
   },
   {
     "id": "pod-practice-morning",
-    "title": "【純音早晚課】早課楞嚴大悲・法鼓山心經108遍・阿彌陀經晚課",
+    "title": "早課楞嚴大悲・法鼓山心經108遍・阿彌陀經晚課",
     "masterId": "practice-sangha",
     "sutraId": "pureland-teachings",
     "sect": "dual",
@@ -5229,7 +5229,7 @@ window.DHARMA_PODCASTS = [
   },
   {
     "id": "pod-practice-puja",
-    "title": "【純音共修】八十八佛・法鼓山金剛經＆普門品・地藏經・普賢行願",
+    "title": "八十八佛・法鼓山金剛經＆普門品・地藏經・普賢行願",
     "masterId": "practice-sangha",
     "sutraId": "bodhisattva-vows",
     "sect": "dual",
@@ -5306,7 +5306,7 @@ window.DHARMA_PODCASTS = [
   },
   {
     "id": "pod-practice-meditation",
-    "title": "【純音禪修】法鼓山《心裡有軌》身心放鬆與生活禪覺察",
+    "title": "法鼓山《心裡有軌》身心放鬆與生活禪覺察",
     "masterId": "ddm-sangha",
     "sutraId": "chan-mozhao-huatou",
     "sect": "chan",
@@ -5369,7 +5369,7 @@ window.DHARMA_PODCASTS = [
   },
   {
     "id": "pod-mengcan-amitabha",
-    "title": "【純音播客】夢參老和尚《佛說阿彌陀經》原聲講記（全8集）",
+    "title": "夢參老和尚《佛說阿彌陀經》原聲講記（全8集）",
     "masterId": "meng-can",
     "sutraId": "pureland-teachings",
     "sect": "pureland",
@@ -5426,7 +5426,7 @@ window.DHARMA_PODCASTS = [
   },
   {
     "id": "pod-mengcan-puxian",
-    "title": "【純音播客】夢參老和尚《普賢行願品》原聲講記（全5集）",
+    "title": "夢參老和尚《普賢行願品》原聲講記（全5集）",
     "masterId": "meng-can",
     "sutraId": "bodhisattva-vows",
     "sect": "dual",
@@ -5468,7 +5468,7 @@ window.DHARMA_PODCASTS = [
   },
   {
     "id": "pod-yinguang-wenchao",
-    "title": "【純音有聲書】《印光大師文鈔全集擷錄》淨宗祖師法語（全44集）",
+    "title": "《印光大師文鈔全集擷錄》淨宗祖師法語（全44集）",
     "masterId": "yin-guang",
     "sutraId": "pureland-teachings",
     "sect": "pureland",
@@ -5705,7 +5705,7 @@ window.DHARMA_PODCASTS = [
   },
   {
     "id": "pod-jingjie-amitabha-yaojie",
-    "title": "【純音播客】淨界法師《佛說阿彌陀經要解》講記（全38集）",
+    "title": "淨界法師《佛說阿彌陀經要解》講記（全38集）",
     "masterId": "jing-jie",
     "sutraId": "pureland-teachings",
     "sect": "pureland",
@@ -5912,7 +5912,7 @@ window.DHARMA_PODCASTS = [
   },
   {
     "id": "pod-huilu-qixinlun",
-    "title": "【純音播客】慧律法師《大乘起信論講義》（全26集）",
+    "title": "慧律法師《大乘起信論講義》（全26集）",
     "masterId": "hui-lu",
     "sutraId": "mahayana-sutras",
     "sect": "dual",
@@ -6059,7 +6059,7 @@ window.DHARMA_PODCASTS = [
   },
   {
     "id": "pod-huilu-tanjing",
-    "title": "【純音播客】慧律法師《六祖壇經》精選開示（全18集）",
+    "title": "慧律法師《六祖壇經》精選開示（全18集）",
     "masterId": "hui-lu",
     "sutraId": "chan-patriarchs",
     "sect": "chan",
