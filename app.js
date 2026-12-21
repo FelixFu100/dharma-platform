@@ -131,9 +131,26 @@
       .replace(/'/g, "&#39;");
   }
 
+  // 英文介面：目錄標題／法師名／主題標語換成英文（en-data.js）
+  function localizeSeries(s) {
+    if (!isEn() || !window.DHARMA_EN) return s;
+    const en = window.DHARMA_EN.series[s.id];
+    return en ? { ...s, title: en, titleZh: s.title } : s;
+  }
+  function localizeMaster(m) {
+    if (!isEn() || !window.DHARMA_EN || !m) return m;
+    const en = window.DHARMA_EN.masters[m.id];
+    return en ? { ...m, name: en.name, title: en.role, bio: "", lineage: "", monastery: "" } : m;
+  }
+  function localizeSutra(s) {
+    if (!isEn() || !window.DHARMA_EN || !s) return s;
+    const en = window.DHARMA_EN.sutras[s.id];
+    return en ? { ...s, shortTitle: en.title, title: en.title, tagline: en.tagline, summary: "" } : s;
+  }
+
   function getAllSeries() {
     const pods = Array.isArray(window.DHARMA_PODCASTS) ? window.DHARMA_PODCASTS : [];
-    return [...pods, ...window.DHARMA_DATA.series, ...appState.user.customSeries];
+    return [...pods, ...window.DHARMA_DATA.series, ...appState.user.customSeries].map(localizeSeries);
   }
 
   function getPracticeSeries() {
@@ -145,11 +162,11 @@
   }
 
   function getMasterById(id) {
-    return (
+    return localizeMaster(
       window.DHARMA_DATA.masters.find((m) => m.id === id) || {
         id: "custom-master",
-        name: id || "自訂收錄",
-        title: "漢傳佛教大德",
+        name: id || L("自訂收錄", "Custom Collection"),
+        title: L("漢傳佛教大德", "Chinese Buddhist Master"),
         sect: "dual",
         lineage: "",
         monastery: "",
@@ -160,11 +177,11 @@
   }
 
   function getSutraById(id) {
-    return (
+    return localizeSutra(
       window.DHARMA_DATA.sutras.find((s) => s.id === id) || {
         id: "treatises",
-        title: "佛法開示",
-        shortTitle: "佛法開示",
+        title: L("佛法開示", "Dharma Talks"),
+        shortTitle: L("佛法開示", "Dharma Talks"),
         sect: "dual"
       }
     );
@@ -453,6 +470,59 @@
     return { text: t, meta: m };
   }
 
+  const LIVE_ORG_EN = {
+    "佛光山台北道場": "Fo Guang Shan Taipei Vihara",
+    "佛光山惠中寺": "Fo Guang Shan Hui Chung Temple",
+    "佛光山普門寺": "Fo Guang Shan Pu Men Temple",
+    "佛光山桃園講堂": "Fo Guang Shan Taoyuan Lecture Hall",
+    "佛光山金光明寺": "Fo Guang Shan Jin Guang Ming Temple",
+    "法鼓山台南分院": "Dharma Drum Mountain Tainan Branch",
+    "法鼓山網路直播": "Dharma Drum Mountain Livestream",
+    "法鼓山舊金山道場": "Dharma Drum Mountain San Francisco Center",
+    "法鼓山花蓮分院": "Dharma Drum Mountain Hualien Branch",
+    "法鼓山農禪寺": "Nung Chan Monastery (DDM)",
+    "法鼓山齋明寺": "Chai Ming Monastery (DDM)"
+  };
+  function liveOrgName(ev) {
+    return isEn() ? LIVE_ORG_EN[ev.organizer] || ev.organizer || "" : ev.organizer || "";
+  }
+  function liveTitleName(ev) {
+    if (!isEn()) return ev.title || "";
+    let s = String(ev.title || "");
+    const terms = [
+      ["彌陀佛七法會", "Amitabha Buddha Recitation Retreat"],
+      ["彌陀佛七", "Amitabha Buddha Recitation Retreat"],
+      ["大悲懺法會", "Great Compassion Repentance Ceremony"],
+      ["慈悲三昧水懺法會", "Compassion Samadhi Water Repentance Ceremony"],
+      ["水陸法會", "Water and Land Dharma Assembly"],
+      ["八關齋戒佛學講座", "Eight Precepts Retreat Dharma Talk"],
+      ["人間佛教經典論壇", "Humanistic Buddhism Classics Forum"],
+      ["未來與希望", "Future and Hope"],
+      ["和諧共生", "Harmonious Coexistence"],
+      ["系列講座", "Lecture Series"],
+      ["直播系列播放清單", "livestream playlist"],
+      ["法會直播", "Ceremony Livestream"],
+      ["法會", "Ceremony"],
+      ["講座", "Lecture"],
+      ["開示", "Dharma Talk"],
+      ["上午香別", "Morning Session"],
+      ["下午香別", "Afternoon Session"],
+      ["佛光山金光明寺", "Jin Guang Ming Temple"],
+      ["佛光山桃園講堂", "Taoyuan Lecture Hall"],
+      ["佛光山惠中寺", "Hui Chung Temple"],
+      ["法鼓山台南分院", "DDM Tainan Branch"],
+      ["法鼓山", "Dharma Drum Mountain"],
+      ["佛光山", "Fo Guang Shan"],
+      ["台北道場", "Taipei Vihara"],
+      ["主講人：", "Speaker: "],
+      ["主講", "by "],
+      ["法師", "Ven. "],
+      ["年", "/"], ["月", "/"], ["日", ""]
+    ];
+    terms.forEach(([zh, en]) => { s = s.split(zh).join(en); });
+    return s.replace(/[【】《》〈〉「」]/g, " ").replace(/\s+/g, " ").trim();
+  }
+
   // 當天直播公告：直播中或今天稍後開始的場次，置頂於佈告欄
   function getTodayLiveAnnouncements() {
     const now = new Date();
@@ -471,8 +541,8 @@
           tag: status === "live" ? L("LIVE 直播中", "LIVE NOW") : L("今日直播", "Today's Live"),
           type: "live",
           text: status === "live"
-            ? L(`🔴 正在直播：${ev.organizer || ""}《${ev.title}》點此進入直播共修`, `🔴 Live now: ${ev.organizer || ""} — ${ev.title} · Tap to join`)
-            : L(`📺 今日 ${hhmm} 直播：${ev.organizer || ""}《${ev.title}》點此查看`, `📺 Today ${hhmm} live: ${ev.organizer || ""} — ${ev.title} · Tap to view`),
+            ? L(`🔴 正在直播：${ev.organizer || ""}《${ev.title}》點此進入直播共修`, `🔴 Live now: ${liveOrgName(ev)} — ${liveTitleName(ev)} · Tap to join`)
+            : L(`📺 今日 ${hhmm} 直播：${ev.organizer || ""}《${ev.title}》點此查看`, `📺 Today ${hhmm} live: ${liveOrgName(ev)} — ${liveTitleName(ev)} · Tap to view`),
           targetView: "live",
           targetLiveId: ev.id
         };
@@ -808,7 +878,7 @@
               <div class="simple-card-top">
                 <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
                   <span class="hot-rank-badge">TOP ${idx + 1}</span>
-                  <span class="hot-views-badge">🔥 ${escapeHtml(entry.label)}</span>
+                  <span class="hot-views-badge">🔥 ${escapeHtml(isEn() ? String(entry.label).replace(/([\d.]+)萬次觀看/, (m, n) => `${Math.round(parseFloat(n) * 10)}K views`).replace(/次觀看/g, " views") : entry.label)}</span>
                 </div>
                 <button type="button" class="fav-heart-btn ${fav ? "is-fav" : ""}" data-fav-id="${escapeHtml(series.id)}" aria-label="${L(L("收藏", "Favorite"), "Favorite")}">
                   ${fav ? "★" : "☆"}
@@ -905,7 +975,7 @@
       }
 
       const isEnLang = (appState.user.lang || "zh-Hant") === "en";
-      const tilesHtml = window.DHARMA_DATA.sutras
+      const tilesHtml = window.DHARMA_DATA.sutras.map(localizeSutra)
         .map((s) => {
           const cnt = videoLectures.filter((item) => item.sutraId === s.id).length;
           if (cnt === 0) return "";
@@ -954,7 +1024,7 @@
       </div>
     `;
 
-    const mastersHtml = window.DHARMA_DATA.masters
+    const mastersHtml = window.DHARMA_DATA.masters.map(localizeMaster)
       .filter((m) => appState.masterGroupFilter === "all" || getMasterGroupKey(m) === appState.masterGroupFilter)
       .map((m) => {
         const items = videoLectures.filter((s) => s.masterId === m.id);
@@ -1096,7 +1166,7 @@
     // 每個道場單位最多列 3 筆：優先最近的即將開始／直播中，其餘名額給最近結束的回放
     const byUnit = new Map();
     (appState.liveEvents || []).forEach((ev) => {
-      const unit = ev.organizer || L("其他道場", "Other Temples");
+      const unit = ev.organizer || "其他道場";
       if (!byUnit.has(unit)) byUnit.set(unit, []);
       byUnit.get(unit).push(ev);
     });
@@ -1132,10 +1202,10 @@
             <span class="live-platform-tag plat-${pKey}">${escapeHtml(platLabel[pKey] || "線上直播")}</span>
             <span class="live-status-tag status-${status}">${escapeHtml(statusLabel[status])}</span>
           </div>
-          <div class="live-unit">${escapeHtml(ev.organizer || "")}${ev.channel ? `<span class="live-channel">・${escapeHtml(ev.channel)}</span>` : ""}</div>
-          <h4 class="live-title">${escapeHtml(ev.title)}</h4>
+          <div class="live-unit">${escapeHtml(liveOrgName(ev))}${ev.channel && !isEn() ? `<span class="live-channel">・${escapeHtml(ev.channel)}</span>` : ""}</div>
+          <h4 class="live-title">${escapeHtml(liveTitleName(ev))}</h4>
           <div class="live-time-box">🕒 ${escapeHtml(timeText)}</div>
-          <p class="live-desc">${escapeHtml(ev.description || "")}</p>
+          ${isEn() ? "" : `<p class="live-desc">${escapeHtml(ev.description || "")}</p>`}
           <div class="live-actions">
             ${
               pKey === "zoom" && status !== "ended"
@@ -1186,6 +1256,8 @@
       id: "app-ddm-quanji",
       org: "法鼓山",
       name: "法鼓全集 2020 紀念版",
+      nameEn: "Master Sheng Yen Complete Works (2020 Memorial Edition)",
+      descEn: "The complete Chinese writings of Master Sheng Yen, with full-text search, bookmarks and offline reading.",
       desc: "法鼓文理學院與法鼓文化官方推出，完整收錄聖嚴法師畢生中文定稿著作，支援全文檢索、書籤與離線閱讀，是研究漢傳禪學與淨土思想必備寶典。",
       iosUrl: "https://apps.apple.com/tw/app/id6470000259",
       androidUrl: "https://play.google.com/store/apps/details?id=tw.edu.dila.fgqj"
@@ -1194,6 +1266,8 @@
       id: "app-ddm-chanmen",
       org: "法鼓山",
       name: "禪門日課",
+      nameEn: "Daily Chan Practice",
+      descEn: "Dharma Drum Mountain daily practice app: guided meditation, eight-form moving meditation, morning/evening chanting, prostrations, mantra and Buddha-name counting.",
       desc: "法鼓山官方日常定課 App，內建禪修打坐（果元法師語音引導＋引磬提醒）、八式動禪、早晚課、拜佛、持咒與念佛計數六大修持模式，支援國／粵／英三語。",
       iosUrl: "https://apps.apple.com/tw/app/id6502377282",
       androidUrl: "https://play.google.com/store/apps/details?id=fc.com.fctime"
@@ -1202,6 +1276,8 @@
       id: "app-fgs-diamond",
       org: "佛光山",
       name: "佛光山金剛經講話",
+      nameEn: "Diamond Sutra Lectures by Master Hsing Yun",
+      descEn: "The Diamond Sutra with plain-language explanation and Chinese-English parallel reading, by Master Hsing Yun.",
       desc: "星雲大師著、佛光山官方發行，完整提供《金剛經》原文、白話解說及中英對照閱讀模式，內建書籤與線上佛經釋疑功能。",
       iosUrl: "https://apps.apple.com/tw/app/id838212317",
       androidUrl: "https://play.google.com/store/apps/details?id=tw.org.fgs.diamondsutra"
@@ -1210,6 +1286,8 @@
       id: "app-fgs-xingyun",
       org: "佛光山",
       name: "星雲大師全集",
+      nameEn: "Master Hsing Yun Complete Works",
+      descEn: "Master Hsing Yun\u2019s lifetime writings on Humanistic Buddhism, fully searchable for reading anywhere.",
       desc: "收錄星雲大師畢生十二大類人間佛教著述（經義、講演集、佛光山系列、文叢與書法等），提供完整檢索與隨身閱讀體驗。",
       iosUrl: "https://apps.apple.com/tw/app/id1441930680",
       androidUrl: "https://play.google.com/store/apps/details?id=org.fgs.introbookapp"
@@ -1222,8 +1300,8 @@
 
     const subTabsHtml = `
       <div class="mode-tabs-2" role="tablist" aria-label="${L("智慧工具分類", "AI tools")}">
-        <button type="button" class="mode-tab-btn ${!isApps ? "active" : ""}" data-ai-sub="ai">✨ AI 佛法釋疑</button>
-        <button type="button" class="mode-tab-btn mode-tab-pod ${isApps ? "active" : ""}" data-ai-sub="apps">📱 精選佛法 App</button>
+        <button type="button" class="mode-tab-btn ${!isApps ? "active" : ""}" data-ai-sub="ai">✨ ${L("AI 佛法釋疑", "AI Dharma Q&A")}</button>
+        <button type="button" class="mode-tab-btn mode-tab-pod ${isApps ? "active" : ""}" data-ai-sub="apps">📱 ${L("精選佛法 App", "Buddhist Apps")}</button>
       </div>
     `;
 
@@ -1233,8 +1311,8 @@
         return `
           <section class="group-block">
             <div class="group-block-head">
-              <h3>${escapeHtml(orgName)}官方 App</h3>
-              <span class="badge">${list.length} 款</span>
+              <h3>${escapeHtml(isEn() ? (orgName === "法鼓山" ? "Dharma Drum Mountain" : "Fo Guang Shan") : orgName)}${L("官方 App", " Official Apps")}</h3>
+              <span class="badge">${list.length} ${L("款", "apps")}</span>
             </div>
             <div class="ai-tools-grid">
               ${list
@@ -1243,13 +1321,13 @@
                   const showAnd = pf === "all" || pf === "android";
                   return `
                     <article class="ai-tool-card">
-                      <span class="badge">${escapeHtml(a.org)}官方發行</span>
-                      <h4>${escapeHtml(a.name)}</h4>
-                      <p>${escapeHtml(a.desc)}</p>
+                      <span class="badge">${escapeHtml(isEn() ? (a.org === "法鼓山" ? "Dharma Drum Mountain" : "Fo Guang Shan") : a.org)}${L("官方發行", " Official")}</span>
+                      <h4>${escapeHtml(isEn() && a.nameEn ? a.nameEn : a.name)}</h4>
+                      <p>${escapeHtml(isEn() && a.descEn ? a.descEn : a.desc)}</p>
                       <div class="app-store-btns">
-                        ${showIos && a.iosUrl ? `<a href="${escapeHtml(a.iosUrl)}" target="_blank" rel="noopener noreferrer" class="store-btn store-btn-ios"> App Store 下載</a>` : ""}
+                        ${showIos && a.iosUrl ? `<a href="${escapeHtml(a.iosUrl)}" target="_blank" rel="noopener noreferrer" class="store-btn store-btn-ios"> ${L("App Store 下載", "Download on App Store")}</a>` : ""}
                         ${showIos && a.iosAltUrl ? `<a href="${escapeHtml(a.iosAltUrl)}" target="_blank" rel="noopener noreferrer" class="store-btn store-btn-ios">${escapeHtml(a.iosAltLabel || " App Store")}</a>` : ""}
-                        ${showAnd && a.androidUrl ? `<a href="${escapeHtml(a.androidUrl)}" target="_blank" rel="noopener noreferrer" class="store-btn store-btn-android">▶ Google Play 下載</a>` : ""}
+                        ${showAnd && a.androidUrl ? `<a href="${escapeHtml(a.androidUrl)}" target="_blank" rel="noopener noreferrer" class="store-btn store-btn-android">▶ ${L("Google Play 下載", "Get it on Google Play")}</a>` : ""}
                       </div>
                     </article>
                   `;
@@ -1262,11 +1340,11 @@
 
       return `
         <div class="section-bar">
-          <h3>📱 精選佛法 App 推薦</h3>
+          <h3>📱 ${L("精選佛法 App 推薦", "Recommended Buddhist Apps")}</h3>
         </div>
         ${subTabsHtml}
         <div class="lineage-pills" role="tablist" aria-label="${L("手機系統篩選", "Phone system")}">
-          <button type="button" class="lineage-pill ${pf === "all" ? "active" : ""}" data-app-plat="all">全部平台（iOS・Android）</button>
+          <button type="button" class="lineage-pill ${pf === "all" ? "active" : ""}" data-app-plat="all">${L("全部平台（iOS・Android）", "All Platforms (iOS · Android)")}</button>
           <button type="button" class="lineage-pill ${pf === "ios" ? "active" : ""}" data-app-plat="ios"> iOS (App Store)</button>
           <button type="button" class="lineage-pill ${pf === "android" ? "active" : ""}" data-app-plat="android">▶ Android (Google Play)</button>
         </div>
@@ -1277,23 +1355,23 @@
 
     return `
       <div class="section-bar">
-        <h3>✨ AI 佛法釋疑</h3>
-        <a href="https://ask.shengyen.org/" target="_blank" rel="noopener noreferrer" class="btn-secondary" style="min-height:38px;padding:6px 14px;">另開「問問聖嚴師父」全螢幕 ↗</a>
+        <h3>✨ ${L("AI 佛法釋疑", "AI Dharma Q&A")}</h3>
+        <a href="https://ask.shengyen.org/" target="_blank" rel="noopener noreferrer" class="btn-secondary" style="min-height:38px;padding:6px 14px;">${L("另開「問問聖嚴師父」全螢幕 ↗", "Open Ask Master Sheng Yen ↗")}</a>
       </div>
       ${subTabsHtml}
 
       <section class="ai-hero-card">
         <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
           <div>
-            <span class="hero-eyebrow" style="margin-bottom:6px;">法鼓山官方 AI 佛法問答</span>
-            <h3 style="margin:0 0 6px;font-family:var(--font-serif);font-size:1.25rem;">問問聖嚴師父</h3>
+            <span class="hero-eyebrow" style="margin-bottom:6px;">${L("法鼓山官方 AI 佛法問答", "Official Dharma Drum Mountain AI")}</span>
+            <h3 style="margin:0 0 6px;font-family:var(--font-serif);font-size:1.25rem;">${L("問問聖嚴師父", "Ask Master Sheng Yen")}</h3>
           </div>
-          <a href="https://ask.shengyen.org/" target="_blank" rel="noopener noreferrer" class="btn-primary" style="min-height:40px;padding:8px 16px;">前往問問聖嚴師父 ↗</a>
+          <a href="https://ask.shengyen.org/" target="_blank" rel="noopener noreferrer" class="btn-primary" style="min-height:40px;padding:8px 16px;">${L("前往問問聖嚴師父 ↗", "Ask Master Sheng Yen ↗")}</a>
         </div>
         <p style="margin:8px 0 0;font-size:0.88rem;color:var(--text-secondary);line-height:1.7;">
-          「問問聖嚴師父」是法鼓山推出的 AI 問答系統，可直接透過網頁在手機或電腦使用（免下載 App），前往
-          <a href="https://ask.shengyen.org/" target="_blank" rel="noopener noreferrer" style="color:var(--seal-red);text-decoration:underline;">問問聖嚴師父（ask.shengyen.org）</a>
-          就能開始提問。
+          ${isEn() ? "Ask Master Sheng Yen is Dharma Drum Mountain's AI Q&A system, usable right in your browser on phone or computer — no app needed. Visit " : "「問問聖嚴師父」是法鼓山推出的 AI 問答系統，可直接透過網頁在手機或電腦使用（免下載 App），前往"}
+          <a href="https://ask.shengyen.org/" target="_blank" rel="noopener noreferrer" style="color:var(--seal-red);text-decoration:underline;">${L("問問聖嚴師父（ask.shengyen.org）", "ask.shengyen.org")}</a>
+          ${L("就能開始提問。", " to start asking questions.")}
         </p>
         <div class="ai-embed-frame-wrap">
           <iframe class="ai-embed-frame" src="https://ask.shengyen.org/" title="${L("問問聖嚴師父 AI 問答系統", "Ask Master Sheng Yen AI")}" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
@@ -1301,29 +1379,29 @@
       </section>
 
       <div class="section-bar" style="margin-top:20px;">
-        <h3>更多佛教專業 AI 弘法與譯經工具</h3>
+        <h3>${L("更多佛教專業 AI 弘法與譯經工具", "More Buddhist AI & Translation Tools")}</h3>
       </div>
 
       <div class="ai-tools-grid">
         <article class="ai-tool-card">
-          <span class="badge">佛光山・經典翻譯</span>
+          <span class="badge">${L("佛光山・經典翻譯", "Fo Guang Shan · Sutra Translation")}</span>
           <h4>FoGuang AI 2.0</h4>
           <p>
-            由佛光山人間佛教研究院與 MITRA 打造，專攻佛教經典、《星雲大師全集》與人間佛教文獻翻譯；支援 OCR 辨識、詞義解析、譯稿品質評分、PDF/Word/圖片上傳與雙語對照下載。
+            ${L("由佛光山人間佛教研究院與 MITRA 打造，專攻佛教經典、《星雲大師全集》與人間佛教文獻翻譯；支援 OCR 辨識、詞義解析、譯稿品質評分、PDF/Word/圖片上傳與雙語對照下載。", "Built by the Fo Guang Shan Institute of Humanistic Buddhism with MITRA for translating Buddhist scriptures and Master Hsing Yun\u2019s complete works, with OCR, term analysis and bilingual downloads.")}
           </p>
           <a href="https://buddhist.fgu.edu.tw/zh_tw/News/%F0%9F%9A%80-FoGuang-AI-2-0-%E6%AD%A3%E5%BC%8F%E4%B8%8A%E7%B7%9A-%E8%AE%93%E4%BD%9B%E6%B3%95%E8%B5%B0%E5%90%91%E4%B8%96%E7%95%8C-82380348" target="_blank" rel="noopener noreferrer" class="btn-primary" style="text-align:center;">
-            查看佛光大學佛教學院公告與入口 ↗
+            ${L("查看佛光大學佛教學院公告與入口 ↗", "Fo Guang University Buddhist Studies ↗")}
           </a>
         </article>
 
         <article class="ai-tool-card">
-          <span class="badge badge-podcast">國際佛光會・多語同步轉譯</span>
-          <h4>Vurbo.ai 佛教專業版（Buddhist 4.0）</h4>
+          <span class="badge badge-podcast">${L("國際佛光會・多語同步轉譯", "BLIA · Multilingual Interpretation")}</span>
+          <h4>${L("Vurbo.ai 佛教專業版（Buddhist 4.0）", "Vurbo.ai Buddhist Edition (Buddhist 4.0)")}</h4>
           <p>
-            由國際佛光會世界總會、佛光山人間佛教研究院與愛比科技合作開發，整合佛教專有名詞詞彙庫，專為海外弘法與多語同步即時轉譯打造。
+            ${L("由國際佛光會世界總會、佛光山人間佛教研究院與愛比科技合作開發，整合佛教專有名詞詞彙庫，專為海外弘法與多語同步即時轉譯打造。", "Developed by BLIA World Headquarters and partners with a Buddhist terminology database for multilingual live interpretation worldwide.")}
           </p>
           <a href="https://vurbo.ai/" target="_blank" rel="noopener noreferrer" class="btn-primary" style="text-align:center;">
-            前往 Vurbo.ai 官網 ↗
+            ${L("前往 Vurbo.ai 官網 ↗", "Visit Vurbo.ai ↗")}
           </a>
         </article>
       </div>
@@ -1343,12 +1421,12 @@
 
     return `
       <div class="section-bar">
-        <h3>我的收藏與收聽紀錄</h3>
-        <button type="button" class="btn-primary" id="openCustomFromStudyBtn">新增 YouTube 連結</button>
+        <h3>${L("我的收藏與收聽紀錄", "My Favorites & Listening History")}</h3>
+        <button type="button" class="btn-primary" id="openCustomFromStudyBtn">${L("新增 YouTube 連結", "Add a YouTube Link")}</button>
       </div>
 
       <section class="group-block">
-        <div class="group-block-head"><h3>已收藏（${favs.length}）</h3></div>
+        <div class="group-block-head"><h3>${L("已收藏", "Favorites")} (${favs.length})</h3></div>
         ${
           favs.length > 0
             ? `<div class="cards-grid">${favs.map(renderSimpleCard).join("")}</div>`
@@ -1357,7 +1435,7 @@
       </section>
 
       <section class="group-block">
-        <div class="group-block-head"><h3>最近播放（${recents.length}）</h3></div>
+        <div class="group-block-head"><h3>${L("最近播放", "Recently Played")} (${recents.length})</h3></div>
         ${
           recents.length > 0
             ? `<div class="cards-grid">${recents.map(renderSimpleCard).join("")}</div>`
@@ -1366,14 +1444,14 @@
       </section>
 
       <section class="group-block">
-        <div class="group-block-head"><h3>備份與安裝說明</h3></div>
+        <div class="group-block-head"><h3>${L("備份與安裝說明", "Backup & Install")}</h3></div>
         <div class="controls-row">
-          <button type="button" class="btn-secondary" id="exportDataBtn">匯出備份</button>
+          <button type="button" class="btn-secondary" id="exportDataBtn">${L("匯出備份", "Export Backup")}</button>
           <label class="btn-secondary" style="cursor:pointer;">
-            還原備份
+            ${L("還原備份", "Restore Backup")}
             <input type="file" id="importDataInput" accept=".json" style="display:none;" />
           </label>
-          <button type="button" class="btn-secondary" id="openInstallFromStudyBtn">App 安裝與關螢幕說明</button>
+          <button type="button" class="btn-secondary" id="openInstallFromStudyBtn">${L("App 安裝與關螢幕說明", "Install & Screen-Off Guide")}</button>
         </div>
         ${
           appState.user.customSeries.length > 0
@@ -1384,7 +1462,7 @@
                 (s) => `
               <div class="master-series-btn">
                 <strong data-open-series="${escapeHtml(s.id)}" style="cursor:pointer;">${escapeHtml(s.title)}</strong>
-                <button type="button" class="btn-ghost" data-delete-custom="${escapeHtml(s.id)}" style="color:var(--seal-red);padding:4px 10px;min-height:36px;">移除</button>
+                <button type="button" class="btn-ghost" data-delete-custom="${escapeHtml(s.id)}" style="color:var(--seal-red);padding:4px 10px;min-height:36px;">${L("移除", "Remove")}</button>
               </div>`
               )
               .join("")}
@@ -1443,7 +1521,7 @@
 
     return `
       <div class="player-top-bar">
-        <button type="button" class="btn-secondary" id="backToBrowseBtn">← 返回</button>
+        <button type="button" class="btn-secondary" id="backToBrowseBtn">${L("← 返回", "← Back")}</button>
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
           <button type="button" class="btn-secondary" data-fav-id="${escapeHtml(series.id)}">${fav ? L("★ 已收藏", "★ Favorited") : L("☆ 收藏", "☆ Favorite")}</button>
           ${safeHttpUrl(series.rssUrl) ? `<a href="${escapeHtml(safeHttpUrl(series.rssUrl))}" target="_blank" rel="noopener noreferrer" class="btn-secondary">官方 RSS</a>` : ""}
@@ -1457,9 +1535,9 @@
               <div class="podcast-stage-top">
                 <div class="podcast-cover-seal">${escapeHtml(master.seal)}</div>
                 <div style="min-width:0;flex:1;">
-                  <div class="podcast-live-badge">原生純音播客・關螢幕可續播</div>
+                  <div class="podcast-live-badge">${L("原生純音播客・關螢幕可續播", "Native audio podcast · screen-off playback")}</div>
                   <h2 class="podcast-ep-heading" id="podcastEpHeading">${escapeHtml(epObj ? epObj.title : series.title)}</h2>
-                  <p class="podcast-ep-sub">${escapeHtml(master.name)} ・ 第 ${currentEp} / ${totalEps} 集</p>
+                  <p class="podcast-ep-sub">${escapeHtml(master.name)} ・ ${isEn() ? `Episode ${currentEp} / ${totalEps}` : `第 ${currentEp} / ${totalEps} 集`}</p>
                 </div>
               </div>
 
@@ -1472,9 +1550,9 @@
               </div>
 
               <div class="audio-main-transport">
-                <button type="button" class="audio-skip-btn" id="audioBack15Btn">-15秒</button>
+                <button type="button" class="audio-skip-btn" id="audioBack15Btn">-15s</button>
                 <button type="button" class="audio-play-big-btn" id="audioPlayPauseBtn" aria-label="${L("播放或暫停", "Play or pause")}">${isPlaying ? "⏸" : "▶"}</button>
-                <button type="button" class="audio-skip-btn" id="audioFwd30Btn">+30秒</button>
+                <button type="button" class="audio-skip-btn" id="audioFwd30Btn">+30s</button>
               </div>
 
               <div class="audio-volume-row" aria-label="${L("純音音量調整", "Audio volume")}">
@@ -1488,9 +1566,9 @@
 
             <div class="player-controls">
               <div class="controls-row">
-                <button type="button" class="btn-secondary" id="prevEpBtn" ${currentEp <= 1 ? "disabled" : ""}>上一集</button>
-                <strong style="font-size:0.94rem;">第 ${currentEp} / ${totalEps} 集</strong>
-                <button type="button" class="btn-secondary" id="nextEpBtn" ${currentEp >= totalEps ? "disabled" : ""}>下一集</button>
+                <button type="button" class="btn-secondary" id="prevEpBtn" ${currentEp <= 1 ? "disabled" : ""}>${L("上一集", "← Previous")}</button>
+                <strong style="font-size:0.94rem;">${isEn() ? `Episode ${currentEp} / ${totalEps}` : `第 ${currentEp} / ${totalEps} 集`}</strong>
+                <button type="button" class="btn-secondary" id="nextEpBtn" ${currentEp >= totalEps ? "disabled" : ""}>${L("下一集", "Next →")}</button>
               </div>
 
               <div class="controls-row">
@@ -1516,7 +1594,7 @@
           </section>
 
           <details class="notes-details">
-            <summary>聞思筆記（點擊展開記錄心得）</summary>
+            <summary>${L("聞思筆記（點擊展開記錄心得）", "Study Notes (tap to open)")}</summary>
             <textarea id="lectureNoteInput" class="notes-textarea" placeholder="${L("記下法語或修持心得（自動存檔）……", "Write down a teaching or practice note (auto-saved)…")}">${escapeHtml(noteObj.text)}</textarea>
             <div style="margin-top:8px;font-size:0.78rem;color:var(--text-muted);" id="noteSavedStatus">
               ${noteObj.updatedAt ? `上次儲存：${formatDate(noteObj.updatedAt)}` : L("輸入後自動儲存", "Auto-saves as you type")}
@@ -1526,8 +1604,8 @@
 
         <aside class="episode-panel">
           <div class="episode-panel-head">
-            <h3>集數音檔目錄</h3>
-            <span class="badge badge-done">已完成 ${prog.doneCount}/${totalEps}</span>
+            <h3>${L("集數音檔目錄", "Episode List")}</h3>
+            <span class="badge badge-done">${L("已完成", "Finished")} ${prog.doneCount}/${totalEps}</span>
           </div>
           ${rangeTabsHtml ? `<div class="range-tabs">${rangeTabsHtml}</div>` : ""}
           <div class="collection-list">${listHtml}</div>
@@ -1600,20 +1678,20 @@
         ? `
           <div class="channel-placeholder">
             <h3 style="margin:0;font-family:var(--font-serif);">${escapeHtml(series.title)}</h3>
-            <p style="margin:0;opacity:0.85;">請點下方按鈕前往 YouTube 官方頻道挑選播放</p>
-            <a href="${escapeHtml(safeHttpUrl(watchUrl) || "#")}" target="_blank" rel="noopener noreferrer" class="btn-primary">▶ 開啟 YouTube 官方頻道 ↗</a>
+            <p style="margin:0;opacity:0.85;">${L("請點下方按鈕前往 YouTube 官方頻道挑選播放", "Tap below to choose a video on the official YouTube channel")}</p>
+            <a href="${escapeHtml(safeHttpUrl(watchUrl) || "#")}" target="_blank" rel="noopener noreferrer" class="btn-primary">▶ ${L("開啟 YouTube 官方頻道 ↗", "Open Official YouTube Channel ↗")}</a>
           </div>`
         : `
           <div id="yt-player-mount"></div>
           <div class="podcast-dim-overlay">
-            <div style="font-family:var(--font-serif);font-size:1.25rem;">純聽省電模式</div>
-            <div style="font-size:0.86rem;opacity:0.82;">畫面已調暗防誤觸，聲音持續播放中</div>
-            <button type="button" class="btn-secondary" id="exitPodcastModeBtn" style="color:#1d1915;background:#faf6ee;min-height:40px;padding:6px 16px;">恢復顯示畫面</button>
+            <div style="font-family:var(--font-serif);font-size:1.25rem;">${L("純聽省電模式", "Audio-Only Mode")}</div>
+            <div style="font-size:0.86rem;opacity:0.82;">${L("畫面已調暗防誤觸，聲音持續播放中", "Screen dimmed to prevent accidental taps; audio keeps playing")}</div>
+            <button type="button" class="btn-secondary" id="exitPodcastModeBtn" style="color:#1d1915;background:#faf6ee;min-height:40px;padding:6px 16px;">${L("恢復顯示畫面", "Show Screen Again")}</button>
           </div>`;
 
     return `
       <div class="player-top-bar">
-        <button type="button" class="btn-secondary" id="backToBrowseBtn">← 返回</button>
+        <button type="button" class="btn-secondary" id="backToBrowseBtn">${L("← 返回", "← Back")}</button>
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
           <button type="button" class="btn-secondary" data-fav-id="${escapeHtml(series.id)}">${fav ? L("★ 已收藏", "★ Favorited") : L("☆ 收藏", "☆ Favorite")}</button>
           <a id="openYoutubeLink" href="${escapeHtml(safeHttpUrl(watchUrl) || "#")}" target="_blank" rel="noopener noreferrer" class="btn-primary">
@@ -1633,26 +1711,26 @@
               series.type !== "channel"
                 ? `
               <div class="video-seek-bar">
-                <button type="button" class="seek-btn" id="ytSeekBackBtn">⏪ 倒轉 15 秒</button>
-                <button type="button" class="seek-btn" id="ytSeekFwdBtn">快轉 15 秒 ⏩</button>
+                <button type="button" class="seek-btn" id="ytSeekBackBtn">⏪ ${L("倒轉 15 秒", "Back 15s")}</button>
+                <button type="button" class="seek-btn" id="ytSeekFwdBtn">${L("快轉 15 秒", "Forward 15s")} ⏩</button>
               </div>
               <div class="podcast-tip-bar">
-                <span>需要純聽省電或關螢幕背景收聽？</span>
+                <span>${L("需要純聽省電或關螢幕背景收聽？", "Want audio-only or screen-off listening?")}</span>
                 <div style="display:flex;gap:8px;flex-wrap:wrap;">
                   <button type="button" class="tool-btn" id="togglePodcastModeBtn">
                     ${appState.podcastMode ? L("恢復影片", "Show Video") : L("純聽省電", "Audio Only")}
                   </button>
                   <button type="button" class="tool-btn tool-btn-accent" id="openPodcastGuideBtn">
-                    關螢幕說明
+                    ${L("關螢幕說明", "Screen-Off Guide")}
                   </button>
                 </div>
               </div>
 
               <div class="player-controls">
                 <div class="controls-row">
-                  <button type="button" class="btn-secondary" id="prevEpBtn" ${currentEp <= 1 ? "disabled" : ""}>上一集</button>
-                  <strong style="font-size:0.95rem;">第 ${currentEp} / ${totalEps} ${series.type === "collection" ? "首" : "集"}</strong>
-                  <button type="button" class="btn-secondary" id="nextEpBtn" ${currentEp >= totalEps ? "disabled" : ""}>下一集</button>
+                  <button type="button" class="btn-secondary" id="prevEpBtn" ${currentEp <= 1 ? "disabled" : ""}>${L("上一集", "← Previous")}</button>
+                  <strong style="font-size:0.95rem;">${isEn() ? `Episode ${currentEp} / ${totalEps}` : `第 ${currentEp} / ${totalEps} ${series.type === "collection" ? "首" : "集"}`}</strong>
+                  <button type="button" class="btn-secondary" id="nextEpBtn" ${currentEp >= totalEps ? "disabled" : ""}>${L("下一集", "Next →")}</button>
                 </div>
 
                 <div class="controls-row">
@@ -1677,7 +1755,7 @@
           </section>
 
           <details class="notes-details">
-            <summary>聞思筆記（點擊展開記錄心得）</summary>
+            <summary>${L("聞思筆記（點擊展開記錄心得）", "Study Notes (tap to open)")}</summary>
             <textarea id="lectureNoteInput" class="notes-textarea" placeholder="${L("記下喜歡的法語或修持心得（會自動存檔）……", "Write down a favorite teaching or practice note (auto-saved)…")}">${escapeHtml(noteObj.text)}</textarea>
             <div style="margin-top:8px;font-size:0.78rem;color:var(--text-muted);" id="noteSavedStatus">
               ${noteObj.updatedAt ? `上次儲存：${formatDate(noteObj.updatedAt)}` : L("輸入後自動儲存", "Auto-saves as you type")}
@@ -1688,7 +1766,7 @@
         <aside class="episode-panel">
           <div class="episode-panel-head">
             <h3>${series.type === "collection" ? L("點選版本切換播放", "Tap a version to switch") : L("點選集數切換", "Tap an episode to switch")}</h3>
-            <span class="badge badge-done">已完成 ${prog.doneCount}/${totalEps}</span>
+            <span class="badge badge-done">${L("已完成", "Finished")} ${prog.doneCount}/${totalEps}</span>
           </div>
 
           ${
@@ -1715,7 +1793,7 @@
               ? `
             ${rangeTabsHtml ? `<div class="range-tabs">${rangeTabsHtml}</div>` : ""}
             <div class="episode-grid">${epButtonsHtml}</div>`
-              : `<a href="${escapeHtml(safeHttpUrl(watchUrl) || "#")}" target="_blank" rel="noopener noreferrer" class="btn-primary btn-block">在 YouTube 觀看更多 ↗</a>`
+              : `<a href="${escapeHtml(safeHttpUrl(watchUrl) || "#")}" target="_blank" rel="noopener noreferrer" class="btn-primary btn-block">${L("在 YouTube 觀看更多 ↗", "Watch More on YouTube ↗")}</a>`
           }
         </aside>
       </div>
@@ -3278,27 +3356,42 @@
 
     const INFO_CONTENT = {
       origin: {
-        title: "關於「法海講經閣」命名與大寶廣博樓閣意象",
+        title: L("關於「法海講經閣」命名與大寶廣博樓閣意象", "About the Name: Dharma Ocean Lecture Hall"),
         html: `
           <p><strong>「法海講經閣｜DHARMA OCEAN」</strong>以佛典《大寶廣博樓閣》為建築與標誌原型，融合東方極簡美學，呈現<strong>「法海之上，一閣傳燈」</strong>的清淨意境：</p>
           <p>• <strong>雙層飛簷</strong>：取法大寶廣博樓閣莊嚴飛簷，象徵攝受十方聞法大眾。<br />
              • <strong>金色寶珠與閣內微光</strong>：象徵佛法智慧光明與代代傳燈不斷。<br />
              • <strong>兩道法海波紋</strong>：象徵深廣法海，同時呼應本平台<strong>「禪淨雙修法門」</strong>——禪宗明心見性、當下覺察與淨土宗信願持名、安住彌陀圓融並進。</p>
           <p>願此清淨樓閣成為大眾隨時聞法、隨處修心之處。<strong>寬心聞妙法・證果登彼岸</strong> —— 寬證合十敬輯。</p>
+        `,
+        htmlEn: `
+          <p><strong>Dharma Ocean Lecture Hall</strong> takes its emblem from the <em>Great Precious and Expansive Pavilion</em> of the sutras — a lantern of Dharma raised above the boundless ocean of wisdom.</p>
+          <p>• <strong>Double eaves</strong>: welcoming listeners from all directions.<br />
+             • <strong>Golden jewel and inner light</strong>: the light of wisdom, passed from generation to generation.<br />
+             • <strong>Two waves</strong>: the deep Dharma ocean, and this site's path of <strong>Chan &amp; Pure Land dual practice</strong> — awakening to one's true nature while abiding in Amitabha mindfulness.</p>
+          <p>May this pavilion be a place where anyone can hear the Dharma anytime and cultivate peace anywhere. — Kuan-Zheng (Felix), palms joined.</p>
         `
       },
       copyright: {
-        title: "影音來源與版權聲明",
+        title: L("影音來源與版權聲明", "Sources & Copyright"),
         html: `
           <p>本站所有 YouTube 講經影音、線上直播與原生純音播客，皆直接連結或內嵌自法鼓山、佛光山、文殊講堂、淨土教觀學苑、大悲菩提寺等各正信弘法道場之公開官方頻道，<strong>版權均歸原道場與主講法師所有</strong>。</p>
           <p>本平台純屬公益發心整理，不販售課程、不置入任何站方商業廣告。如各道場或版權方對收錄內容有任何異議，歡迎來信 <strong>yusiang.felix@gmail.com</strong>，我們將立即配合調整或下架。</p>
+        `,
+        htmlEn: `
+          <p>All lecture videos, livestreams and audio podcasts here link to or embed the public official channels of Dharma Drum Mountain, Fo Guang Shan and other orthodox monasteries. <strong>Copyright belongs to the original monasteries and speakers.</strong></p>
+          <p>This is a non-commercial, public-benefit project with no courses for sale and no advertising. Rights holders may write to <strong>yusiang.felix@gmail.com</strong> and we will adjust or remove content promptly.</p>
         `
       },
       privacy: {
-        title: "隱私權說明",
+        title: L("隱私權說明", "Privacy"),
         html: `
           <p>「法海講經閣」為純靜態前端公益網站，<strong>不設會員登入、不使用商業追蹤 Cookie、不蒐集任何個人識別資料</strong>。</p>
           <p>您的「我的收藏」、觀看集數進度、主題偏好與語言設定，皆僅儲存於您自己手機或電腦瀏覽器的本機空間（localStorage）內，並可隨時透過「我的收藏 → 匯出備份」自行備份或清除。</p>
+        `,
+        htmlEn: `
+          <p>Dharma Ocean Lecture Hall is a static public-benefit website: <strong>no accounts, no commercial tracking cookies, and no personal data collected</strong>.</p>
+          <p>Your favorites, listening progress, theme and language settings are stored only in your own browser (localStorage), and can be backed up or cleared anytime via My Favorites → Export Backup.</p>
         `
       }
     };
@@ -3309,7 +3402,7 @@
         const data = INFO_CONTENT[key];
         if (!data || !infoModal) return;
         infoTitle.textContent = data.title;
-        infoBody.innerHTML = data.html;
+        infoBody.innerHTML = isEn() && data.htmlEn ? data.htmlEn : data.html;
         if (appState.user.lang === "zh-Hans" && window.DHARMA_I18N) {
           window.DHARMA_I18N.convertDomToSimplified(infoModal);
         }
