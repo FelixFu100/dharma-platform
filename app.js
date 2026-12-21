@@ -884,10 +884,10 @@
           <div class="group-block-head"><h3>${escapeHtml(g.title)}</h3><span class="series-meta">${g.episodes.length} ${L("講", "talks")}</span></div>
           <div class="lecture-tiles">
             ${g.episodes.map((ep) => `
-              <a class="lecture-tile" href="https://www.youtube.com/watch?v=${encodeURIComponent(ep.videoId)}&list=${encodeURIComponent(g.playlistId)}" target="_blank" rel="noopener noreferrer">
+              <button type="button" class="lecture-tile" data-lecture-video="${escapeHtml(ep.videoId)}" data-lecture-title="${escapeHtml(ep.title)}" data-lecture-group="${escapeHtml(g.title)}">
                 <span class="lecture-tile-title">${escapeHtml(ep.title)}</span>
                 <span class="lecture-tile-play">▶ ${L("觀看", "Watch")}</span>
-              </a>`).join("")}
+              </button>`).join("")}
           </div>
         </section>`;
       return `${topHeader}
@@ -986,11 +986,11 @@
         </div>
         <div class="lecture-tiles">
           ${top3.map((ep, idx) => `
-            <a class="lecture-tile" href="https://www.youtube.com/watch?v=${encodeURIComponent(ep.videoId)}&list=${encodeURIComponent(g2026.playlistId)}" target="_blank" rel="noopener noreferrer">
+            <button type="button" class="lecture-tile" data-lecture-video="${escapeHtml(ep.videoId)}" data-lecture-title="${escapeHtml(ep.title)}" data-lecture-group="${escapeHtml(g2026.title)}">
               <span class="hot-rank-badge">TOP ${idx + 1}</span>
               <span class="lecture-tile-title">${escapeHtml(ep.title)}</span>
               <span class="lecture-tile-play">▶ ${L("觀看", "Watch")}</span>
-            </a>`).join("")}
+            </button>`).join("")}
         </div>`;
         })()}
       `;
@@ -2451,6 +2451,37 @@
     renderCurrentView(true);
   }
 
+  // 系列講座站內播放（嵌入 YouTube，不跳出網站）
+  function openLecturePlayer(videoId, title, group) {
+    closeLecturePlayer();
+    const wrap = document.createElement("div");
+    wrap.id = "lecturePlayerModal";
+    wrap.className = "modal-backdrop open";
+    wrap.setAttribute("role", "dialog");
+    wrap.innerHTML = `
+      <div class="modal-box" style="max-width:920px;width:94vw;">
+        <div class="modal-head">
+          <h3>${escapeHtml(title || "")}</h3>
+          <button type="button" class="btn-ghost" id="closeLecturePlayerBtn">${L("關閉", "Close")}</button>
+        </div>
+        <p class="series-meta" style="margin:0 0 10px;">${escapeHtml(group || "")}</p>
+        <div style="position:relative;padding-top:56.25%;background:#000;border-radius:12px;overflow:hidden;">
+          <iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(videoId)}?playsinline=1&rel=0&autoplay=1&hl=${isEn() ? "en" : "zh-TW"}${isEn() ? "&cc_load_policy=1&cc_lang_pref=en" : ""}" title="${escapeHtml(title || "")}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen style="position:absolute;inset:0;width:100%;height:100%;border:0;"></iframe>
+        </div>
+        <div class="modal-actions" style="margin-top:14px;">
+          <a class="btn-secondary" href="https://www.youtube.com/watch?v=${encodeURIComponent(videoId)}" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">${L("於 YouTube 開啟 ↗", "Open on YouTube ↗")}</a>
+        </div>
+      </div>`;
+    document.body.appendChild(wrap);
+    wrap.addEventListener("click", (e) => { if (e.target === wrap) closeLecturePlayer(); });
+    const btn = document.getElementById("closeLecturePlayerBtn");
+    if (btn) btn.addEventListener("click", closeLecturePlayer);
+  }
+  function closeLecturePlayer() {
+    const el = document.getElementById("lecturePlayerModal");
+    if (el) el.remove();
+  }
+
   function openSeries(seriesId, epOpt) {
     const series = getAllSeries().find((s) => s.id === seriesId);
     if (!series) return;
@@ -2623,6 +2654,10 @@
   function bindViewEvents() {
     const root = document.getElementById("appMain");
     if (!root) return;
+
+    root.querySelectorAll("[data-lecture-video]").forEach((el) => {
+      el.addEventListener("click", () => openLecturePlayer(el.getAttribute("data-lecture-video"), el.getAttribute("data-lecture-title"), el.getAttribute("data-lecture-group")));
+    });
 
     root.querySelectorAll("[data-open-series]").forEach((el) => {
       el.addEventListener("click", () => {
