@@ -1773,6 +1773,7 @@
                 <button type="button" class="seek-btn" id="ytSeekBackBtn">⏪ ${L("倒轉 15 秒", "Back 15s")}</button>
                 <button type="button" class="seek-btn" id="ytSeekFwdBtn">${L("快轉 15 秒", "Forward 15s")} ⏩</button>
               </div>
+              ${isEn() ? `<div class="podcast-tip-bar"><span>💬 English subtitles turn on automatically (auto-translated when only Chinese captions exist). If the CC icon is grey, this video has no caption track at all.</span></div>` : ""}
               <div class="podcast-tip-bar">
                 <span>${L("需要純聽省電或關螢幕背景收聽？", "Want audio-only or screen-off listening?")}</span>
                 <div style="display:flex;gap:8px;flex-wrap:wrap;">
