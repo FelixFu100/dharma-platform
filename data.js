@@ -684,7 +684,7 @@ window.DHARMA_DATA = {
       level: "✨ 優美推薦",
       year: "梵境・阿彌陀佛咖啡館・彌陀之光・黃慧音",
       featured: true,
-      description: "精選最溫柔療癒的優美念佛版本：四字快速循環、天籟女聲咖啡輕音樂版、思鄉佛號、印光大師唱調、黃慧音柔和唱誦、李娜經典佛曲與 12 小時空靈女音版。",
+      description: "溫柔優美的念佛唱誦，天籟女聲與黃慧音柔和版。",
       episodes: [
         { title: "《阿彌陀佛》快速循環持念・四字四音（梵境）", videoId: "QXQFZnakqMA", duration: "24:55", channel: "梵境 MANTRA REALM" },
         { title: "天籟女聲 四字四音《阿彌陀佛》輕音樂版（1小時）", videoId: "EPwRSNHEzdE", duration: "1:00:56", channel: "阿彌陀佛咖啡館" },
@@ -710,7 +710,7 @@ window.DHARMA_DATA = {
       level: "每日定課",
       year: "法鼓山 DDMTV・佛光山梵唄",
       featured: true,
-      description: "收錄法鼓山四字「阿彌陀佛」聖號 10 分鐘、60 分鐘、2 小時完整版，以及佛光山梵唄〈回家〉阿彌陀佛聖號 2 小時版，依個人時間自由點選共修。",
+      description: "法鼓山與佛光山四字阿彌陀佛聖號，10分鐘至2小時。",
       episodes: [
         { title: "法鼓山 四字「阿彌陀佛」佛號誦念（10分鐘版）", videoId: "lbHBOmmYDmY", duration: "10:20", channel: "DDMTV法鼓山網路電視台" },
         { title: "法鼓山 四字「阿彌陀佛」佛號誦念（60分鐘版）", videoId: "XrwfLyc24a4", duration: "1:00:19", channel: "DDMTV法鼓山網路電視台" },
@@ -731,7 +731,7 @@ window.DHARMA_DATA = {
       level: "每日定課",
       year: "法鼓山・佛光山・淨土宗台中念佛會",
       featured: true,
-      description: "集結法鼓山香港道場、香港佛光道場（5 小時長時念佛）、佛光山心培法師自由調與淨土宗台中念佛會「南無阿彌陀佛」六字名號。",
+      description: "六字南無阿彌陀佛聖號，含5小時長時念佛版。",
       episodes: [
         { title: "法鼓山香港道場〈南無阿彌陀佛〉聖號", videoId: "tt-PR7Yg8bU", duration: "44:39", channel: "法鼓山香港道場" },
         { title: "香港佛光道場 淨念相繼〈南無阿彌陀佛〉（5小時念佛版）", videoId: "-nyg9XW8a2o", duration: "5:01:00", channel: "香港佛光道場" },
@@ -741,6 +741,26 @@ window.DHARMA_DATA = {
       youtubeSearchQuery: "六字南無阿彌陀佛 念佛 法鼓山 佛光山"
     },
     {
+      id: "practice-nianfo-official",
+      title: "【念佛修持】官方聖號（靈巖六度彌陀・聖嚴法師佛號・觀音聖號）",
+      masterId: "practice-sangha",
+      sutraId: "pureland-teachings",
+      sect: "pureland",
+      practiceGroup: "nianfo",
+      type: "collection",
+      episodeCount: 3,
+      level: "每日定課",
+      year: "靈巖山寺・法鼓山・佛光山梵唄",
+      featured: true,
+      description: "靈巖六度彌陀、聖嚴法師佛號與觀音聖號官方版。",
+      episodes: [
+        { title: "靈巖梵唄〈南無阿彌陀佛聖號・六度彌陀〉", videoId: "2xfXnTIdsWM", channel: "靈巖山寺" },
+        { title: "聖嚴法師唱頌〈阿彌陀佛〉聖號", videoId: "xjxOCvSRG3k", channel: "法鼓山舊金山道場" },
+        { title: "佛光山梵唄〈觀音偈＋觀音聖號七音調〉", videoId: "243AQmJfkfY", channel: "佛光山梵唄讚頌團" }
+      ],
+      youtubeSearchQuery: "六度彌陀 聖嚴法師佛號 觀音聖號"
+    },
+    {
       id: "practice-mantra-melodic",
       title: "【優美持咒】黃慧音大悲咒・藥師真言・見睹法師楞嚴咒・楞嚴咒心",
       masterId: "practice-sangha",
@@ -748,11 +768,11 @@ window.DHARMA_DATA = {
       sect: "dual",
       practiceGroup: "shurangama-mantra",
       type: "collection",
-      episodeCount: 7,
+      episodeCount: 8,
       level: "✨ 優美推薦",
       year: "黃慧音・見睹法師・靈鷲山・清淨梵唱",
       featured: true,
-      description: "集結廣受百萬聽眾喜愛之天籟優美持咒版本：黃慧音《大悲咒》漢音／梵音、《藥師灌頂真言》、見睹法師漢音《楞嚴神咒》、尼眾優美楞嚴咒與靈鷲山《楞嚴咒心》。",
+      description: "黃慧音大悲咒、藥師咒與見睹法師楞嚴咒優美唱誦。",
       episodes: [
         { title: "黃慧音《大悲咒》經典天籟版", videoId: "fsfU4acfFAs", duration: "12:44", channel: "Imee Ooi 黃慧音" },
         { title: "黃慧音《大悲咒》漢音優美唱誦（25分鐘）", videoId: "8vYz9lOhZAk", duration: "25:01", channel: "黃慧音 Imee Ooi" },
@@ -760,7 +780,8 @@ window.DHARMA_DATA = {
         { title: "黃慧音《藥師灌頂真言》梵音療癒唱誦（33分鐘）", videoId: "fAm-QSNiUSo", duration: "33:33", channel: "Imee Ooi 黃慧音" },
         { title: "見睹法師《楞嚴神咒》漢音優美完整版", videoId: "z4XC2fWlo9E", duration: "14:59", channel: "見睹法師弘法梵音輯" },
         { title: "尼眾優美唱誦《大佛頂首楞嚴咒》清淨佛音", videoId: "ie1eqEjCM7Q", duration: "21:25", channel: "清淨尼眾梵唄" },
-        { title: "靈鷲山線上共修《楞嚴咒心》優美唱誦（40分鐘）", videoId: "HCphih_e40M", duration: "40:00", channel: "靈鷲山電視台" }
+        { title: "靈鷲山線上共修《楞嚴咒心》優美唱誦（40分鐘）", videoId: "HCphih_e40M", duration: "40:00", channel: "靈鷲山電視台" },
+        { title: "黃慧音《藥師佛心咒》優美唱誦版", videoId: "5GABTf7b98w", channel: "Imee Ooi 黃慧音" }
       ],
       youtubeSearchQuery: "優美 大悲咒 楞嚴咒 黃慧音 見睹法師"
     },
@@ -776,7 +797,7 @@ window.DHARMA_DATA = {
       level: "早課持誦",
       year: "佛光山梵唄讚頌團",
       featured: true,
-      description: "收錄佛光山梵唄讚頌團經典《大佛頂首楞嚴神咒》三種常用修持版本：28 分鐘早晚課版、58 分鐘三遍持誦版與 1 小時 11 分鐘莊嚴完整版。",
+      description: "佛光山梵唄楞嚴神咒，早晚課、三遍與完整版。",
       episodes: [
         { title: "佛光山梵唄 早晚課《大佛頂首楞嚴神咒》", videoId: "G_j8ShD7jgQ", duration: "28:00", channel: "佛光山梵唄讚頌團-如是我聞" },
         { title: "佛光山梵唄《楞嚴咒》（三遍精進版）", videoId: "bU3okf93qZs", duration: "58:00", channel: "佛光山梵唄讚頌團" },
@@ -797,7 +818,7 @@ window.DHARMA_DATA = {
       level: "早課持誦",
       year: "法鼓山 DDMTV・法鼓山僧團",
       featured: true,
-      description: "收錄法鼓山僧團清淨攝心的《楞嚴咒早課》兩版影音（約 38 分鐘），完整呈現法鼓山叢林早課之莊嚴梵唄節奏。",
+      description: "法鼓山僧團楞嚴咒早課，清淨攝心約38分鐘。",
       episodes: [
         { title: "法鼓山 DDMTV《楞嚴咒早課》（2018 完整版）", videoId: "gHoF77sqBXw", duration: "38:50", channel: "DDMTV法鼓山網路電視台" },
         { title: "法鼓山僧團《楞嚴早課》清淨梵唄版", videoId: "iw97JbVsRNc", duration: "38:00", channel: "法鼓山僧團" }
@@ -817,7 +838,7 @@ window.DHARMA_DATA = {
       level: "每日持咒",
       year: "法鼓山 DDMTV・法鼓山僧團",
       featured: true,
-      description: "收錄法鼓山清淨攝心的漢傳《大悲咒》兩大常用版本：8 分半簡明念誦版與 28 分鐘精進持誦版，慈悲安詳。",
+      description: "法鼓山漢傳大悲咒，簡明念誦與精進持誦兩版。",
       episodes: [
         { title: "法鼓山 DDMTV〈大悲咒〉念誦", videoId: "NFWMSwfr4to", duration: "08:28", channel: "DDMTV法鼓山網路電視台" },
         { title: "法鼓山僧團《精進大悲咒》", videoId: "jSmQS_7B1jE", duration: "28:00", channel: "法鼓山僧團" }
@@ -836,12 +857,33 @@ window.DHARMA_DATA = {
       level: "每日持咒",
       year: "佛光山梵唄讚頌團",
       featured: true,
-      description: "佛光山梵唄讚頌團莊嚴唱誦漢傳《大悲咒》，包含 108 遍 1 小時精進版與大慈悲完整版，適合長期持咒祈福懺悔。",
+      description: "佛光山梵唄大悲咒108遍與大慈悲完整版。",
       episodes: [
         { title: "佛光山梵唄〈大悲咒〉108遍（1小時版）", videoId: "0NzMrGry6RY", duration: "1:05:56", channel: "佛光山梵唄讚頌團-如是我聞" },
         { title: "佛光山梵唄《大悲咒》撼動天地的大慈悲", videoId: "KpyqTmlG4aU", duration: "1:05:38", channel: "佛光山梵唄讚頌團" }
       ],
       youtubeSearchQuery: "大悲咒 佛光山"
+    },
+    {
+      id: "practice-mantra-fgs",
+      title: "【持咒修持】佛光山梵唄持咒（藥師咒・十小咒・往生咒・準提咒）",
+      masterId: "fgs-chant",
+      sutraId: "bodhisattva-vows",
+      sect: "dual",
+      practiceGroup: "shurangama-mantra",
+      type: "collection",
+      episodeCount: 4,
+      level: "每日持咒",
+      year: "佛光山梵唄讚頌團",
+      featured: true,
+      description: "佛光山梵唄持咒：藥師咒、十小咒、往生咒、準提咒。",
+      episodes: [
+        { title: "佛光山梵唄〈藥師灌頂真言〉108遍", videoId: "x0l1dtTFcv4", channel: "佛光山梵唄讚頌團" },
+        { title: "佛光山梵唄〈大悲十小咒〉完整版", videoId: "KSnlKQmh3rs", channel: "佛光山梵唄讚頌團" },
+        { title: "佛光山梵唄〈往生咒〉", videoId: "JBrphzYXTsc", channel: "佛光山梵唄讚頌團" },
+        { title: "佛光山梵唄〈準提神咒〉", videoId: "LnnIYA6WZAo", channel: "佛光山梵唄讚頌團" }
+      ],
+      youtubeSearchQuery: "佛光山梵唄 藥師咒 十小咒 往生咒 準提咒"
     },
     {
       id: "practice-morning-evening-ddm",
@@ -856,7 +898,7 @@ window.DHARMA_DATA = {
       level: "每日早晚課",
       year: "法鼓山 DDMTV・法鼓山僧團",
       featured: true,
-      description: "完整收錄法鼓山叢林早晚課：有字幕大悲咒十小咒早課、2018 大悲早課、佛說阿彌陀經晚課與禮佛大懺悔文晚課，居家每日跟隨僧團如法修持。",
+      description: "法鼓山早晚課：大悲早課、阿彌陀經與懺悔文晚課。",
       episodes: [
         { title: "法鼓山早課：大悲咒十小咒早課（有字幕版）", videoId: "A80SNDxLXvg", duration: "34:47", channel: "法鼓山僧團 / DDMCeremony" },
         { title: "法鼓山早課：大悲早課（2018 官方版）", videoId: "bSkt3zjnE7U", duration: "34:41", channel: "DDMTV法鼓山網路電視台" },
@@ -877,7 +919,7 @@ window.DHARMA_DATA = {
       level: "每日早晚課",
       year: "佛光山梵唄讚頌團-如是我聞",
       featured: true,
-      description: "佛光山梵唄讚頌團經典早晚課合集：早課《大佛頂首楞嚴神咒》與《觀世音菩薩普門品》，晚課《佛說阿彌陀經》與《南無消災延壽藥師佛》。",
+      description: "佛光山早晚課：楞嚴咒、普門品、阿彌陀經與藥師佛。",
       episodes: [
         { title: "佛光山早課：《大佛頂首楞嚴神咒》", videoId: "G_j8ShD7jgQ", duration: "28:40", channel: "佛光山梵唄讚頌團-如是我聞" },
         { title: "佛光山早課：《觀世音菩薩普門品》", videoId: "tukLNS8vUYU", duration: "25:51", channel: "佛光山梵唄讚頌團-如是我聞" },
@@ -898,7 +940,7 @@ window.DHARMA_DATA = {
       level: "✨ 優美推薦",
       year: "佛光山梵唄・清淨沙彌・文殊講堂",
       featured: true,
-      description: "三種清淨柔和、極受大眾喜愛的《八十八佛大懺悔文》唱誦版：佛光山佛陀法相版（245 萬觀看）、清淨沙彌師父唱誦版與高雄文殊講堂唱誦版。",
+      description: "八十八佛大懺悔文三種清淨柔和唱誦版。",
       episodes: [
         { title: "《八十八佛大懺悔文》佛光山梵唄（佛陀法相版）", videoId: "W6R1juvNLzo", duration: "16:03", channel: "佛光山梵唄讚頌團" },
         { title: "《八十八佛大懺悔文》清淨沙彌師父優美唱誦", videoId: "t2rzLN7WZrE", duration: "20:59", channel: "清淨梵唄" },
@@ -919,7 +961,7 @@ window.DHARMA_DATA = {
       level: "禮佛懺悔",
       year: "法鼓山 DDMTV／香港道場・佛光山梵唄",
       featured: true,
-      description: "集結法鼓山（禮佛大懺悔文晚課 31 分、香港道場 49 分）與佛光山（早晚課 27 分、完整禮拜版 58 分）四種《八十八佛大懺悔文》莊嚴唱誦。",
+      description: "法鼓山與佛光山八十八佛大懺悔文四種版本。",
       episodes: [
         { title: "法鼓山《禮佛大懺悔文》晚課（2018 官方版）", videoId: "nCrTyh4PQko", duration: "31:14", channel: "DDMTV法鼓山網路電視台" },
         { title: "法鼓山香港道場《禮佛大懺悔文》", videoId: "BFNYTOY5HLk", duration: "49:00", channel: "法鼓山香港道場" },
@@ -941,7 +983,7 @@ window.DHARMA_DATA = {
       level: "晚課共修",
       year: "DDMTV法鼓山網路電視台",
       featured: false,
-      description: "收錄法鼓山官方《佛說阿彌陀經》完整共修儀軌（23 分鐘）及精簡純念誦版（12 分鐘）。",
+      description: "法鼓山阿彌陀經共修儀軌與精簡念誦版。",
       episodes: [
         { title: "法鼓山 誦念《阿彌陀經》完整儀軌", videoId: "iGKbccVrWnA", duration: "23:04", channel: "DDMTV法鼓山網路電視台" },
         { title: "法鼓山《阿彌陀經》純念誦版", videoId: "3dUZBzOhuqg", duration: "12:27", channel: "DDMTV法鼓山網路電視台" }
@@ -961,7 +1003,7 @@ window.DHARMA_DATA = {
       level: "經典共修",
       year: "法鼓山・佛光山・文殊講堂",
       featured: true,
-      description: "整合法鼓山《金剛經》念誦、佛光山梵唄讀誦、佛光山台北道場完整共修法會及慧律法師領眾唱誦版。",
+      description: "金剛經共修法會與讀誦，法鼓山、佛光山、慧律法師。",
       episodes: [
         { title: "法鼓山《金剛般若波羅蜜經》清淨念誦", videoId: "RquHJ4jzXKs", duration: "25:58", channel: "DDMTV法鼓山網路電視台" },
         { title: "佛光山梵唄《金剛經》莊嚴讀誦版", videoId: "ATOWBwCcXgk", duration: "1:02:00", channel: "佛光山梵唄讚頌團-如是我聞" },
@@ -983,7 +1025,7 @@ window.DHARMA_DATA = {
       level: "消災祈福",
       year: "法鼓山安和／溫哥華分院・佛光山梵唄",
       featured: true,
-      description: "收錄法鼓山安和分院與溫哥華道場《藥師經》線上共修，以及佛光山梵唄《藥師本願功德經》莊嚴唱誦版。",
+      description: "藥師經線上共修與佛光山消災延壽梵唄。",
       episodes: [
         { title: "法鼓山安和分院《藥師經》線上共修法會", videoId: "Co5oCG33pc4", duration: "41:43", channel: "法鼓山安和分院" },
         { title: "法鼓山溫哥華道場《藥師經》網路共修", videoId: "tjtJEtK6_Vs", duration: "43:37", channel: "Dharma Drum Vancouver" },
@@ -1004,7 +1046,7 @@ window.DHARMA_DATA = {
       level: "懺悔祈願",
       year: "法鼓山官方頻道・香港道場・紫雲寺",
       featured: false,
-      description: "收錄法鼓山線上《大悲懺》拜懺法會、《普門品／大悲咒／心經》共修與紫雲寺《地藏經》共修。",
+      description: "大悲懺、普門品、地藏經線上共修合集。",
       episodes: [
         { title: "法鼓山官方 線上《大悲懺》共修法會", videoId: "jFmnXudDI1g", duration: "1:50:00", channel: "法鼓山DDM官方頻道" },
         { title: "法鼓山香港道場《大悲懺》共修", videoId: "w_nBc2ofZ6A", duration: "1:50:44", channel: "法鼓山香港道場" },
@@ -1026,7 +1068,7 @@ window.DHARMA_DATA = {
       level: "每日禪修",
       year: "法鼓山傳燈院・DDMTV・常啟／常遠法師",
       featured: true,
-      description: "法鼓山親自帶領：立姿與坐姿《八式動禪》、常啟法師 15 分鐘《靜坐導引》、上座止靜下座完整禪修步驟，以及常遠法師 4–5 分鐘快速放鬆與心呼吸練習。",
+      description: "八式動禪、靜坐導引與放鬆實作，法鼓山帶領。",
       episodes: [
         { title: "常啟法師《靜坐導引》Guided Meditation（15分鐘跟練）", videoId: "Y8ezdtVNNJE", duration: "15:20", channel: "法鼓山常啟法師" },
         { title: "法鼓八式動禪（2015 立姿完整跟練版）", videoId: "nh55lThfQsc", duration: "29:51", channel: "DDMTV法鼓山網路電視台" },
@@ -1052,7 +1094,7 @@ window.DHARMA_DATA = {
       level: "初學分式教學",
       year: "法鼓山傳燈院（禪修中心）官方清單",
       featured: false,
-      description: "法鼓山傳燈院官方製作之《法鼓八式動禪》立姿八個招式分集教學播放清單，逐式拆解動作細節與身心覺察要領。",
+      description: "法鼓八式動禪立姿逐式教學，官方全8集。",
       youtubeSearchQuery: "2015 法鼓八式動禪立姿 播放清單"
     },
     {
@@ -1069,7 +1111,7 @@ window.DHARMA_DATA = {
       level: "長輩坐姿首選",
       year: "法鼓山傳燈院（禪修中心）官方清單",
       featured: true,
-      description: "特別適合長輩或不便久站者！坐在椅子上即可跟著法鼓山傳燈院逐式練習八式動禪，溫和舒展筋骨、放鬆安神。",
+      description: "八式動禪坐姿逐式教學，長輩友善全8集。",
       youtubeSearchQuery: "2015 法鼓八式動禪坐姿 播放清單"
     },
     {
@@ -1086,7 +1128,7 @@ window.DHARMA_DATA = {
       level: "每日5分鐘",
       year: "法鼓山DDM官方頻道",
       featured: false,
-      description: "每天短短幾分鐘跟著常遠法師練習「心呼吸」，建立隨時隨地放鬆覺察的日常禪修好習慣。",
+      description: "常遠法師心呼吸練習，每天幾分鐘放鬆覺察。",
       youtubeSearchQuery: "法鼓山 心呼吸 常遠法師"
     },
     {
@@ -1101,7 +1143,7 @@ window.DHARMA_DATA = {
       level: "✨ 優美推薦",
       year: "李祥霆古琴・東方禪意聲景",
       featured: true,
-      description: "靜謐深遠的古琴與山寺禪音：古琴大師李祥霆《禪定》、山寺古琴冬簫頌缽流水聲景與古琴靜心放鬆音樂，靜坐閱讀皆宜。",
+      description: "古琴禪定與山寺禪意純音樂，靜坐閱讀皆宜。",
       episodes: [
         { title: "古琴《禪定》李祥霆大師經典名作（1小時06分）", videoId: "0KVmcb4YAgs", duration: "1:06:31", channel: "古琴禪定" },
         { title: "山寺古琴・冬簫・頌缽・寺鐘・流水東方禪意（1小時17分）", videoId: "I6_qnCIJLPQ", duration: "1:17:06", channel: "心靈音境" },
@@ -1111,18 +1153,20 @@ window.DHARMA_DATA = {
     },
     {
       id: "practice-music-singing-bowl",
-      title: "【背景音樂】純西藏頌缽靜心冥想合集（30分鐘・1小時・2小時版）",
+      title: "【背景音樂】實錄頌缽・西藏頌缽靜心冥想合集（全5集）",
       masterId: "zen-music",
       sutraId: "chan-mozhao-huatou",
       sect: "chan",
       practiceGroup: "zen-music",
       type: "collection",
-      episodeCount: 3,
+      episodeCount: 5,
       level: "靜坐助眠",
       year: "頌缽靜心背景音樂",
       featured: true,
-      description: "沉靜純粹的西藏頌缽共鳴音頻，適合靜坐禪修、專心學習、讀經抄經或睡前放鬆身心。",
+      description: "實錄頌缽與西藏頌缽冥想，靜坐助眠皆宜。",
       episodes: [
+        { title: "缽若波羅蜜〈聲音散盡，才敲下一聲〉頌缽（1小時）", videoId: "SS4Yn8KbGmQ", duration: "1:00:00", channel: "缽若波羅蜜" },
+        { title: "缽若波羅蜜〈約39秒一聲〉頌缽冥想（1小時）", videoId: "pqFYPQBRRaY", duration: "1:00:00", channel: "缽若波羅蜜" },
         { title: "頌缽療癒靜心伴侶（30分鐘打坐冥想）", videoId: "eDgI2H5x61Q", duration: "29:37", channel: "SoundTherapyWellness" },
         { title: "頌缽紓壓靜心音樂（1小時版）", videoId: "tVDAEipGMPw", duration: "1:00:00", channel: "Eydis Meditation" },
         { title: "純西藏頌缽靜心助眠（2小時長版）", videoId: "MRQsx1-_1jc", duration: "2:06:01", channel: "DHARMA SOUL" }
@@ -1141,7 +1185,7 @@ window.DHARMA_DATA = {
       level: "學習靜心",
       year: "禪意輕音樂合集",
       featured: true,
-      description: "柔和典雅的中國傳統禪意輕音樂與古箏獨奏，提供 45 分鐘、1 小時與 2 小時長版，陪伴您靜心閱讀、抄經與日常禪修。",
+      description: "古箏與禪意輕音樂，陪伴閱讀、抄經與禪修。",
       episodes: [
         { title: "靜心・冥想・心靈環保禪樂（1小時版）", videoId: "0Mo41pmVX2Q", duration: "1:00:52", channel: "音樂禪 Musical Zen" },
         { title: "養生靜心・品茶書法禪修輕音樂（45分鐘）", videoId: "NpCu0cNhYy4", duration: "45:32", channel: "穿越古今 Across Time" },
@@ -4513,7 +4557,7 @@ window.DHARMA_DATA = {
       level: "放鬆禪修",
       year: "DDMTV法鼓山網路電視台",
       featured: false,
-      description: "DDMTV 法鼓山網路電視台《日安・放輕鬆》日常身心放鬆與呼吸覺察引導（全 13 集）。",
+      description: "DDMTV日常身心放鬆與呼吸覺察引導，全13集。",
       youtubeSearchQuery: "DDMTV 日安 放輕鬆"
     },
     {
@@ -4597,7 +4641,7 @@ window.DHARMA_DATA = {
       level: "優美持咒",
       year: "加拿大大悲菩提寺",
       featured: true,
-      description: "加拿大大悲菩提寺官方佛教咒語唱誦合集，涵蓋大悲咒、楞嚴咒、往生咒、六字大明咒、準提咒等清淨梵唄持誦（全 16 集）。",
+      description: "大悲菩提寺咒語唱誦：大悲、楞嚴、往生、準提咒。",
       youtubeSearchQuery: "大悲菩提寺 佛教咒語 唱誦版"
     },
     {
@@ -4613,7 +4657,7 @@ window.DHARMA_DATA = {
       level: "優美佛樂",
       year: "加拿大大悲菩提寺",
       featured: false,
-      description: "加拿大大悲菩提寺精選佛曲與優美讚頌音樂，清淨柔和、適合日常薰修與靜心聆聽（全 21 集）。",
+      description: "大悲菩提寺清淨佛曲與梵唄讚頌，全21集。",
       youtubeSearchQuery: "大悲菩提寺 Buddhist Songs"
     },
     {
@@ -4629,7 +4673,7 @@ window.DHARMA_DATA = {
       level: "靜心器樂",
       year: "加拿大大悲菩提寺",
       featured: false,
-      description: "大悲菩提寺佛教傳統法器與靜心器樂演奏合集，適合打坐、讀經與睡前放鬆（全 14 集）。",
+      description: "佛教法器與靜心器樂，適合打坐讀經與睡前放鬆。",
       youtubeSearchQuery: "大悲菩提寺 Buddhist Instrument"
     },
     {
@@ -4644,7 +4688,7 @@ window.DHARMA_DATA = {
       level: "現代佛曲",
       year: "AI巷仔內｜醒著活",
       featured: true,
-      description: "收錄「AI巷仔內｜醒著活」頻道以現代優美旋律詮釋《心經》、《金剛經》、《六祖壇經》與《楞嚴經》精髓之 5 首原創悟道歌曲。",
+      description: "現代旋律詮釋心經、金剛經、壇經、楞嚴經悟道歌。",
       episodes: [
         { title: "《心經》空，不是什麼都沒有｜走吧，到彼岸去吧", videoId: "Qi8o7h2xvXw", duration: "5:07" },
         { title: "《金剛經》到達彼岸的智慧｜聽完這首歌你就懂了", videoId: "sZ7rROR9AZE", duration: "5:40" },
