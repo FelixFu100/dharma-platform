@@ -4734,7 +4734,22 @@ window.DHARMA_DATA = {
       featured: false,
       description: "依據佛陀經典系統梳理學佛修行的次第與實作方法，建立扎實修道基礎（全 19 集）。",
       youtubeSearchQuery: "大悲菩提寺 修行的次第與方法"
-    }
+    },
+ {
+id: "miaoguang-english-talks",
+title: "Dharma Talks by Ven. Miao Guang in English 英文講座",
+masterId: "miao-guang",
+sutraId: "life-buddhism",
+sect: "dual",
+type: "playlist",
+playlistId: "PLzx_IVzoDGjRdTxuQfbyom8tsPyVBtlO0",
+episodeCount: 15,
+level: "大眾入門",
+year: "YouTube 播放清單",
+featured: false,
+description: "英文長講系列（Buddhist Encounters 等）。",
+youtubeSearchQuery: "Dharma Talks by Ven. Miao Guang in English 英文講座"
+}
   ]
 };
 
