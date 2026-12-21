@@ -3,9 +3,8 @@ name: Live Streams Auto-Sync
 on:
   schedule:
    # 台灣時間每週日 00:00（UTC 週六 16:00）
-- cron: '0 16 * * 6'
- 
-  workflow_dispatch:
+    - cron: '0 16 * * 6'
+   workflow_dispatch:
 
 permissions:
   contents: write
