@@ -3512,3 +3512,50 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   outline-offset: 2px;
   transition: outline-color 0.4s ease;
 }
+
+/* 手機版防跑版層：大字／特大字下頂部工具列與各區塊不溢出 */
+@media (max-width: 640px) {
+  .header-inner { padding: 8px 10px; gap: 6px; }
+  .brand { gap: 7px; }
+  .brand-logo-img { width: 36px; height: 36px; }
+  .brand-text h1 { font-size: 17px; letter-spacing: 0.04em; }
+  .header-tools { gap: 4px; }
+  .tool-btn { font-size: 13.5px; min-height: 42px; padding: 6px 8px; letter-spacing: 0; }
+  .main-container { padding: 14px 12px 40px; }
+  .modern-hero { padding: 16px 14px; }
+  .hero-brand-emblem { width: 56px; height: 56px; }
+  .hero-brand-row { gap: 12px; }
+  .quote-108-text { font-size: 1.22rem; line-height: 1.55; overflow-wrap: anywhere; }
+  .hero-quick-grid { gap: 6px; }
+  .hero-quick-label { font-size: 0.85rem; }
+  .news-row { align-items: flex-start; text-align: left; }
+  .news-row-text { overflow-wrap: anywhere; }
+  .section-bar, .drill-header, .group-block-head { flex-wrap: wrap; row-gap: 6px; }
+  .live-actions { flex-wrap: wrap; }
+  .live-title, .live-desc, .series-title, .series-meta { overflow-wrap: anywhere; }
+  .card-action-row { flex-wrap: wrap; row-gap: 4px; }
+  .btn-primary, .btn-secondary, .btn-ghost { padding: 10px 14px; }
+  .bottom-nav-btn { position: relative; }
+  .live-now-badge-mobile {
+    position: absolute;
+    top: 2px;
+    right: 4px;
+    margin-left: 0;
+  }
+  .footer-inner, .poetic-footer { overflow-wrap: anywhere; }
+  img, iframe, video { max-width: 100%; }
+}
+@media (max-width: 380px) {
+  .brand-text h1 { font-size: 15.5px; }
+  .tool-btn { font-size: 12.5px; padding: 5px 6px; }
+  .brand-logo-img { width: 32px; height: 32px; }
+}
+@media (max-width: 640px) {
+  html[lang="en"] .brand-text h1 {
+    font-size: 13.5px;
+    letter-spacing: 0;
+    white-space: normal;
+    line-height: 1.15;
+    max-width: 104px;
+  }
+}
