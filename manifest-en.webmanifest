@@ -1,0 +1,26 @@
+{
+  "name": "Dharma Ocean Lecture Hall",
+  "short_name": "Dharma Ocean",
+  "description": "Chan & Pure Land dual practice: Buddhist sutra lectures, audio podcasts, live practice streams and AI Dharma Q&A",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0B0F17",
+  "theme_color": "#0B0F17",
+  "lang": "en",
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

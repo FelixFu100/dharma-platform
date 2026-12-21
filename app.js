@@ -3051,6 +3051,13 @@
     document.documentElement.setAttribute("data-font-size", appState.user.fontSize || "normal");
     document.documentElement.setAttribute("lang", lang);
     document.title = tr("pageTitle");
+    // 英文介面加入主畫面時顯示英文名稱
+    const manifestLink = document.querySelector('link[rel="manifest"]');
+    if (manifestLink) manifestLink.setAttribute("href", lang === "en" ? "./manifest-en.webmanifest" : "./manifest.webmanifest");
+    const appleTitle = document.querySelector('meta[name="apple-mobile-web-app-title"]');
+    if (appleTitle) appleTitle.setAttribute("content", lang === "en" ? "Dharma Ocean" : "法海講經閣");
+    const appName = document.querySelector('meta[name="application-name"]');
+    if (appName) appName.setAttribute("content", lang === "en" ? "Dharma Ocean" : "法海講經閣");
 
     const themeLabels = { dark: tr("themeDark"), light: tr("themeLight"), nordic: tr("themeNordic") };
     const themeColors = { dark: "#0B0F17", light: "#F5F3EC", nordic: "#FAF6EF" };
