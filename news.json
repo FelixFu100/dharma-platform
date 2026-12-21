@@ -1,43 +1,44 @@
 {
-  "updatedAt": "2026-12-21T09:00:00+08:00",
+  "updatedAt": "2026-12-21T13:10:00+08:00",
   "items": [
     {
       "tag": "進版",
       "type": "notice",
-      "text": "法海講經閣進版 v2.6：直播大廳分區、熱門榜置頂直播中場次、已直播結束 Top 3、英文版全面英文化、手機版放大字體更好讀",
+      "text": "法海講經閣進版 v3.7：新增系列講座（人間佛教・看人間）、影片接續上次進度、2 倍速播放、已安裝 App 隱藏安裝按鈕",
+      "targetView": "lectures",
+      "targetSub": "series-lectures"
+    },
+    {
+      "tag": "新片",
+      "type": "new",
+      "text": "系列講座上線：法鼓山與佛光山人間佛教講座、未來與希望名人講座、人間福報・看人間，點進去可切換集數",
+      "targetView": "lectures",
+      "targetSub": "series-lectures"
+    },
+    {
+      "tag": "新片",
+      "type": "new",
+      "text": "純音播客新增：聖嚴法師《學佛群疑》《佛教入門》《自在語》、吾聊有聊、禪悅之聲、叢來沒聽過",
+      "targetView": "lectures",
+      "targetSub": "podcasts"
+    },
+    {
+      "tag": "修持",
+      "type": "notice",
+      "text": "日常修持新增佛光山梵唄持咒、靈巖六度彌陀、聖嚴法師佛號與實錄頌缽，並依道場分區（法鼓山優先）",
+      "targetView": "home"
+    },
+    {
+      "tag": "App",
+      "type": "ai",
+      "text": "Android 版 App 免費下載：點右上角「安裝」即可下載 APK；英文介面自動英文字幕，歡迎分享給海外朋友",
       "targetView": "lectures"
     },
     {
       "tag": "直播",
       "type": "live",
-      "text": "直播共修大廳改版：即將開始與已直播結束分區，皆為各道場真實直播，結束自動轉回放區；不可觀看的回放會自動移除",
+      "text": "直播共修每日自動同步：即將開始與已直播結束分區，法鼓山優先，結束自動轉回放，不可觀看的回放自動移除",
       "targetView": "live"
-    },
-    {
-      "tag": "公告",
-      "type": "notice",
-      "text": "英文介面全面升級：108 自在語 432 句英譯、法師與系列標題英譯，加入主畫面顯示 Dharma Ocean，歡迎分享給海外朋友",
-      "targetView": "lectures"
-    },
-    {
-      "tag": "新片",
-      "type": "new",
-      "text": "新導入：夢參老和尚《阿彌陀經》、印光大師文鈔擷錄、淨界法師《阿彌陀經要解》、慧律法師《六祖壇經》純音典藏",
-      "targetView": "lectures",
-      "targetSub": "podcasts"
-    },
-    {
-      "tag": "App",
-      "type": "ai",
-      "text": "精選佛法 App 專區：法鼓全集、禪門日課、佛光山金剛經講話與星雲大師全集，一鍵直達 iOS／Android 商店",
-      "targetView": "ai",
-      "targetAiSub": "apps"
-    },
-    {
-      "tag": "AI",
-      "type": "ai",
-      "text": "AI 佛法釋疑專區：內嵌「問問聖嚴師父」，並收錄 FoGuang AI 2.0 與 Vurbo.ai 佛教專業版",
-      "targetView": "ai"
     }
   ]
 }
