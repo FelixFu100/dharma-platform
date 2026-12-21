@@ -164,11 +164,14 @@
     const topics = [];
     groups.forEach((g, gi) => {
       const byBase = new Map();
+      const CN = { "一": 1, "二": 2, "三": 3, "四": 4, "五": 5, "六": 6, "七": 7, "八": 8, "九": 9, "十": 10, "上": 1, "下": 2 };
       g.episodes.forEach((ep) => {
-        const m = ep.title.match(/^(.*?)（第(\d+)場）$/);
-        const base = m ? m[1] : ep.title;
+        let base = ep.title, session = 0, m;
+        if ((m = ep.title.match(/^(.*?)（第(\d+)場）$/))) { base = m[1]; session = Number(m[2]); }
+        else if ((m = ep.title.match(/^(.*?)\s*[(（]([一二三四五六七八九十上下])[)）]\s*(.*)$/)) && CN[m[2]]) { base = (m[1] + (m[3] ? ` ${m[3]}` : "")).trim(); session = CN[m[2]]; }
+        else if ((m = ep.title.match(/^《(.+?)（([一二三四五六七八九十])）》$/))) { base = `《${m[1]}》`; session = CN[m[2]]; }
         if (!byBase.has(base)) byBase.set(base, []);
-        byBase.get(base).push({ ...ep, session: m ? Number(m[2]) : 0 });
+        byBase.get(base).push({ ...ep, session });
       });
       byBase.forEach((eps, base) => {
         eps.sort((a, b) => (a.session || 0) - (b.session || 0));
