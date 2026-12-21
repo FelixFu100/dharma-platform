@@ -674,7 +674,7 @@ window.DHARMA_DATA = {
     // =========================================================================
     {
       id: "practice-nianfo-melodic",
-      title: "【優美念佛】天籟女聲・思鄉佛號・快速循環・黃慧音柔和版",
+      title: "天籟女聲・思鄉佛號・快速循環・黃慧音柔和版",
       masterId: "practice-sangha",
       sutraId: "pureland-teachings",
       sect: "pureland",
@@ -699,7 +699,7 @@ window.DHARMA_DATA = {
     },
     {
       id: "practice-nianfo-4char",
-      title: "【念佛修持】四字「阿彌陀佛」聖號共修合集（法鼓山・佛光山）",
+      title: "四字「阿彌陀佛」聖號共修合集（法鼓山・佛光山）",
       masterId: "practice-sangha",
       sutraId: "pureland-teachings",
       sect: "pureland",
@@ -721,7 +721,7 @@ window.DHARMA_DATA = {
     },
     {
       id: "practice-nianfo-6char",
-      title: "【念佛修持】六字「南無阿彌陀佛」聖號共修合集（法鼓山・佛光山・淨土宗）",
+      title: "六字「南無阿彌陀佛」聖號共修合集（法鼓山・佛光山・淨土宗）",
       masterId: "practice-sangha",
       sutraId: "pureland-teachings",
       sect: "pureland",
@@ -742,7 +742,7 @@ window.DHARMA_DATA = {
     },
     {
       id: "practice-nianfo-official",
-      title: "【念佛修持】官方聖號（靈巖六度彌陀・聖嚴法師佛號・觀音聖號）",
+      title: "官方聖號（靈巖六度彌陀・聖嚴法師佛號・觀音聖號）",
       masterId: "practice-sangha",
       sutraId: "pureland-teachings",
       sect: "pureland",
@@ -762,7 +762,7 @@ window.DHARMA_DATA = {
     },
     {
       id: "practice-mantra-melodic",
-      title: "【優美持咒】黃慧音大悲咒・藥師真言・見睹法師楞嚴咒・楞嚴咒心",
+      title: "黃慧音大悲咒・藥師真言・見睹法師楞嚴咒・楞嚴咒心",
       masterId: "practice-sangha",
       sutraId: "shurangama",
       sect: "dual",
@@ -787,7 +787,7 @@ window.DHARMA_DATA = {
     },
     {
       id: "practice-lengyan-fgs",
-      title: "【楞嚴神咒】佛光山梵唄《大佛頂首楞嚴神咒》（早晚課／三遍／完整版）",
+      title: "佛光山梵唄《大佛頂首楞嚴神咒》（早晚課／三遍／完整版）",
       masterId: "fgs-chant",
       sutraId: "shurangama",
       sect: "dual",
@@ -807,7 +807,7 @@ window.DHARMA_DATA = {
     },
     {
       id: "practice-lengyan-ddm",
-      title: "【楞嚴神咒】法鼓山僧團《楞嚴咒》早課版",
+      title: "法鼓山僧團《楞嚴咒》早課版",
       masterId: "ddm-sangha",
       sutraId: "shurangama",
       sect: "chan",
@@ -827,7 +827,7 @@ window.DHARMA_DATA = {
     },
     {
       id: "practice-dabeizhou-ddm",
-      title: "【漢傳大悲咒】法鼓山版本（DDMTV 念誦／法鼓山僧團精進大悲咒）",
+      title: "法鼓山版本（DDMTV 念誦／法鼓山僧團精進大悲咒）",
       masterId: "ddm-sangha",
       sutraId: "bodhisattva-vows",
       sect: "chan",
@@ -847,7 +847,7 @@ window.DHARMA_DATA = {
     },
     {
       id: "practice-dabeizhou-fgs",
-      title: "【漢傳大悲咒】佛光山梵唄版本（108遍 1小時／大慈悲完整版）",
+      title: "佛光山梵唄版本（108遍 1小時／大慈悲完整版）",
       masterId: "fgs-chant",
       sutraId: "bodhisattva-vows",
       sect: "dual",
@@ -866,7 +866,7 @@ window.DHARMA_DATA = {
     },
     {
       id: "practice-mantra-fgs",
-      title: "【持咒修持】佛光山梵唄持咒（藥師咒・十小咒・往生咒・準提咒）",
+      title: "佛光山梵唄持咒（藥師咒・十小咒・往生咒・準提咒）",
       masterId: "fgs-chant",
       sutraId: "bodhisattva-vows",
       sect: "dual",
@@ -887,7 +887,7 @@ window.DHARMA_DATA = {
     },
     {
       id: "practice-morning-evening-ddm",
-      title: "【早課・晚課】法鼓山早晚課完整合集（大悲早課・阿彌陀經晚課・禮佛大懺悔文）",
+      title: "法鼓山早晚課完整合集（大悲早課・阿彌陀經晚課・禮佛大懺悔文）",
       masterId: "ddm-sangha",
       sutraId: "pureland-teachings",
       sect: "dual",
@@ -909,7 +909,7 @@ window.DHARMA_DATA = {
     },
     {
       id: "practice-morning-evening-fgs",
-      title: "【早課・晚課】佛光山早晚課完整合集（楞嚴咒・普門品早課／阿彌陀經・藥師佛晚課）",
+      title: "佛光山早晚課完整合集（楞嚴咒・普門品早課／阿彌陀經・藥師佛晚課）",
       masterId: "fgs-chant",
       sutraId: "pureland-teachings",
       sect: "dual",
@@ -930,7 +930,7 @@ window.DHARMA_DATA = {
     },
     {
       id: "practice-88buddhas-melodic",
-      title: "【優美懺悔】《八十八佛大懺悔文》佛光山法相・沙彌師父・文殊講堂版",
+      title: "《八十八佛大懺悔文》佛光山法相・沙彌師父・文殊講堂版",
       masterId: "practice-sangha",
       sutraId: "bodhisattva-vows",
       sect: "dual",
@@ -950,7 +950,7 @@ window.DHARMA_DATA = {
     },
     {
       id: "practice-88buddhas",
-      title: "【懺悔共修】《八十八佛大懺悔文》（法鼓山・佛光山雙版本）",
+      title: "《八十八佛大懺悔文》（法鼓山・佛光山雙版本）",
       masterId: "practice-sangha",
       sutraId: "bodhisattva-vows",
       sect: "dual",
@@ -972,7 +972,7 @@ window.DHARMA_DATA = {
     },
     {
       id: "practice-puja-amitabha",
-      title: "【共修法會】《佛說阿彌陀經》線上共修儀軌與念誦（法鼓山）",
+      title: "《佛說阿彌陀經》線上共修儀軌與念誦（法鼓山）",
       masterId: "ddm-sangha",
       sutraId: "pureland-teachings",
       sect: "pureland",
@@ -992,7 +992,7 @@ window.DHARMA_DATA = {
     },
     {
       id: "practice-puja-diamond",
-      title: "【共修法會】《金剛經》線上共修法會與莊嚴讀誦（法鼓山・佛光山・慧律法師）",
+      title: "《金剛經》線上共修法會與莊嚴讀誦（法鼓山・佛光山・慧律法師）",
       masterId: "practice-sangha",
       sutraId: "prajna",
       sect: "chan",
@@ -1014,7 +1014,7 @@ window.DHARMA_DATA = {
     },
     {
       id: "practice-puja-medicine",
-      title: "【共修法會】《藥師經》線上共修與消災延壽梵唄（法鼓山・佛光山）",
+      title: "《藥師經》線上共修與消災延壽梵唄（法鼓山・佛光山）",
       masterId: "practice-sangha",
       sutraId: "bodhisattva-vows",
       sect: "dual",
@@ -1035,7 +1035,7 @@ window.DHARMA_DATA = {
     },
     {
       id: "practice-puja-other",
-      title: "【共修法會】《大悲懺》《普門品》《地藏經》線上共修合集（法鼓山）",
+      title: "《大悲懺》《普門品》《地藏經》線上共修合集（法鼓山）",
       masterId: "ddm-sangha",
       sutraId: "bodhisattva-vows",
       sect: "dual",
@@ -1057,7 +1057,7 @@ window.DHARMA_DATA = {
     },
     {
       id: "practice-ddm-meditation-guide",
-      title: "【法鼓山帶領禪修】八式動禪・靜坐導引・常啟與常遠法師放鬆實作",
+      title: "八式動禪・靜坐導引・常啟與常遠法師放鬆實作",
       masterId: "ddm-sangha",
       sutraId: "chan-mozhao-huatou",
       sect: "chan",
@@ -1082,7 +1082,7 @@ window.DHARMA_DATA = {
     },
     {
       id: "practice-ddm-8form-playlist",
-      title: "【法鼓山帶領禪修】《法鼓八式動禪》立姿逐式分解教學（官方全8集）",
+      title: "《法鼓八式動禪》立姿逐式分解教學（官方全8集）",
       masterId: "ddm-sangha",
       sutraId: "chan-mozhao-huatou",
       sect: "chan",
@@ -1099,7 +1099,7 @@ window.DHARMA_DATA = {
     },
     {
       id: "practice-ddm-8form-sitting-pl",
-      title: "【法鼓山帶領禪修】《法鼓八式動禪》坐姿逐式教學（長輩友善・全8集）",
+      title: "《法鼓八式動禪》坐姿逐式教學（長輩友善・全8集）",
       masterId: "ddm-sangha",
       sutraId: "chan-mozhao-huatou",
       sect: "chan",
@@ -1116,7 +1116,7 @@ window.DHARMA_DATA = {
     },
     {
       id: "practice-ddm-heartbreath-pl",
-      title: "【法鼓山帶領禪修】常遠法師《心呼吸》21天自我禪修清單（官方全17集）",
+      title: "常遠法師《心呼吸》21天自我禪修清單（官方全17集）",
       masterId: "ddm-sangha",
       sutraId: "chan-mozhao-huatou",
       sect: "chan",
@@ -1133,7 +1133,7 @@ window.DHARMA_DATA = {
     },
     {
       id: "practice-music-guqin",
-      title: "【優美禪樂】古琴《禪定》・山寺古琴冬簫頌缽・東方禪意純音樂",
+      title: "古琴《禪定》・山寺古琴冬簫頌缽・東方禪意純音樂",
       masterId: "zen-music",
       sutraId: "chan-mozhao-huatou",
       sect: "chan",
@@ -1153,7 +1153,7 @@ window.DHARMA_DATA = {
     },
     {
       id: "practice-music-singing-bowl",
-      title: "【背景音樂】實錄頌缽・西藏頌缽靜心冥想合集（全5集）",
+      title: "實錄頌缽・西藏頌缽靜心冥想合集（全5集）",
       masterId: "zen-music",
       sutraId: "chan-mozhao-huatou",
       sect: "chan",
@@ -1175,7 +1175,7 @@ window.DHARMA_DATA = {
     },
     {
       id: "practice-music-zen-light",
-      title: "【背景音樂】禪修與學習靜心輕音樂（古箏・品茶・心靈環保）",
+      title: "禪修與學習靜心輕音樂（古箏・品茶・心靈環保）",
       masterId: "zen-music",
       sutraId: "chan-mozhao-huatou",
       sect: "chan",
@@ -1199,7 +1199,7 @@ window.DHARMA_DATA = {
     // =========================================================================
     {
       id: "changqi-zazen-retreat",
-      title: "【常啟法師】禪坐共修實修開示（妄念・放鬆・觀受・數息・腿痛・昏沉｜全9集）",
+      title: "禪坐共修實修開示（妄念・放鬆・觀受・數息・腿痛・昏沉｜全9集）",
       masterId: "chang-qi",
       sutraId: "chan-mozhao-huatou",
       sect: "chan",
@@ -1225,7 +1225,7 @@ window.DHARMA_DATA = {
     },
     {
       id: "changqi-mozhaoming",
-      title: "【常啟法師】《默照銘》及默照禪法的演變（西雅圖完整 4 講）",
+      title: "《默照銘》及默照禪法的演變（西雅圖完整 4 講）",
       masterId: "chang-qi",
       sutraId: "chan-mozhao-huatou",
       sect: "chan",
@@ -1246,7 +1246,7 @@ window.DHARMA_DATA = {
     },
     {
       id: "changqi-meditation-special",
-      title: "【常啟法師】禪修與身心自在・《小止觀》・動靜皆自在精選（5 集）",
+      title: "禪修與身心自在・《小止觀》・動靜皆自在精選（5 集）",
       masterId: "chang-qi",
       sutraId: "chan-mozhao-huatou",
       sect: "chan",
@@ -1268,7 +1268,7 @@ window.DHARMA_DATA = {
     },
     {
       id: "changqi-talks-sf",
-      title: "【常啟法師】佛法與生活禪專題講座（金剛經・不二法門・動靜皆自在｜5集）",
+      title: "佛法與生活禪專題講座（金剛經・不二法門・動靜皆自在｜5集）",
       masterId: "chang-qi",
       sutraId: "life-buddhism",
       sect: "chan",
@@ -1284,7 +1284,7 @@ window.DHARMA_DATA = {
     },
     {
       id: "changqi-zhengdaoge",
-      title: "【常啟法師】《永嘉大師證道歌》全集講記（2 部完整長講）",
+      title: "《永嘉大師證道歌》全集講記（2 部完整長講）",
       masterId: "chang-qi",
       sutraId: "chan-patriarchs",
       sect: "chan",
@@ -1300,7 +1300,7 @@ window.DHARMA_DATA = {
     },
     {
       id: "changqi-bodhidharma",
-      title: "【法鼓山經典講座】禪宗初祖菩提達摩（常啟法師・全5集）",
+      title: "禪宗初祖菩提達摩（常啟法師・全5集）",
       masterId: "chang-qi",
       sutraId: "chan-patriarchs",
       sect: "chan",
@@ -1316,7 +1316,7 @@ window.DHARMA_DATA = {
     },
     {
       id: "changqi-weimo-liudu",
-      title: "【法鼓講堂】《維摩詰經》中的六度菩薩行（常啟法師・全8集）",
+      title: "《維摩詰經》中的六度菩薩行（常啟法師・全8集）",
       masterId: "chang-qi",
       sutraId: "mahayana-sutras",
       sect: "chan",
@@ -1332,7 +1332,7 @@ window.DHARMA_DATA = {
     },
     {
       id: "changqi-weimo-intro",
-      title: "【法鼓山經典講座】認識《維摩詰經》與《維摩經》旨略（常啟法師・全7集）",
+      title: "認識《維摩詰經》與《維摩經》旨略（常啟法師・全7集）",
       masterId: "chang-qi",
       sutraId: "mahayana-sutras",
       sect: "chan",
@@ -1352,7 +1352,7 @@ window.DHARMA_DATA = {
     // =========================================================================
     {
       id: "chichern-chan-overview",
-      title: "【繼程法師】漢傳禪法概述（1–4）與《禪心默照》（5 集精華特輯）",
+      title: "漢傳禪法概述（1–4）與《禪心默照》（5 集精華特輯）",
       masterId: "chi-chern",
       sutraId: "chan-mozhao-huatou",
       sect: "chan",
@@ -1374,7 +1374,7 @@ window.DHARMA_DATA = {
     },
     {
       id: "chichern-puzhao-168",
-      title: "【繼程法師】禪修練心與生活禪開示（含初階／進階禪修・全168集）",
+      title: "禪修練心與生活禪開示（含初階／進階禪修・全168集）",
       masterId: "chi-chern",
       sutraId: "chan-mozhao-huatou",
       sect: "chan",
@@ -1390,7 +1390,7 @@ window.DHARMA_DATA = {
     },
     {
       id: "chichern-signature-talks",
-      title: "【繼程法師】人氣專題演講精選（人間煙火・擔柴荷水・金剛心・禪話人生｜8場）",
+      title: "人氣專題演講精選（人間煙火・擔柴荷水・金剛心・禪話人生｜8場）",
       masterId: "chi-chern",
       sutraId: "life-buddhism",
       sect: "chan",
@@ -1415,7 +1415,7 @@ window.DHARMA_DATA = {
     },
     {
       id: "chichern-lectures-58",
-      title: "【繼程法師】佛法專題講座全集（禪淨共修・生活禪心｜全58集）",
+      title: "佛法專題講座全集（禪淨共修・生活禪心｜全58集）",
       masterId: "chi-chern",
       sutraId: "life-buddhism",
       sect: "dual",
@@ -1431,7 +1431,7 @@ window.DHARMA_DATA = {
     },
     {
       id: "chichern-sutra-selected",
-      title: "【繼程法師】經典講記與對談精選（壇經生活・心經・金剛經對談・小止觀・念佛禪｜6集）",
+      title: "經典講記與對談精選（壇經生活・心經・金剛經對談・小止觀・念佛禪｜6集）",
       masterId: "chi-chern",
       sutraId: "prajna",
       sect: "dual",
@@ -1448,13 +1448,13 @@ window.DHARMA_DATA = {
         { title: "《無住生心：金剛經的現代啟示》（果暉法師＆繼程法師對談）", videoId: "CGckQ9HnJPQ", duration: "完整對談", channel: "竺山禪院" },
         { title: "《小止觀講記》（上）天台止觀實修", videoId: "c3D1-dDu2bE", duration: "完整講記", channel: "慧燈靜修會" },
         { title: "《小止觀講記》（下）調心觀照要領", videoId: "178ZpAgOGjc", duration: "完整講記", channel: "慧燈靜修會" },
-        { title: "【念佛・禪】講座（法鼓山香港道場）", videoId: "2auQlOeMFUE", duration: "1:24:44", channel: "法鼓山香港道場" }
+        { title: "講座（法鼓山香港道場）", videoId: "2auQlOeMFUE", duration: "1:24:44", channel: "法鼓山香港道場" }
       ],
       youtubeSearchQuery: "繼程法師 六祖壇經 心經 金剛經 小止觀"
     },
     {
       id: "chichern-huatou-mozhao-16",
-      title: "【繼程法師】默照與話頭精選開示（CC字幕版・全16集）",
+      title: "默照與話頭精選開示（CC字幕版・全16集）",
       masterId: "chi-chern",
       sutraId: "chan-mozhao-huatou",
       sect: "chan",
@@ -1470,7 +1470,7 @@ window.DHARMA_DATA = {
     },
     {
       id: "chichern-huatou-mozhao-nj",
-      title: "【繼程法師】「話頭・默照」專題三日講法（法鼓山新州分會・3集）",
+      title: "「話頭・默照」專題三日講法（法鼓山新州分會・3集）",
       masterId: "chi-chern",
       sutraId: "chan-mozhao-huatou",
       sect: "chan",
@@ -1486,7 +1486,7 @@ window.DHARMA_DATA = {
     },
     {
       id: "chichern-tanjing",
-      title: "【繼程法師】《六祖壇經》與禪修（法鼓山傳燈院・全3講）",
+      title: "《六祖壇經》與禪修（法鼓山傳燈院・全3講）",
       masterId: "chi-chern",
       sutraId: "chan-patriarchs",
       sect: "chan",
@@ -1502,7 +1502,7 @@ window.DHARMA_DATA = {
     },
     {
       id: "chichern-nj-2017",
-      title: "【繼程法師】2017 佛法專題演講系列（法鼓山新州・3集）",
+      title: "2017 佛法專題演講系列（法鼓山新州・3集）",
       masterId: "chi-chern",
       sutraId: "life-buddhism",
       sect: "chan",
@@ -1518,7 +1518,7 @@ window.DHARMA_DATA = {
     },
     {
       id: "chichern-nj-2014",
-      title: "【繼程法師】2014 弘法演講系列（法鼓山新州・3集）",
+      title: "2014 弘法演講系列（法鼓山新州・3集）",
       masterId: "chi-chern",
       sutraId: "life-buddhism",
       sect: "chan",
@@ -1534,7 +1534,7 @@ window.DHARMA_DATA = {
     },
     {
       id: "chichern-nj-2013",
-      title: "【繼程法師】2013 弘法演講系列（法鼓山新州・3集）",
+      title: "2013 弘法演講系列（法鼓山新州・3集）",
       masterId: "chi-chern",
       sutraId: "life-buddhism",
       sect: "chan",
@@ -1554,7 +1554,7 @@ window.DHARMA_DATA = {
     // =========================================================================
     {
       id: "ddm-huatou-guoguang",
-      title: "【話頭禪專題】撞倒須彌山——漢傳佛教之話頭禪法（果光法師・全4集）",
+      title: "撞倒須彌山——漢傳佛教之話頭禪法（果光法師・全4集）",
       masterId: "ddm-sangha",
       sutraId: "chan-mozhao-huatou",
       sect: "chan",
@@ -1570,7 +1570,7 @@ window.DHARMA_DATA = {
     },
     {
       id: "ddm-mozhao-huatou-selected",
-      title: "【中華禪精選】聖嚴法師・繼程法師・果醒法師談默照與話頭（5部精選）",
+      title: "聖嚴法師・繼程法師・果醒法師談默照與話頭（5部精選）",
       masterId: "ddm-sangha",
       sutraId: "chan-mozhao-huatou",
       sect: "chan",
@@ -1592,7 +1592,7 @@ window.DHARMA_DATA = {
     },
     {
       id: "ddm-chan-beginner-50",
-      title: "【法鼓山傳燈院】初級禪訓班完整課程（官方全50集）",
+      title: "初級禪訓班完整課程（官方全50集）",
       masterId: "ddm-sangha",
       sutraId: "chan-mozhao-huatou",
       sect: "chan",
@@ -1608,7 +1608,7 @@ window.DHARMA_DATA = {
     },
     {
       id: "ddm-chan-intermediate-30",
-      title: "【法鼓山傳燈院】中級禪訓班完整課程（官方全30集）",
+      title: "中級禪訓班完整課程（官方全30集）",
       masterId: "ddm-sangha",
       sutraId: "chan-mozhao-huatou",
       sect: "chan",
@@ -1624,7 +1624,7 @@ window.DHARMA_DATA = {
     },
     {
       id: "ddm-online-chan-18",
-      title: "【法鼓山官方】網路禪修共修開示系列（全18集）",
+      title: "網路禪修共修開示系列（全18集）",
       masterId: "ddm-sangha",
       sutraId: "chan-mozhao-huatou",
       sect: "chan",
@@ -1640,7 +1640,7 @@ window.DHARMA_DATA = {
     },
     {
       id: "ddm-changge-zuochanyi",
-      title: "【法鼓講堂】寧靜的力量〈坐禪儀〉釋義（常格法師・全6集）",
+      title: "寧靜的力量〈坐禪儀〉釋義（常格法師・全6集）",
       masterId: "ddm-sangha",
       sutraId: "chan-mozhao-huatou",
       sect: "chan",
@@ -1656,7 +1656,7 @@ window.DHARMA_DATA = {
     },
     {
       id: "ddm-changzhong-shichan",
-      title: "【法鼓講堂】智者之心《釋禪波羅蜜次第法門》導讀（常鐘法師・全4集）",
+      title: "智者之心《釋禪波羅蜜次第法門》導讀（常鐘法師・全4集）",
       masterId: "ddm-sangha",
       sutraId: "chan-mozhao-huatou",
       sect: "chan",
@@ -1672,7 +1672,7 @@ window.DHARMA_DATA = {
     },
     {
       id: "ddm-guoru-nianfo-mozhao",
-      title: "【法鼓山禪淨專題】念佛禪與默照禪（果如法師・2集）",
+      title: "念佛禪與默照禪（果如法師・2集）",
       masterId: "guo-ru",
       sutraId: "pureland-teachings",
       sect: "dual",
@@ -1688,7 +1688,7 @@ window.DHARMA_DATA = {
     },
     {
       id: "ddm-changhui-xinxinming",
-      title: "【禪宗名著】常慧法師講《信心銘》（法鼓山新州・全13集）",
+      title: "常慧法師講《信心銘》（法鼓山新州・全13集）",
       masterId: "ddm-sangha",
       sutraId: "chan-patriarchs",
       sect: "chan",
@@ -1704,7 +1704,7 @@ window.DHARMA_DATA = {
     },
     {
       id: "ddm-changyue-tanjing",
-      title: "【法鼓講堂】《六祖壇經・般若品》明心見性的關鍵（常悅法師・全6集）",
+      title: "《六祖壇經・般若品》明心見性的關鍵（常悅法師・全6集）",
       masterId: "ddm-sangha",
       sutraId: "chan-patriarchs",
       sect: "chan",
@@ -1720,7 +1720,7 @@ window.DHARMA_DATA = {
     },
     {
       id: "ddm-guokai-jiaoguan",
-      title: "【法鼓講堂】《教觀綱宗》導讀（果慨法師・全7集）",
+      title: "《教觀綱宗》導讀（果慨法師・全7集）",
       masterId: "ddm-sangha",
       sutraId: "mahayana-sutras",
       sect: "dual",
@@ -1740,7 +1740,7 @@ window.DHARMA_DATA = {
     // =========================================================================
     {
       id: "shengyen-chan-lectures-11",
-      title: "【聖嚴法師】禪修講座精選（生活禪修體驗・安身安心安家安業｜全11集）",
+      title: "禪修講座精選（生活禪修體驗・安身安心安家安業｜全11集）",
       masterId: "shengyen",
       sutraId: "life-buddhism",
       sect: "chan",
@@ -1756,7 +1756,7 @@ window.DHARMA_DATA = {
     },
     {
       id: "shengyen-shuochan-64",
-      title: "【聖嚴法師】《大法鼓》聖嚴法師說禪（每日10分鐘・全64集）",
+      title: "《大法鼓》聖嚴法師說禪（每日10分鐘・全64集）",
       masterId: "shengyen",
       sutraId: "life-buddhism",
       sect: "chan",
@@ -1772,7 +1772,7 @@ window.DHARMA_DATA = {
     },
     {
       id: "ddm-guoxing-faguzong",
-      title: "【法鼓山中華禪】中華禪法鼓宗介紹（果興法師・全4集）",
+      title: "中華禪法鼓宗介紹（果興法師・全4集）",
       masterId: "ddm-sangha",
       sutraId: "life-buddhism",
       sect: "chan",
@@ -1788,7 +1788,7 @@ window.DHARMA_DATA = {
     },
     {
       id: "shengyen-audiobook-shuochan",
-      title: "【聖嚴法師有聲書】《聖嚴說禪》（純聽播客首選・全16集）",
+      title: "《聖嚴說禪》（純聽播客首選・全16集）",
       masterId: "shengyen",
       sutraId: "life-buddhism",
       sect: "chan",
@@ -1804,7 +1804,7 @@ window.DHARMA_DATA = {
     },
     {
       id: "shengyen-audiobook-theory",
-      title: "【聖嚴法師有聲書】《禪的理論與實踐》（純聽播客首選・全13集）",
+      title: "《禪的理論與實踐》（純聽播客首選・全13集）",
       masterId: "shengyen",
       sutraId: "life-buddhism",
       sect: "chan",
@@ -1820,7 +1820,7 @@ window.DHARMA_DATA = {
     },
     {
       id: "shengyen-audiobook-enlightenment",
-      title: "【聖嚴法師有聲書】《禪與悟》（純聽播客首選・全26集）",
+      title: "《禪與悟》（純聽播客首選・全26集）",
       masterId: "shengyen",
       sutraId: "life-buddhism",
       sect: "chan",
@@ -1836,7 +1836,7 @@ window.DHARMA_DATA = {
     },
     {
       id: "shengyen-studyroom-21",
-      title: "【聖嚴書房】著作導讀（教禪坐・默照禪・話頭禪・禪修指引｜全21集）",
+      title: "著作導讀（教禪坐・默照禪・話頭禪・禪修指引｜全21集）",
       masterId: "ddm-sangha",
       sutraId: "life-buddhism",
       sect: "chan",
@@ -2067,7 +2067,7 @@ window.DHARMA_DATA = {
     // =========================================================================
     {
       id: "guoxing-mozhao-huatou",
-      title: "【法鼓講堂】楞嚴與默照話頭（果醒法師・全4集）",
+      title: "楞嚴與默照話頭（果醒法師・全4集）",
       masterId: "guo-xing",
       sutraId: "chan-mozhao-huatou",
       sect: "chan",
@@ -2083,7 +2083,7 @@ window.DHARMA_DATA = {
     },
     {
       id: "guoxing-life-4levels",
-      title: "【果醒法師】生活禪修的四個層次（全7集）",
+      title: "生活禪修的四個層次（全7集）",
       masterId: "guo-xing",
       sutraId: "life-buddhism",
       sect: "chan",
@@ -2099,7 +2099,7 @@ window.DHARMA_DATA = {
     },
     {
       id: "guoxing-shengyen-thought",
-      title: "【果醒法師】聖嚴法師的禪學思想（全5集）",
+      title: "聖嚴法師的禪學思想（全5集）",
       masterId: "guo-xing",
       sutraId: "life-buddhism",
       sect: "chan",
@@ -2115,7 +2115,7 @@ window.DHARMA_DATA = {
     },
     {
       id: "guoxing-lengyan-chanxin",
-      title: "【法鼓講堂】楞嚴禪心（果醒法師・全20集完整系列）",
+      title: "楞嚴禪心（果醒法師・全20集完整系列）",
       masterId: "guo-xing",
       sutraId: "shurangama",
       sect: "chan",
@@ -2131,7 +2131,7 @@ window.DHARMA_DATA = {
     },
     {
       id: "guoxing-lengyan-life-death",
-      title: "【法鼓山經典講座】從《楞嚴經》談禪的生死觀（果醒法師・全17集）",
+      title: "從《楞嚴經》談禪的生死觀（果醒法師・全17集）",
       masterId: "guo-xing",
       sutraId: "shurangama",
       sect: "chan",
@@ -2147,7 +2147,7 @@ window.DHARMA_DATA = {
     },
     {
       id: "guoxing-lengyan-yuanjue",
-      title: "【法鼓講堂】楞嚴與圓覺（果醒法師・全5集）",
+      title: "楞嚴與圓覺（果醒法師・全5集）",
       masterId: "guo-xing",
       sutraId: "huayan-yuanjue",
       sect: "chan",
@@ -2163,7 +2163,7 @@ window.DHARMA_DATA = {
     },
     {
       id: "guoxing-huayan",
-      title: "【法鼓講堂】華嚴心詮與禪（果醒法師・全3集）",
+      title: "華嚴心詮與禪（果醒法師・全3集）",
       masterId: "guo-xing",
       sutraId: "huayan-yuanjue",
       sect: "chan",
@@ -2179,7 +2179,7 @@ window.DHARMA_DATA = {
     },
     {
       id: "guoxing-xinxinming",
-      title: "【法鼓山經典講座】心的詩偈——《信心銘》（果醒法師・全3集）",
+      title: "心的詩偈——《信心銘》（果醒法師・全3集）",
       masterId: "guo-xing",
       sutraId: "chan-patriarchs",
       sect: "chan",
@@ -2195,7 +2195,7 @@ window.DHARMA_DATA = {
     },
     {
       id: "guoxing-patriarchs",
-      title: "【法鼓山經典講座】禪宗祖師語錄（果醒法師・全4集）",
+      title: "禪宗祖師語錄（果醒法師・全4集）",
       masterId: "guo-xing",
       sutraId: "chan-patriarchs",
       sect: "chan",
@@ -2211,7 +2211,7 @@ window.DHARMA_DATA = {
     },
     {
       id: "guoxing-shenhui",
-      title: "【法鼓講堂】神會禪師的悟境（果醒法師・全4集）",
+      title: "神會禪師的悟境（果醒法師・全4集）",
       masterId: "guo-xing",
       sutraId: "chan-patriarchs",
       sect: "chan",
@@ -2227,7 +2227,7 @@ window.DHARMA_DATA = {
     },
     {
       id: "guoxing-baojing",
-      title: "【法鼓講堂】寶鏡無境——《寶鏡三昧》（果醒法師・全4集）",
+      title: "寶鏡無境——《寶鏡三昧》（果醒法師・全4集）",
       masterId: "guo-xing",
       sutraId: "chan-patriarchs",
       sect: "chan",
@@ -2243,7 +2243,7 @@ window.DHARMA_DATA = {
     },
     {
       id: "guohui-badaren",
-      title: "【法鼓講堂】安定身心之道：《八大人覺經》（方丈 果暉法師・全4集）",
+      title: "安定身心之道：《八大人覺經》（方丈 果暉法師・全4集）",
       masterId: "guo-hui",
       sutraId: "mahayana-sutras",
       sect: "chan",
@@ -2259,7 +2259,7 @@ window.DHARMA_DATA = {
     },
     {
       id: "guohui-anapanasati",
-      title: "【法鼓講堂】次第禪觀——以安般法門為主（果暉法師・全3集）",
+      title: "次第禪觀——以安般法門為主（果暉法師・全3集）",
       masterId: "guo-hui",
       sutraId: "chan-mozhao-huatou",
       sect: "chan",
@@ -2275,7 +2275,7 @@ window.DHARMA_DATA = {
     },
     {
       id: "guoche-huatou-mozhao",
-      title: "【法鼓山傳燈院】《法鼓全集》修行指導：話頭、默照（果徹法師・全2講）",
+      title: "《法鼓全集》修行指導：話頭、默照（果徹法師・全2講）",
       masterId: "guo-che",
       sutraId: "chan-mozhao-huatou",
       sect: "chan",
@@ -2291,7 +2291,7 @@ window.DHARMA_DATA = {
     },
     {
       id: "guoche-liuzu",
-      title: "【法鼓講堂】《六祖壇經》與無相頌（果徹法師・全4集）",
+      title: "《六祖壇經》與無相頌（果徹法師・全4集）",
       masterId: "guo-che",
       sutraId: "chan-patriarchs",
       sect: "chan",
@@ -2307,7 +2307,7 @@ window.DHARMA_DATA = {
     },
     {
       id: "guoche-madhyamaka",
-      title: "【法鼓講堂】中觀的智慧（果徹法師・全4集）",
+      title: "中觀的智慧（果徹法師・全4集）",
       masterId: "guo-che",
       sutraId: "prajna",
       sect: "chan",
@@ -2323,7 +2323,7 @@ window.DHARMA_DATA = {
     },
     {
       id: "guoche-42chapters",
-      title: "【法鼓講堂】修行法門的精華錄——《四十二章經講記》選讀（果徹法師・全4集）",
+      title: "修行法門的精華錄——《四十二章經講記》選讀（果徹法師・全4集）",
       masterId: "guo-che",
       sutraId: "mahayana-sutras",
       sect: "chan",
@@ -2339,7 +2339,7 @@ window.DHARMA_DATA = {
     },
     {
       id: "guoche-daogan",
-      title: "【法鼓講堂】《大乘稻稈經》（果徹法師・全5集）",
+      title: "《大乘稻稈經》（果徹法師・全5集）",
       masterId: "guo-che",
       sutraId: "mahayana-sutras",
       sect: "chan",
@@ -2355,7 +2355,7 @@ window.DHARMA_DATA = {
     },
     {
       id: "guoche-37factors",
-      title: "【法鼓講堂】三十七道品（果徹法師・全3集）",
+      title: "三十七道品（果徹法師・全3集）",
       masterId: "guo-che",
       sutraId: "chan-mozhao-huatou",
       sect: "chan",
@@ -2371,7 +2371,7 @@ window.DHARMA_DATA = {
     },
     {
       id: "huimin-lotus",
-      title: "【法鼓講堂】「佛傳」與《法華經》（惠敏法師・全4集）",
+      title: "「佛傳」與《法華經》（惠敏法師・全4集）",
       masterId: "hui-min",
       sutraId: "mahayana-sutras",
       sect: "chan",
@@ -2387,7 +2387,7 @@ window.DHARMA_DATA = {
     },
     {
       id: "huimin-yogacara",
-      title: "【法鼓講堂】《瑜伽師地論》導讀（惠敏法師・全3集）",
+      title: "《瑜伽師地論》導讀（惠敏法師・全3集）",
       masterId: "hui-min",
       sutraId: "agama-yogacara",
       sect: "chan",
@@ -2403,7 +2403,7 @@ window.DHARMA_DATA = {
     },
     {
       id: "huimin-brain",
-      title: "【法鼓講堂】佛教的心識論與腦科學（惠敏法師・全4集）",
+      title: "佛教的心識論與腦科學（惠敏法師・全4集）",
       masterId: "hui-min",
       sutraId: "life-buddhism",
       sect: "chan",
@@ -2419,7 +2419,7 @@ window.DHARMA_DATA = {
     },
     {
       id: "changkuan-anxin",
-      title: "【法鼓講堂】安心方程式（常寬法師・全4集）",
+      title: "安心方程式（常寬法師・全4集）",
       masterId: "chang-kuan",
       sutraId: "life-buddhism",
       sect: "chan",
@@ -2435,7 +2435,7 @@ window.DHARMA_DATA = {
     },
     {
       id: "guojing-guanyin",
-      title: "【法鼓講堂】觀音妙智（果鏡法師・全4集）",
+      title: "觀音妙智（果鏡法師・全4集）",
       masterId: "guo-jing",
       sutraId: "prajna",
       sect: "dual",
@@ -2451,7 +2451,7 @@ window.DHARMA_DATA = {
     },
     {
       id: "ddm-shengyen-pureland",
-      title: "【法鼓講堂】《聖嚴法師教淨土法門》導讀（果舫法師・全4集）",
+      title: "《聖嚴法師教淨土法門》導讀（果舫法師・全4集）",
       masterId: "ddm-sangha",
       sutraId: "pureland-teachings",
       sect: "dual",
@@ -2467,7 +2467,7 @@ window.DHARMA_DATA = {
     },
     {
       id: "ddm-quanji-5",
-      title: "【法鼓講堂】《法鼓全集》導讀(5)：修行指導（話頭、默照、淨土・全4集）",
+      title: "《法鼓全集》導讀(5)：修行指導（話頭、默照、淨土・全4集）",
       masterId: "ddm-sangha",
       sutraId: "life-buddhism",
       sect: "dual",
@@ -2483,7 +2483,7 @@ window.DHARMA_DATA = {
     },
     {
       id: "ddm-quanji-6",
-      title: "【法鼓講堂】《法鼓全集》導讀(6)：生活實踐（全4集）",
+      title: "《法鼓全集》導讀(6)：生活實踐（全4集）",
       masterId: "ddm-sangha",
       sutraId: "life-buddhism",
       sect: "chan",
@@ -2499,7 +2499,7 @@ window.DHARMA_DATA = {
     },
     {
       id: "ddm-quanji-4",
-      title: "【法鼓講堂】《法鼓全集》導讀(4)：三學精進（全5集）",
+      title: "《法鼓全集》導讀(4)：三學精進（全5集）",
       masterId: "ddm-sangha",
       sutraId: "life-buddhism",
       sect: "chan",
@@ -2515,7 +2515,7 @@ window.DHARMA_DATA = {
     },
     {
       id: "ddm-quanji-2",
-      title: "【法鼓講堂】《法鼓全集》導讀(2)：認識聖嚴師父與法鼓山（全5集）",
+      title: "《法鼓全集》導讀(2)：認識聖嚴師父與法鼓山（全5集）",
       masterId: "ddm-sangha",
       sutraId: "life-buddhism",
       sect: "chan",
@@ -2531,7 +2531,7 @@ window.DHARMA_DATA = {
     },
     {
       id: "ddm-quanji-2020",
-      title: "【法鼓講堂】《法鼓全集2020紀念版》導讀（果毅法師・全3集）",
+      title: "《法鼓全集2020紀念版》導讀（果毅法師・全3集）",
       masterId: "ddm-sangha",
       sutraId: "life-buddhism",
       sect: "chan",
@@ -2904,7 +2904,7 @@ window.DHARMA_DATA = {
     },
     {
       id: "hsingyun-ting",
-      title: "【聽星雲大師怎麼說】",
+      title: "",
       masterId: "hsing-yun",
       sutraId: "life-buddhism",
       sect: "dual",
@@ -3015,7 +3015,7 @@ window.DHARMA_DATA = {
     // --- 果元法師（法鼓山資深法子・象岡道場住持） ---
     {
       id: "guoyuan-wujin-shenjiao",
-      title: "【聖嚴教育基金會】果元法師《無盡的身教：今生與師父有約》（全10集）",
+      title: "果元法師《無盡的身教：今生與師父有約》（全10集）",
       masterId: "guo-yuan",
       sutraId: "life-buddhism",
       sect: "chan",
@@ -3031,7 +3031,7 @@ window.DHARMA_DATA = {
     },
     {
       id: "guoyuan-chan-talks",
-      title: "【法鼓山佛法講座】果元法師《禪話家常・微笑禪與生活佛法》（6集精選）",
+      title: "果元法師《禪話家常・微笑禪與生活佛法》（6集精選）",
       masterId: "guo-yuan",
       sutraId: "life-buddhism",
       sect: "chan",
@@ -3053,7 +3053,7 @@ window.DHARMA_DATA = {
     },
     {
       id: "guoyuan-meditation-guidance",
-      title: "【法鼓山禪修導引】果元法師：禪修引導・八式動禪・禪修七階段與面對無常（6集）",
+      title: "果元法師：禪修引導・八式動禪・禪修七階段與面對無常（6集）",
       masterId: "guo-yuan",
       sutraId: "chan-mozhao-huatou",
       sect: "chan",
@@ -3077,7 +3077,7 @@ window.DHARMA_DATA = {
     // --- 果如法師（聖嚴法師法子・祖師禪林創辦人） ---
     {
       id: "guoru-chanqi-2024",
-      title: "【話頭禪七】果如法師 2024 禪七開示（祖師禪林・11集）",
+      title: "果如法師 2024 禪七開示（祖師禪林・11集）",
       masterId: "guo-ru",
       sutraId: "chan-mozhao-huatou",
       sect: "chan",
@@ -3093,7 +3093,7 @@ window.DHARMA_DATA = {
     },
     {
       id: "guoru-chanxiu-2023",
-      title: "【話頭與默照】2023–2024 果如法師禪修開示（祖師禪林・18集）",
+      title: "2023–2024 果如法師禪修開示（祖師禪林・18集）",
       masterId: "guo-ru",
       sutraId: "chan-mozhao-huatou",
       sect: "chan",
@@ -3109,7 +3109,7 @@ window.DHARMA_DATA = {
     },
     {
       id: "guoru-lengyan-zongtong",
-      title: "【祖師禪林】果如法師《楞嚴經宗通》（全430集）",
+      title: "果如法師《楞嚴經宗通》（全430集）",
       masterId: "guo-ru",
       sutraId: "shurangama",
       sect: "chan",
@@ -3124,7 +3124,7 @@ window.DHARMA_DATA = {
     },
     {
       id: "guoru-yuanjue",
-      title: "【祖師禪林】果如法師《大方廣圓覺經》講記（全41集）",
+      title: "果如法師《大方廣圓覺經》講記（全41集）",
       masterId: "guo-ru",
       sutraId: "huayan-yuanjue",
       sect: "chan",
@@ -3139,7 +3139,7 @@ window.DHARMA_DATA = {
     },
     {
       id: "guoru-yunmen",
-      title: "【禪宗祖師】果如法師講《雲門文偃禪師》（全71集）",
+      title: "果如法師講《雲門文偃禪師》（全71集）",
       masterId: "guo-ru",
       sutraId: "chan-patriarchs",
       sect: "chan",
@@ -3154,7 +3154,7 @@ window.DHARMA_DATA = {
     },
     {
       id: "guoru-fahua",
-      title: "【大乘經王】果如法師《妙法蓮華經》講記（全181集）",
+      title: "果如法師《妙法蓮華經》講記（全181集）",
       masterId: "guo-ru",
       sutraId: "mahayana-sutras",
       sect: "chan",
@@ -3169,7 +3169,7 @@ window.DHARMA_DATA = {
     },
     {
       id: "guoru-weimojie",
-      title: "【不思議解脫】果如法師《維摩詰所說經》講記（全181集）",
+      title: "果如法師《維摩詰所說經》講記（全181集）",
       masterId: "guo-ru",
       sutraId: "mahayana-sutras",
       sect: "chan",
@@ -3184,7 +3184,7 @@ window.DHARMA_DATA = {
     },
     {
       id: "guoru-foqi-2019",
-      title: "【禪淨共修】果如法師《佛七開示》（上海永福庵・36集）",
+      title: "果如法師《佛七開示》（上海永福庵・36集）",
       masterId: "guo-ru",
       sutraId: "pureland-teachings",
       sect: "dual",
@@ -3201,7 +3201,7 @@ window.DHARMA_DATA = {
     // --- 自誠法師（淨土院住持・加拿大靈巖山寺住持） ---
     {
       id: "zicheng-tanfofa",
-      title: "【淨土院官方】自誠法師談佛法（生活修心與佛法開示・87集）",
+      title: "自誠法師談佛法（生活修心與佛法開示・87集）",
       masterId: "zi-cheng",
       sutraId: "life-buddhism",
       sect: "pureland",
@@ -3216,7 +3216,7 @@ window.DHARMA_DATA = {
     },
     {
       id: "zicheng-shiyilun",
-      title: "【慈明學園講經】自誠法師《淨土十疑論》課程合集（4集完整長講）",
+      title: "自誠法師《淨土十疑論》課程合集（4集完整長講）",
       masterId: "zi-cheng",
       sutraId: "pureland-teachings",
       sect: "pureland",
@@ -3235,7 +3235,7 @@ window.DHARMA_DATA = {
     },
     {
       id: "zicheng-hongfa-lectures",
-      title: "【佛學講座】自誠大和尚佛法開示全輯（67集）",
+      title: "自誠大和尚佛法開示全輯（67集）",
       masterId: "zi-cheng",
       sutraId: "life-buddhism",
       sect: "pureland",
@@ -3250,7 +3250,7 @@ window.DHARMA_DATA = {
     },
     {
       id: "zicheng-peace-heart-collection",
-      title: "【專題演講】自誠法師：在不安的時代安定自己的心・修心與佛號（6集）",
+      title: "自誠法師：在不安的時代安定自己的心・修心與佛號（6集）",
       masterId: "zi-cheng",
       sutraId: "life-buddhism",
       sect: "pureland",
@@ -3271,7 +3271,7 @@ window.DHARMA_DATA = {
     },
     {
       id: "zicheng-lianghuang",
-      title: "【慈悲道場懺法】自誠法師主法《梁皇寶懺》十卷（17集）",
+      title: "自誠法師主法《梁皇寶懺》十卷（17集）",
       masterId: "zi-cheng",
       sutraId: "bodhisattva-vows",
       sect: "pureland",
@@ -3288,7 +3288,7 @@ window.DHARMA_DATA = {
     // --- 懺雲法師／懺公上人（南投水里蓮因寺官方頻道 @lienyin） ---
     {
       id: "chanyun-jingtu-yaoyi",
-      title: "【蓮因寺官方】懺雲老和尚《淨土要義》（全8集）",
+      title: "懺雲老和尚《淨土要義》（全8集）",
       masterId: "chan-yun",
       sutraId: "pureland-teachings",
       sect: "pureland",
@@ -3303,7 +3303,7 @@ window.DHARMA_DATA = {
     },
     {
       id: "chanyun-mituo-yaojie",
-      title: "【蓮因寺官方】懺雲老和尚講《彌陀要解》（全7集）",
+      title: "懺雲老和尚講《彌陀要解》（全7集）",
       masterId: "chan-yun",
       sutraId: "pureland-teachings",
       sect: "pureland",
@@ -3318,7 +3318,7 @@ window.DHARMA_DATA = {
     },
     {
       id: "chanyun-foqi-1993",
-      title: "【蓮因寺官方】懺雲老和尚《佛七開示》（義德寺・全29集）",
+      title: "懺雲老和尚《佛七開示》（義德寺・全29集）",
       masterId: "chan-yun",
       sutraId: "pureland-teachings",
       sect: "pureland",
@@ -3333,7 +3333,7 @@ window.DHARMA_DATA = {
     },
     {
       id: "chanyun-zhaijie-1993",
-      title: "【蓮因寺官方】懺雲老和尚《齋戒學會開示》（全43集）",
+      title: "懺雲老和尚《齋戒學會開示》（全43集）",
       masterId: "chan-yun",
       sutraId: "life-buddhism",
       sect: "pureland",
@@ -3348,7 +3348,7 @@ window.DHARMA_DATA = {
     },
     {
       id: "chanyun-yijiao",
-      title: "【蓮因寺官方】懺雲老和尚講《佛遺教經》（全8集）",
+      title: "懺雲老和尚講《佛遺教經》（全8集）",
       masterId: "chan-yun",
       sutraId: "mahayana-sutras",
       sect: "pureland",
@@ -3363,7 +3363,7 @@ window.DHARMA_DATA = {
     },
     {
       id: "chanyun-badaren",
-      title: "【蓮因寺官方】懺雲老和尚講《八大人覺經》（全7集）",
+      title: "懺雲老和尚講《八大人覺經》（全7集）",
       masterId: "chan-yun",
       sutraId: "mahayana-sutras",
       sect: "pureland",
@@ -3378,7 +3378,7 @@ window.DHARMA_DATA = {
     },
     {
       id: "chanyun-qixinlun",
-      title: "【蓮因寺官方】懺雲老和尚講《大乘起信論》（上・全7集）",
+      title: "懺雲老和尚講《大乘起信論》（上・全7集）",
       masterId: "chan-yun",
       sutraId: "huayan-yuanjue",
       sect: "dual",
@@ -3393,7 +3393,7 @@ window.DHARMA_DATA = {
     },
     {
       id: "chanyun-tiantai-weishi",
-      title: "【蓮因寺官方】懺雲老和尚《天臺唯識提要》（全14集）",
+      title: "懺雲老和尚《天臺唯識提要》（全14集）",
       masterId: "chan-yun",
       sutraId: "agama-yogacara",
       sect: "dual",
@@ -3408,7 +3408,7 @@ window.DHARMA_DATA = {
     },
     {
       id: "chanyun-mengshan",
-      title: "【蓮因寺官方】懺雲老和尚《蒙山施食法開示輯要》（全19集）",
+      title: "懺雲老和尚《蒙山施食法開示輯要》（全19集）",
       masterId: "chan-yun",
       sutraId: "bodhisattva-vows",
       sect: "pureland",
@@ -3429,7 +3429,7 @@ window.DHARMA_DATA = {
     // --- 慧昭法師（佛光山副住持） ---
     {
       id: "huizhao-jingang-series",
-      title: "【佛光山】慧昭法師《金剛經》修持與幸福之鑰系列（6集長講）",
+      title: "慧昭法師《金剛經》修持與幸福之鑰系列（6集長講）",
       masterId: "hui-zhao",
       sutraId: "prajna",
       sect: "chan",
@@ -3450,7 +3450,7 @@ window.DHARMA_DATA = {
     },
     {
       id: "huizhao-chan-tanjing",
-      title: "【佛光山】慧昭法師《六祖壇經》與禪的心要生活應用（6集長講）",
+      title: "慧昭法師《六祖壇經》與禪的心要生活應用（6集長講）",
       masterId: "hui-zhao",
       sutraId: "chan-patriarchs",
       sect: "chan",
@@ -3473,7 +3473,7 @@ window.DHARMA_DATA = {
     // --- 永本法師（iBuddha 佛光山人間佛學核心講席） ---
     {
       id: "yongben-huayan-jieyi",
-      title: "【佛光山人間佛學】永本法師《華嚴節義》（全132集）",
+      title: "永本法師《華嚴節義》（全132集）",
       masterId: "yong-ben",
       sutraId: "huayan-yuanjue",
       sect: "chan",
@@ -3488,7 +3488,7 @@ window.DHARMA_DATA = {
     },
     {
       id: "yongben-fahua",
-      title: "【佛光山人間佛學】永本法師《妙法蓮華經》（全102集）",
+      title: "永本法師《妙法蓮華經》（全102集）",
       masterId: "yong-ben",
       sutraId: "mahayana-sutras",
       sect: "chan",
@@ -3503,7 +3503,7 @@ window.DHARMA_DATA = {
     },
     {
       id: "yongben-tanjing",
-      title: "【佛光山人間佛學】永本法師《六祖壇經》（全30集）",
+      title: "永本法師《六祖壇經》（全30集）",
       masterId: "yong-ben",
       sutraId: "chan-patriarchs",
       sect: "chan",
@@ -3518,7 +3518,7 @@ window.DHARMA_DATA = {
     },
     {
       id: "yongben-puxian",
-      title: "【佛光山人間佛學】永本法師《普賢十大願》（全10集）",
+      title: "永本法師《普賢十大願》（全10集）",
       masterId: "yong-ben",
       sutraId: "bodhisattva-vows",
       sect: "dual",
@@ -3533,7 +3533,7 @@ window.DHARMA_DATA = {
     },
     {
       id: "yongben-jingang",
-      title: "【佛光山】永本法師《金剛經的修持：離相修行》（全9集）",
+      title: "永本法師《金剛經的修持：離相修行》（全9集）",
       masterId: "yong-ben",
       sutraId: "prajna",
       sect: "chan",
@@ -3548,7 +3548,7 @@ window.DHARMA_DATA = {
     },
     {
       id: "yongben-fofa-gailun",
-      title: "【佛光山】永本法師《佛法概論》（全17集）",
+      title: "永本法師《佛法概論》（全17集）",
       masterId: "yong-ben",
       sutraId: "life-buddhism",
       sect: "chan",
@@ -3565,7 +3565,7 @@ window.DHARMA_DATA = {
     // --- 慧開法師（佛光山副住持・生死學與淨土權威） ---
     {
       id: "huikai-shengsi-jingtu",
-      title: "【佛光山】慧開法師《生死自在》（4集經典長講）",
+      title: "慧開法師《生死自在》（4集經典長講）",
       masterId: "hui-kai",
       sutraId: "pureland-teachings",
       sect: "pureland",
@@ -3584,7 +3584,7 @@ window.DHARMA_DATA = {
     },
     {
       id: "huikai-shuofa-playlist",
-      title: "【佛光山】慧開法師說法講經全輯（76集）",
+      title: "慧開法師說法講經全輯（76集）",
       masterId: "hui-kai",
       sutraId: "life-buddhism",
       sect: "pureland",
@@ -3599,7 +3599,7 @@ window.DHARMA_DATA = {
     },
     {
       id: "huikai-disease-healing",
-      title: "【看人間】慧開法師《疾病的自然機制與奧祕：微恙彌珍》（全10集）",
+      title: "慧開法師《疾病的自然機制與奧祕：微恙彌珍》（全10集）",
       masterId: "hui-kai",
       sutraId: "life-buddhism",
       sect: "pureland",
@@ -3616,7 +3616,7 @@ window.DHARMA_DATA = {
     // --- 覺培法師（國際佛光會秘書長・金光明寺住持） ---
     {
       id: "juepei-jingang",
-      title: "【佛光山】覺培法師《金剛經：菩薩的修行之路》（全21集）",
+      title: "覺培法師《金剛經：菩薩的修行之路》（全21集）",
       masterId: "jue-pei",
       sutraId: "prajna",
       sect: "chan",
@@ -3631,7 +3631,7 @@ window.DHARMA_DATA = {
     },
     {
       id: "juepei-classics",
-      title: "【佛光山】覺培法師經典開示系列（21集）",
+      title: "覺培法師經典開示系列（21集）",
       masterId: "jue-pei",
       sutraId: "mahayana-sutras",
       sect: "chan",
@@ -3646,7 +3646,7 @@ window.DHARMA_DATA = {
     },
     {
       id: "juepei-podcast-video",
-      title: "【我們與佛的距離】覺培法師佛法對談全輯（24集）",
+      title: "覺培法師佛法對談全輯（24集）",
       masterId: "jue-pei",
       sutraId: "life-buddhism",
       sect: "chan",
@@ -3661,7 +3661,7 @@ window.DHARMA_DATA = {
     },
     {
       id: "juepei-life-talks",
-      title: "【佛光山】覺培法師：《藥師經》滿願・《佛遺教經》與放過自己（5集長講）",
+      title: "覺培法師：《藥師經》滿願・《佛遺教經》與放過自己（5集長講）",
       masterId: "jue-pei",
       sutraId: "life-buddhism",
       sect: "chan",
@@ -3683,7 +3683,7 @@ window.DHARMA_DATA = {
     // --- 妙光法師（佛光山人間佛教研究院副院長） ---
     {
       id: "miaoguang-xinjing",
-      title: "【佛光山】妙光法師《般若淨智：心經導讀》（全9集）",
+      title: "妙光法師《般若淨智：心經導讀》（全9集）",
       masterId: "miao-guang",
       sutraId: "prajna",
       sect: "chan",
@@ -3698,7 +3698,7 @@ window.DHARMA_DATA = {
     },
     {
       id: "miaoguang-lectures",
-      title: "【佛光山】妙光法師佛學講座：《十住經》菩薩道・隨緣不變（4集長講）",
+      title: "妙光法師佛學講座：《十住經》菩薩道・隨緣不變（4集長講）",
       masterId: "miao-guang",
       sutraId: "life-buddhism",
       sect: "chan",
@@ -3717,7 +3717,7 @@ window.DHARMA_DATA = {
     },
     {
       id: "miaoguang-english-talks",
-      title: "【雙語弘法】妙光法師英文談佛法 15-Minute Dharma Talks（16集）",
+      title: "妙光法師英文談佛法 15-Minute Dharma Talks（16集）",
       masterId: "miao-guang",
       sutraId: "life-buddhism",
       sect: "chan",
@@ -3734,7 +3734,7 @@ window.DHARMA_DATA = {
     // --- 慧寬法師（佛光山宗務委員） ---
     {
       id: "huikuan-album",
-      title: "【佛光山】慧寬法師佛學講座專輯（20集）",
+      title: "慧寬法師佛學講座專輯（20集）",
       masterId: "hui-kuan",
       sutraId: "life-buddhism",
       sect: "chan",
@@ -3749,7 +3749,7 @@ window.DHARMA_DATA = {
     },
     {
       id: "huikuan-selected-talks",
-      title: "【佛光山】慧寬法師：《四十二章經》生活修行・情緒管理（4集長講）",
+      title: "慧寬法師：《四十二章經》生活修行・情緒管理（4集長講）",
       masterId: "hui-kuan",
       sutraId: "mahayana-sutras",
       sect: "chan",
@@ -3770,7 +3770,7 @@ window.DHARMA_DATA = {
     // --- 永東法師（佛光山資深巡迴弘法名師） ---
     {
       id: "yongdong-lectures",
-      title: "【佛光山】永東法師佛學講座：《地藏經》感應啟發・懺悔原理與佛教養生觀（3集長講）",
+      title: "永東法師佛學講座：《地藏經》感應啟發・懺悔原理與佛教養生觀（3集長講）",
       masterId: "yong-dong",
       sutraId: "bodhisattva-vows",
       sect: "dual",
@@ -3794,7 +3794,7 @@ window.DHARMA_DATA = {
     // --- 法鼓山版《六祖壇經》 ---
     {
       id: "shengyen-tanjing-ddm",
-      title: "【法鼓山】聖嚴法師講《六祖壇經》（傳燈院珍藏・全25集）",
+      title: "聖嚴法師講《六祖壇經》（傳燈院珍藏・全25集）",
       masterId: "shengyen",
       sutraId: "chan-patriarchs",
       sect: "chan",
@@ -3810,7 +3810,7 @@ window.DHARMA_DATA = {
     },
     {
       id: "ddm-tanjing-jingdian",
-      title: "【法鼓山經典法門】《六祖壇經》系統導讀（全25集）",
+      title: "《六祖壇經》系統導讀（全25集）",
       masterId: "ddm-sangha",
       sutraId: "chan-patriarchs",
       sect: "chan",
@@ -3828,7 +3828,7 @@ window.DHARMA_DATA = {
     // --- 阿含經・雜阿含經 ---
     {
       id: "fgs-huidun-agama",
-      title: "【佛光山】慧敦法師《阿含經》完整講記（全171集）",
+      title: "慧敦法師《阿含經》完整講記（全171集）",
       masterId: "hui-dun",
       sutraId: "agama-yogacara",
       sect: "chan",
@@ -4181,7 +4181,7 @@ window.DHARMA_DATA = {
     },
     {
       id: "fgs-niepan-liberation",
-      title: "【佛光山人間佛學】《大般涅槃經》的解脫之道（全7集）",
+      title: "《大般涅槃經》的解脫之道（全7集）",
       masterId: "yong-ben",
       sutraId: "mahayana-sutras",
       sect: "chan",
@@ -4213,7 +4213,7 @@ window.DHARMA_DATA = {
     // --- 淨土五經一論專補（大勢至菩薩念佛圓通章・普賢菩薩行願品・往生論） ---
     {
       id: "daan-dashizhi-25",
-      title: "【淨土五經】大安法師《大勢至菩薩念佛圓通章》（廬山東林寺・全25集）",
+      title: "大安法師《大勢至菩薩念佛圓通章》（廬山東林寺・全25集）",
       masterId: "da-an",
       sutraId: "pureland-teachings",
       sect: "pureland",
@@ -4228,7 +4228,7 @@ window.DHARMA_DATA = {
     },
     {
       id: "daan-dashizhi-8",
-      title: "【淨土五經】大安法師《大勢至菩薩念佛圓通章》精要（全8講）",
+      title: "大安法師《大勢至菩薩念佛圓通章》精要（全8講）",
       masterId: "da-an",
       sutraId: "pureland-teachings",
       sect: "pureland",
@@ -4243,7 +4243,7 @@ window.DHARMA_DATA = {
     },
     {
       id: "daan-puxian-xingyuan",
-      title: "【淨土五經】大安法師《普賢菩薩行願品》（廬山東林寺・全7講）",
+      title: "大安法師《普賢菩薩行願品》（廬山東林寺・全7講）",
       masterId: "da-an",
       sutraId: "pureland-teachings",
       sect: "pureland",
@@ -4258,7 +4258,7 @@ window.DHARMA_DATA = {
     },
     {
       id: "yongben-puxian-xingyuan-59",
-      title: "【淨土五經・佛光山】永本法師《普賢行願品》（iBuddha・全59集）",
+      title: "永本法師《普賢行願品》（iBuddha・全59集）",
       masterId: "yong-ben",
       sutraId: "pureland-teachings",
       sect: "dual",
@@ -4273,7 +4273,7 @@ window.DHARMA_DATA = {
     },
     {
       id: "mengcan-puxian-xingyuan",
-      title: "【淨土五經】夢參老和尚《普賢菩薩行願品》（全14集）",
+      title: "夢參老和尚《普賢菩薩行願品》（全14集）",
       masterId: "meng-can",
       sutraId: "pureland-teachings",
       sect: "dual",
@@ -4288,7 +4288,7 @@ window.DHARMA_DATA = {
     },
     {
       id: "daan-wangshenglunzhu",
-      title: "【淨土一論】大安法師講曇鸞大師《往生論注》（廬山東林寺・全12集）",
+      title: "大安法師講曇鸞大師《往生論注》（廬山東林寺・全12集）",
       masterId: "da-an",
       sutraId: "pureland-teachings",
       sect: "pureland",
@@ -4303,7 +4303,7 @@ window.DHARMA_DATA = {
     },
     {
       id: "huijing-wangshenglunzhu",
-      title: "【淨土一論】慧淨法師《往生論註》講記（全7集）",
+      title: "慧淨法師《往生論註》講記（全7集）",
       masterId: "hui-jing",
       sutraId: "pureland-teachings",
       sect: "pureland",
@@ -4318,7 +4318,7 @@ window.DHARMA_DATA = {
     },
     {
       id: "jingjie-wangsheng-changuan",
-      title: "【淨土一論】淨界法師《禪觀與淨土：往生篇》（全6集）",
+      title: "淨界法師《禪觀與淨土：往生篇》（全6集）",
       masterId: "jing-jie",
       sutraId: "pureland-teachings",
       sect: "pureland",
@@ -4337,7 +4337,7 @@ window.DHARMA_DATA = {
     // =========================================================================
     {
       id: "ddmfilm-read-heart-sutra",
-      title: "【法鼓山官方】《今天讀心經》專題導讀（全20集）",
+      title: "《今天讀心經》專題導讀（全20集）",
       masterId: "ddm-sangha",
       sutraId: "prajna",
       sect: "chan",
@@ -4353,7 +4353,7 @@ window.DHARMA_DATA = {
     },
     {
       id: "ddmfilm-ergen-yuantong",
-      title: "【法鼓山官方】《楞嚴經・耳根圓通法門》專講（全14集）",
+      title: "《楞嚴經・耳根圓通法門》專講（全14集）",
       masterId: "ddm-sangha",
       sutraId: "shurangama",
       sect: "chan",
@@ -4369,7 +4369,7 @@ window.DHARMA_DATA = {
     },
     {
       id: "ddmfilm-shengyen-chan",
-      title: "【法鼓山官方】《聖嚴法師說禪》精選（全4集）",
+      title: "《聖嚴法師說禪》精選（全4集）",
       masterId: "shengyen",
       sutraId: "chan-mozhao-huatou",
       sect: "chan",
@@ -4385,7 +4385,7 @@ window.DHARMA_DATA = {
     },
     {
       id: "ddmfilm-chan-kongan",
-      title: "【法鼓山官方】《禪公案》智慧解讀（全3集）",
+      title: "《禪公案》智慧解讀（全3集）",
       masterId: "ddm-sangha",
       sutraId: "chan-patriarchs",
       sect: "chan",
@@ -4401,7 +4401,7 @@ window.DHARMA_DATA = {
     },
     {
       id: "ddmfilm-buddhism-basics",
-      title: "【法鼓山官方】《佛學概要》入門系列（全8集）",
+      title: "《佛學概要》入門系列（全8集）",
       masterId: "ddm-sangha",
       sutraId: "life-buddhism",
       sect: "chan",
@@ -4417,7 +4417,7 @@ window.DHARMA_DATA = {
     },
     {
       id: "ddmmy-chinese-chan-series",
-      title: "【法鼓山馬來西亞】《漢傳禪法系列講座》（全4集）",
+      title: "《漢傳禪法系列講座》（全4集）",
       masterId: "ddm-sangha",
       sutraId: "chan-mozhao-huatou",
       sect: "chan",
@@ -4433,7 +4433,7 @@ window.DHARMA_DATA = {
     },
     {
       id: "ddmmy-agama-wisdom-2025",
-      title: "【法鼓山馬來西亞】《阿含經的處世智慧》佛法研讀班（全8集）",
+      title: "《阿含經的處世智慧》佛法研讀班（全8集）",
       masterId: "ddm-sangha",
       sutraId: "agama-yogacara",
       sect: "chan",
@@ -4449,7 +4449,7 @@ window.DHARMA_DATA = {
     },
     {
       id: "ddmmy-chichern-repentance",
-      title: "【法鼓山馬來西亞】繼程法師《懺悔法門》開示系列（全9集）",
+      title: "繼程法師《懺悔法門》開示系列（全9集）",
       masterId: "chi-chern",
       sutraId: "bodhisattva-vows",
       sect: "chan",
@@ -4465,7 +4465,7 @@ window.DHARMA_DATA = {
     },
     {
       id: "ddmmy-meet-chan",
-      title: "【法鼓山馬來西亞】《遇見禪》禪修開示系列（全11集）",
+      title: "《遇見禪》禪修開示系列（全11集）",
       masterId: "ddm-sangha",
       sutraId: "chan-mozhao-huatou",
       sect: "chan",
@@ -4481,7 +4481,7 @@ window.DHARMA_DATA = {
     },
     {
       id: "ddmmy-liberation-bodhisattva-2026",
-      title: "【法鼓山馬來西亞】《解脫道？菩薩道？》佛法研讀班（全8集）",
+      title: "《解脫道？菩薩道？》佛法研讀班（全8集）",
       masterId: "ddm-sangha",
       sutraId: "agama-yogacara",
       sect: "chan",
@@ -4497,7 +4497,7 @@ window.DHARMA_DATA = {
     },
     {
       id: "ddmmy-sutras-in-life-2023",
-      title: "【法鼓山馬來西亞】《用經論道理提升生活品質》研讀班（全8集）",
+      title: "《用經論道理提升生活品質》研讀班（全8集）",
       masterId: "ddm-sangha",
       sutraId: "life-buddhism",
       sect: "chan",
@@ -4513,7 +4513,7 @@ window.DHARMA_DATA = {
     },
     {
       id: "ddmtv-guanyin-wisdom",
-      title: "【DDMTV經典法門】《觀音法門的生活智慧》（全33集）",
+      title: "《觀音法門的生活智慧》（全33集）",
       masterId: "shengyen",
       sutraId: "bodhisattva-vows",
       sect: "dual",
@@ -4529,7 +4529,7 @@ window.DHARMA_DATA = {
     },
     {
       id: "ddmtv-lotus-wisdom",
-      title: "【DDMTV經典法門】《法華經》的人生智慧（全7集）",
+      title: "《法華經》的人生智慧（全7集）",
       masterId: "shengyen",
       sutraId: "mahayana-sutras",
       sect: "chan",
@@ -4545,7 +4545,7 @@ window.DHARMA_DATA = {
     },
     {
       id: "ddmtv-morning-relax-practice",
-      title: "【DDMTV禪修引導】《日安・放輕鬆》日常禪修放鬆（全13集）",
+      title: "《日安・放輕鬆》日常禪修放鬆（全13集）",
       masterId: "ddm-sangha",
       sutraId: "chan-mozhao-huatou",
       sect: "chan",
@@ -4562,7 +4562,7 @@ window.DHARMA_DATA = {
     },
     {
       id: "ddmtv-dafagu-renjian",
-      title: "【DDMTV生活佛法】聖嚴法師《大法鼓─人間悟語》（全10集）",
+      title: "聖嚴法師《大法鼓─人間悟語》（全10集）",
       masterId: "shengyen",
       sutraId: "life-buddhism",
       sect: "chan",
@@ -4578,7 +4578,7 @@ window.DHARMA_DATA = {
     },
     {
       id: "ddmtv01-dafagu-1201",
-      title: "【聖嚴法師・大法鼓】佛法生活問答精選（1201–1221・全19集）",
+      title: "佛法生活問答精選（1201–1221・全19集）",
       masterId: "shengyen",
       sutraId: "life-buddhism",
       sect: "chan",
@@ -4594,7 +4594,7 @@ window.DHARMA_DATA = {
     },
     {
       id: "ddmtv01-dafagu-life-death",
-      title: "【聖嚴法師・新大法鼓】生死觀與臨終關懷（全3集）",
+      title: "生死觀與臨終關懷（全3集）",
       masterId: "shengyen",
       sutraId: "pureland-teachings",
       sect: "dual",
@@ -4610,7 +4610,7 @@ window.DHARMA_DATA = {
     },
     {
       id: "ddmtv01-dafagu-peace-mind",
-      title: "【聖嚴法師・新大法鼓】安心法門與心安平安（全2集）",
+      title: "安心法門與心安平安（全2集）",
       masterId: "shengyen",
       sutraId: "life-buddhism",
       sect: "chan",
@@ -4630,7 +4630,7 @@ window.DHARMA_DATA = {
     // =========================================================================
     {
       id: "practice-gcbp-mantra-chant",
-      title: "【大悲菩提寺・優美持咒】大悲咒・楞嚴咒・往生咒・六字大明咒・準提咒唱誦版（全16集）",
+      title: "大悲咒・楞嚴咒・往生咒・六字大明咒・準提咒唱誦版（全16集）",
       masterId: "dabei-puti",
       sutraId: "shurangama",
       sect: "dual",
@@ -4646,7 +4646,7 @@ window.DHARMA_DATA = {
     },
     {
       id: "practice-gcbp-buddhist-songs",
-      title: "【大悲菩提寺・優美佛樂】清淨佛曲與梵唄讚頌合集（全21集）",
+      title: "清淨佛曲與梵唄讚頌合集（全21集）",
       masterId: "dabei-puti",
       sutraId: "chan-mozhao-huatou",
       sect: "dual",
@@ -4662,7 +4662,7 @@ window.DHARMA_DATA = {
     },
     {
       id: "practice-gcbp-instruments",
-      title: "【大悲菩提寺・靜心法器】清淨佛教器樂與冥想背景音（全14集）",
+      title: "清淨佛教器樂與冥想背景音（全14集）",
       masterId: "dabei-puti",
       sutraId: "chan-mozhao-huatou",
       sect: "dual",
@@ -4678,7 +4678,7 @@ window.DHARMA_DATA = {
     },
     {
       id: "practice-ai-xingzhehuo-sutras",
-      title: "【優美佛曲・AI巷仔內｜醒著活】《心經》《金剛經》《六祖壇經》《楞嚴經》悟道歌（5首）",
+      title: "《心經》《金剛經》《六祖壇經》《楞嚴經》悟道歌（5首）",
       masterId: "zen-music",
       sutraId: "prajna",
       sect: "chan",
@@ -4699,7 +4699,7 @@ window.DHARMA_DATA = {
     },
     {
       id: "gcbp-how-to-chant-nianfo",
-      title: "【大悲菩提寺】妙淨法師《如何持咒與念佛》實修開示（全20集）",
+      title: "妙淨法師《如何持咒與念佛》實修開示（全20集）",
       masterId: "dabei-puti",
       sutraId: "pureland-teachings",
       sect: "dual",
@@ -4714,7 +4714,7 @@ window.DHARMA_DATA = {
     },
     {
       id: "gcbp-explain-mantras",
-      title: "【大悲菩提寺】《佛教咒語詳解》大悲咒・六字大明咒・諸大真言（全77集）",
+      title: "《佛教咒語詳解》大悲咒・六字大明咒・諸大真言（全77集）",
       masterId: "dabei-puti",
       sutraId: "bodhisattva-vows",
       sect: "dual",
@@ -4729,7 +4729,7 @@ window.DHARMA_DATA = {
     },
     {
       id: "gcbp-dabei-sutra-origin",
-      title: "【大悲菩提寺】妙淨法師講《千手千眼無礙大悲心陀羅尼經》（全6集）",
+      title: "妙淨法師講《千手千眼無礙大悲心陀羅尼經》（全6集）",
       masterId: "dabei-puti",
       sutraId: "bodhisattva-vows",
       sect: "dual",
@@ -4744,7 +4744,7 @@ window.DHARMA_DATA = {
     },
     {
       id: "gcbp-six-syllable-guanyin",
-      title: "【大悲菩提寺】妙淨法師《六字大明咒・觀音系列》開示（全5集）",
+      title: "妙淨法師《六字大明咒・觀音系列》開示（全5集）",
       masterId: "dabei-puti",
       sutraId: "bodhisattva-vows",
       sect: "dual",
@@ -4759,7 +4759,7 @@ window.DHARMA_DATA = {
     },
     {
       id: "gcbp-42-chapters",
-      title: "【大悲菩提寺】妙音法師講《四十二章經・人有二十難》（全12集）",
+      title: "妙音法師講《四十二章經・人有二十難》（全12集）",
       masterId: "dabei-puti",
       sutraId: "mahayana-sutras",
       sect: "chan",
@@ -4774,7 +4774,7 @@ window.DHARMA_DATA = {
     },
     {
       id: "gcbp-cultivation-stages",
-      title: "【大悲菩提寺】《修行的次第與方法》依經開示（全19集）",
+      title: "《修行的次第與方法》依經開示（全19集）",
       masterId: "dabei-puti",
       sutraId: "life-buddhism",
       sect: "dual",
@@ -4797,7 +4797,7 @@ window.DHARMA_DATA = {
 {"id": "shengyen-nianfo-jingtu", "title": "念佛生淨土（有聲書）", "masterId": "shengyen", "sutraId": "pureland-teachings", "sect": "pureland", "type": "playlist", "playlistId": "PLR4EtCGtlg4z0h01BuUFpeE6HtouBabaD", "episodeCount": 10, "level": "大眾入門", "year": "YouTube 播放清單", "featured": false, "description": "念佛往生淨土的信願行。", "youtubeSearchQuery": "念佛生淨土（有聲書）"},
 {"id": "shengyen-chan-life-audio", "title": "《禪的生活》（有聲書）", "masterId": "shengyen", "sutraId": "life-buddhism", "sect": "chan", "type": "playlist", "playlistId": "PLDCDvXh2hyEzvbt8nHex3W8w1LkSGuA29", "episodeCount": 15, "level": "大眾入門", "year": "YouTube 播放清單", "featured": false, "description": "禪在日常生活中的實踐。", "youtubeSearchQuery": "《禪的生活》（有聲書）"},
 {"id": "shengyen-fojiao-rumen", "title": "《佛教入門》（有聲書）", "masterId": "shengyen", "sutraId": "life-buddhism", "sect": "dual", "type": "playlist", "playlistId": "PLDCDvXh2hyEwYdXh2t_Iq1TXINUngyskO", "episodeCount": 15, "level": "大眾入門", "year": "YouTube 播放清單", "featured": false, "description": "初學佛者入門導引。", "youtubeSearchQuery": "《佛教入門》（有聲書）"},
-{"id": "chichern-yujian-chan", "title": "【遇見禪】繼程法師開示全集", "masterId": "chi-chern", "sutraId": "chan-patriarchs", "sect": "chan", "type": "playlist", "playlistId": "PL_lNAvt5pOAfh06rMim7_ZG0Vpzu6JCNm", "episodeCount": 13, "level": "大眾入門", "year": "YouTube 播放清單", "featured": false, "description": "遇見禪系列開示全集。", "youtubeSearchQuery": ""},
+{"id": "chichern-yujian-chan", "title": "繼程法師開示全集", "masterId": "chi-chern", "sutraId": "chan-patriarchs", "sect": "chan", "type": "playlist", "playlistId": "PL_lNAvt5pOAfh06rMim7_ZG0Vpzu6JCNm", "episodeCount": 13, "level": "大眾入門", "year": "YouTube 播放清單", "featured": false, "description": "遇見禪系列開示全集。", "youtubeSearchQuery": ""},
 {"id": "chichern-chan14-2017", "title": "繼程法師 2017 年禪十四開示", "masterId": "chi-chern", "sutraId": "chan-patriarchs", "sect": "chan", "type": "playlist", "playlistId": "PLiHYpL9qG-Vfr0xMA3RkQV-2CBocCeIgx", "episodeCount": 13, "level": "大眾入門", "year": "YouTube 播放清單", "featured": false, "description": "禪十四期間逐日開示。", "youtubeSearchQuery": "繼程法師 2017 年禪十四開示"},
 {"id": "chichern-houston-2015", "title": "繼程法師禪修開示（2015 美國休斯頓玉佛寺）", "masterId": "chi-chern", "sutraId": "chan-patriarchs", "sect": "chan", "type": "playlist", "playlistId": "PLcnc7lK2XjcKfc-Lh2OIUOd1Z_-fEgxN0", "episodeCount": 6, "level": "大眾入門", "year": "YouTube 播放清單", "featured": false, "description": "海外禪修開示系列。", "youtubeSearchQuery": "繼程法師禪修開示（2015 美國休斯頓玉佛寺）"},
 {"id": "chichern-kaishi-collection", "title": "繼程法師開示合集（默照與話頭）", "masterId": "chi-chern", "sutraId": "chan-patriarchs", "sect": "chan", "type": "playlist", "playlistId": "PL3wE-0yZLVF3JbUKshUTjRpeIexJHf6RX", "episodeCount": 15, "level": "大眾入門", "year": "YouTube 播放清單", "featured": false, "description": "含中英字幕的開示合集。", "youtubeSearchQuery": "繼程法師開示合集（默照與話頭）"},
