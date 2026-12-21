@@ -2735,7 +2735,7 @@ window.DHARMA_DATA = {
     },
     {
       id: "huilu-diamond-lecture",
-      title: "《金剛般若波羅蜜經》講解（大崗山吉祥精舍第01集）",
+      title: "《金剛般若波羅蜜經》講解",
       masterId: "hui-lu",
       sutraId: "prajna",
       sect: "chan",
