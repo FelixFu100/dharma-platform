@@ -3559,3 +3559,13 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
     max-width: 104px;
   }
 }
+
+/* 手機版恢復語言切換鈕（繁／简／EN 循環），頂部列同步縮排 */
+@media (max-width: 640px) {
+  .tool-btn-lang-mobile { display: inline-flex !important; }
+  .header-inner { flex-wrap: wrap; row-gap: 4px; }
+  .brand-logo-img { width: 32px; height: 32px; }
+  .brand-text h1 { font-size: 15.5px; }
+  .header-tools { gap: 3px; margin-left: auto; }
+  .tool-btn { font-size: 12.5px; min-height: 40px; padding: 5px 6px; }
+}
