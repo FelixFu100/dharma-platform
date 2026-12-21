@@ -1700,10 +1700,10 @@
 
     const nowTitle =
       series.type === "collection"
-        ? `目前播放：${epObj ? epObj.title : ""}`
+        ? L(`目前播放：${epObj ? epObj.title : ""}`, `Now playing: ${epObj ? epObj.title : ""}`)
         : series.type === "channel"
         ? `${master.name} 官方頻道專區`
-        : `目前播放：第 ${currentEp} 集${appState.liveVideoTitle ? ` — ${appState.liveVideoTitle}` : ""}`;
+        : L(`目前播放：第 ${currentEp} 集${appState.liveVideoTitle ? ` — ${appState.liveVideoTitle}` : ""}`, `Now playing: Episode ${currentEp}${appState.liveVideoTitle ? ` — ${appState.liveVideoTitle}` : ""}`);
 
     // 分區頁籤（超過 40 集分區）
     const CHUNK = 40;
@@ -1754,7 +1754,7 @@
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
           <button type="button" class="btn-secondary" data-fav-id="${escapeHtml(series.id)}">${fav ? L("★ 已收藏", "★ Favorited") : L("☆ 收藏", "☆ Favorite")}</button>
           <a id="openYoutubeLink" href="${escapeHtml(safeHttpUrl(watchUrl) || "#")}" target="_blank" rel="noopener noreferrer" class="btn-primary">
-            於 YouTube 開啟
+            ${L("於 YouTube 開啟", "Open on YouTube")}
           </a>
         </div>
       </div>
@@ -2350,7 +2350,7 @@
       if (data && data.title && data.title !== appState.liveVideoTitle) {
         appState.liveVideoTitle = data.title;
         const line = document.getElementById("nowPlayingLine");
-        if (line) line.textContent = `目前播放：第 ${appState.activeEpisode} 集 — ${data.title}`;
+        if (line) line.textContent = L(`目前播放：第 ${appState.activeEpisode} 集 — ${data.title}`, `Now playing: Episode ${appState.activeEpisode} — ${data.title}`);
         updateMediaSession(series, appState.activeEpisode, data.title);
       }
     }
@@ -2512,8 +2512,8 @@
         if (nowLine) {
           nowLine.textContent =
             series.type === "collection"
-              ? `目前播放：${epObj ? epObj.title : ""}`
-              : `目前播放：第 ${currentEp} 集${appState.liveVideoTitle ? ` — ${appState.liveVideoTitle}` : ""}`;
+              ? L(`目前播放：${epObj ? epObj.title : ""}`, `Now playing: ${epObj ? epObj.title : ""}`)
+              : L(`目前播放：第 ${currentEp} 集${appState.liveVideoTitle ? ` — ${appState.liveVideoTitle}` : ""}`, `Now playing: Episode ${currentEp}${appState.liveVideoTitle ? ` — ${appState.liveVideoTitle}` : ""}`);
         }
         if (ytLink) ytLink.href = buildYouTubeWatchUrl(series, currentEp);
         if (favBtn) favBtn.textContent = isFavorite(series.id) ? L("★ 已收藏", "★ Favorited") : L("☆ 收藏", "☆ Favorite");
