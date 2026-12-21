@@ -2341,6 +2341,15 @@
               ev.target.setPlaybackRate(appState.playbackRate);
               applyEnglishCaptions(ev.target);
               syncFromPlayer(series, ev.target);
+              const prog = ensureProgressObj(series.id);
+              const savedSec = prog.positions && prog.positions[episode];
+              if (savedSec && savedSec > 10) {
+                const dur = ev.target.getDuration ? ev.target.getDuration() : 0;
+                if (!dur || savedSec < dur - 15) {
+                  ev.target.seekTo(savedSec, true);
+                  showToast(L(`已接續上次進度 ${Math.floor(savedSec / 60)}:${String(Math.floor(savedSec % 60)).padStart(2, "0")}`, `Resumed from ${Math.floor(savedSec / 60)}:${String(Math.floor(savedSec % 60)).padStart(2, "0")}`));
+                }
+              }
             } catch (e) {}
           },
           onStateChange: (ev) => {
@@ -2349,7 +2358,11 @@
                 syncFromPlayer(series, ev.target);
                 applyEnglishCaptions(ev.target);
               }
+              if (ev.data === window.YT.PlayerState.PAUSED) saveVideoPosition(series, ev.target);
               if (ev.data === window.YT.PlayerState.ENDED) {
+                const prog = ensureProgressObj(series.id);
+                if (prog.positions) delete prog.positions[appState.activeEpisode];
+                saveUserState();
                 markEpisodeCompleted(series.id, appState.activeEpisode, true);
               }
             } catch (e) {}
@@ -2380,6 +2393,36 @@
     renderFallbackIframe(mountEl, series, episode);
   }
 
+
+  function saveVideoPosition(series, player) {
+    try {
+      if (!player || typeof player.getCurrentTime !== "function") return;
+      const sec = Math.floor(player.getCurrentTime() || 0);
+      const dur = player.getDuration ? player.getDuration() : 0;
+      if (sec < 10 || (dur && sec > dur - 15)) return;
+      const prog = ensureProgressObj(series.id);
+      if (!prog.positions) prog.positions = {};
+      prog.positions[appState.activeEpisode] = sec;
+      prog.lastWatchedAt = Date.now();
+      saveUserState();
+    } catch (e) {}
+  }
+  setInterval(() => {
+    if (appState.view === "player" && ytPlayer && typeof ytPlayer.getPlayerState === "function") {
+      try {
+        if (ytPlayer.getPlayerState() === 1) {
+          const series = getAllSeries().find((s) => s.id === appState.activeSeriesId);
+          if (series) saveVideoPosition(series, ytPlayer);
+        }
+      } catch (e) {}
+    }
+  }, 5000);
+  window.addEventListener("beforeunload", () => {
+    if (ytPlayer && appState.activeSeriesId) {
+      const series = getAllSeries().find((s) => s.id === appState.activeSeriesId);
+      if (series) saveVideoPosition(series, ytPlayer);
+    }
+  });
 
   // 英文介面：自動開啟字幕並即時翻譯為英文（無英文字幕時用中文自動字幕翻譯）
   function applyEnglishCaptions(player) {
@@ -2584,12 +2627,21 @@
     }
 
     updateMediaSession(series, clamped);
+    if (ytPlayer) saveVideoPosition(series, ytPlayer);
+    const restorePos = () => {
+      const prog = ensureProgressObj(series.id);
+      const savedSec = prog.positions && prog.positions[clamped];
+      if (savedSec && savedSec > 10 && ytPlayer && typeof ytPlayer.seekTo === "function") {
+        setTimeout(() => { try { ytPlayer.seekTo(savedSec, true); } catch (e) {} }, 1200);
+      }
+    };
 
     if (series.type === "collection" && ytPlayer && typeof ytPlayer.loadVideoById === "function") {
       const epObj = getCollectionEpisode(series, clamped);
       if (epObj && epObj.videoId) {
         try {
           ytPlayer.loadVideoById(epObj.videoId);
+          restorePos();
           renderCurrentView(true);
           return;
         } catch (e) {}
@@ -2599,6 +2651,7 @@
     if (series.type === "playlist" && ytPlayer && typeof ytPlayer.playVideoAt === "function") {
       try {
         ytPlayer.playVideoAt(clamped - 1);
+        restorePos();
         renderCurrentView(true);
         return;
       } catch (e) {}
