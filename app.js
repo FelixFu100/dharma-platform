@@ -2281,21 +2281,30 @@
   // 英文介面：自動開啟字幕並即時翻譯為英文（無英文字幕時用中文自動字幕翻譯）
   function applyEnglishCaptions(player) {
     if (!isEn() || !player || typeof player.loadModule !== "function") return;
+    const trySet = () => {
+      try {
+        player.loadModule("captions");
+        const tracks = player.getOption("captions", "tracklist") || [];
+        if (!tracks.length) return false;
+        const enTrack = tracks.find((x) => (x.languageCode || "").startsWith("en"));
+        const zhTrack = tracks.find((x) => (x.languageCode || "").startsWith("zh")) || tracks[0];
+        if (enTrack) {
+          player.setOption("captions", "track", { languageCode: enTrack.languageCode });
+        } else if (zhTrack) {
+          player.setOption("captions", "track", { languageCode: zhTrack.languageCode, translationLanguage: { languageCode: "en", languageName: "English" } });
+        }
+        player.setOption("captions", "fontSize", 1);
+        return true;
+      } catch (e) { return false; }
+    };
+    if (trySet()) return;
+    // 字幕模組載入較慢，定時重試並監聽 API 變化
+    [600, 1500, 3000, 5000, 8000].forEach((ms) => setTimeout(trySet, ms));
     try {
-      player.loadModule("captions");
-      setTimeout(() => {
-        try {
-          const tracks = player.getOption("captions", "tracklist") || [];
-          const enTrack = tracks.find((x) => (x.languageCode || "").startsWith("en"));
-          const zhTrack = tracks.find((x) => (x.languageCode || "").startsWith("zh")) || tracks[0];
-          if (enTrack) {
-            player.setOption("captions", "track", { languageCode: enTrack.languageCode });
-          } else if (zhTrack) {
-            player.setOption("captions", "track", { languageCode: zhTrack.languageCode, translationLanguage: { languageCode: "en", languageName: "English" } });
-          }
-          player.setOption("captions", "fontSize", 1);
-        } catch (e) {}
-      }, 800);
+      if (typeof player.addEventListener === "function" && !player.__ccHooked) {
+        player.__ccHooked = true;
+        player.addEventListener("onApiChange", () => setTimeout(trySet, 300));
+      }
     } catch (e) {}
   }
 
