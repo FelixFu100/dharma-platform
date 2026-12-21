@@ -443,6 +443,39 @@
     return { text: t, meta: m };
   }
 
+  // 當天直播公告：直播中或今天稍後開始的場次，置頂於佈告欄
+  function getTodayLiveAnnouncements() {
+    const now = new Date();
+    const sameDay = (d) => d.getFullYear() === now.getFullYear() && d.getMonth() === now.getMonth() && d.getDate() === now.getDate();
+    return (appState.liveEvents || [])
+      .filter((ev) => {
+        const status = liveEventStatus(ev, now);
+        if (status === "live") return true;
+        return status === "upcoming" && sameDay(new Date(ev.startTime));
+      })
+      .sort((a, b) => new Date(a.startTime) - new Date(b.startTime))
+      .map((ev) => {
+        const status = liveEventStatus(ev, now);
+        const hhmm = formatLiveTime(ev.startTime).slice(-5);
+        return {
+          tag: status === "live" ? "LIVE 直播中" : "今日直播",
+          type: "live",
+          text: status === "live"
+            ? `🔴 正在直播：${ev.organizer || ""}《${ev.title}》點此進入直播共修`
+            : `📺 今日 ${hhmm} 直播：${ev.organizer || ""}《${ev.title}》點此查看`,
+          targetView: "live",
+          targetLiveId: ev.id
+        };
+      });
+  }
+
+  // 有場次正在直播時，導覽「直播共修」旁顯示動態 LIVE 標示
+  function updateLiveNowBadges() {
+    const now = new Date();
+    const anyLive = (appState.liveEvents || []).some((ev) => liveEventStatus(ev, now) === "live");
+    document.querySelectorAll("[data-live-now-badge]").forEach((el) => { el.hidden = !anyLive; });
+  }
+
   function getVisibleNewsItems() {
     const items = appState.newsItems.length
       ? appState.newsItems
@@ -468,8 +501,8 @@
           }
         ];
     const lang = (appState.user && appState.user.lang) || "zh-Hant";
-    const out = [];
-    const count = Math.min(3, items.length);
+    const out = getTodayLiveAnnouncements().slice(0, 3);
+    const count = Math.min(3 - out.length, items.length);
     for (let i = 0; i < count; i++) {
       const raw = items[(appState.newsIndex + i) % items.length];
       if (lang === "zh-Hans" && window.DHARMA_I18N) {
@@ -1080,7 +1113,7 @@
         ? ev.timeLabel
         : formatLiveTime(ev.startTime) + (ev.endTime ? ` – ${formatLiveTime(ev.endTime).slice(11)}` : "");
       return `
-        <article class="live-card live-card-${status}">
+        <article class="live-card live-card-${status}" data-live-card-id="${escapeHtml(ev.id)}">
           <div class="live-card-head">
             <span class="live-platform-tag plat-${pKey}">${escapeHtml(platLabel[pKey] || "線上直播")}</span>
             <span class="live-status-tag status-${status}">${escapeHtml(statusLabel[status])}</span>
@@ -2401,7 +2434,18 @@
           if (cur.targetSub) appState.lectureSubView = cur.targetSub;
           if (cur.targetAiSub) appState.aiSubView = cur.targetAiSub;
           renderCurrentView();
-          window.scrollTo({ top: 0, behavior: "smooth" });
+          if (cur.targetLiveId) {
+            const card = document.querySelector(`[data-live-card-id="${cur.targetLiveId}"]`);
+            if (card) {
+              card.scrollIntoView({ behavior: "smooth", block: "center" });
+              card.classList.add("live-card-highlight");
+              setTimeout(() => card.classList.remove("live-card-highlight"), 2600);
+            } else {
+              window.scrollTo({ top: 0, behavior: "smooth" });
+            }
+          } else {
+            window.scrollTo({ top: 0, behavior: "smooth" });
+          }
         }
       });
     }
@@ -3176,6 +3220,9 @@
         if (data && Array.isArray(data.events)) {
           appState.liveEvents = data.events;
           appState.liveLoaded = true;
+          updateLiveNowBadges();
+          const board = document.getElementById("newsBoard");
+          if (board) board.innerHTML = renderNewsBoardRows();
           if (appState.view === "live") renderCurrentView();
         }
       })
@@ -3277,6 +3324,11 @@
     // 每 30 秒輪播三行最新動態公告
     setInterval(() => advanceNewsTicker(), 30000);
     // 每分鐘檢查直播狀態：結束的場次自動從「即將開始」移至「已直播結束」
-    setInterval(() => { if (appState.view === "live") renderCurrentView(); }, 60000);
+    setInterval(() => {
+      updateLiveNowBadges();
+      const board = document.getElementById("newsBoard");
+      if (board) board.innerHTML = renderNewsBoardRows();
+      if (appState.view === "live") renderCurrentView();
+    }, 60000);
   });
 })();
