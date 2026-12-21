@@ -987,24 +987,14 @@
       return `
         ${topHeader}
         ${livePinCards ? `<div class="cards-grid" style="margin-bottom:14px;">${livePinCards}</div>` : ""}
-        <div class="podcast-banner-box">
-          ${isEn() ? "<strong>Most Watched (Top 15)</strong>: The 15 most-viewed classic lectures on this platform." : "<strong>全站熱門點閱榜（Top 15）</strong>：依本平台所收錄影音實際點閱人氣精選前 15 部經典講記。"}
-        </div>
-        <div class="cards-grid">${hotCards}</div>
-        ${endedCards ? `
-        <div class="section-bar" style="margin-top:22px;">
-          <h3>📺 ${L("已直播結束 Top 3", "Recent Livestream Replays Top 3")}</h3>
-          <span class="series-meta">${L("每週日固定確認更新", "Reviewed every Sunday")}</span>
-        </div>
-        <div class="cards-grid">${endedCards}</div>` : ""}
         ${(() => {
           const groups = Array.isArray(window.DHARMA_LECTURES) ? window.DHARMA_LECTURES : [];
           const g2026 = groups.find((g) => g.title.includes("2026")) || groups[0];
           if (!g2026) return "";
-          const top3 = g2026.episodes.slice(0, 10);
+          const top3 = g2026.episodes.slice(0, 5);
           return `
-        <div class="section-bar" style="margin-top:22px;">
-          <h3>🎤 ${L("系列講座 Top 10", "Lecture Series Top 10")}</h3>
+        <div class="section-bar" style="margin:0 0 14px;">
+          <h3>🎤 ${L("系列講座 Top 5", "Lecture Series Top 5")}</h3>
           <span class="series-meta">${escapeHtml(g2026.title)}</span>
         </div>
         <div class="lecture-tiles">
@@ -1016,6 +1006,16 @@
             </button>`).join("")}
         </div>`;
         })()}
+        <div class="podcast-banner-box">
+          ${isEn() ? "<strong>Most Watched (Top 15)</strong>: The 15 most-viewed classic lectures on this platform." : "<strong>全站熱門點閱榜（Top 15）</strong>：依本平台所收錄影音實際點閱人氣精選前 15 部經典講記。"}
+        </div>
+        <div class="cards-grid">${hotCards}</div>
+        ${endedCards ? `
+        <div class="section-bar" style="margin-top:22px;">
+          <h3>📺 ${L("已直播結束 Top 3", "Recent Livestream Replays Top 3")}</h3>
+          <span class="series-meta">${L("每週日固定確認更新", "Reviewed every Sunday")}</span>
+        </div>
+        <div class="cards-grid">${endedCards}</div>` : ""}
       `;
     }
 
