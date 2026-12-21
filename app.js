@@ -1741,7 +1741,7 @@
                   ${isEpDone ? L("✓ 已聽完", "✓ Finished") : L("標記聽完", "Mark finished")}
                 </button>
                 <div class="speed-pills" title="${L("調整語速", "Playback speed")}">
-                  ${[0.75, 1, 1.25, 1.5]
+                  ${[0.75, 1, 1.25, 1.5, 2]
                     .map((r) => `<button type="button" class="speed-btn ${appState.playbackRate === r ? "active" : ""}" data-speed="${r}">${r}x</button>`)
                     .join("")}
                 </div>
@@ -1900,7 +1900,7 @@
                     ${isEpDone ? L("✓ 已聽完", "✓ Finished") : L("標記聽完", "Mark finished")}
                   </button>
                   <div class="speed-pills" title="${L("調整語速", "Playback speed")}">
-                    ${[0.75, 1, 1.25, 1.5]
+                    ${[0.75, 1, 1.25, 1.5, 2]
                       .map((r) => `<button type="button" class="speed-btn ${appState.playbackRate === r ? "active" : ""}" data-speed="${r}">${r}x</button>`)
                       .join("")}
                   </div>
