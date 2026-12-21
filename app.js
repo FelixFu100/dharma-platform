@@ -832,8 +832,8 @@
       ${renderModernHero()}
 
       <div class="mode-tabs-4" role="tablist" aria-label="${L("講經分類方式", "Lecture browsing")}">
-        <button type="button" class="mode-tab-btn ${appState.lectureSubView === "series-lectures" ? "active" : ""}" data-lecture-sub="series-lectures">${L("系列講座", "Lecture Series")}</button>
         <button type="button" class="mode-tab-btn ${appState.lectureSubView === "hot" ? "active" : ""}" data-lecture-sub="hot">${escapeHtml(tr("tabHot"))}</button>
+        <button type="button" class="mode-tab-btn ${appState.lectureSubView === "series-lectures" ? "active" : ""}" data-lecture-sub="series-lectures">${L("系列講座", "Lecture Series")}</button>
         <button type="button" class="mode-tab-btn ${appState.lectureSubView === "sutras" ? "active" : ""}" data-lecture-sub="sutras">${escapeHtml(tr("tabSutras"))}</button>
         <button type="button" class="mode-tab-btn ${appState.lectureSubView === "masters" ? "active" : ""}" data-lecture-sub="masters">${escapeHtml(tr("tabMasters"))}</button>
         <button type="button" class="mode-tab-btn mode-tab-pod ${appState.lectureSubView === "podcasts" ? "active" : ""}" data-lecture-sub="podcasts">${escapeHtml(tr("tabPodcasts"))}</button>
@@ -899,7 +899,7 @@
     // 分頁 0：熱門影片 Top 12（全站點閱最高前 12 名，含法鼓山 6 部＋諸山大德 6 部）
     if (appState.lectureSubView === "hot") {
       const hotList = Array.isArray(window.DHARMA_HOT_TOP12) ? window.DHARMA_HOT_TOP12 : [];
-      const hotCards = hotList
+      const hotCards = hotList.slice(0, 15)
         .map((entry, idx) => {
           const series = videoLectures.find((s) => s.id === entry.id);
           if (!series) return "";
@@ -965,7 +965,7 @@
         ${topHeader}
         ${livePinCards ? `<div class="cards-grid" style="margin-bottom:14px;">${livePinCards}</div>` : ""}
         <div class="podcast-banner-box">
-          ${isEn() ? "<strong>Most Watched (Top 20)</strong>: The 20 most-viewed classic lectures on this platform." : "<strong>全站熱門點閱榜（Top 20）</strong>：依本平台所收錄影音實際點閱人氣精選前 20 部經典講記。"}
+          ${isEn() ? "<strong>Most Watched (Top 15)</strong>: The 15 most-viewed classic lectures on this platform." : "<strong>全站熱門點閱榜（Top 15）</strong>：依本平台所收錄影音實際點閱人氣精選前 15 部經典講記。"}
         </div>
         <div class="cards-grid">${hotCards}</div>
         ${endedCards ? `
@@ -974,6 +974,25 @@
           <span class="series-meta">${L("每週日固定確認更新", "Reviewed every Sunday")}</span>
         </div>
         <div class="cards-grid">${endedCards}</div>` : ""}
+        ${(() => {
+          const groups = Array.isArray(window.DHARMA_LECTURES) ? window.DHARMA_LECTURES : [];
+          const g2026 = groups.find((g) => g.title.includes("2026")) || groups[0];
+          if (!g2026) return "";
+          const top3 = g2026.episodes.slice(0, 3);
+          return `
+        <div class="section-bar" style="margin-top:22px;">
+          <h3>🎤 ${L("系列講座 Top 3", "Lecture Series Top 3")}</h3>
+          <span class="series-meta">${escapeHtml(g2026.title)}</span>
+        </div>
+        <div class="lecture-tiles">
+          ${top3.map((ep, idx) => `
+            <a class="lecture-tile" href="https://www.youtube.com/watch?v=${encodeURIComponent(ep.videoId)}&list=${encodeURIComponent(g2026.playlistId)}" target="_blank" rel="noopener noreferrer">
+              <span class="hot-rank-badge">TOP ${idx + 1}</span>
+              <span class="lecture-tile-title">${escapeHtml(ep.title)}</span>
+              <span class="lecture-tile-play">▶ ${L("觀看", "Watch")}</span>
+            </a>`).join("")}
+        </div>`;
+        })()}
       `;
     }
 
