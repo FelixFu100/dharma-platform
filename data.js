@@ -178,7 +178,7 @@ window.DHARMA_DATA = {
   ],
 
   masters: [
-    // ================== 法鼓山體系（中華禪法鼓宗） ==================
+    // 排序：聖嚴法師、星雲大師、繼程法師、果字輩法師、慧字輩法師，其餘依原序
     {
       id: "shengyen",
       name: "聖嚴法師",
@@ -206,20 +206,6 @@ window.DHARMA_DATA = {
       bio: "提倡「人間佛教」，以淺白生活化語言講述《六祖壇經》、《金剛經》、《心經》。",
       officialChannelUrl: "https://www.youtube.com/results?search_query=%E6%98%9F%E9%9B%B2%E5%A4%A7%E5%B8%AB+%E4%BD%9B%E5%85%89%E5%B1%B1",
       officialChannelName: "星雲大師弘法影音"
-    },
-    {
-      id: "chang-qi",
-      name: "常啟法師",
-      title: "法鼓山資深禪修指導法師",
-      era: "法鼓講堂・北美道場主講",
-      sect: "chan",
-      group: "ddm",
-      lineage: "法鼓山僧團・中華禪法鼓宗（默照禪・禪坐共修）",
-      monastery: "台灣法鼓山・舊金山／西雅圖道場",
-      seal: "常啟",
-      bio: "法鼓山資深禪修導師，長年於法鼓講堂及北美各道場帶領禪七、週四禪坐共修，精研《默照銘》、天台《小止觀》、《維摩詰經》、《永嘉大師證道歌》與菩提達摩禪法，講解溫潤透徹、極具實修穿透力。",
-      officialChannelUrl: "https://www.youtube.com/@ddmbasf/playlists",
-      officialChannelName: "法鼓山舊金山道場／法鼓講堂"
     },
     {
       id: "chi-chern",
@@ -306,34 +292,6 @@ window.DHARMA_DATA = {
       officialChannelName: "法鼓講堂官方頻道 (@ddmtv03)"
     },
     {
-      id: "hui-min",
-      name: "惠敏法師",
-      title: "法鼓山僧團首座和尚／法鼓文理學院創校校長",
-      era: "法鼓講堂主講",
-      sect: "chan",
-      group: "ddm",
-      lineage: "法鼓山僧團・東京大學博士（禪定學・瑜伽行派）",
-      monastery: "台灣法鼓山・法鼓講堂",
-      seal: "惠敏",
-      bio: "知名佛教高僧與學者，專長禪定學、瑜伽行派與佛教心識科學，於法鼓講堂主講《瑜伽師地論》、《佛教的心識論與腦科學》及《「佛傳」與法華經》。",
-      officialChannelUrl: "https://www.youtube.com/@ddmtv03/playlists",
-      officialChannelName: "法鼓講堂官方頻道 (@ddmtv03)"
-    },
-    {
-      id: "chang-kuan",
-      name: "常寬法師",
-      title: "法鼓山法師・法鼓講堂主講",
-      era: "法鼓講堂主講",
-      sect: "chan",
-      group: "ddm",
-      lineage: "法鼓山僧團・中華禪法鼓宗",
-      monastery: "台灣法鼓山・法鼓講堂",
-      seal: "常寬",
-      bio: "法鼓山資深弘法法師，深諳聖嚴師父思想與生活禪法，主講《安心方程式》及《法鼓全集》認識聖嚴師父系列。",
-      officialChannelUrl: "https://www.youtube.com/@ddmtv03/playlists",
-      officialChannelName: "法鼓講堂官方頻道 (@ddmtv03)"
-    },
-    {
       id: "guo-jing",
       name: "果鏡法師",
       title: "法鼓山法師・法鼓講堂主講",
@@ -348,37 +306,19 @@ window.DHARMA_DATA = {
       officialChannelName: "法鼓講堂官方頻道 (@ddmtv03)"
     },
     {
-      id: "ddm-sangha",
-      name: "法鼓山僧團／傳燈院法師群",
-      title: "果光・果慨・果舫・果毅・果興・常格・常鐘・常悅・常慧・常遠法師（合集）",
-      era: "法鼓講堂・傳燈院禪修中心",
-      sect: "dual",
-      group: "ddm",
-      lineage: "中華禪法鼓宗僧團（禪訓・話頭・默照・共修）",
-      monastery: "台灣法鼓山・傳燈院／法鼓講堂",
-      seal: "法鼓",
-      bio: "彙集法鼓山傳燈院《初級／中級禪訓班》、果光法師《話頭禪法》、常格法師《坐禪儀》、常鐘法師《釋禪波羅蜜》、常慧法師《信心銘》、果慨法師《教觀綱宗》及《法鼓全集》導讀。",
-      officialChannelUrl: "https://www.youtube.com/@ddmchan/playlists",
-      officialChannelName: "法鼓山傳燈院 (@ddmchan)"
-    },
-
-    // ================== 見輝法師（寶嚴禪寺／圓道禪院・禪宗） ==================
-    {
-      id: "jian-hui",
-      name: "見輝法師",
-      title: "寶嚴禪寺開山住持／圓道禪院創辦人",
-      era: "當代禪宗大德",
+      id: "hui-min",
+      name: "惠敏法師",
+      title: "法鼓山僧團首座和尚／法鼓文理學院創校校長",
+      era: "法鼓講堂主講",
       sect: "chan",
-      group: "other",
-      lineage: "禪宗・深研楞嚴・華嚴・圓覺・天台止觀",
-      monastery: "台灣寶嚴禪寺／圓道禪院",
-      seal: "見輝",
-      bio: "當代深具影響力之禪宗弘法法師，風格明快生動、條理清晰。「見輝法師閱藏居」完整收錄《六祖壇經通說》、《秒懂楞嚴經》、《楞嚴百問》、《金剛經》、《雲端華嚴》、《秒懂圓覺經》、《大乘起信論》與《釋禪波羅蜜》。",
-      officialChannelUrl: "https://www.youtube.com/results?search_query=%E8%A6%8B%E8%BC%9D%E6%B3%95%E5%B8%AB%E9%96%B1%E8%97%8F%E5%B1%85",
-      officialChannelName: "見輝法師閱藏居官方頻道"
+      group: "ddm",
+      lineage: "法鼓山僧團・東京大學博士（禪定學・瑜伽行派）",
+      monastery: "台灣法鼓山・法鼓講堂",
+      seal: "惠敏",
+      bio: "知名佛教高僧與學者，專長禪定學、瑜伽行派與佛教心識科學，於法鼓講堂主講《瑜伽師地論》、《佛教的心識論與腦科學》及《「佛傳」與法華經》。",
+      officialChannelUrl: "https://www.youtube.com/@ddmtv03/playlists",
+      officialChannelName: "法鼓講堂官方頻道 (@ddmtv03)"
     },
-
-    // ================== 其他禪宗、淨土宗、禪淨雙修領袖級大德 ==================
     {
       id: "hui-lu",
       name: "慧律法師",
@@ -392,49 +332,6 @@ window.DHARMA_DATA = {
       bio: "辯才無礙、言辭犀利幽默，極力提倡「生起正見、明心見性」，其《楞嚴經》、《六祖壇經》、《金剛經》系列講座廣受海內外推崇。",
       officialChannelUrl: "https://www.youtube.com/results?search_query=%E6%85%A7%E5%BE%8B%E6%B3%95%E5%B8%AB+%E6%96%87%E6%AE%8A%E8%AC%9B%E5%A0%82",
       officialChannelName: "文殊講堂弘法影音"
-    },
-    {
-      id: "jing-jie",
-      name: "淨界法師",
-      title: "淨土教觀學苑院長",
-      era: "當代大德",
-      sect: "pureland",
-      group: "other",
-      lineage: "天台教觀・唯識・淨土宗",
-      monastery: "淨土教觀學苑",
-      seal: "淨界",
-      bio: "以「理觀」與「事修」並重著稱，善於結合天台教觀、唯識學與《楞嚴經》架構詮釋淨土法門，條理分明、邏輯嚴密。",
-      officialChannelUrl: "https://www.youtube.com/results?search_query=%E6%B7%A8%E7%95%8C%E6%B3%95%E5%B8%AB+%E6%B7%A8%E5%9C%9F%E6%95%99%E8%A7%80%E5%AD%B8%E8%8B%91",
-      officialChannelName: "淨土教觀學苑影音"
-    },
-    {
-      id: "da-an",
-      name: "大安法師",
-      title: "廬山東林寺方丈",
-      era: "1959–",
-      sect: "pureland",
-      group: "other",
-      lineage: "淨土宗祖庭廬山東林寺・承續印光大師家風",
-      monastery: "江西廬山東林寺",
-      seal: "大安",
-      bio: "中國淨土宗發源地廬山東林寺方丈，專宏淨土三經、印光大師文鈔與淨土諸祖疏鈔，言辭典雅莊重、悲智雙運。",
-      officialChannelUrl: "https://www.youtube.com/results?search_query=%E5%A4%A7%E5%AE%89%E6%B3%95%E5%B8%AB+%E6%9D%B1%E6%9E%97%E5%AF%BA",
-      officialChannelName: "廬山東林寺弘法影音"
-    },
-    // ================== 佛光山體系（星雲大師・人間佛教法師群） ==================
-    {
-      id: "fgs-chant",
-      name: "佛光山梵唄",
-      title: "佛光山梵唄讚頌團・早晚課與持咒共修",
-      era: "佛光山僧團",
-      sect: "dual",
-      group: "fgs",
-      lineage: "佛光山人間佛教・漢傳梵唄",
-      monastery: "台灣高雄佛光山",
-      seal: "梵唄",
-      bio: "佛光山梵唄讚頌團與僧團之《楞嚴神咒》、《大悲咒》持誦及早晚課共修，莊嚴清淨，適合居家定課跟誦。",
-      officialChannelUrl: "https://www.youtube.com/results?search_query=%E4%BD%9B%E5%85%89%E5%B1%B1%E6%A2%B5%E5%94%84",
-      officialChannelName: "佛光山梵唄讚頌團影音"
     },
     {
       id: "hui-dun",
@@ -465,20 +362,6 @@ window.DHARMA_DATA = {
       officialChannelName: "慧昭法師弘法影音"
     },
     {
-      id: "yong-ben",
-      name: "永本法師",
-      title: "佛光山資深法師・人間佛學主講",
-      era: "佛光山人間佛學 (@FGSiBuddha)",
-      sect: "chan",
-      group: "fgs",
-      lineage: "佛光山・華嚴・法華・壇經大乘講席",
-      monastery: "台灣佛光山",
-      seal: "永本",
-      bio: "佛光山資深經論講席，於「iBuddha 佛光山人間佛學」系統宣講《華嚴節義》（132集）、《妙法蓮華經》（102集）、《六祖壇經》（30集）、《普賢十大願》、《金剛經》與《佛法概論》，解經深廣圓融。",
-      officialChannelUrl: "https://www.youtube.com/@FGSiBuddha/playlists",
-      officialChannelName: "iBuddha 佛光山人間佛學 (@FGSiBuddha)"
-    },
-    {
       id: "hui-kai",
       name: "慧開法師",
       title: "佛光山副住持・南華大學生死學教授",
@@ -491,6 +374,146 @@ window.DHARMA_DATA = {
       bio: "佛光山副住持暨著名生死學教授，提出「生命的永續經營、今生到來世無縫接軌、生死自在瀟灑走一回」，深入闡發《阿彌陀經》、《無量壽經》與臨終關懷心法，深受長輩與社會大眾喜愛。",
       officialChannelUrl: "https://www.youtube.com/results?search_query=%E6%85%A7%E9%96%8B%E6%B3%95%E5%B8%AB+%E4%BD%9B%E5%85%89%E5%B1%B1",
       officialChannelName: "慧開法師弘法影音"
+    },
+    {
+      id: "hui-kuan",
+      name: "慧寬法師",
+      title: "佛光山宗務委員・北京光中文教館館長",
+      era: "佛光山資深弘法法師",
+      sect: "chan",
+      group: "fgs",
+      lineage: "佛光山・人間佛教・情緒管理與生活修行",
+      monastery: "台灣佛光山・北京光中文教館",
+      seal: "慧寬",
+      bio: "佛光山資深弘法法師，溫厚機智、妙語如珠，擅長將《四十二章經》、《藥師經》與星雲大師人間佛教智慧化為情緒管理與「遇見更好的自己」之生活修行指南。",
+      officialChannelUrl: "https://www.youtube.com/results?search_query=%E6%85%A7%E5%AF%AC%E6%B3%95%E5%B8%AB+%E4%BD%9B%E5%85%89%E5%B1%B1",
+      officialChannelName: "慧寬法師弘法影音"
+    },
+    {
+      id: "hui-jing",
+      name: "慧淨法師",
+      title: "淨土宗文教基金會創辦人",
+      era: "1950–",
+      sect: "pureland",
+      group: "other",
+      lineage: "善導大師淨土思想專弘",
+      monastery: "台灣淨土宗道場",
+      seal: "慧淨",
+      bio: "專宗專弘唐代善導大師淨土思想，提出「本願稱名、凡夫入報、平生業成、現生不退」，開示溫和懇切。",
+      officialChannelUrl: "https://www.youtube.com/@Plbamt",
+      officialChannelName: "淨土宗官方頻道 (@Plbamt)"
+    },
+    {
+      id: "chang-qi",
+      name: "常啟法師",
+      title: "法鼓山資深禪修指導法師",
+      era: "法鼓講堂・北美道場主講",
+      sect: "chan",
+      group: "ddm",
+      lineage: "法鼓山僧團・中華禪法鼓宗（默照禪・禪坐共修）",
+      monastery: "台灣法鼓山・舊金山／西雅圖道場",
+      seal: "常啟",
+      bio: "法鼓山資深禪修導師，長年於法鼓講堂及北美各道場帶領禪七、週四禪坐共修，精研《默照銘》、天台《小止觀》、《維摩詰經》、《永嘉大師證道歌》與菩提達摩禪法，講解溫潤透徹、極具實修穿透力。",
+      officialChannelUrl: "https://www.youtube.com/@ddmbasf/playlists",
+      officialChannelName: "法鼓山舊金山道場／法鼓講堂"
+    },
+    {
+      id: "chang-kuan",
+      name: "常寬法師",
+      title: "法鼓山法師・法鼓講堂主講",
+      era: "法鼓講堂主講",
+      sect: "chan",
+      group: "ddm",
+      lineage: "法鼓山僧團・中華禪法鼓宗",
+      monastery: "台灣法鼓山・法鼓講堂",
+      seal: "常寬",
+      bio: "法鼓山資深弘法法師，深諳聖嚴師父思想與生活禪法，主講《安心方程式》及《法鼓全集》認識聖嚴師父系列。",
+      officialChannelUrl: "https://www.youtube.com/@ddmtv03/playlists",
+      officialChannelName: "法鼓講堂官方頻道 (@ddmtv03)"
+    },
+    {
+      id: "ddm-sangha",
+      name: "法鼓山僧團／傳燈院法師群",
+      title: "果光・果慨・果舫・果毅・果興・常格・常鐘・常悅・常慧・常遠法師（合集）",
+      era: "法鼓講堂・傳燈院禪修中心",
+      sect: "dual",
+      group: "ddm",
+      lineage: "中華禪法鼓宗僧團（禪訓・話頭・默照・共修）",
+      monastery: "台灣法鼓山・傳燈院／法鼓講堂",
+      seal: "法鼓",
+      bio: "彙集法鼓山傳燈院《初級／中級禪訓班》、果光法師《話頭禪法》、常格法師《坐禪儀》、常鐘法師《釋禪波羅蜜》、常慧法師《信心銘》、果慨法師《教觀綱宗》及《法鼓全集》導讀。",
+      officialChannelUrl: "https://www.youtube.com/@ddmchan/playlists",
+      officialChannelName: "法鼓山傳燈院 (@ddmchan)"
+    },
+    {
+      id: "jian-hui",
+      name: "見輝法師",
+      title: "寶嚴禪寺開山住持／圓道禪院創辦人",
+      era: "當代禪宗大德",
+      sect: "chan",
+      group: "other",
+      lineage: "禪宗・深研楞嚴・華嚴・圓覺・天台止觀",
+      monastery: "台灣寶嚴禪寺／圓道禪院",
+      seal: "見輝",
+      bio: "當代深具影響力之禪宗弘法法師，風格明快生動、條理清晰。「見輝法師閱藏居」完整收錄《六祖壇經通說》、《秒懂楞嚴經》、《楞嚴百問》、《金剛經》、《雲端華嚴》、《秒懂圓覺經》、《大乘起信論》與《釋禪波羅蜜》。",
+      officialChannelUrl: "https://www.youtube.com/results?search_query=%E8%A6%8B%E8%BC%9D%E6%B3%95%E5%B8%AB%E9%96%B1%E8%97%8F%E5%B1%85",
+      officialChannelName: "見輝法師閱藏居官方頻道"
+    },
+    {
+      id: "jing-jie",
+      name: "淨界法師",
+      title: "淨土教觀學苑院長",
+      era: "當代大德",
+      sect: "pureland",
+      group: "other",
+      lineage: "天台教觀・唯識・淨土宗",
+      monastery: "淨土教觀學苑",
+      seal: "淨界",
+      bio: "以「理觀」與「事修」並重著稱，善於結合天台教觀、唯識學與《楞嚴經》架構詮釋淨土法門，條理分明、邏輯嚴密。",
+      officialChannelUrl: "https://www.youtube.com/results?search_query=%E6%B7%A8%E7%95%8C%E6%B3%95%E5%B8%AB+%E6%B7%A8%E5%9C%9F%E6%95%99%E8%A7%80%E5%AD%B8%E8%8B%91",
+      officialChannelName: "淨土教觀學苑影音"
+    },
+    {
+      id: "da-an",
+      name: "大安法師",
+      title: "廬山東林寺方丈",
+      era: "1959–",
+      sect: "pureland",
+      group: "other",
+      lineage: "淨土宗祖庭廬山東林寺・承續印光大師家風",
+      monastery: "江西廬山東林寺",
+      seal: "大安",
+      bio: "中國淨土宗發源地廬山東林寺方丈，專宏淨土三經、印光大師文鈔與淨土諸祖疏鈔，言辭典雅莊重、悲智雙運。",
+      officialChannelUrl: "https://www.youtube.com/results?search_query=%E5%A4%A7%E5%AE%89%E6%B3%95%E5%B8%AB+%E6%9D%B1%E6%9E%97%E5%AF%BA",
+      officialChannelName: "廬山東林寺弘法影音"
+    },
+    {
+      id: "fgs-chant",
+      name: "佛光山梵唄",
+      title: "佛光山梵唄讚頌團・早晚課與持咒共修",
+      era: "佛光山僧團",
+      sect: "dual",
+      group: "fgs",
+      lineage: "佛光山人間佛教・漢傳梵唄",
+      monastery: "台灣高雄佛光山",
+      seal: "梵唄",
+      bio: "佛光山梵唄讚頌團與僧團之《楞嚴神咒》、《大悲咒》持誦及早晚課共修，莊嚴清淨，適合居家定課跟誦。",
+      officialChannelUrl: "https://www.youtube.com/results?search_query=%E4%BD%9B%E5%85%89%E5%B1%B1%E6%A2%B5%E5%94%84",
+      officialChannelName: "佛光山梵唄讚頌團影音"
+    },
+    {
+      id: "yong-ben",
+      name: "永本法師",
+      title: "佛光山資深法師・人間佛學主講",
+      era: "佛光山人間佛學 (@FGSiBuddha)",
+      sect: "chan",
+      group: "fgs",
+      lineage: "佛光山・華嚴・法華・壇經大乘講席",
+      monastery: "台灣佛光山",
+      seal: "永本",
+      bio: "佛光山資深經論講席，於「iBuddha 佛光山人間佛學」系統宣講《華嚴節義》（132集）、《妙法蓮華經》（102集）、《六祖壇經》（30集）、《普賢十大願》、《金剛經》與《佛法概論》，解經深廣圓融。",
+      officialChannelUrl: "https://www.youtube.com/@FGSiBuddha/playlists",
+      officialChannelName: "iBuddha 佛光山人間佛學 (@FGSiBuddha)"
     },
     {
       id: "jue-pei",
@@ -521,20 +544,6 @@ window.DHARMA_DATA = {
       officialChannelName: "妙光法師弘法影音"
     },
     {
-      id: "hui-kuan",
-      name: "慧寬法師",
-      title: "佛光山宗務委員・北京光中文教館館長",
-      era: "佛光山資深弘法法師",
-      sect: "chan",
-      group: "fgs",
-      lineage: "佛光山・人間佛教・情緒管理與生活修行",
-      monastery: "台灣佛光山・北京光中文教館",
-      seal: "慧寬",
-      bio: "佛光山資深弘法法師，溫厚機智、妙語如珠，擅長將《四十二章經》、《藥師經》與星雲大師人間佛教智慧化為情緒管理與「遇見更好的自己」之生活修行指南。",
-      officialChannelUrl: "https://www.youtube.com/results?search_query=%E6%85%A7%E5%AF%AC%E6%B3%95%E5%B8%AB+%E4%BD%9B%E5%85%89%E5%B1%B1",
-      officialChannelName: "慧寬法師弘法影音"
-    },
-    {
       id: "yong-dong",
       name: "永東法師",
       title: "佛光山資深法師・海內外巡迴弘法名師",
@@ -547,20 +556,6 @@ window.DHARMA_DATA = {
       bio: "佛光山資深弘法大德，長年巡迴北美、澳紐與台灣道場演講，善以淺顯生動之實例講述《地藏經》感應啟發、祈禱懺悔原理與佛教身心養生之道。",
       officialChannelUrl: "https://www.youtube.com/results?search_query=%E6%B0%B8%E6%9D%B1%E6%B3%95%E5%B8%AB+%E4%BD%9B%E5%85%89%E5%B1%B1",
       officialChannelName: "永東法師弘法影音"
-    },
-    {
-      id: "hui-jing",
-      name: "慧淨法師",
-      title: "淨土宗文教基金會創辦人",
-      era: "1950–",
-      sect: "pureland",
-      group: "other",
-      lineage: "善導大師淨土思想專弘",
-      monastery: "台灣淨土宗道場",
-      seal: "慧淨",
-      bio: "專宗專弘唐代善導大師淨土思想，提出「本願稱名、凡夫入報、平生業成、現生不退」，開示溫和懇切。",
-      officialChannelUrl: "https://www.youtube.com/@Plbamt",
-      officialChannelName: "淨土宗官方頻道 (@Plbamt)"
     },
     {
       id: "chan-yun",
@@ -660,8 +655,6 @@ window.DHARMA_DATA = {
       officialChannelUrl: "https://www.youtube.com/@GCBPTemple",
       officialChannelName: "加拿大大悲菩提寺官方頻道"
     }
-  ],
-
   series: [
     // =========================================================================
     // 一、日常修持共修專區（自我修持・早晚課・不混入法師講經開示）
