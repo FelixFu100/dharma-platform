@@ -158,6 +158,12 @@
     "2024 年人間佛教系列講座・佛光山潮州講堂": "佛光山潮州講堂人間佛教系列講座，法師與居士分享佛法生活化。",
     "第 55 季法寶講座・佛光山法寶堂": "佛光山法寶堂法寶講座，法師主講人間佛教與修行生活。"
   };
+  function lectureGroupName(g) {
+    return isEn() && window.DHARMA_LECTURE_EN && window.DHARMA_LECTURE_EN.groups[g.title] ? window.DHARMA_LECTURE_EN.groups[g.title] : g.title;
+  }
+  function lectureTitleName(title) {
+    return isEn() && window.DHARMA_LECTURE_EN && window.DHARMA_LECTURE_EN.titles[title] ? window.DHARMA_LECTURE_EN.titles[title] : title;
+  }
   // 同一主題多場次整合為一個系列（如桃園論壇《圓覺經》第1-3場）
   function lectureTopics() {
     const groups = Array.isArray(window.DHARMA_LECTURES) ? window.DHARMA_LECTURES : [];
@@ -184,14 +190,14 @@
   function lectureSeriesList() {
     return lectureTopics().map((tp) => ({
       id: tp.id,
-      title: tp.episodes.length > 1 ? `${tp.base}（全${tp.episodes.length}場）` : tp.base,
+      title: (() => { const b = lectureTitleName(tp.episodes[0].title).replace(/\s*[(（](Session|Part) \d+[)）]$/, "").replace(/（第\d+場）$/, "").replace(/[(（][一二三四五六七八九十上下][)）]$/, "").trim(); return tp.episodes.length > 1 ? (isEn() ? `${b} (${tp.episodes.length} sessions)` : `${tp.base}（全${tp.episodes.length}場）`) : (isEn() ? b : tp.base); })(),
       masterId: tp.group.org === "ddm" ? "ddm-lectures" : "fgs-lectures",
       sutraId: "humanistic-lectures",
       type: "collection",
       lectureSeries: true,
       year: "系列講座",
-      description: `${tp.group.title}。${LECTURE_DESCS[tp.group.title] || "人間佛教系列講座，法師、在家居士與各界專業人士主講。"}`,
-      episodes: tp.episodes.map((ep) => ({ title: ep.title, videoId: ep.videoId, channel: tp.group.title }))
+      description: isEn() ? `${lectureGroupName(tp.group)}. Humanistic Buddhism lectures by monastics, lay practitioners and professionals.` : `${tp.group.title}。${LECTURE_DESCS[tp.group.title] || "人間佛教系列講座，法師、在家居士與各界專業人士主講。"}`,
+      episodes: tp.episodes.map((ep) => ({ title: lectureTitleName(ep.title), videoId: ep.videoId, channel: lectureGroupName(tp.group) }))
     }));
   }
   function getAllSeries() {
@@ -929,11 +935,11 @@
         const list = topics.filter((tp) => tp.group === g);
         return `
         <section class="group-block">
-          <div class="group-block-head"><h3>${escapeHtml(g.title)}</h3><span class="series-meta">${list.length} ${L("主題", "topics")}・${g.episodes.length} ${L("講", "talks")}</span></div>
+          <div class="group-block-head"><h3>${escapeHtml(lectureGroupName(g))}</h3><span class="series-meta">${list.length} ${L("主題", "topics")}・${g.episodes.length} ${L("講", "talks")}</span></div>
           <div class="lecture-tiles">
             ${list.map((tp) => `
               <button type="button" class="lecture-tile" data-open-series="${tp.id}" data-open-ep="1">
-                <span class="lecture-tile-title">${escapeHtml(tp.base)}${tp.episodes.length > 1 ? `（全${tp.episodes.length}場）` : ""}</span>
+                <span class="lecture-tile-title">${escapeHtml(isEn() ? lectureTitleName(tp.episodes[0].title).replace(/\s*[(（](Session|Part) \d+[)）]$/, "") : tp.base)}${tp.episodes.length > 1 ? (isEn() ? ` (${tp.episodes.length} sessions)` : `（全${tp.episodes.length}場）`) : ""}</span>
                 <span class="lecture-tile-play">▶ ${tp.episodes.length > 1 ? L(`觀看・集數切換 ${tp.episodes.length} 場`, `Watch・${tp.episodes.length} sessions`) : L("觀看", "Watch")}</span>
               </button>`).join("")}
           </div>
@@ -1021,13 +1027,13 @@
           return `
         <div class="section-bar" style="margin:0 0 14px;">
           <h3>🎤 ${L("系列講座 Top 5", "Lecture Series Top 5")}</h3>
-          <span class="series-meta">${escapeHtml(g2026.title)}</span>
+          <span class="series-meta">${escapeHtml(lectureGroupName(g2026))}</span>
         </div>
         <div class="lecture-tiles">
           ${top3.map((tp, idx) => `
             <button type="button" class="lecture-tile" data-open-series="${tp.id}" data-open-ep="1">
               <span class="hot-rank-badge">TOP ${idx + 1}</span>
-              <span class="lecture-tile-title">${escapeHtml(tp.base)}</span>
+              <span class="lecture-tile-title">${escapeHtml(isEn() ? lectureTitleName(tp.episodes[0].title) : tp.base)}</span>
               <span class="lecture-tile-play">▶ ${L("觀看", "Watch")}</span>
             </button>`).join("")}
         </div>`;
