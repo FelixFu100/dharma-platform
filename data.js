@@ -202,7 +202,7 @@ window.DHARMA_DATA = {
       group: "fgs",
       lineage: "臨濟宗第四十八代傳人・人間佛教",
       monastery: "台灣高雄佛光山",
-      seal: "佛光",
+      seal: "星雲",
       bio: "提倡「人間佛教」，以淺白生活化語言講述《六祖壇經》、《金剛經》、《心經》。",
       officialChannelUrl: "https://www.youtube.com/results?search_query=%E6%98%9F%E9%9B%B2%E5%A4%A7%E5%B8%AB+%E4%BD%9B%E5%85%89%E5%B1%B1",
       officialChannelName: "星雲大師弘法影音"
