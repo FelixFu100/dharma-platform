@@ -158,18 +158,37 @@
     "2024 年人間佛教系列講座・佛光山潮州講堂": "佛光山潮州講堂人間佛教系列講座，法師與居士分享佛法生活化。",
     "第 55 季法寶講座・佛光山法寶堂": "佛光山法寶堂法寶講座，法師主講人間佛教與修行生活。"
   };
-  function lectureSeriesList() {
+  // 同一主題多場次整合為一個系列（如桃園論壇《圓覺經》第1-3場）
+  function lectureTopics() {
     const groups = Array.isArray(window.DHARMA_LECTURES) ? window.DHARMA_LECTURES : [];
-    return groups.map((g, gi) => ({
-      id: `lecture-group-${gi}`,
-      title: g.title,
-      masterId: g.org === "ddm" ? "ddm-lectures" : "fgs-lectures",
+    const topics = [];
+    groups.forEach((g, gi) => {
+      const byBase = new Map();
+      g.episodes.forEach((ep) => {
+        const m = ep.title.match(/^(.*?)（第(\d+)場）$/);
+        const base = m ? m[1] : ep.title;
+        if (!byBase.has(base)) byBase.set(base, []);
+        byBase.get(base).push({ ...ep, session: m ? Number(m[2]) : 0 });
+      });
+      byBase.forEach((eps, base) => {
+        eps.sort((a, b) => (a.session || 0) - (b.session || 0));
+        topics.push({ group: g, groupIndex: gi, base, episodes: eps });
+      });
+    });
+    topics.forEach((tp, i) => { tp.id = `lecture-topic-${i}`; });
+    return topics;
+  }
+  function lectureSeriesList() {
+    return lectureTopics().map((tp) => ({
+      id: tp.id,
+      title: tp.episodes.length > 1 ? `${tp.base}（全${tp.episodes.length}場）` : tp.base,
+      masterId: tp.group.org === "ddm" ? "ddm-lectures" : "fgs-lectures",
       sutraId: "humanistic-lectures",
       type: "collection",
       lectureSeries: true,
       year: "系列講座",
-      description: LECTURE_DESCS[g.title] || "人間佛教系列講座，法師、在家居士與各界專業人士主講。",
-      episodes: g.episodes.map((ep) => ({ title: ep.title, videoId: ep.videoId, channel: g.title }))
+      description: `${tp.group.title}。${LECTURE_DESCS[tp.group.title] || "人間佛教系列講座，法師、在家居士與各界專業人士主講。"}`,
+      episodes: tp.episodes.map((ep) => ({ title: ep.title, videoId: ep.videoId, channel: tp.group.title }))
     }));
   }
   function getAllSeries() {
@@ -899,22 +918,26 @@
       `;
     }
 
-    // 分頁：系列講座・人間佛教（攤開子項小格，法鼓山在前、佛光山在後）
+    // 分頁：系列講座・人間佛教（同主題多場整合，法鼓山在前、佛光山在後）
     if (appState.lectureSubView === "series-lectures") {
       const groups = Array.isArray(window.DHARMA_LECTURES) ? window.DHARMA_LECTURES : [];
-      const renderGroup = (g) => `
+      const topics = lectureTopics();
+      const renderGroup = (g) => {
+        const list = topics.filter((tp) => tp.group === g);
+        return `
         <section class="group-block">
-          <div class="group-block-head"><h3>${escapeHtml(g.title)}</h3><span class="series-meta">${g.episodes.length} ${L("講", "talks")}</span></div>
+          <div class="group-block-head"><h3>${escapeHtml(g.title)}</h3><span class="series-meta">${list.length} ${L("主題", "topics")}・${g.episodes.length} ${L("講", "talks")}</span></div>
           <div class="lecture-tiles">
-            ${g.episodes.map((ep, epIdx) => `
-              <button type="button" class="lecture-tile" data-open-series="lecture-group-${groups.indexOf(g)}" data-open-ep="${epIdx + 1}">
-                <span class="lecture-tile-title">${escapeHtml(ep.title)}</span>
-                <span class="lecture-tile-play">▶ ${L("觀看", "Watch")}</span>
+            ${list.map((tp) => `
+              <button type="button" class="lecture-tile" data-open-series="${tp.id}" data-open-ep="1">
+                <span class="lecture-tile-title">${escapeHtml(tp.base)}${tp.episodes.length > 1 ? `（全${tp.episodes.length}場）` : ""}</span>
+                <span class="lecture-tile-play">▶ ${tp.episodes.length > 1 ? L(`觀看・集數切換 ${tp.episodes.length} 場`, `Watch・${tp.episodes.length} sessions`) : L("觀看", "Watch")}</span>
               </button>`).join("")}
           </div>
         </section>`;
+      };
       return `${topHeader}
-        <div class="podcast-banner-box">${L("人間佛教生活講座：主講者含法師、在家居士與各界專業人士，不是生硬講經，輕鬆聽、生活用。點任一講直接觀看。", "Humanistic Buddhism lectures by monastics, lay practitioners and professionals. Tap any talk to watch.")}</div>
+        <div class="podcast-banner-box">${L("人間佛教生活講座：主講者含法師、在家居士與各界專業人士，不是生硬講經，輕鬆聽、生活用。同一主題多場次已整合，點進去可切換集數。", "Humanistic Buddhism lectures. Multi-session topics are grouped — tap to watch and switch sessions.")}</div>
         ${groups.filter((g) => g.org === "ddm").map(renderGroup).join("")}
         ${groups.filter((g) => g.org !== "ddm").map(renderGroup).join("")}`;
     }
@@ -991,17 +1014,17 @@
           const groups = Array.isArray(window.DHARMA_LECTURES) ? window.DHARMA_LECTURES : [];
           const g2026 = groups.find((g) => g.title.includes("2026")) || groups[0];
           if (!g2026) return "";
-          const top3 = g2026.episodes.slice(0, 5);
+          const top3 = lectureTopics().filter((tp) => tp.group === g2026).slice(0, 5);
           return `
         <div class="section-bar" style="margin:0 0 14px;">
           <h3>🎤 ${L("系列講座 Top 5", "Lecture Series Top 5")}</h3>
           <span class="series-meta">${escapeHtml(g2026.title)}</span>
         </div>
         <div class="lecture-tiles">
-          ${top3.map((ep, idx) => `
-            <button type="button" class="lecture-tile" data-open-series="lecture-group-${groups.indexOf(g2026)}" data-open-ep="${idx + 1}">
+          ${top3.map((tp, idx) => `
+            <button type="button" class="lecture-tile" data-open-series="${tp.id}" data-open-ep="1">
               <span class="hot-rank-badge">TOP ${idx + 1}</span>
-              <span class="lecture-tile-title">${escapeHtml(ep.title)}</span>
+              <span class="lecture-tile-title">${escapeHtml(tp.base)}</span>
               <span class="lecture-tile-play">▶ ${L("觀看", "Watch")}</span>
             </button>`).join("")}
         </div>`;
