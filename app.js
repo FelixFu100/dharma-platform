@@ -581,7 +581,7 @@
           }
         ];
     const lang = (appState.user && appState.user.lang) || "zh-Hant";
-    const out = getTodayLiveAnnouncements().slice(0, 3);
+    const out = getTodayLiveAnnouncements().slice(0, 2); // 直播公告最多 2 則，其餘留給最新訊息
     const count = Math.min(3 - out.length, items.length);
     for (let i = 0; i < count; i++) {
       const raw = items[(appState.newsIndex + i) % items.length];

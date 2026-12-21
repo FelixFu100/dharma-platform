@@ -1,17 +1,23 @@
 {
-  "updatedAt": "2026-12-21T07:45:00+08:00",
+  "updatedAt": "2026-12-21T09:00:00+08:00",
   "items": [
     {
-      "tag": "公告",
+      "tag": "進版",
       "type": "notice",
-      "text": "「法海講經閣｜DHARMA OCEAN」v2.1 正式上線！新增 108 自在語 432 句輪播、熱門 20 榜、直播大廳、AI 佛法釋疑與精選 App——寬證合十",
+      "text": "法海講經閣進版 v2.6：直播大廳分區、熱門榜置頂直播中場次、已直播結束 Top 3、英文版全面英文化、手機版放大字體更好讀——寬證合十",
       "targetView": "lectures"
     },
     {
       "tag": "直播",
       "type": "live",
-      "text": "直播共修大廳改版：即將開始與已直播結束分區、每道場最多 3 筆真實直播，結束自動轉回放區",
+      "text": "直播共修大廳改版：即將開始與已直播結束分區，皆為各道場真實直播，結束自動轉回放區；不可觀看的回放會自動移除",
       "targetView": "live"
+    },
+    {
+      "tag": "公告",
+      "type": "notice",
+      "text": "英文介面全面升級：108 自在語 432 句英譯、法師與系列標題英譯，加入主畫面顯示 Dharma Ocean，歡迎分享給海外朋友",
+      "targetView": "lectures"
     },
     {
       "tag": "新片",
@@ -21,22 +27,16 @@
       "targetSub": "podcasts"
     },
     {
-      "tag": "新片",
-      "type": "new",
-      "text": "新導入：大悲菩提寺佛樂持咒、AI巷仔內｜醒著活四大經典悟道歌，及法鼓山四大官方頻道精選 18 部清單",
-      "targetView": "home"
-    },
-    {
       "tag": "App",
       "type": "ai",
-      "text": "全新「精選佛法 App」專區上線：法鼓全集、禪門日課、佛光山金剛經講話與星雲文集，一鍵直達 iOS／Android 商店",
+      "text": "精選佛法 App 專區：法鼓全集、禪門日課、佛光山金剛經講話與星雲大師全集，一鍵直達 iOS／Android 商店",
       "targetView": "ai",
       "targetAiSub": "apps"
     },
     {
       "tag": "AI",
       "type": "ai",
-      "text": "全新「AI 佛法釋疑」專區上線：內嵌「問問聖嚴師父」，並收錄 FoGuang AI 2.0 與 Vurbo.ai 佛教專業版",
+      "text": "AI 佛法釋疑專區：內嵌「問問聖嚴師父」，並收錄 FoGuang AI 2.0 與 Vurbo.ai 佛教專業版",
       "targetView": "ai"
     }
   ]
