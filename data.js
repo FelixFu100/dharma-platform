@@ -174,6 +174,16 @@ window.DHARMA_DATA = {
       category: "演講通論",
       sect: "chan",
       summary: "不限單一經文，收錄聖嚴、繼程、果元、常啟、慧開、覺培、妙光、慧寬、自誠、懺雲法師等生活佛法、生死學與安心講座。"
+    }    ,
+    {
+      id: "humanistic-lectures",
+      seal: "講",
+      title: "系列講座・人間佛教（居士與專業人士生活講座）",
+      shortTitle: "系列講座・人間佛教",
+      tagline: "佛法在人間・生活即修行",
+      category: "系列講座",
+      sect: "dual",
+      summary: "法鼓山心靈環保講座、法鼓講堂與佛光山未來與希望、人間佛教經典論壇等系列講座，主講者含法師、在家居士與各界專業人士，以生活化主題談人間佛教。法鼓山在前、佛光山在後。"
     }
   ],
 
@@ -654,7 +664,9 @@ window.DHARMA_DATA = {
       bio: "加拿大大悲菩提寺妙淨法師與常住法師弘法頻道，收錄優美佛教咒語唱誦、清淨佛樂，以及持咒念佛、大悲經與佛法實修次第開示。",
       officialChannelUrl: "https://www.youtube.com/@GCBPTemple",
       officialChannelName: "加拿大大悲菩提寺官方頻道"
-    }
+    },
+    {"id": "ddm-lectures", "name": "法鼓山系列講座", "title": "心靈環保講座・法鼓講堂・人文講座", "era": "法鼓山", "sect": "dual", "group": "ddm", "lineage": "心靈環保・人間佛教", "monastery": "台灣法鼓山", "seal": "法鼓", "bio": "法鼓山心靈環保講座、法鼓講堂與人文社會基金會心靈講座，主講者含法師、居士學者與社會專業人士。", "officialChannelUrl": "https://www.youtube.com/@DDMTV02", "officialChannelName": "DDMTV 法鼓山網路電視台"},
+    {"id": "fgs-lectures", "name": "佛光山系列講座", "title": "未來與希望・人間佛教經典論壇・法寶講座", "era": "佛光山", "sect": "dual", "group": "fgs", "lineage": "人間佛教", "monastery": "台灣佛光山", "seal": "佛光", "bio": "佛光山惠中寺未來與希望系列講座、桃園講堂人間佛教經典論壇、法寶堂法寶講座等，主講者含法師、名人居士與專業人士。", "officialChannelUrl": "https://www.youtube.com/results?search_query=%E4%BD%9B%E5%85%89%E5%B1%B1+%E7%B3%BB%E5%88%97%E8%AC%9B%E5%BA%A7", "officialChannelName": "佛光山系列講座"}
   ],
   series: [
     // =========================================================================
@@ -4770,7 +4782,19 @@ window.DHARMA_DATA = {
 {"id": "mengcan-qixinlun", "title": "夢參老和尚《大乘起信論》", "masterId": "meng-can", "sutraId": "agama-yogacara", "sect": "dual", "type": "playlist", "playlistId": "PL1b_fro5vK9MOEtwSEsFzF_ZY62oCCVbA", "episodeCount": 15, "level": "大眾入門", "year": "YouTube 播放清單", "featured": false, "description": "夢老講《大乘起信論》完整系列。", "youtubeSearchQuery": "夢參老和尚《大乘起信論》"},
 {"id": "mengcan-jingang-2009", "title": "夢參老和尚-金剛經（2009年版）", "masterId": "meng-can", "sutraId": "prajna", "sect": "dual", "type": "playlist", "playlistId": "PLZqOXBWKjFMnHlaafgjpnTd8qoDMi18ID", "episodeCount": 13, "level": "大眾入門", "year": "YouTube 播放清單", "featured": false, "description": "2009 年《金剛經》講座全輯。", "youtubeSearchQuery": "夢參老和尚-金剛經（2009年版）"},
 {"id": "miaoguang-jiangzuo", "title": "妙光法師佛學講座及座談", "masterId": "miao-guang", "sutraId": "life-buddhism", "sect": "dual", "type": "playlist", "playlistId": "PLzx_IVzoDGjSBAECfb0al9FWdD0UzI4CF", "episodeCount": 13, "level": "大眾入門", "year": "YouTube 播放清單", "featured": false, "description": "妙光法師近年佛學講座與座談合輯。", "youtubeSearchQuery": "妙光法師佛學講座及座談"},
-{"id": "miaoguang-english-talks", "title": "Dharma Talks by Ven. Miao Guang in English 英文講座", "masterId": "miao-guang", "sutraId": "life-buddhism", "sect": "dual", "type": "playlist", "playlistId": "PLzx_IVzoDGjRdTxuQfbyom8tsPyVBtlO0", "episodeCount": 15, "level": "大眾入門", "year": "YouTube 播放清單", "featured": false, "description": "英文長講系列（Buddhist Encounters 等）。", "youtubeSearchQuery": "Dharma Talks by Ven. Miao Guang in English 英文講座"}
+{"id": "miaoguang-english-talks", "title": "Dharma Talks by Ven. Miao Guang in English 英文講座", "masterId": "miao-guang", "sutraId": "life-buddhism", "sect": "dual", "type": "playlist", "playlistId": "PLzx_IVzoDGjRdTxuQfbyom8tsPyVBtlO0", "episodeCount": 15, "level": "大眾入門", "year": "YouTube 播放清單", "featured": false, "description": "英文長講系列（Buddhist Encounters 等）。", "youtubeSearchQuery": "Dharma Talks by Ven. Miao Guang in English 英文講座"},
+{"id": "ddm-lecture-xinling", "title": "人文講座｜心靈環保講座", "masterId": "ddm-lectures", "sutraId": "humanistic-lectures", "sect": "dual", "type": "playlist", "playlistId": "PLiM2OMddDTrKiiOm_P29JBegTHhJP1PsR", "episodeCount": 14, "level": "大眾入門", "year": "系列講座", "featured": false, "description": "DDMTV 心靈環保主題系列，法師與居士學者主講，生活化的人間佛教講座。", "youtubeSearchQuery": "人文講座｜心靈環保講座"},
+{"id": "ddm-lecture-fahua", "title": "人文講座｜法華智慧系列講座", "masterId": "ddm-lectures", "sutraId": "humanistic-lectures", "sect": "dual", "type": "playlist", "playlistId": "PLiM2OMddDTrIfAyTlh1D0gVsNAoxFCbVe", "episodeCount": 12, "level": "大眾入門", "year": "系列講座", "featured": false, "description": "「活出絕妙人生」系列，以法華智慧談人生風景與慈悲的力量。", "youtubeSearchQuery": "人文講座｜法華智慧系列講座"},
+{"id": "ddm-lecture-world", "title": "法鼓講堂特別講座：世界佛教系列", "masterId": "ddm-lectures", "sutraId": "humanistic-lectures", "sect": "dual", "type": "playlist", "playlistId": "PLDuDoO_3m4cYsAr-Yg2eym6ypvDF1iAP0", "episodeCount": 12, "level": "大眾入門", "year": "系列講座", "featured": false, "description": "法鼓講堂特別講座，海外弘法經驗與人文分享。", "youtubeSearchQuery": "法鼓講堂特別講座：世界佛教系列"},
+{"id": "ddm-lecture-111", "title": "111 心靈環保講座－心靈環保跨領域探討", "masterId": "ddm-lectures", "sutraId": "humanistic-lectures", "sect": "dual", "type": "playlist", "playlistId": "PLc97FwnatHrkUXGOIR1rXMmRxZ8EoEomx", "episodeCount": 7, "level": "大眾入門", "year": "系列講座", "featured": false, "description": "心靈環保研究中心跨領域探討，法師與學者對談。", "youtubeSearchQuery": "111 心靈環保講座－心靈環保跨領域探討"},
+{"id": "ddm-lecture-104", "title": "104 心靈環保講座－心識、生命、社會、環境", "masterId": "ddm-lectures", "sutraId": "humanistic-lectures", "sect": "dual", "type": "playlist", "playlistId": "PLc97FwnatHrkDEvqQGZ9xpabbWWmswrrC", "episodeCount": 11, "level": "大眾入門", "year": "系列講座", "featured": false, "description": "教授學者為主，環境、公民社會、生命科學與心靈環保的對話。", "youtubeSearchQuery": "104 心靈環保講座－心識、生命、社會、環境"},
+{"id": "ddm-lecture-2018", "title": "2018 年心靈講座（法鼓山人文社會基金會）", "masterId": "ddm-lectures", "sutraId": "humanistic-lectures", "sect": "dual", "type": "playlist", "playlistId": "PLHlPGaei6zRv-bQLe-SSq3uWKBhaCoC4F", "episodeCount": 10, "level": "大眾入門", "year": "系列講座", "featured": false, "description": "社會專業人士主講的生活人文講座：城市競爭力、讓世界看見台灣的好等。", "youtubeSearchQuery": "2018 年心靈講座（法鼓山人文社會基金會）"},
+{"id": "fgs-lecture-2026", "title": "2026「未來與希望」系列講座（佛光山惠中寺）", "masterId": "fgs-lectures", "sutraId": "humanistic-lectures", "sect": "dual", "type": "playlist", "playlistId": "PLVoNZtST6YtAgdIZpXEsvQdTXviXYL4BY", "episodeCount": 15, "level": "大眾入門", "year": "系列講座", "featured": false, "description": "惠中寺 2026 未來與希望系列講座，嚴長壽、心保和尚等各界講者。", "youtubeSearchQuery": "2026「未來與希望」系列講座（佛光山惠中寺）"},
+{"id": "fgs-lecture-2025", "title": "2025「未來與希望」系列講座【向前有路】", "masterId": "fgs-lectures", "sutraId": "humanistic-lectures", "sect": "dual", "type": "playlist", "playlistId": "PLVoNZtST6YtDemo0eNvKkp04Wjg5-k7H9", "episodeCount": 13, "level": "大眾入門", "year": "系列講座", "featured": false, "description": "惠中寺未來與希望系列，名人居士與法師主講。", "youtubeSearchQuery": "2025「未來與希望」系列講座【向前有路】"},
+{"id": "fgs-lecture-taoyuan", "title": "佛光山桃園講堂【人間佛教經典論壇】", "masterId": "fgs-lectures", "sutraId": "humanistic-lectures", "sect": "dual", "type": "playlist", "playlistId": "PL5ngfTniiOSF6BtaCb8tvugv1NESkld9L", "episodeCount": 15, "level": "大眾入門", "year": "系列講座", "featured": false, "description": "法師與學者論壇，以經典談生活智慧。", "youtubeSearchQuery": "佛光山桃園講堂【人間佛教經典論壇】"},
+{"id": "fgs-lecture-chaozhou", "title": "2024 年人間佛教系列講座（潮州講堂）", "masterId": "fgs-lectures", "sutraId": "humanistic-lectures", "sect": "dual", "type": "playlist", "playlistId": "PLFLBUErj9WxhEhCqB3KAZTurKbUBIQUMA", "episodeCount": 6, "level": "大眾入門", "year": "系列講座", "featured": false, "description": "法師與大學校長主講的人間佛教生活講座。", "youtubeSearchQuery": "2024 年人間佛教系列講座（潮州講堂）"},
+{"id": "fgs-lecture-anle", "title": "2019 安樂富有系列講座（人間衛視）", "masterId": "fgs-lectures", "sutraId": "humanistic-lectures", "sect": "dual", "type": "playlist", "playlistId": "PLRcizuixTNe836kf6jpX9vMXNaL2IFYE6", "episodeCount": 13, "level": "大眾入門", "year": "系列講座", "featured": false, "description": "法師與專業講師的生活應用型講座。", "youtubeSearchQuery": "2019 安樂富有系列講座（人間衛視）"},
+{"id": "fgs-lecture-fabao", "title": "第 55 季法寶講座（佛光山法寶堂）", "masterId": "fgs-lectures", "sutraId": "humanistic-lectures", "sect": "dual", "type": "playlist", "playlistId": "PLyilhPtp2PMKPsrs9T2fUWUbJjSoAMmv3", "episodeCount": 8, "level": "大眾入門", "year": "系列講座", "featured": false, "description": "法師與居士與談的人間生活禪講座。", "youtubeSearchQuery": "第 55 季法寶講座（佛光山法寶堂）"}
   ]
 };
 
