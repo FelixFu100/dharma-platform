@@ -1,83 +1,6 @@
 {
   "events": [
     {
-      "channel": "金光明寺",
-      "description": "金光明寺彌陀佛七法會上午香別，官方網站公告之直播連結。",
-      "durationMinutes": 150,
-      "id": "fgs-jinguangming-20261221-am",
-      "organizer": "佛光山金光明寺",
-      "platform": "youtube",
-      "startTime": "2026-12-21T09:00:00+08:00",
-      "title": "佛光山金光明寺彌陀佛七法會 - 2026.12.21【上午香別】",
-      "url": "https://www.youtube.com/watch?v=yTQf8z-Zy3c"
-    },
-    {
-      "channel": "金光明寺",
-      "description": "金光明寺彌陀佛七法會下午香別，官方網站公告之直播連結。",
-      "durationMinutes": 180,
-      "id": "fgs-jinguangming-20261221-pm",
-      "organizer": "佛光山金光明寺",
-      "platform": "youtube",
-      "startTime": "2026-12-21T14:00:00+08:00",
-      "title": "佛光山金光明寺彌陀佛七法會 - 2026.12.21【下午香別】",
-      "url": "https://www.youtube.com/watch?v=Imr_rnwVljA"
-    },
-    {
-      "channel": "金光明寺",
-      "description": "金光明寺彌陀佛七法會上午香別，官方網站公告之直播連結。",
-      "durationMinutes": 150,
-      "id": "fgs-jinguangming-20261222-am",
-      "organizer": "佛光山金光明寺",
-      "platform": "youtube",
-      "startTime": "2026-12-22T09:30:00+08:00",
-      "title": "佛光山金光明寺彌陀佛七法會 - 2026.12.22【上午香別】",
-      "url": "https://www.youtube.com/watch?v=LGquvi8ibag"
-    },
-    {
-      "channel": "佛光山台北道場 (@fgutaipei)",
-      "description": "台北道場彌陀佛七法會（12/20–12/26）晚間場次直播。",
-      "durationMinutes": 120,
-      "id": "fgs-taipei-20261221-1900",
-      "organizer": "佛光山台北道場",
-      "platform": "youtube",
-      "startTime": "2026-12-21T19:00:00+08:00",
-      "title": "2026年12月21日 台北道場 彌陀佛七 (19:00)",
-      "url": "https://www.youtube.com/watch?v=xiz6Fhl95YQ"
-    },
-    {
-      "channel": "佛光山台北道場 (@fgutaipei)",
-      "description": "台北道場八關齋戒佛學講座直播回放。",
-      "endTime": "2026-12-12T17:40:00+08:00",
-      "id": "fgs-taipei-20261212",
-      "organizer": "佛光山台北道場",
-      "platform": "youtube",
-      "startTime": "2026-12-12T16:00:00+08:00",
-      "title": "2026年12月12日 八關齋戒佛學講座 講題：一念花開──《壇經》中的覺醒與自在 主講人：慧知法師",
-      "url": "https://www.youtube.com/watch?v=wRlfIkrOYpU"
-    },
-    {
-      "channel": "佛光山惠中寺",
-      "description": "惠中寺大悲懺法會，現場同步線上直播（官方 Facebook、YouTube）。",
-      "endTime": "2026-12-23T21:30:00+08:00",
-      "id": "fgs-huichung-20261223",
-      "organizer": "佛光山惠中寺",
-      "platform": "youtube",
-      "startTime": "2026-12-23T19:00:00+08:00",
-      "title": "佛光山惠中寺《大悲懺法會》",
-      "url": "https://www.youtube.com/watch?v=6JLTRXi2fAw"
-    },
-    {
-      "channel": "佛光山惠中寺",
-      "description": "惠中寺慈悲三昧水懺法會，實體與線上官方 Facebook、YouTube 同步直播。",
-      "endTime": "2026-12-27T18:30:00+08:00",
-      "id": "fgs-huichung-20261227",
-      "organizer": "佛光山惠中寺",
-      "platform": "youtube",
-      "startTime": "2026-12-27T13:30:00+08:00",
-      "title": "佛光山惠中寺《慈悲三昧水懺法會》",
-      "url": "https://www.youtube.com/watch?v=Pvgu2O6tIVc"
-    },
-    {
       "channel": "佛光山惠中寺",
       "description": "惠中寺「未來與希望」系列講座直播回放播放清單，共 29 場。",
       "endTime": "2026-06-27T21:00:00+08:00",
@@ -88,62 +11,6 @@
       "timeLabel": "2026/05/30–06/27 每晚 19:30–21:00（系列講座直播）",
       "title": "2026「未來與希望」系列講座「和諧共生」（直播系列播放清單）",
       "url": "https://www.youtube.com/playlist?list=PLVoNZtST6YtAgdIZpXEsvQdTXviXYL4BY"
-    },
-    {
-      "channel": "佛光山桃園講堂",
-      "description": "永餘法師主講人間佛教經典論壇第三場，同步 LIVE 直播回放。",
-      "endTime": "2026-12-20T20:30:00+08:00",
-      "id": "fgs-taoyuan-20261220",
-      "organizer": "佛光山桃園講堂",
-      "platform": "youtube",
-      "startTime": "2026-12-20T19:00:00+08:00",
-      "title": "2026.12.20 佛光山桃園講堂【人間佛教經典論壇】之混亂中的清明—《圓覺經》的生活智慧",
-      "url": "https://www.youtube.com/watch?v=O6N1d17CBfU"
-    },
-    {
-      "channel": "佛光山桃園講堂",
-      "description": "永餘法師主講人間佛教經典論壇第二場，同步 LIVE 直播回放。",
-      "endTime": "2026-12-19T20:30:00+08:00",
-      "id": "fgs-taoyuan-20261219",
-      "organizer": "佛光山桃園講堂",
-      "platform": "youtube",
-      "startTime": "2026-12-19T19:00:00+08:00",
-      "title": "2026.12.19 佛光山桃園講堂【人間佛教經典論壇】之混亂中的清明—《圓覺經》的生活智慧",
-      "url": "https://www.youtube.com/watch?v=31AZ4g5vXYs"
-    },
-    {
-      "channel": "佛光山桃園講堂",
-      "description": "永餘法師主講人間佛教經典論壇第一場，同步 LIVE 直播回放。",
-      "endTime": "2026-12-18T20:30:00+08:00",
-      "id": "fgs-taoyuan-20261218",
-      "organizer": "佛光山桃園講堂",
-      "platform": "youtube",
-      "startTime": "2026-12-18T19:00:00+08:00",
-      "title": "2026.12.18 佛光山桃園講堂【人間佛教經典論壇】之混亂中的清明—《圓覺經》的生活智慧",
-      "url": "https://www.youtube.com/watch?v=hv2QlA5cY58"
-    },
-    {
-      "channel": "佛光山普門寺",
-      "description": "普門寺幸福與安樂講座線上直播回放。",
-      "durationMinutes": 90,
-      "id": "fgs-pumen-20261211",
-      "organizer": "佛光山普門寺",
-      "platform": "youtube",
-      "startTime": "2026-12-11T19:30:00+08:00",
-      "title": "光明在望～遇見更好的自己（幸福與安樂講座・慧寬法師主講）",
-      "url": "https://www.youtube.com/watch?v=mfj_3Rn497A"
-    },
-    {
-      "channel": "法鼓山舊金山道場",
-      "description": "舊金山道場水陸法會常啟法師開示直播回放（播放清單第 7 集）。",
-      "endTime": "2026-11-25T08:00:00+08:00",
-      "id": "ddm-sf-20261124",
-      "organizer": "法鼓山舊金山道場",
-      "platform": "youtube",
-      "startTime": "2026-11-25T01:30:00+08:00",
-      "timeLabel": "2026/11/24（舊金山當地共修日）",
-      "title": "2026 11 24 常啟法師 水陸法會開示「梁皇寶懺十卷脈絡：猶如共乘一輛生命之車走向成佛之道」",
-      "url": "https://www.youtube.com/watch?v=XkkqDrATvis&list=PLf9bvgUp_43U&index=7"
     },
     {
       "channel": "法鼓山花蓮分院 (@法鼓山花蓮分院)",
@@ -169,6 +36,95 @@
       "url": "https://www.youtube.com/watch?v=q4HQ7p4PCWY&list=PLB4yUT3nkZDU"
     },
     {
+      "channel": "法鼓山舊金山道場",
+      "description": "舊金山道場水陸法會常啟法師開示直播回放（播放清單第 7 集）。",
+      "endTime": "2026-11-25T08:00:00+08:00",
+      "id": "ddm-sf-20261124",
+      "organizer": "法鼓山舊金山道場",
+      "platform": "youtube",
+      "startTime": "2026-11-25T01:30:00+08:00",
+      "timeLabel": "2026/11/24（舊金山當地共修日）",
+      "title": "2026 11 24 常啟法師 水陸法會開示「梁皇寶懺十卷脈絡：猶如共乘一輛生命之車走向成佛之道」",
+      "url": "https://www.youtube.com/watch?v=XkkqDrATvis&list=PLf9bvgUp_43U&index=7"
+    },
+    {
+      "channel": "佛光山普門寺",
+      "description": "普門寺幸福與安樂講座線上直播回放。",
+      "durationMinutes": 90,
+      "id": "fgs-pumen-20261211",
+      "organizer": "佛光山普門寺",
+      "platform": "youtube",
+      "startTime": "2026-12-11T19:30:00+08:00",
+      "title": "光明在望～遇見更好的自己（幸福與安樂講座・慧寬法師主講）",
+      "url": "https://www.youtube.com/watch?v=mfj_3Rn497A"
+    },
+    {
+      "channel": "佛光山台北道場 (@fgutaipei)",
+      "description": "台北道場八關齋戒佛學講座直播回放。",
+      "endTime": "2026-12-12T17:40:00+08:00",
+      "id": "fgs-taipei-20261212",
+      "organizer": "佛光山台北道場",
+      "platform": "youtube",
+      "startTime": "2026-12-12T16:00:00+08:00",
+      "title": "2026年12月12日 八關齋戒佛學講座 講題：一念花開──《壇經》中的覺醒與自在 主講人：慧知法師",
+      "url": "https://www.youtube.com/watch?v=wRlfIkrOYpU"
+    },
+    {
+      "channel": "佛光山桃園講堂",
+      "description": "永餘法師主講人間佛教經典論壇第一場，同步 LIVE 直播回放。",
+      "endTime": "2026-12-18T20:30:00+08:00",
+      "id": "fgs-taoyuan-20261218",
+      "organizer": "佛光山桃園講堂",
+      "platform": "youtube",
+      "startTime": "2026-12-18T19:00:00+08:00",
+      "title": "2026.12.18 佛光山桃園講堂【人間佛教經典論壇】之混亂中的清明—《圓覺經》的生活智慧",
+      "url": "https://www.youtube.com/watch?v=hv2QlA5cY58"
+    },
+    {
+      "channel": "佛光山桃園講堂",
+      "description": "永餘法師主講人間佛教經典論壇第二場，同步 LIVE 直播回放。",
+      "endTime": "2026-12-19T20:30:00+08:00",
+      "id": "fgs-taoyuan-20261219",
+      "organizer": "佛光山桃園講堂",
+      "platform": "youtube",
+      "startTime": "2026-12-19T19:00:00+08:00",
+      "title": "2026.12.19 佛光山桃園講堂【人間佛教經典論壇】之混亂中的清明—《圓覺經》的生活智慧",
+      "url": "https://www.youtube.com/watch?v=31AZ4g5vXYs"
+    },
+    {
+      "channel": "佛光山桃園講堂",
+      "description": "永餘法師主講人間佛教經典論壇第三場，同步 LIVE 直播回放。",
+      "endTime": "2026-12-20T20:30:00+08:00",
+      "id": "fgs-taoyuan-20261220",
+      "organizer": "佛光山桃園講堂",
+      "platform": "youtube",
+      "startTime": "2026-12-20T19:00:00+08:00",
+      "title": "2026.12.20 佛光山桃園講堂【人間佛教經典論壇】之混亂中的清明—《圓覺經》的生活智慧",
+      "url": "https://www.youtube.com/watch?v=O6N1d17CBfU"
+    },
+    {
+      "channel": "金光明寺",
+      "description": "金光明寺彌陀佛七法會上午香別，官方網站公告之直播連結。",
+      "durationMinutes": 150,
+      "id": "fgs-jinguangming-20261221-am",
+      "organizer": "佛光山金光明寺",
+      "platform": "youtube",
+      "startTime": "2026-12-21T09:00:00+08:00",
+      "title": "佛光山金光明寺彌陀佛七法會 - 2026.12.21【上午香別】",
+      "url": "https://www.youtube.com/watch?v=yTQf8z-Zy3c"
+    },
+    {
+      "channel": "金光明寺",
+      "description": "金光明寺彌陀佛七法會下午香別，官方網站公告之直播連結。",
+      "durationMinutes": 180,
+      "id": "fgs-jinguangming-20261221-pm",
+      "organizer": "佛光山金光明寺",
+      "platform": "youtube",
+      "startTime": "2026-12-21T14:00:00+08:00",
+      "title": "佛光山金光明寺彌陀佛七法會 - 2026.12.21【下午香別】",
+      "url": "https://www.youtube.com/watch?v=Imr_rnwVljA"
+    },
+    {
       "id": "fgs-hsilai-20261221-am",
       "title": "2026.12.21【彌陀佛七：上午香 Amitabha Buddha Dharma Service: Morning Session】佛光山西來寺",
       "organizer": "佛光山西來寺",
@@ -191,6 +147,17 @@
       "description": "美國洛杉磯西來寺彌陀佛七下午香（洛杉磯時間 12/21 14:00，台灣時間 12/22 06:00）。"
     },
     {
+      "channel": "金光明寺",
+      "description": "金光明寺彌陀佛七法會上午香別，官方網站公告之直播連結。",
+      "durationMinutes": 150,
+      "id": "fgs-jinguangming-20261222-am",
+      "organizer": "佛光山金光明寺",
+      "platform": "youtube",
+      "startTime": "2026-12-22T09:30:00+08:00",
+      "title": "佛光山金光明寺彌陀佛七法會 - 2026.12.22【上午香別】",
+      "url": "https://www.youtube.com/watch?v=LGquvi8ibag"
+    },
+    {
       "id": "fgs-hsilai-20261221-eve",
       "title": "2026.12.21【彌陀佛七：晚課香 Amitabha Buddha Dharma Service: Evening Session】佛光山西來寺",
       "organizer": "佛光山西來寺",
@@ -200,6 +167,17 @@
       "url": "https://www.youtube.com/watch?v=Oe0HY_LNVl0",
       "channel": "Fo Guang Shan Hsi Lai Temple 佛光山西來寺",
       "description": "美國洛杉磯西來寺彌陀佛七晚課香（洛杉磯時間 12/21 19:30，台灣時間 12/22 11:30）。"
+    },
+    {
+      "channel": "佛光山惠中寺",
+      "description": "惠中寺大悲懺法會，現場同步線上直播（官方 Facebook、YouTube）。",
+      "endTime": "2026-12-23T21:30:00+08:00",
+      "id": "fgs-huichung-20261223",
+      "organizer": "佛光山惠中寺",
+      "platform": "youtube",
+      "startTime": "2026-12-23T19:00:00+08:00",
+      "title": "佛光山惠中寺《大悲懺法會》",
+      "url": "https://www.youtube.com/watch?v=6JLTRXi2fAw"
     },
     {
       "id": "fgs-pjfgs-20261226-1545",
@@ -233,8 +211,19 @@
       "url": "https://www.youtube.com/watch?v=60rr40nh0FI",
       "channel": "马来西亚佛光文教中心 PJFGS",
       "description": "馬來西亞佛光文教中心彌陀法會三時繫念線上直播（馬來西亞／台灣時間 12/27 13:15）。"
+    },
+    {
+      "channel": "佛光山惠中寺",
+      "description": "惠中寺慈悲三昧水懺法會，實體與線上官方 Facebook、YouTube 同步直播。",
+      "endTime": "2026-12-27T18:30:00+08:00",
+      "id": "fgs-huichung-20261227",
+      "organizer": "佛光山惠中寺",
+      "platform": "youtube",
+      "startTime": "2026-12-27T13:30:00+08:00",
+      "title": "佛光山惠中寺《慈悲三昧水懺法會》",
+      "url": "https://www.youtube.com/watch?v=Pvgu2O6tIVc"
     }
   ],
   "note": "僅列逐一驗證過的真實直播場次；每個道場單位最多 3 筆。前端依 endTime（無則 startTime+durationMinutes）自動區分即將開始（含直播中）與已直播結束。",
-  "updatedAt": "2026-12-21T09:15:00+08:00"
+  "updatedAt": "2026-12-22T16:50:16.725Z"
 }
