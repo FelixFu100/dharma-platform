@@ -3611,3 +3611,5 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 
 .practice-org-head { display: flex; align-items: baseline; gap: 10px; margin: 18px 0 10px; }
 .practice-org-head h4 { margin: 0; font-size: 1.15rem; color: var(--amber-ink); }
+
+.hero-quick-desc { font-size: 0.72rem; color: var(--text-muted); line-height: 1.35; text-align: center; }

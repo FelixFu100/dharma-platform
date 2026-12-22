@@ -1,6 +1,18 @@
 {
-  "updatedAt": "2026-12-21T20:50:00+08:00",
+  "updatedAt": "2026-12-22T23:35:00+08:00",
   "items": [
+    {
+      "tag": "進版",
+      "type": "notice",
+      "text": "進版 v3.11：講經藏經頁改版，移除日常修持快捷盤，新增講經導覽",
+      "targetView": "lectures"
+    },
+    {
+      "tag": "進版",
+      "type": "notice",
+      "text": "進版 v3.10.1：清理佈告欄過期訊息",
+      "targetView": "lectures"
+    },
     {
       "tag": "進版",
       "type": "notice",
@@ -11,12 +23,6 @@
       "tag": "進版",
       "type": "notice",
       "text": "進版 v3.9：依主題新增「精選開示」29講，熱門頁精選開示跑馬燈輪播（直播中優先同列）",
-      "targetView": "lectures"
-    },
-    {
-      "tag": "新片",
-      "type": "new",
-      "text": "堅修法師《地藏經智慧》全28集上線，熱門頁新增「版主推薦」；進版 v3.8",
       "targetView": "lectures"
     },
     {
@@ -32,13 +38,6 @@
       "text": "系列講座上線：法鼓山與佛光山人間佛教講座、未來與希望名人講座、人間福報・看人間，點進去可切換集數",
       "targetView": "lectures",
       "targetSub": "series-lectures"
-    },
-    {
-      "tag": "新片",
-      "type": "new",
-      "text": "純音播客新增：聖嚴法師《學佛群疑》《佛教入門》《自在語》、吾聊有聊、禪悅之聲、叢來沒聽過",
-      "targetView": "lectures",
-      "targetSub": "podcasts"
     }
   ]
 }

@@ -735,13 +735,13 @@
         : "";
     }
 
-    const quickItems = [
-      { action: "practice", filter: "nianfo", badge: "念", label: tr("qNianfo") },
-      { action: "practice", filter: "shurangama-mantra", badge: "咒", label: tr("qMantra") },
-      { action: "practice", filter: "morning-evening", badge: "課", label: tr("qMorning") },
-      { action: "practice", filter: "puja", badge: "懺", label: tr("qPuja") },
-      { action: "practice", filter: "ddm-meditation", badge: "禪", label: tr("qMeditation") },
-      { action: "podcasts", filter: "all", badge: "音", label: tr("qPodcast") }
+    const lectureGuide = [
+      { sub: "hot", badge: "熱", label: L("熱門影片", "Popular"), desc: L("精選開示與點閱榜", "Featured & most watched") },
+      { sub: "series-lectures", badge: "講", label: L("系列講座", "Lecture Series"), desc: L("人間佛教生活講座", "Humanistic Buddhism talks") },
+      { sub: "sutras", badge: "經", label: L("依主題", "By Topic"), desc: L("依經論主題找講經", "Browse by sutra topic") },
+      { sub: "masters", badge: "師", label: L("依法師", "By Teacher"), desc: L("依法師名錄找系列", "Browse by teacher") },
+      { sub: "podcasts", badge: "音", label: L("純音播客", "Audio Podcasts"), desc: L("關螢幕背景收聽", "Listen with screen off") },
+      { sub: "sutras", topic: "featured-talks", badge: "選", label: L("精選開示", "Featured Talks"), desc: L("高點擊單篇開示", "Most-watched single talks") }
     ];
 
     return `
@@ -765,16 +765,16 @@
         </div>
         <div class="hero-dial-panel">
           <div class="hero-dial-head">
-            <span>${escapeHtml(tr("dialTitle"))}</span>
-            <button type="button" class="hero-dial-link" id="jumpToPracticeHomeBtn">${escapeHtml(tr("dialAll"))}</button>
+            <span>${L("講經導覽", "Lecture Guide")}</span>
           </div>
           <div class="hero-quick-grid">
-            ${quickItems
+            ${lectureGuide
               .map(
                 (q) => `
-              <button type="button" class="hero-quick-pill" data-hero-action="${q.action}" data-hero-filter="${q.filter}">
+              <button type="button" class="hero-quick-pill" data-hero-lecture="${q.sub}" ${q.topic ? `data-hero-topic="${q.topic}"` : ""}>
                 <span class="hero-quick-badge">${q.badge}</span>
                 <span class="hero-quick-label">${escapeHtml(q.label)}</span>
+                <span class="hero-quick-desc">${escapeHtml(q.desc)}</span>
               </button>`
               )
               .join("")}
@@ -2942,35 +2942,17 @@
     if (ytBack) ytBack.addEventListener("click", () => seekYtBy(-15));
     if (ytFwd) ytFwd.addEventListener("click", () => seekYtBy(15));
 
-    // 講經頁快捷盤一鍵進入修持分類或純音播客
-    root.querySelectorAll("[data-hero-action]").forEach((btn) => {
+    // 講經導覽一鍵進入講經分類
+    root.querySelectorAll("[data-hero-lecture]").forEach((btn) => {
       btn.addEventListener("click", () => {
-        const act = btn.getAttribute("data-hero-action");
-        const flt = btn.getAttribute("data-hero-filter") || "all";
-        if (act === "podcasts") {
-          appState.view = "lectures";
-          appState.lectureSubView = "podcasts";
-          appState.selectedTopicId = null;
-          appState.selectedMasterId = null;
-        } else {
-          appState.practiceSubFilter = flt;
-          appState.view = "home";
-        }
+        appState.view = "lectures";
+        appState.lectureSubView = btn.getAttribute("data-hero-lecture");
+        appState.selectedTopicId = btn.getAttribute("data-hero-topic") || null;
+        appState.selectedMasterId = null;
         renderCurrentView();
         window.scrollTo({ top: 0, behavior: "smooth" });
       });
     });
-
-    // 講經頁最上方「日常修持共修」一鍵進入
-    const jumpPracticeHome = document.getElementById("jumpToPracticeHomeBtn");
-    if (jumpPracticeHome) {
-      jumpPracticeHome.addEventListener("click", () => {
-        appState.practiceSubFilter = "all";
-        appState.view = "home";
-        renderCurrentView();
-        window.scrollTo({ top: 0, behavior: "smooth" });
-      });
-    }
 
     // 日常修持格式切換（全部 / 純音 / 影音）
     root.querySelectorAll("[data-practice-format]").forEach((btn) => {
