@@ -3638,3 +3638,19 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .lib-excerpt footer{font-size:.85rem;color:var(--text-muted);margin-top:6px}
 .mobile-bottom-nav-5{grid-template-columns:repeat(5,1fr)}
 @media(max-width:640px){.lib-grid{grid-template-columns:1fr}.lib-hero h2{font-size:1.6rem}}
+
+.ai-sub-overlay {
+  display: none;
+  position: absolute;
+  left: 4%; right: 4%; bottom: 9%;
+  z-index: 6;
+  pointer-events: none;
+  text-align: center;
+  font-size: clamp(1.05rem, 2.6vw, 1.6rem);
+  font-weight: 700;
+  line-height: 1.35;
+  color: #fff;
+  background: rgba(0,0,0,0.78);
+  border-radius: 10px;
+  padding: 8px 14px;
+}

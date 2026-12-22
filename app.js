@@ -2033,6 +2033,7 @@
           </div>`
         : `
           <div id="yt-player-mount"></div>
+          <div id="aiSubOverlay" class="ai-sub-overlay" aria-live="off"></div>
           <div class="podcast-dim-overlay">
             <div style="font-family:var(--font-serif);font-size:1.25rem;">${L("純聽省電模式", "Audio-Only Mode")}</div>
             <div style="font-size:0.86rem;opacity:0.82;">${L("畫面已調暗防誤觸，聲音持續播放中", "Screen dimmed to prevent accidental taps; audio keeps playing")}</div>
@@ -2613,6 +2614,20 @@
       } catch (e) {}
     }
   }, 5000);
+  // AI 英文字幕疊加（英文模式 + 有字幕資料的影片）
+  setInterval(() => {
+    const el = document.getElementById("aiSubOverlay");
+    if (!el) return;
+    if (!isEn() || appState.view !== "player" || !ytPlayer || typeof ytPlayer.getCurrentTime !== "function" || typeof ytPlayer.getVideoData !== "function") { el.textContent = ""; el.style.display = "none"; return; }
+    let vid = "";
+    try { vid = (ytPlayer.getVideoData() || {}).video_id || ""; } catch (e) {}
+    const subs = window.DHARMA_AI_SUBS && window.DHARMA_AI_SUBS[vid];
+    if (!subs || !subs.length) { el.textContent = ""; el.style.display = "none"; return; }
+    const now = ytPlayer.getCurrentTime() || 0;
+    const seg = subs.find((s) => now >= s.start && now <= s.end + 0.4);
+    el.textContent = seg ? seg.en : "";
+    el.style.display = seg && seg.en ? "block" : "none";
+  }, 300);
   window.addEventListener("beforeunload", () => {
     if (ytPlayer && appState.activeSeriesId) {
       const series = getAllSeries().find((s) => s.id === appState.activeSeriesId);
