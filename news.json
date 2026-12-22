@@ -1,6 +1,12 @@
 {
-  "updatedAt": "2026-12-23T00:25:00+08:00",
+  "updatedAt": "2026-12-23T00:30:00+08:00",
   "items": [
+    {
+      "tag": "新片",
+      "type": "new",
+      "text": "果慨法師系列上線：天台心鑰、法華三昧懺儀、大悲懺法等10系列60集",
+      "targetView": "lectures"
+    },
     {
       "tag": "進版",
       "type": "notice",
@@ -30,13 +36,6 @@
       "type": "notice",
       "text": "進版 v3.9：依主題新增「精選開示」29講，熱門頁精選開示跑馬燈輪播（直播中優先同列）",
       "targetView": "lectures"
-    },
-    {
-      "tag": "進版",
-      "type": "notice",
-      "text": "法海講經閣進版 v3.7：新增系列講座（人間佛教・看人間）、影片接續上次進度、2 倍速播放、已安裝 App 隱藏安裝按鈕",
-      "targetView": "lectures",
-      "targetSub": "series-lectures"
     }
   ]
 }
