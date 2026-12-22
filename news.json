@@ -1,6 +1,12 @@
 {
-  "updatedAt": "2026-12-22T23:35:00+08:00",
+  "updatedAt": "2026-12-23T00:25:00+08:00",
   "items": [
+    {
+      "tag": "進版",
+      "type": "notice",
+      "text": "進版 v4.0：電子藏經閣上線，63部經典分類搜尋、講經影音整合",
+      "targetView": "library"
+    },
     {
       "tag": "進版",
       "type": "notice",
@@ -29,13 +35,6 @@
       "tag": "進版",
       "type": "notice",
       "text": "法海講經閣進版 v3.7：新增系列講座（人間佛教・看人間）、影片接續上次進度、2 倍速播放、已安裝 App 隱藏安裝按鈕",
-      "targetView": "lectures",
-      "targetSub": "series-lectures"
-    },
-    {
-      "tag": "新片",
-      "type": "new",
-      "text": "系列講座上線：法鼓山與佛光山人間佛教講座、未來與希望名人講座、人間福報・看人間，點進去可切換集數",
       "targetView": "lectures",
       "targetSub": "series-lectures"
     }

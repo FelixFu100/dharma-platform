@@ -34,6 +34,9 @@
     selectedTopicId: null,
     podcastScope: "lectures",     // 'lectures' | 'practice'
     searchQuery: "",
+    libraryQuery: "",
+    libraryCategory: "all",
+    libraryDetailId: null,
     activeSeriesId: null,
     activeEpisode: 1,
     activeRangeStart: 1,
@@ -1338,6 +1341,166 @@
     if (now < end) return "live";
     return "ended";
   }
+
+  /* ========================================================================
+     電子藏經閣 Digital Buddhist Library (Phase 1+2)
+     ======================================================================== */
+  const LIB_KEY = "dharma_library_v1";
+  function loadLibState() {
+    try { const p = JSON.parse(localStorage.getItem(LIB_KEY) || "{}"); return { favs: Array.isArray(p.favs) ? p.favs : [], progress: p.progress || {}, lastRead: p.lastRead || null }; }
+    catch (e) { return { favs: [], progress: {}, lastRead: null }; }
+  }
+  function saveLibState(s) { try { localStorage.setItem(LIB_KEY, JSON.stringify(s)); } catch (e) {} }
+  const SIMP_MAP = { "经":"經","净":"淨","观":"觀","无":"無","门":"門","禅":"禪","严":"嚴","华":"華","莲":"蓮","宝":"寶","积":"積","识":"識","论":"論","义":"義","药":"藥","师":"師","愿":"願","广":"廣","圆":"圓","觉":"覺","乐":"樂","国":"國","万":"萬","与":"與","为":"為","说":"說","佛":"佛","菩萨":"菩薩","弥":"彌","陀":"陀","寿":"壽","坛":"壇","祖":"祖","刚":"剛","般":"般","若":"若","波":"波","罗":"羅","蜜":"蜜","多":"多","心":"心","地":"地","藏":"藏","普":"普","贤":"賢","行":"行","品":"品","势":"勢","至":"至","念":"念","圆通":"圓通","章":"章","往":"往","生":"生","遗":"遺","教":"教","四":"四","十":"十","二":"二","章经":"章經","善":"善","业":"業","道":"道","法":"法","句":"句","杂":"雜","阿":"阿","含":"含","选":"選","读":"讀","楞":"楞","伽":"伽","维":"維","摩":"摩","诘":"詰","来":"來","胜":"勝","鬘":"鬘","解":"解","深":"深","密":"密","百":"百","明":"明","规":"規","矩":"矩","颂":"頌","唯":"唯","成":"成","瑜":"瑜","师地":"師地","中":"中","智":"智","度":"度","起":"起","信":"信","优":"優","婆":"婆","塞":"塞","戒":"戒","梵":"梵","网":"網","分":"分","律":"律","小":"小","止":"止","六":"六","妙":"妙","门法":"門法","诃":"訶","印":"印","光":"光","文":"文","钞":"鈔","要":"要","疏":"疏","帖":"帖","注":"註","净土":"淨土","铭":"銘","永":"永","嘉":"嘉","证":"證","歌":"歌","传":"傳","临":"臨","济":"濟","录":"錄","碧":"碧","岩":"巖","关":"關","景":"景","德":"德","灯":"燈","策":"策","进":"進","应":"應","住":"住","应无所住":"應無所住" };
+  function toTrad(s) { return String(s || "").split("").map((c) => SIMP_MAP[c] || c).join(""); }
+  function libClassics() { return (window.DHARMA_LIBRARY && window.DHARMA_LIBRARY.classics) || []; }
+  function libCats() { return (window.DHARMA_LIBRARY && window.DHARMA_LIBRARY.categories) || []; }
+  function libCatName(id) { const c = libCats().find((x) => x.id === id); return c ? (isEn() ? c.enName : c.name) : id; }
+  const LIB_SERIES_KEYS = {
+    "heart-sutra": ["心經"], "diamond-sutra": ["金剛經"], "platform-sutra": ["六祖壇經", "壇經"],
+    "shurangama-sutra": ["楞嚴經"], "perfect-enlightenment": ["圓覺經"], "lankavatara": ["楞伽經"],
+    "vimalakirti": ["維摩詰"], "amitabha-sutra": ["阿彌陀經"], "infinite-life-sutra": ["無量壽經"],
+    "contemplation-sutra": ["觀無量壽"], "ksitigarbha-sutra": ["地藏經", "地藏菩薩"], "medicine-buddha-sutra": ["藥師經", "藥師"],
+    "lotus-sutra": ["法華經", "妙法蓮華"], "avatamsaka-sutra": ["華嚴經"], "mahaparinirvana-sutra": ["涅槃經"],
+    "samdhinirmocana": ["解深密"], "hundred-dharmas": ["百法"], "thirty-verses": ["唯識三十"],
+    "cheng-weishi-lun": ["成唯識"], "yogacarabhumi": ["瑜伽師地"], "mulamadhyamakakarika": ["中論"],
+    "maha-prajna-sastra": ["大智度論"], "awakening-of-faith": ["起信論"], "brahma-net-sutra": ["梵網"],
+    "small-calming-insight": ["小止觀", "止觀"], "six-dharma-gates": ["六妙法門"], "mohe-zhiguan": ["摩訶止觀"],
+    "amitabha-essential-explanation": ["阿彌陀經要解"], "great-compassion-dharani": ["大悲咒", "大悲心"],
+    "avalokitesvara-universal-gate": ["普門品"], "samantabhadra-vows": ["普賢行願"], "mahasthamaprapta-chapter": ["勢至圓通", "念佛圓通"],
+    "rebirth-treatise": ["往生論"], "eight-great-awakenings": ["八大人覺"], "buddha-last-teaching": ["遺教經"],
+    "forty-two-chapters": ["四十二章"], "dhammapada": ["法句經"], "samyukta-agama-selections": ["雜阿含", "阿含經"],
+    "maha-prajnaparamita": ["大般若"], "srimala-sutra": ["勝鬘"], "tathagatagarbha-sutra": ["如來藏"],
+    "manjushri-prajna": ["文殊"], "maharatnakuta": ["寶積"], "mahasamnipata": ["大集經"],
+    "faith-mind-inscription": ["信心銘"], "yongjia-song": ["永嘉證道"], "gateless-gate": ["無門關"],
+    "blue-cliff-record": ["碧巖錄"], "linji-record": ["臨濟"], "yinguang-writings": ["印光"],
+    "amitabha-commentary-notes": ["疏鈔"], "contemplation-sutra-four-books": ["四帖疏"], "pure-land-ten-essentials": ["淨土十要"]
+  };
+  function libRelatedSeries(c) {
+    const keys = LIB_SERIES_KEYS[c.id] || [c.shortTitle];
+    return getAllSeries().filter((s) => s.type !== "channel" && keys.some((k) => (s.title || "").includes(k))).slice(0, 8);
+  }
+  function libSearch(q) {
+    const query = toTrad(q.trim().toLowerCase());
+    if (!query) return null;
+    return libClassics().filter((c) => {
+      const hay = toTrad([c.title, c.shortTitle, c.enTitle, c.translator, c.author, c.canonId, (c.aliases || []).join(" "), (c.keywords || []).join(" "), c.categories.map(libCatName).join(" "), c.description].join(" ").toLowerCase());
+      return query.split(/\s+/).every((w) => hay.includes(w));
+    });
+  }
+  function libCard(c, lib) {
+    const rel = libRelatedSeries(c);
+    const fav = lib.favs.includes(c.id);
+    const prog = lib.progress[c.id];
+    return `
+      <article class="lib-card">
+        <div class="lib-card-head">
+          <span class="lib-seal">${escapeHtml((c.shortTitle || c.title).slice(0, 1))}</span>
+          <div>
+            <h4 class="lib-card-title" data-lib-detail="${escapeHtml(c.id)}">${escapeHtml(isEn() ? c.enTitle : c.title)}</h4>
+            <div class="series-meta">${escapeHtml(c.categories.map(libCatName).join(" ・ "))}${c.canonId ? ` ・ ${escapeHtml(c.canonId)}` : ""}</div>
+          </div>
+          <button type="button" class="fav-toggle ${fav ? "active" : ""}" data-lib-fav="${escapeHtml(c.id)}" aria-label="${L("收藏經典", "Favorite classic")}">${fav ? "★" : "☆"}</button>
+        </div>
+        <p class="lib-card-desc">${escapeHtml(c.description || "")}</p>
+        <div class="series-meta">${escapeHtml([c.dynasty, c.translator || c.author].filter(Boolean).join(" ・ "))} ・ ${escapeHtml(c.difficulty || "")} ・ ${L(`約 ${c.minutes} 分鐘（預估）`, `~${c.minutes} min (est.)`)}${rel.length ? ` ・ 🎬 ${L(`${rel.length} 部講經影音`, `${rel.length} lecture series`)}` : ""}${prog ? ` ・ ${L(`已讀 ${prog}%`, `${prog}% read`)}` : ""}</div>
+        <div class="lib-card-actions">
+          ${c.sourceUrl ? `<a class="btn-primary lib-btn" href="${escapeHtml(c.sourceUrl)}" target="_blank" rel="noopener noreferrer">${L("閱讀經文 ↗", "Read Text ↗")}</a>` : ""}
+          <button type="button" class="btn-secondary lib-btn" data-lib-detail="${escapeHtml(c.id)}">${L("經典介紹", "About")}</button>
+          ${rel.length ? `<button type="button" class="btn-secondary lib-btn" data-open-series="${escapeHtml(rel[0].id)}">${L("聆聽講解", "Watch Lectures")}</button>` : ""}
+        </div>
+      </article>`;
+  }
+  function libSection(title, cardsHtml) {
+    if (!cardsHtml) return "";
+    return `<section class="group-block"><div class="group-block-head"><h3>${title}</h3></div><div class="lib-grid">${cardsHtml}</div></section>`;
+  }
+  function renderLibraryView() {
+    const lib = loadLibState();
+    if (appState.libraryDetailId) {
+      const c = libClassics().find((x) => x.id === appState.libraryDetailId);
+      if (c) return renderLibraryDetail(c, lib);
+    }
+    const q = appState.libraryQuery || "";
+    const results = libSearch(q);
+    const cat = appState.libraryCategory || "all";
+    const beginner = libClassics().filter((c) => c.beginner);
+    const featured = libClassics().filter((c) => c.featured);
+    const favs = libClassics().filter((c) => lib.favs.includes(c.id));
+    const last = lib.lastRead ? libClassics().find((c) => c.id === lib.lastRead) : null;
+    const catList = cat === "all" ? [] : libClassics().filter((c) => c.categories.includes(cat));
+    const resources = (window.DHARMA_LIBRARY && window.DHARMA_LIBRARY.resources) || [];
+    return `
+      <section class="lib-hero">
+        <h2>${L("電子藏經閣", "Digital Buddhist Library")}</h2>
+        <div class="lib-hero-en">DIGITAL BUDDHIST LIBRARY</div>
+        <p class="lib-hero-slogan">${L("深入經藏，智慧如海。", "Delve into the sutras; wisdom is vast as the sea.")}</p>
+        <p class="lib-hero-sub">${L("一卷經，一盞燈。從經文中認識佛法，於生活中實踐智慧。", "One sutra, one lamp — know the Dharma through the texts, practice wisdom in daily life.")}</p>
+        <div class="lib-search">
+          <input id="libSearchInput" type="search" value="${escapeHtml(q)}" placeholder="${L("搜尋經典、經文、譯者或佛學名詞……", "Search classics, translators, terms…")}" aria-label="${L("搜尋經典", "Search classics")}" />
+          <button type="button" class="btn-primary lib-btn" id="libSearchBtn">${L("搜尋", "Search")}</button>
+        </div>
+      </section>
+      ${results !== null ? libSection(L(`搜尋結果（${results.length}）`, `Results (${results.length})`), results.map((c) => libCard(c, lib)).join("") || `<p class="empty-state">${L("找不到符合的經典，請換個關鍵字。", "No classics found. Try another keyword.")}</p>`) : ""}
+      ${last && results === null ? libSection(L("繼續閱讀", "Continue Reading"), libCard(last, lib)) : ""}
+      ${results === null ? libSection(L("初學者推薦", "Recommended for Beginners"), beginner.map((c) => libCard(c, lib)).join("")) : ""}
+      <section class="group-block">
+        <div class="group-block-head"><h3>${L("經典分類", "Categories")}</h3></div>
+        <div class="lib-cat-row">
+          <button type="button" class="mode-tab-btn ${cat === "all" ? "active" : ""}" data-lib-cat="all">${L("全部", "All")}</button>
+          ${libCats().map((ct) => `<button type="button" class="mode-tab-btn ${cat === ct.id ? "active" : ""}" data-lib-cat="${ct.id}">${escapeHtml(isEn() ? ct.enName : ct.name)}</button>`).join("")}
+        </div>
+        ${cat === "pureland" ? `<p class="series-meta" style="margin:8px 0;">${L("淨土五經一論專區：阿彌陀經、無量壽經、觀無量壽佛經、勢至圓通章、普賢行願品、往生論。", "Pure Land Five Sutras & One Treatise.")}</p>` : ""}
+        ${cat !== "all" ? `<div class="lib-grid">${catList.map((c) => libCard(c, lib)).join("")}</div>` : ""}
+      </section>
+      ${results === null && cat === "all" ? libSection(L("精選經典", "Featured Classics"), featured.map((c) => libCard(c, lib)).join("")) : ""}
+      ${favs.length ? libSection(L("我的收藏", "My Favorites"), favs.map((c) => libCard(c, lib)).join("")) : ""}
+      <section class="group-block">
+        <div class="group-block-head"><h3>${L("外部電子大藏經資源", "External Digital Canon Resources")}</h3></div>
+        <div class="lib-grid">
+          ${resources.map((r) => `
+            <article class="lib-card">
+              <h4 class="lib-card-title">${escapeHtml(isEn() ? r.enName : r.name)}</h4>
+              <p class="lib-card-desc">${escapeHtml(isEn() ? r.enFeature : r.feature)}</p>
+              <div class="series-meta">${escapeHtml(isEn() ? r.enAudience : r.audience)} ・ ${r.official ? L("官方來源", "Official") : L("第三方來源", "Third-party")}</div>
+              <div class="lib-card-actions"><a class="btn-primary lib-btn" href="${escapeHtml(r.url)}" target="_blank" rel="noopener noreferrer">${L("前往閱讀 ↗", "Visit ↗")}</a></div>
+            </article>`).join("")}
+        </div>
+        <p class="series-meta" style="margin-top:10px;">${L("經文閱讀連結至 CBETA 等外部電子佛典，版權屬原單位；本站僅提供導覽與講經影音整合。", "Texts link to CBETA and other external digital canons; copyright belongs to the original providers.")}</p>
+      </section>`;
+  }
+  function renderLibraryDetail(c, lib) {
+    const rel = libRelatedSeries(c);
+    const fav = lib.favs.includes(c.id);
+    const related = (c.relatedIds || []).map((id) => libClassics().find((x) => x.id === id)).filter(Boolean);
+    return `
+      <button type="button" class="btn-secondary lib-btn" id="libBackBtn">${L("← 返回電子藏經閣", "← Back to Library")}</button>
+      <section class="lib-detail">
+        <h2>${escapeHtml(isEn() ? c.enTitle : c.title)}</h2>
+        <div class="series-meta">${escapeHtml(c.shortTitle)} ・ ${escapeHtml(c.categories.map(libCatName).join(" ・ "))} ・ ${escapeHtml(c.type || "")}</div>
+        <div class="lib-detail-meta">
+          <div><strong>${L("譯者／作者", "Translator / Author")}</strong><span>${escapeHtml([c.dynasty, c.translator || c.author].filter(Boolean).join(" ・ ") || L("待查證", "To verify"))}</span></div>
+          <div><strong>${L("大藏經編號", "Canon ID")}</strong><span>${escapeHtml(c.canonId || L("待查證", "To verify"))}${c.volumes ? ` ・ ${c.volumes} ${L("卷", "fascicles")}` : ""}</span></div>
+          <div><strong>${L("閱讀難度", "Difficulty")}</strong><span>${escapeHtml(c.difficulty || "")} ・ ${L(`約 ${c.minutes} 分鐘（預估）`, `~${c.minutes} min (est.)`)}</span></div>
+        </div>
+        <h3>${L("經典簡介", "Introduction")}</h3><p>${escapeHtml(c.description || "")}</p>
+        <h3>${L("核心思想", "Core Teaching")}</h3><p>${escapeHtml(c.coreIdea || "")}</p>
+        <h3>${L("適合哪些人閱讀", "Who Should Read It")}</h3><p>${escapeHtml(c.audience || "")}</p>
+        ${c.excerpt ? `<h3>${L("重要經文摘錄", "Key Excerpt")}</h3><blockquote class="lib-excerpt">「${escapeHtml(c.excerpt)}」<footer>${escapeHtml(c.excerptSource || c.title)}</footer></blockquote>` : ""}
+        <div class="lib-card-actions" style="margin:16px 0;">
+          ${c.sourceUrl ? `<a class="btn-primary lib-btn" href="${escapeHtml(c.sourceUrl)}" target="_blank" rel="noopener noreferrer" data-lib-read="${escapeHtml(c.id)}">${L("閱讀經文（CBETA）↗", "Read Text (CBETA) ↗")}</a>` : ""}
+          <button type="button" class="btn-secondary lib-btn" data-lib-fav="${escapeHtml(c.id)}">${fav ? L("★ 已收藏", "★ Favorited") : L("☆ 加入收藏", "☆ Add to Favorites")}</button>
+        </div>
+        ${rel.length ? `<h3>${L("對應法師講經影音", "Related Lecture Videos")}</h3><div class="cards-grid">${rel.map((s) => `
+          <article class="simple-card" data-open-series="${escapeHtml(s.id)}" style="cursor:pointer;">
+            <h4 class="series-title">${escapeHtml(s.title)}</h4>
+            <div class="card-action-row"><span class="series-meta">${escapeHtml(getMasterById(s.masterId).name)}</span><span class="card-play-pill">${L("立即觀看", "Watch Now")}</span></div>
+          </article>`).join("")}</div>` : `<p class="series-meta">${L("本站尚無對應講經影音。", "No related lecture videos yet.")}</p>`}
+        ${related.length ? `<h3>${L("相關經典推薦", "Related Classics")}</h3><div class="lib-grid">${related.map((x) => libCard(x, lib)).join("")}</div>` : ""}
+        <p class="series-meta" style="margin-top:14px;">${L("資料來源：經典編號與經文連結以 CBETA 電子佛典為準，版權屬中華電子佛典協會；介紹文字為本站原創導讀，非經文原文。", "Source: canon IDs and text links follow CBETA; introductions are original guides, not sutra text.")}</p>
+      </section>`;
+  }
+
 
   function renderLiveView() {
     const now = new Date();
@@ -2792,6 +2955,7 @@
 
     let html = "";
     if (appState.view === "lectures") html = renderLecturesView();
+    else if (appState.view === "library") html = renderLibraryView();
     else if (appState.view === "live") html = renderLiveView();
     else if (appState.view === "ai") html = renderAiView();
     else if (appState.view === "study") html = renderStudyView();
@@ -2837,6 +3001,18 @@
     root.querySelectorAll("[data-lecture-video]").forEach((el) => {
       el.addEventListener("click", () => openLecturePlayer(el.getAttribute("data-lecture-video"), el.getAttribute("data-lecture-title"), el.getAttribute("data-lecture-group")));
     });
+
+    root.querySelectorAll("[data-lib-detail]").forEach((el) => el.addEventListener("click", () => { appState.libraryDetailId = el.getAttribute("data-lib-detail"); renderCurrentView(); window.scrollTo({top:0}); }));
+    root.querySelectorAll("[data-lib-cat]").forEach((el) => el.addEventListener("click", () => { appState.libraryCategory = el.getAttribute("data-lib-cat"); appState.libraryQuery = ""; renderCurrentView(); }));
+    root.querySelectorAll("[data-lib-fav]").forEach((el) => el.addEventListener("click", (e) => { e.stopPropagation(); const lib = loadLibState(); const id = el.getAttribute("data-lib-fav"); const i = lib.favs.indexOf(id); if (i >= 0) lib.favs.splice(i, 1); else lib.favs.push(id); saveLibState(lib); showToast(i >= 0 ? L("已取消收藏", "Removed from favorites") : L("已加入收藏", "Added to favorites")); renderCurrentView(); }));
+    root.querySelectorAll("[data-lib-read]").forEach((el) => el.addEventListener("click", () => { const lib = loadLibState(); lib.lastRead = el.getAttribute("data-lib-read"); if (!lib.progress[lib.lastRead]) lib.progress[lib.lastRead] = 5; saveLibState(lib); }));
+    const libBack = document.getElementById("libBackBtn");
+    if (libBack) libBack.addEventListener("click", () => { appState.libraryDetailId = null; renderCurrentView(); });
+    const libInput = document.getElementById("libSearchInput");
+    const doLibSearch = () => { appState.libraryQuery = libInput ? libInput.value : ""; appState.libraryDetailId = null; renderCurrentView(); const i2 = document.getElementById("libSearchInput"); if (i2) { i2.focus(); i2.setSelectionRange(i2.value.length, i2.value.length); } };
+    const libBtn = document.getElementById("libSearchBtn");
+    if (libBtn) libBtn.addEventListener("click", doLibSearch);
+    if (libInput) libInput.addEventListener("keydown", (e) => { if (e.key === "Enter") doLibSearch(); });
 
     root.querySelectorAll("[data-open-series]").forEach((el) => {
       el.addEventListener("click", () => {
