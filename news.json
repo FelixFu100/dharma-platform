@@ -1,6 +1,12 @@
 {
-  "updatedAt": "2026-12-23T00:30:00+08:00",
+  "updatedAt": "2026-12-23T00:55:00+08:00",
   "items": [
+    {
+      "tag": "進版",
+      "type": "notice",
+      "text": "進版 v4.0.3：AI英文字幕新增聖嚴法師《情緒》，英文模式自動字幕",
+      "targetView": "lectures"
+    },
     {
       "tag": "新片",
       "type": "new",
@@ -29,12 +35,6 @@
       "tag": "進版",
       "type": "notice",
       "text": "進版 v3.10：直播站內播放、常護法師《慢活禪五》與繼程法師竺山開示上線、修復播不了的系列",
-      "targetView": "lectures"
-    },
-    {
-      "tag": "進版",
-      "type": "notice",
-      "text": "進版 v3.9：依主題新增「精選開示」29講，熱門頁精選開示跑馬燈輪播（直播中優先同列）",
       "targetView": "lectures"
     }
   ]
