@@ -14,7 +14,17 @@ const CHANNELS = [
   { unit: "法鼓山網路直播", streamsUrl: "https://www.youtube.com/@%E6%B3%95%E9%BC%93%E5%B1%B1%E7%B6%B2%E8%B7%AF%E7%9B%B4%E6%92%AD-d3w/streams" },
   { unit: "法鼓山花蓮分院", streamsUrl: "https://www.youtube.com/@%E6%B3%95%E9%BC%93%E5%B1%B1%E8%8A%B1%E8%93%AE%E5%88%86%E9%99%A2/streams" },
   { unit: "佛光山西來寺", streamsUrl: "https://www.youtube.com/@hsilaitemple/streams" },
-  { unit: "馬來西亞佛光文教中心", streamsUrl: "https://www.youtube.com/@pjfgs/streams" }
+  { unit: "馬來西亞佛光文教中心", streamsUrl: "https://www.youtube.com/@pjfgs/streams" },
+  // 2026-12-23 逐一驗證（現有影片反查 author_url／官方頁面＋頻道標題核對）新增：
+  { unit: "佛光山惠中寺", streamsUrl: "https://www.youtube.com/@HuichungTemple/streams" },
+  { unit: "佛光山桃園講堂", streamsUrl: "https://www.youtube.com/@%E4%BD%9B%E5%85%89%E5%B1%B1%E6%A1%83%E5%9C%92%E8%AC%9B%E5%A0%82/streams" },
+  { unit: "佛光山普門寺", streamsUrl: "https://www.youtube.com/@%E4%BD%9B%E5%85%89%E5%B1%B1%E6%99%AE%E9%96%80%E5%AF%BA-i8k/streams" },
+  { unit: "法鼓山舊金山道場", streamsUrl: "https://www.youtube.com/@ddmbasf/streams" },
+  { unit: "法鼓山農禪寺", streamsUrl: "https://www.youtube.com/@ddmf100/streams" },
+  { unit: "法鼓山齋明寺", streamsUrl: "https://www.youtube.com/@%E6%B3%95%E9%BC%93%E5%B1%B1%E9%BD%8B%E6%98%8E%E5%AF%BA-j9t/streams" },
+  { unit: "法鼓山安和分院", streamsUrl: "https://www.youtube.com/@%E5%AE%89%E5%92%8C%E7%9B%B4%E6%92%AD/streams" },
+  { unit: "法鼓山紫雲寺", streamsUrl: "https://www.youtube.com/@%E6%B3%95%E9%BC%93%E5%B1%B1%E7%B4%AB%E9%9B%B2%E5%AF%BA-d5f/streams" },
+  { unit: "法鼓山寶雲寺", streamsUrl: "https://www.youtube.com/@ddmtaiching_gongxiu/streams" }
 ];
 
 const UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36";
@@ -57,11 +67,50 @@ function extractScheduledStreams(html, unit) {
           });
         }
       }
+      // 新版頻道頁改用 lockupViewModel：metadata 含「預定發布時間」或 LIVE 徽章者為排程/直播，
+      // 精確開始時間稍後以影片頁 startTimestamp 驗證（見 resolveStartTime）。
+      const lv = obj.lockupViewModel;
+      if (lv && lv.contentId) {
+        const md = lv.metadata?.lockupMetadataViewModel;
+        const title = (md?.title?.content || "").trim();
+        const mdText = JSON.stringify(md || {});
+        const isLiveNow = JSON.stringify(lv).includes('"LIVE"');
+        if (title && (mdText.includes("預定") || isLiveNow)) {
+          found.push({
+            id: `yt-live-${lv.contentId}`,
+            title,
+            organizer: unit,
+            platform: "youtube",
+            startTime: null,
+            isLiveNow,
+            durationMinutes: 120,
+            url: `https://www.youtube.com/watch?v=${lv.contentId}`,
+            channel: unit,
+            description: `${unit}官方 YouTube 直播場次（自動同步）。`,
+            autoSynced: true
+          });
+        }
+      }
       for (const val of Object.values(obj)) walk(val);
     };
     walk(data);
   } catch {}
-  return found;
+  // 同一影片去重
+  return [...new Map(found.map((s) => [s.url, s])).values()];
+}
+
+// 以影片頁 liveBroadcastDetails.startTimestamp 驗證排程開始時間；查不到則不收錄，避免編造時間。
+async function resolveStartTime(ev) {
+  if (ev.startTime) return ev;
+  const html = await fetchHtml(ev.url);
+  const m = html.match(/"startTimestamp":"([^"]+)"/);
+  if (m) {
+    ev.startTime = new Date(m[1]).toISOString();
+  } else if (ev.isLiveNow) {
+    ev.startTime = new Date().toISOString();
+  }
+  delete ev.isLiveNow;
+  return ev.startTime ? ev : null;
 }
 
 function eventEnd(ev) {
@@ -95,15 +144,21 @@ async function main() {
   const liveFile = "live-data.json";
   const liveJson = JSON.parse(fs.readFileSync(liveFile, "utf8"));
   const existing = liveJson.events || [];
-  const knownUrls = new Set(existing.map((e) => e.url));
+  const videoIdOf = (url) => (String(url || "").match(/[?&]v=([\w-]{6,})/) || [])[1];
+  const knownIds = new Set(existing.map((e) => videoIdOf(e.url)).filter(Boolean));
   const newlyFound = [];
 
   for (const ch of CHANNELS) {
     const html = await fetchHtml(ch.streamsUrl);
-    for (const s of extractScheduledStreams(html, ch.unit)) {
-      if (!knownUrls.has(s.url)) {
-        knownUrls.add(s.url);
-        newlyFound.push(s);
+    // 每頻道最多驗證 8 場排程，避免遠期場次大量抓取；capPerUnit 最終每單位留 3 筆。
+    const candidates = extractScheduledStreams(html, ch.unit)
+      .filter((s) => !knownIds.has(videoIdOf(s.url)))
+      .slice(0, 8);
+    for (const s of candidates) {
+      const resolved = await resolveStartTime(s);
+      if (resolved) {
+        knownIds.add(videoIdOf(s.url));
+        newlyFound.push(resolved);
       }
     }
   }

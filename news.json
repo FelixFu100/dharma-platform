@@ -1,10 +1,10 @@
 {
-  "updatedAt": "2026-12-23T00:55:00+08:00",
+  "updatedAt": "2026-12-23T00:54:33+08:00",
   "items": [
     {
       "tag": "進版",
       "type": "notice",
-      "text": "進版 v4.0.3：AI英文字幕新增聖嚴法師《情緒》，英文模式自動字幕",
+      "text": "進版 v4.0.4：五入口改版（聞法／藏經／共修／修持／我的）、修持分類重新規劃、直播同步擴充15頻道、AI英文字幕《情緒》",
       "targetView": "lectures"
     },
     {
@@ -18,24 +18,6 @@
       "type": "notice",
       "text": "進版 v4.0：電子藏經閣上線，63部經典分類搜尋、講經影音整合",
       "targetView": "library"
-    },
-    {
-      "tag": "進版",
-      "type": "notice",
-      "text": "進版 v3.11：講經藏經頁改版，移除日常修持快捷盤，新增講經導覽",
-      "targetView": "lectures"
-    },
-    {
-      "tag": "進版",
-      "type": "notice",
-      "text": "進版 v3.10.1：清理佈告欄過期訊息",
-      "targetView": "lectures"
-    },
-    {
-      "tag": "進版",
-      "type": "notice",
-      "text": "進版 v3.10：直播站內播放、常護法師《慢活禪五》與繼程法師竺山開示上線、修復播不了的系列",
-      "targetView": "lectures"
     }
   ]
 }

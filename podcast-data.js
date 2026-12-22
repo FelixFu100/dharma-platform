@@ -5033,18 +5033,19 @@ window.DHARMA_PODCASTS = [
   },
   {
     "id": "pod-practice-nianfo",
-    "title": "優美配樂・華樂六字佛號・慧律法師四字念佛",
+    "title": "佛號純音合集",
     "masterId": "practice-sangha",
     "sutraId": "pureland-teachings",
     "sect": "pureland",
     "practiceGroup": "nianfo",
+    "practiceOrg": "other", "practiceStyle": "melodic", "practiceOrder": 4,
     "type": "podcast",
-    "episodeCount": 3,
+    "episodeCount": 5,
     "level": "關螢幕可聽",
     "year": "純音 MP3 播客・支援循環",
     "rssUrl": "https://feed.firstory.me/rss/user/ckm97ryrvy4fz0807jtp2c1h5",
     "featured": true,
-    "description": "優美配樂六字佛號與慧律法師四字念佛合集。",
+    "description": "配樂佛號與觀音、地藏聖號，關螢幕跟念。",
     "episodes": [
       {
         "title": "祥林黃昏 南無阿彌陀佛",
@@ -5060,23 +5061,34 @@ window.DHARMA_PODCASTS = [
         "title": "四字阿彌陀佛唱誦（71分鐘）",
         "audioUrl": "https://m.cdn.firstory.me/track/ckm4plmv58pa50915exn7vy6g/cme85k18601zw01w8c8wjag4u/https%3A%2F%2Ffile.cdn.firstory.me%2FRecord%2Fckm4plmv58pa50915exn7vy6g%2Fcme85k18601zx01w85nl74na5.mp3?v=1754979736285",
         "duration": "1:11:55"
+      },
+      {
+        "title": "《南無觀世音菩薩聖號》七字五音優美唱誦",
+        "audioUrl": "https://m.cdn.firstory.me/track/ckm4plmv58pa50915exn7vy6g/cme48579r00md01tfb0rg8vj4/https%3A%2F%2Ffile.cdn.firstory.me%2FRecord%2Fckm4plmv58pa50915exn7vy6g%2Fcme48579s00me01tfhdujbo2b.mp3?v=1754742140312",
+        "duration": "18:17"
+      },
+      {
+        "title": "《南無地藏王菩薩聖號》莊嚴唱誦",
+        "audioUrl": "https://m.cdn.firstory.me/track/ckm4plmv58pa50915exn7vy6g/cme2j0wgi00ae01wa3cqj7h1w/https%3A%2F%2Ffile.cdn.firstory.me%2FRecord%2Fckm4plmv58pa50915exn7vy6g%2Fcme2j0wgi00af01wa9k5bcgsd.mp3?v=1754639481204",
+        "duration": "19:39"
       }
     ]
   },
   {
     "id": "pod-practice-mantra",
-    "title": "楞嚴咒七遍・漢傳大悲咒・六字大明咒・分段背誦",
+    "title": "持咒純音合集",
     "masterId": "practice-sangha",
     "sutraId": "shurangama",
     "sect": "dual",
     "practiceGroup": "shurangama-mantra",
+    "practiceOrg": "other", "practiceStyle": "regular", "practiceOrder": 1,
     "type": "podcast",
     "episodeCount": 19,
     "level": "關螢幕可聽",
     "year": "純音 MP3 播客・支援循環",
     "rssUrl": "https://feed.firstory.me/rss/user/ckc9tv1bgesal0918m818m980",
     "featured": true,
-    "description": "楞嚴咒、大悲咒、六字大明咒與分段跟讀。",
+    "description": "楞嚴咒、大悲咒、六字大明咒與分段背誦。",
     "episodes": [
       {
         "title": "《大佛頂首楞嚴咒》共七遍 — 台灣靈巖山寺唱誦",
@@ -5177,18 +5189,19 @@ window.DHARMA_PODCASTS = [
   },
   {
     "id": "pod-practice-morning",
-    "title": "早課楞嚴大悲・法鼓山心經108遍・阿彌陀經晚課",
+    "title": "早晚課純音合集",
     "masterId": "practice-sangha",
     "sutraId": "pureland-teachings",
     "sect": "dual",
     "practiceGroup": "morning-evening",
+    "practiceOrg": "other", "practiceStyle": "regular", "practiceOrder": 1,
     "type": "podcast",
-    "episodeCount": 7,
+    "episodeCount": 5,
     "level": "關螢幕可聽",
     "year": "純音 MP3 播客",
     "rssUrl": "https://feed.firstory.me/rss/user/ckm4plmv58pa50915exn7vy6g",
     "featured": true,
-    "description": "早課楞嚴大悲、心經108遍與阿彌陀經晚課。",
+    "description": "楞嚴大悲早課、心經108遍與阿彌陀經晚課。",
     "episodes": [
       {
         "title": "楞嚴咒・十小咒・大悲咒・心經（慧律法師領誦）",
@@ -5214,33 +5227,24 @@ window.DHARMA_PODCASTS = [
         "title": "《佛說阿彌陀經》台語讀誦（13分鐘）",
         "audioUrl": "https://m.cdn.firstory.me/track/ckm97ryrvy4fz0807jtp2c1h5/cmlaaiigr088c010g4es9afg5/https%3A%2F%2Ffile.cdn.firstory.me%2FRecord%2Fckm97ryrvy4fz0807jtp2c1h5%2Fcmlaaiigr088d010g4w1p875l.mp3?v=1770346380859",
         "duration": "13:19"
-      },
-      {
-        "title": "清淨懺悔文唱誦（44分鐘）",
-        "audioUrl": "https://m.cdn.firstory.me/track/ckm4plmv58pa50915exn7vy6g/cme6n1xvq01gv01st2dk0bzi6/https%3A%2F%2Ffile.cdn.firstory.me%2FRecord%2Fckm4plmv58pa50915exn7vy6g%2Fcme6n1xvq01gw01stcu33fu3m.mp3?v=1754888118479",
-        "duration": "17:54"
-      },
-      {
-        "title": "懺悔歌（舒緩療癒・63分鐘）",
-        "audioUrl": "https://m.cdn.firstory.me/track/ckm4plmv58pa50915exn7vy6g/cme59syd800zw01uqa00ecpwh/https%3A%2F%2Ffile.cdn.firstory.me%2FRecord%2Fckm4plmv58pa50915exn7vy6g%2Fcme59syd800zx01uq41g549z8.mp3?v=1754805451642",
-        "duration": "1:03:50"
       }
     ]
   },
   {
     "id": "pod-practice-puja",
-    "title": "八十八佛・法鼓山金剛經＆普門品・地藏經・普賢行願",
+    "title": "經典共修純音合集",
     "masterId": "practice-sangha",
     "sutraId": "bodhisattva-vows",
     "sect": "dual",
     "practiceGroup": "puja",
+    "practiceOrg": "other", "practiceStyle": "regular", "practiceOrder": 4,
     "type": "podcast",
-    "episodeCount": 12,
+    "episodeCount": 10,
     "level": "關螢幕可聽",
     "year": "純音 MP3 播客",
     "rssUrl": "https://feed.firstory.me/rss/user/ckoed02l2f0zl089911lck2cx",
     "featured": true,
-    "description": "八十八佛、金剛經、普門品、地藏經等共修合集。",
+    "description": "八十八佛、金剛經、普門品、地藏經等讀誦。",
     "episodes": [
       {
         "title": "《八十八佛大懺悔文》高雄文殊講堂唱誦版",
@@ -5291,34 +5295,53 @@ window.DHARMA_PODCASTS = [
         "title": "《地藏菩薩本願經》台語完整讀誦",
         "audioUrl": "https://m.cdn.firstory.me/track/ckm97ryrvy4fz0807jtp2c1h5/cmgorgwvk00au01yg3fb381ti/https%3A%2F%2Ffile.cdn.firstory.me%2FRecord%2Fckm97ryrvy4fz0807jtp2c1h5%2Fcmgorgwvl00av01yg20lc6v2c.mp3?v=1760337625097",
         "duration": "2:19:03"
+      }
+    ]
+  },
+  {
+    "id": "pod-practice-repentance",
+    "title": "懺悔文純音唱誦",
+    "masterId": "practice-sangha",
+    "sutraId": "bodhisattva-vows",
+    "sect": "dual",
+    "practiceGroup": "puja",
+    "practiceOrg": "other", "practiceStyle": "melodic", "practiceOrder": 5,
+    "type": "podcast",
+    "episodeCount": 2,
+    "level": "關螢幕可聽",
+    "year": "純音 MP3 播客",
+    "rssUrl": "https://feed.firstory.me/rss/user/ckm4plmv58pa50915exn7vy6g",
+    "featured": true,
+    "description": "清淨懺悔文與懺悔歌，關螢幕跟誦。",
+    "episodes": [
+      {
+        "title": "清淨懺悔文唱誦（44分鐘）",
+        "audioUrl": "https://m.cdn.firstory.me/track/ckm4plmv58pa50915exn7vy6g/cme6n1xvq01gv01st2dk0bzi6/https%3A%2F%2Ffile.cdn.firstory.me%2FRecord%2Fckm4plmv58pa50915exn7vy6g%2Fcme6n1xvq01gw01stcu33fu3m.mp3?v=1754888118479",
+        "duration": "17:54"
       },
       {
-        "title": "《南無觀世音菩薩聖號》七字五音優美唱誦",
-        "audioUrl": "https://m.cdn.firstory.me/track/ckm4plmv58pa50915exn7vy6g/cme48579r00md01tfb0rg8vj4/https%3A%2F%2Ffile.cdn.firstory.me%2FRecord%2Fckm4plmv58pa50915exn7vy6g%2Fcme48579s00me01tfhdujbo2b.mp3?v=1754742140312",
-        "duration": "18:17"
-      },
-      {
-        "title": "《南無地藏王菩薩聖號》莊嚴唱誦",
-        "audioUrl": "https://m.cdn.firstory.me/track/ckm4plmv58pa50915exn7vy6g/cme2j0wgi00ae01wa3cqj7h1w/https%3A%2F%2Ffile.cdn.firstory.me%2FRecord%2Fckm4plmv58pa50915exn7vy6g%2Fcme2j0wgi00af01wa9k5bcgsd.mp3?v=1754639481204",
-        "duration": "19:39"
+        "title": "懺悔歌（舒緩療癒・63分鐘）",
+        "audioUrl": "https://m.cdn.firstory.me/track/ckm4plmv58pa50915exn7vy6g/cme59syd800zw01uqa00ecpwh/https%3A%2F%2Ffile.cdn.firstory.me%2FRecord%2Fckm4plmv58pa50915exn7vy6g%2Fcme59syd800zx01uq41g549z8.mp3?v=1754805451642",
+        "duration": "1:03:50"
       }
     ]
   },
   {
     "id": "pod-practice-meditation",
-    "title": "法鼓山《心裡有軌》身心放鬆與生活禪覺察",
+    "title": "《心裡有軌》純音引導",
     "masterId": "ddm-sangha",
     "sutraId": "chan-mozhao-huatou",
     "sect": "chan",
     "ddmHall": true,
     "practiceGroup": "ddm-meditation",
+    "practiceOrg": "ddm", "practiceStyle": "regular", "practiceOrder": 6,
     "type": "podcast",
     "episodeCount": 9,
     "level": "關螢幕可聽",
     "year": "法鼓山官方 SoundOn 純音",
     "rssUrl": "https://feeds.soundon.fm/podcasts/b0ee1496-91db-4cb3-a225-674628bdd0c0.xml",
     "featured": true,
-    "description": "法鼓山引導身心放鬆、覺察呼吸的生活禪。",
+    "description": "法鼓山身心放鬆與生活禪覺察引導。",
     "episodes": [
       {
         "title": "台語版／放鬆身心、體驗身心，才能夠與自我和平相處。",

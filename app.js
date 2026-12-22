@@ -753,6 +753,7 @@
           <img src="${getCurrentEmblemSrc()}" alt="${L("法海講經閣專屬識別徽章", "Dharma Ocean Lecture Hall emblem")}" class="hero-brand-emblem" width="76" height="76" />
           <div class="hero-brand-copy">
             <span class="hero-eyebrow">${escapeHtml(tr("heroEyebrow"))}</span>
+            <span class="hero-slogan">${L("法海無邊，一閣傳燈。聞法、閱藏、思惟、實修。", "Boundless Dharma Sea, one lantern pavilion — listen, read, reflect, practice.")}</span>
             <span class="quote-108-label">${L("聖嚴法師108自在語", "Master Sheng Yen's 108 Adages of Wisdom")}</span>
             <div id="quote108Stage" class="quote-108-stage" title="${L("每 20 秒自動不重複輪播，點擊換下一句，滑鼠移入暫停", "New adage every 20 seconds · Click for next · Hover to pause")}">
               <h2 id="quote108Text" class="quote-108-text">「${escapeHtml(curQ.text)}」</h2>
@@ -817,12 +818,12 @@
 
     const groupsHtml = selectedGroups
       .map((g) => {
-        const itemPriority = ["practice-nianfo-6char","practice-nianfo-4char","practice-morning-evening-ddm","practice-morning-evening-fgs","practice-lengyan-ddm","practice-lengyan-fgs","practice-dabeizhou-ddm","practice-dabeizhou-fgs","practice-88buddhas","practice-puja-amitabha","practice-puja-diamond","practice-puja-medicine","practice-puja-other","practice-ddm-8form-sitting-pl","practice-ddm-8form-playlist","practice-ddm-meditation-guide","practice-ddm-heartbreath-pl","ddmtv-morning-relax-practice"];
+        const orgRank = (s) => ({ ddm: 0, fgs: 1, other: 2 })[s.practiceOrg || (s.masterId === "ddm-sangha" ? "ddm" : s.masterId === "fgs-chant" ? "fgs" : "other")] ?? 2;
         const items = allPractice.filter((s) => s.practiceGroup === g.id)
-          .sort((a, b) => {
-            const ia = itemPriority.indexOf(a.id), ib = itemPriority.indexOf(b.id);
-            return (ia === -1 ? 99 : ia) - (ib === -1 ? 99 : ib);
-          });
+          .sort((a, b) =>
+            (["nianfo","morning-evening","shurangama-mantra","puja"].includes(g.id) ? orgRank(a) - orgRank(b) : 0) ||
+            (a.practiceStyle === "melodic" ? 1 : 0) - (b.practiceStyle === "melodic" ? 1 : 0) ||
+            (a.practiceOrder || 99) - (b.practiceOrder || 99));
         if (items.length === 0) return "";
         const meta = tiles.find((t) => t.id === g.id);
         return `
@@ -834,10 +835,11 @@
               </h3>
               <span class="series-meta">${isEn() ? `${items.length} series` : `共 ${items.length} 組`}</span>
             </div>
+            ${g.subtitle && !isEn() ? `<p class="series-meta" style="margin:0 0 10px;">${escapeHtml(g.subtitle)}</p>` : ""}
             ${["nianfo", "morning-evening", "shurangama-mantra", "puja"].includes(g.id)
               ? [["ddm", L("法鼓山", "Dharma Drum Mountain")], ["fgs", L("佛光山", "Fo Guang Shan")], ["other", L("其他", "Others")]]
                   .map(([org, label]) => {
-                    const sub = items.filter((s) => (s.masterId === "ddm-sangha" ? "ddm" : s.masterId === "fgs-chant" ? "fgs" : "other") === org);
+                    const sub = items.filter((s) => (s.practiceOrg || (s.masterId === "ddm-sangha" ? "ddm" : s.masterId === "fgs-chant" ? "fgs" : "other")) === org);
                     if (!sub.length) return "";
                     return `<div class="practice-org-head"><h4>${label}</h4><span class="series-meta">${sub.length} ${L("組", "series")}</span></div>
                     <div class="cards-grid">${sub.map(renderSimpleCard).join("")}</div>`;
@@ -1761,6 +1763,39 @@
   /* ========================================================================
      主視圖 3：我的收藏・紀錄・自行新增與備份
      ======================================================================== */
+  function renderMyView() {
+    const all = getAllSeries();
+    const notes = Object.entries(appState.user.notes || {}).filter(([, n]) => n && n.text);
+    const noteCards = notes.map(([sid, n]) => {
+      const s = all.find((x) => x.id === sid);
+      return `<article class="simple-card" data-open-series="${escapeHtml(sid)}" style="cursor:pointer;">
+        <h4 class="series-title">${escapeHtml(s ? s.title : sid)}</h4>
+        <p class="series-meta">${escapeHtml(n.text.slice(0, 80))}${n.text.length > 80 ? "…" : ""}</p>
+      </article>`;
+    }).join("");
+    return `
+      <div class="section-bar"><h3>${L("我的修學", "My Practice")}</h3></div>
+      <section class="group-block">
+        <div class="group-block-head"><h3>${L("AI 工具與 App", "AI Tools & Apps")}</h3></div>
+        <div class="controls-row">
+          <button type="button" class="btn-primary" data-my-go="ai">${L("AI 佛法釋疑", "AI Dharma Q&A")}</button>
+          <button type="button" class="btn-secondary" data-my-go="apps">${L("精選佛法 App", "Buddhist Apps")}</button>
+        </div>
+      </section>
+      <section class="group-block">
+        <div class="group-block-head"><h3>${L("設定", "Settings")}</h3></div>
+        <div class="controls-row">
+          <button type="button" class="btn-secondary" data-my-setting="lang">${L("語言：繁／简／EN", "Language: 繁 / 简 / EN")}</button>
+          <button type="button" class="btn-secondary" data-my-setting="theme">${L("風格：夜間／日間／柔和", "Theme: Night / Day / Soft")}</button>
+          <button type="button" class="btn-secondary" data-my-setting="font">${L("文字大小", "Text Size")}</button>
+          <button type="button" class="btn-secondary" data-my-setting="install">${L("安裝 App", "Install App")}</button>
+        </div>
+      </section>
+      ${notes.length ? `<section class="group-block"><div class="group-block-head"><h3>${L("我的筆記", "My Notes")} (${notes.length})</h3></div><div class="cards-grid">${noteCards}</div></section>` : ""}
+      ${renderStudyView()}
+    `;
+  }
+
   function renderStudyView() {
     const all = getAllSeries();
     const favs = all.filter((s) => isFavorite(s.id));
@@ -2906,7 +2941,8 @@
      主渲染與事件綁定
      ======================================================================== */
   function updateNavHighlight() {
-    const activeTab = appState.view === "player" ? appState.previousBrowseView : appState.view;
+    let activeTab = appState.view === "player" ? appState.previousBrowseView : appState.view;
+    if (activeTab === "ai" || activeTab === "study") activeTab = "my";
     document.querySelectorAll("[data-nav]").forEach((btn) => {
       btn.classList.toggle("active", btn.getAttribute("data-nav") === activeTab);
     });
@@ -2973,7 +3009,7 @@
     else if (appState.view === "library") html = renderLibraryView();
     else if (appState.view === "live") html = renderLiveView();
     else if (appState.view === "ai") html = renderAiView();
-    else if (appState.view === "study") html = renderStudyView();
+    else if (appState.view === "my" || appState.view === "study") html = renderMyView();
     else if (appState.view === "player") html = renderPlayerView();
     else html = renderHomeView();
 
@@ -3081,6 +3117,24 @@
         }
       });
     }
+
+    // 我的頁：AI 入口與設定
+    root.querySelectorAll("[data-my-go]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        appState.aiSubView = btn.getAttribute("data-my-go");
+        appState.view = "ai";
+        renderCurrentView();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    });
+    root.querySelectorAll("[data-my-setting]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const k = btn.getAttribute("data-my-setting");
+        const proxy = { lang: "langCycleBtn", theme: "themeToggleBtn", font: "fontCycleBtn", install: "openInstallBtn" }[k];
+        const el = proxy && document.getElementById(proxy);
+        if (el) el.click();
+      });
+    });
 
     // AI / 精選 App 子分頁與平台篩選
     root.querySelectorAll("[data-ai-sub]").forEach((btn) => {
