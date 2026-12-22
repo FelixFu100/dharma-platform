@@ -3661,3 +3661,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 /* 底部導航英文不截斷 */
 .mobile-bottom-nav-5 .bottom-nav-btn{min-width:0;padding:6px 2px}
 .mobile-bottom-nav-5 .bnav-label{font-size:clamp(11px,3.2vw,14px);letter-spacing:0;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+
+/* 網站保護：圖片不可拖曳（文字選取複製保留） */
+img{-webkit-user-drag:none;user-drag:none}
+.footer-copyright{text-align:center;font-size:.9rem;color:var(--text-muted);margin:14px 0 0}

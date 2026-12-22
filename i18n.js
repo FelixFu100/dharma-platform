@@ -44,6 +44,7 @@
       footerPoeticMission: "以禪淨雙修為本，匯集漢傳佛教講經影音與日常修持，<br />願人人皆能隨時聞法，隨處修心。",
       footerPoeticDedication: "願以此功德，普及於一切。<br />—— 寬證 合十",
       footerBarCredit: "發起與設計｜寬證 Felix",
+      footerCopyrightNotice: "© 法海講經閣　內容僅供個人修學，轉載請註明出處",
       footerLinkOrigin: "命名由來",
       footerLinkCopyright: "影音來源與版權聲明",
       footerLinkPrivacy: "隱私權說明",
@@ -111,6 +112,7 @@
       footerSeal: "寬證",
       footerCredit: "發心整理與設計：寬證（Felix）　｜　聯繫窗口：<a href=\"mailto:yusiang.felix@gmail.com\">yusiang.felix@gmail.com</a>",
       footerFeedback: "若您在使用操作上有任何優化建議，或有推薦收錄的正信佛法頻道，誠摯歡迎來信分享，讓這座法海津梁更加圓滿。",
+      footerCopyrightNotice: "© 法海讲经阁　内容仅供个人修学，转载请注明出处",
       toastLang: "已切換為繁體中文"
     },
     "en": {
@@ -128,6 +130,7 @@
       footerPoeticMission: "Rooted in Chan & Pure Land Dual Practice, gathering classical Buddhist lectures and daily chanting,<br />so anyone may hear the Dharma anytime and cultivate peace anywhere.",
       footerPoeticDedication: "May this merit extend universally to all beings.<br />— Kuan-Zheng (寬證), Palms Joined",
       footerBarCredit: "Curated & Designed by Kuan-Zheng (Felix)",
+      footerCopyrightNotice: "© Dharma Ocean Lecture Hall. For personal practice only; please credit the source when sharing.",
       footerLinkOrigin: "Naming Origin",
       footerLinkCopyright: "Sources & Copyright",
       footerLinkPrivacy: "Privacy",

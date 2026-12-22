@@ -321,6 +321,48 @@
     toastTimer = setTimeout(() => el.classList.remove("show"), 2600);
   }
 
+  // 網站保護（遏止層級）：靜態站原始碼本就公開，此機制僅提高隨手複製整站的門檻，
+  // 不影響文字選取／複製與輸入框、筆記的正常使用。
+  let protectionToastAt = 0;
+  function protectionToast() {
+    const now = Date.now();
+    if (now - protectionToastAt < 2000) return;
+    protectionToastAt = now;
+    showToast(L("本站內容僅供修學，歡迎複製文字分享", "For personal practice only — feel free to copy and share the text"));
+  }
+  function isEditableTarget(el) {
+    return !!(el && (el.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName || "")));
+  }
+  function initSiteProtection() {
+    // 防他人以 iframe 嵌入整站
+    if (window.top !== window.self) {
+      try { window.top.location.href = window.self.location.href; }
+      catch (e) { document.documentElement.style.display = "none"; }
+    }
+    // 右鍵：有選取文字或在輸入框內時放行（保留複製），其餘攔截
+    document.addEventListener("contextmenu", (e) => {
+      const sel = window.getSelection ? String(window.getSelection()) : "";
+      if (sel.trim() || isEditableTarget(e.target)) return;
+      e.preventDefault();
+      protectionToast();
+    });
+    // 快捷鍵：檢視原始碼／另存／開發者工具（複製、貼上、全選不受影響）
+    document.addEventListener("keydown", (e) => {
+      const k = (e.key || "").toLowerCase();
+      const mod = e.ctrlKey || e.metaKey;
+      const blocked = k === "f12" || (mod && (k === "u" || k === "s")) || (mod && e.shiftKey && (k === "i" || k === "j" || k === "c"));
+      if (!blocked) return;
+      e.preventDefault();
+      e.stopPropagation();
+      protectionToast();
+    }, true);
+    // 禁止拖曳圖片與連結（文字拖選不受影響）
+    document.addEventListener("dragstart", (e) => {
+      const t = e.target;
+      if (t && (t.tagName === "IMG" || (t.closest && t.closest("a")))) e.preventDefault();
+    });
+  }
+
   function formatDate(ts) {
     if (!ts) return "";
     const d = new Date(ts);
@@ -4031,6 +4073,7 @@
 
   document.addEventListener("DOMContentLoaded", () => {
     applyAppearance();
+    initSiteProtection();
     initGlobalEvents();
     initGlobalPodcastEngine();
     initModalsAndPwa();
