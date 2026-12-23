@@ -593,7 +593,10 @@
     "佛光山東禪寺": "Fo Guang Shan Dong Zen Temple (Malaysia)"
   };
   function liveOrgName(ev) {
-    return isEn() ? LIVE_ORG_EN[ev.organizer] || ev.organizer || "" : ev.organizer || "";
+    if (!isEn()) return ev.organizer || "";
+    if (LIVE_ORG_EN[ev.organizer]) return LIVE_ORG_EN[ev.organizer];
+    const stripped = String(ev.organizer || "").replace(/[\u3400-\u9fff]/g, "").replace(/\s+/g, " ").trim();
+    return stripped || "Temple Livestream";
   }
   function cleanLiveTitle(ev) {
     let t = String((ev && ev.title) || "").trim();
@@ -654,12 +657,15 @@
       ["年", "/"], ["月", "/"], ["日", ""]
     ];
     terms.forEach(([zh, en]) => { s = s.split(zh).join(" " + en + " "); });
-    return s
+    const cleaned = s
       .replace(/[【】《》〈〉「」]/g, " ")
       .replace(/：/g, ": ").replace(/（/g, " (").replace(/）/g, ") ")
       .replace(/｜/g, " | ").replace(/・/g, " · ").replace(/～/g, " — ")
+      .replace(/[\u3400-\u9fff]/g, " ")
       .replace(/([a-z])([A-Z])/g, "$1 $2")
-      .replace(/\s+/g, " ").replace(/\s+([:,.|)])/g, "$1").trim();
+      .replace(/\s+/g, " ").replace(/\s+([:,.|)])/g, "$1")
+      .replace(/^[\s:,.|()\-—·]+|[\s:,.|()\-—·]+$/g, "").trim();
+    return cleaned || "Livestream";
   }
 
   // 當天直播公告：直播中或今天稍後開始的場次，置頂於佈告欄
@@ -697,7 +703,11 @@
 
   function getVisibleNewsItems() {
     const items = appState.newsItems.length
-      ? appState.newsItems.map((it) => isEn() && it.textEn ? { ...it, tag: it.tagEn || it.tag, text: it.textEn } : it)
+      ? appState.newsItems.map((it) => {
+          if (!isEn()) return it;
+          const tagFallback = { notice: "Update", new: "New", live: "Live", ai: "App" }[it.type] || "News";
+          return { ...it, tag: it.tagEn || tagFallback, text: it.textEn || "New announcement — tap to view" };
+        })
       : [
           {
             tag: L("公告", "Notice"),
@@ -1496,24 +1506,24 @@
     const titleEl = document.getElementById("liveMeetingTitle");
     const bodyEl = document.getElementById("liveMeetingBody");
     if (!modal || !bodyEl) return;
-    titleEl.textContent = ev.title || L("線上共修會議室", "Online practice room");
+    titleEl.textContent = (ev.title ? liveTitleName(ev) : "") || L("線上共修會議室", "Online practice room");
     const safeUrl = safeHttpUrl(ev.url);
     bodyEl.innerHTML = `
-      <div class="live-time-box">🕒 直播時間：${escapeHtml(formatLiveTime(ev.startTime))}${ev.recurrence ? `<br /><span style="font-size:12px;opacity:0.85;">${escapeHtml(ev.recurrence)}</span>` : ""}</div>
-      <p style="font-size:0.88rem;color:var(--text-secondary);line-height:1.65;">${escapeHtml(ev.description || "")}</p>
+      <div class="live-time-box">🕒 ${L("直播時間：", "Time: ")}${escapeHtml(formatLiveTime(ev.startTime))}${ev.recurrence && !isEn() ? `<br /><span style="font-size:12px;opacity:0.85;">${escapeHtml(ev.recurrence)}</span>` : ""}</div>
+      ${!isEn() && ev.description ? `<p style="font-size:0.88rem;color:var(--text-secondary);line-height:1.65;">${escapeHtml(ev.description)}</p>` : ""}
       <div class="meeting-cred-box">
         <div class="meeting-cred-row">
-          <span><strong>會議室帳號／ID：</strong>${escapeHtml(ev.meetingId || L("無需輸入", "Not needed"))}</span>
-          ${ev.meetingId ? `<button type="button" class="tool-btn" data-copy-text="${escapeHtml(ev.meetingId)}">複製 ID</button>` : ""}
+          <span><strong>${L("會議室帳號／ID：", "Meeting ID: ")}</strong>${escapeHtml(ev.meetingId || L("無需輸入", "Not needed"))}</span>
+          ${ev.meetingId ? `<button type="button" class="tool-btn" data-copy-text="${escapeHtml(ev.meetingId)}">${L("複製 ID", "Copy ID")}</button>` : ""}
         </div>
         <div class="meeting-cred-row">
-          <span><strong>會議室密碼：</strong>${escapeHtml(ev.passcode || L("無需密碼", "No passcode"))}</span>
-          ${ev.passcode ? `<button type="button" class="tool-btn" data-copy-text="${escapeHtml(ev.passcode)}">複製密碼</button>` : ""}
+          <span><strong>${L("會議室密碼：", "Passcode: ")}</strong>${escapeHtml(ev.passcode || L("無需密碼", "No passcode"))}</span>
+          ${ev.passcode ? `<button type="button" class="tool-btn" data-copy-text="${escapeHtml(ev.passcode)}">${L("複製密碼", "Copy passcode")}</button>` : ""}
         </div>
       </div>
       <div class="modal-actions" style="display:flex;gap:10px;flex-wrap:wrap;">
-        ${safeUrl ? `<a href="${escapeHtml(safeUrl)}" target="_blank" rel="noopener noreferrer" class="btn-primary" style="flex:1;text-align:center;">前往線上會議室 ↗</a>` : ""}
-        <button type="button" class="btn-secondary" id="modalDownloadIcsBtn">🔔 加入行事曆提醒</button>
+        ${safeUrl ? `<a href="${escapeHtml(safeUrl)}" target="_blank" rel="noopener noreferrer" class="btn-primary" style="flex:1;text-align:center;">${L("前往線上會議室 ↗", "Join online room ↗")}</a>` : ""}
+        <button type="button" class="btn-secondary" id="modalDownloadIcsBtn">🔔 ${L("加入行事曆提醒", "Add calendar reminder")}</button>
       </div>
     `;
     bodyEl.querySelectorAll("[data-copy-text]").forEach((btn) => {
@@ -3871,6 +3881,18 @@
     const fontMap = { normal: tr("fontNormal"), large: tr("fontLarge"), xlarge: tr("fontXlarge") };
     const fontBtn = document.getElementById("fontCycleBtn");
     if (fontBtn) fontBtn.textContent = fontMap[appState.user.fontSize || "normal"] || tr("fontNormal");
+
+    const miniAria = {
+      miniPlayPauseBtn: L("播放或暫停", "Play or pause"),
+      miniNextBtn: L("下一集", "Next episode"),
+      miniCloseBtn: L("停止並關閉", "Stop and close")
+    };
+    Object.keys(miniAria).forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) el.setAttribute("aria-label", miniAria[id]);
+    });
+    const couplet = document.querySelector(".poetic-couplet");
+    if (couplet) couplet.setAttribute("aria-label", L("寬心聞妙法・證果登彼岸", "With a broad heart, hear the wondrous Dharma; realize the fruit, reach the other shore"));
   }
 
   function initModalsAndPwa() {
@@ -4032,6 +4054,8 @@
       saveUserState();
       applyAppearance();
       renderCurrentView();
+      const board = document.getElementById("newsBoard");
+      if (board) board.innerHTML = renderNewsBoardRows();
       showToast(tr("toastLang"));
     }
 
