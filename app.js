@@ -680,6 +680,14 @@
       .replace(/^[\s:,.|()\-—·]+|[\s:,.|()\-—·]+$/g, "").trim();
     return cleaned || "Livestream";
   }
+  function liveTimeText(ev, includeEnd = true) {
+    const fallback = formatLiveTime(ev.startTime) + (includeEnd && ev.endTime ? ` – ${formatLiveTime(ev.endTime).slice(-5)}` : "");
+    if (!isEn()) return ev.timeLabel || fallback;
+    if (ev.timeLabelEn) return ev.timeLabelEn;
+    // 未來場次若只有中文 timeLabel，英文模式改用格式化時間，絕不回退中文備註。
+    if (ev.timeLabel && !/[\u3400-\u9fff]/.test(ev.timeLabel)) return ev.timeLabel;
+    return fallback;
+  }
 
   // 當天直播公告：直播中或今天稍後開始的場次，置頂於佈告欄
   function getTodayLiveAnnouncements() {
@@ -1242,7 +1250,7 @@
               </div>
               <h4 class="series-title">${escapeHtml(liveTitleName(ev))}</h4>
               <div class="card-action-row">
-                <span class="series-meta">${escapeHtml(liveOrgName(ev))} · ${escapeHtml(formatLiveTime(ev.startTime))}</span>
+                <span class="series-meta">${escapeHtml(liveOrgName(ev))} · ${escapeHtml(liveTimeText(ev, false))}</span>
                 <span class="card-play-pill">${L("進入直播", "Join Live")}</span>
               </div>
             </article>`)
@@ -1290,7 +1298,7 @@
               </div>
               <h4 class="series-title">${escapeHtml(liveTitleName(ev))}</h4>
               <div class="card-action-row">
-                <span class="series-meta">${escapeHtml(liveOrgName(ev))} · ${escapeHtml(formatLiveTime(ev.startTime))}</span>
+                <span class="series-meta">${escapeHtml(liveOrgName(ev))} · ${escapeHtml(liveTimeText(ev, false))}</span>
                 <span class="card-play-pill">${L("觀看回放", "Watch Replay")}</span>
               </div>
             </article>`);
@@ -1479,7 +1487,7 @@
      主視圖 4：直播共修大廳（YouTube・Facebook・Zoom／Meet 會議室＋🔔小鈴鐺）
      ======================================================================== */
   function formatLiveTime(isoStr) {
-    if (!isoStr) return "依道場公告時間";
+    if (!isoStr) return L("依道場公告時間", "Time as announced by the temple");
     try {
       const d = new Date(isoStr);
       const y = d.getFullYear();
@@ -1502,8 +1510,9 @@
     const start = new Date(ev.startTime || Date.now());
     const end = new Date(start.getTime() + (ev.durationMinutes || 90) * 60000);
     const fmt = (d) => d.toISOString().replace(/[-:]/g, "").split(".")[0] + "Z";
-    const details = `${ev.description || ""}\n直播連結：${ev.url || ""}${ev.meetingId ? `\n會議室 ID：${ev.meetingId}` : ""}${ev.passcode ? `\n密碼：${ev.passcode}` : ""}`;
-    return `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(ev.title)}&dates=${fmt(start)}/${fmt(end)}&details=${encodeURIComponent(details)}&location=${encodeURIComponent(ev.url || "")}`;
+    const description = isEn() ? (ev.descriptionEn || "") : (ev.description || "");
+    const details = `${description}\n${L("直播連結：", "Livestream: ")}${ev.url || ""}${ev.meetingId ? `\n${L("會議室 ID：", "Meeting ID: ")}${ev.meetingId}` : ""}${ev.passcode ? `\n${L("密碼：", "Passcode: ")}${ev.passcode}` : ""}`;
+    return `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(liveTitleName(ev))}&dates=${fmt(start)}/${fmt(end)}&details=${encodeURIComponent(details)}&location=${encodeURIComponent(ev.url || "")}`;
   }
 
   function downloadIcsReminder(ev) {
@@ -1513,17 +1522,17 @@
     const ics = [
       "BEGIN:VCALENDAR",
       "VERSION:2.0",
-      "PRODID:-//Dharma Ocean//Live Reminder//ZH",
+      `PRODID:-//Dharma Ocean//Live Reminder//${isEn() ? "EN" : "ZH"}`,
       "BEGIN:VEVENT",
       `DTSTART:${fmt(start)}`,
       `DTEND:${fmt(end)}`,
-      `SUMMARY:${ev.title}`,
-      `DESCRIPTION:${(ev.description || "").replace(/\n/g, " ")} ${ev.url || ""}`,
+      `SUMMARY:${liveTitleName(ev)}`,
+      `DESCRIPTION:${((isEn() ? ev.descriptionEn : ev.description) || "").replace(/\n/g, " ")} ${ev.url || ""}`,
       `URL:${ev.url || ""}`,
       "BEGIN:VALARM",
       "TRIGGER:-PT15M",
       "ACTION:DISPLAY",
-      "DESCRIPTION:法海講經閣直播共修將於 15 分鐘後開始",
+      `DESCRIPTION:${L("法海講經閣直播共修將於 15 分鐘後開始", "Dharma Ocean livestream starts in 15 minutes")}`,
       "END:VALARM",
       "END:VEVENT",
       "END:VCALENDAR"
@@ -1545,8 +1554,8 @@
     titleEl.textContent = (ev.title ? liveTitleName(ev) : "") || L("線上共修會議室", "Online practice room");
     const safeUrl = safeHttpUrl(ev.url);
     bodyEl.innerHTML = `
-      <div class="live-time-box">🕒 ${L("直播時間：", "Time: ")}${escapeHtml(formatLiveTime(ev.startTime))}${ev.recurrence && !isEn() ? `<br /><span style="font-size:12px;opacity:0.85;">${escapeHtml(ev.recurrence)}</span>` : ""}</div>
-      ${!isEn() && ev.description ? `<p style="font-size:0.88rem;color:var(--text-secondary);line-height:1.65;">${escapeHtml(ev.description)}</p>` : ""}
+      <div class="live-time-box">🕒 ${L("直播時間：", "Time: ")}${escapeHtml(liveTimeText(ev, false))}${(isEn() ? ev.recurrenceEn : ev.recurrence) ? `<br /><span style="font-size:12px;opacity:0.85;">${escapeHtml(isEn() ? ev.recurrenceEn : ev.recurrence)}</span>` : ""}</div>
+      ${(isEn() ? ev.descriptionEn : ev.description) ? `<p style="font-size:0.88rem;color:var(--text-secondary);line-height:1.65;">${escapeHtml(isEn() ? ev.descriptionEn : ev.description)}</p>` : ""}
       <div class="meeting-cred-box">
         <div class="meeting-cred-row">
           <span><strong>${L("會議室帳號／ID：", "Meeting ID: ")}</strong>${escapeHtml(ev.meetingId || L("無需輸入", "Not needed"))}</span>
@@ -1784,13 +1793,11 @@
       const pKey = ev.platform === "facebook" ? "facebook" : ev.platform === "zoom" || ev.platform === "meet" ? "zoom" : "youtube";
       const safeUrl = safeHttpUrl(ev.url);
       const gcal = buildGoogleCalUrl(ev);
-      const timeText = ev.timeLabel
-        ? ev.timeLabel
-        : formatLiveTime(ev.startTime) + (ev.endTime ? ` – ${formatLiveTime(ev.endTime).slice(-5)}` : "");
+      const timeText = liveTimeText(ev);
       return `
         <article class="live-card live-card-${status}" data-live-card-id="${escapeHtml(ev.id)}">
           <div class="live-card-head">
-            <span class="live-platform-tag plat-${pKey}">${escapeHtml(platLabel[pKey] || "線上直播")}</span>
+            <span class="live-platform-tag plat-${pKey}">${escapeHtml(platLabel[pKey] || L("線上直播", "Livestream"))}</span>
             <span class="live-status-tag status-${status}">${escapeHtml(statusLabel[status])}</span>
           </div>
           <div class="live-unit">${escapeHtml(liveOrgName(ev))}${!isEn() && liveChannelLabel(ev) ? `<span class="live-channel">・${escapeHtml(liveChannelLabel(ev))}</span>` : ""}</div>
@@ -3059,7 +3066,7 @@
           <h3>${escapeHtml(liveTitleName(ev))}</h3>
           <button type="button" class="btn-ghost" id="closeLecturePlayerBtn">${L("關閉", "Close")}</button>
         </div>
-        <p class="series-meta" style="margin:0 0 10px;">${escapeHtml(liveOrgName(ev))} ・ ${escapeHtml(formatLiveTime(ev.startTime))}</p>
+        <p class="series-meta" style="margin:0 0 10px;">${escapeHtml(liveOrgName(ev))} ・ ${escapeHtml(liveTimeText(ev, false))}</p>
         <div style="position:relative;padding-top:56.25%;background:#000;border-radius:12px;overflow:hidden;">
           <iframe src="${embed}" title="${escapeHtml(liveTitleName(ev))}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen style="position:absolute;inset:0;width:100%;height:100%;border:0;"></iframe>
         </div>
