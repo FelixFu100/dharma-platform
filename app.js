@@ -895,19 +895,24 @@
     if (st.idx >= count) st.idx = 0;
     return st;
   }
-  function renderMarquee(id, slides, label) {
+  function renderMarquee(id, slides, label, opts) {
     if (!slides.length) return "";
     const st = marqueeState(id, slides.length);
+    const o = opts || {};
+    st.countText = o.countText || null;
+    const prevLabel = o.prevLabel || L("上一項", "Prev");
+    const nextLabel = o.nextLabel || L("下一項", "Next");
+    const countNow = st.countText ? st.countText(((st.idx % slides.length) + slides.length) % slides.length, slides.length) : `${st.idx + 1} / ${slides.length}`;
     const wrap = (html, clone) => `<div class="marquee-slide${clone ? " marquee-clone" : ""}"${clone ? ' aria-hidden="true"' : ""}>${html}</div>`;
     const track = wrap(slides[slides.length - 1], true) + slides.map((h) => wrap(h, false)).join("") + wrap(slides[0], true);
     return `
       <div class="marquee" data-marquee="${id}" role="region" aria-roledescription="carousel" aria-label="${escapeHtml(label)}" tabindex="0">
         <div class="marquee-viewport"><div class="marquee-track" style="transform:translateX(-${(st.idx + 1) * 100}%);">${track}</div></div>
         <div class="marquee-controls">
-          <button type="button" class="marquee-btn" data-marquee-prev="${id}" aria-label="${L("上一項", "Previous")}">‹ ${L("上一項", "Prev")}</button>
-          <span class="marquee-count" data-marquee-count="${id}">${st.idx + 1} / ${slides.length}</span>
+          <button type="button" class="marquee-btn" data-marquee-prev="${id}" aria-label="${escapeHtml(prevLabel)}">‹ ${escapeHtml(prevLabel)}</button>
+          <span class="marquee-count" data-marquee-count="${id}">${escapeHtml(countNow)}</span>
           <div class="marquee-bar" aria-hidden="true"><i data-marquee-bar="${id}"></i></div>
-          <button type="button" class="marquee-btn" data-marquee-next="${id}" aria-label="${L("下一項", "Next")}">${L("下一項", "Next")} ›</button>
+          <button type="button" class="marquee-btn" data-marquee-next="${id}" aria-label="${escapeHtml(nextLabel)}">${escapeHtml(nextLabel)} ›</button>
         </div>
       </div>`;
   }
@@ -923,7 +928,10 @@
       if (!animate) { void track.offsetWidth; track.style.transition = ""; }
     }
     const countEl = root.querySelector(`[data-marquee-count="${id}"]`);
-    if (countEl) countEl.textContent = `${((st.idx % st.count) + st.count) % st.count + 1} / ${st.count}`;
+    if (countEl) {
+      const cur = ((st.idx % st.count) + st.count) % st.count;
+      countEl.textContent = st.countText ? st.countText(cur, st.count) : `${cur + 1} / ${st.count}`;
+    }
   }
   function marqueeGo(id, dir) {
     const st = appState.marquees[id];
@@ -1164,10 +1172,10 @@
         ${groups.filter((g) => g.org !== "ddm").map(renderGroup).join("")}`;
     }
 
-    // 分頁 0：熱門影片 Top 12（全站點閱最高前 12 名，含法鼓山 6 部＋諸山大德 6 部）
+    // 分頁 0：熱門影片（點閱榜分頁跑馬燈：一次 6 格，依名次 1–6、7–12…輪播）
     if (appState.lectureSubView === "hot") {
       const hotList = Array.isArray(window.DHARMA_HOT_TOP12) ? window.DHARMA_HOT_TOP12 : [];
-      const hotCards = hotList.slice(0, 6)
+      const hotCardList = hotList
         .map((entry, idx) => {
           const series = videoLectures.find((s) => s.id === entry.id);
           if (!series) return "";
@@ -1193,7 +1201,12 @@
             </article>
           `;
         })
-        .join("");
+        .filter(Boolean);
+      const hotTotal = hotCardList.length;
+      const hotSlides = [];
+      for (let i = 0; i < hotCardList.length; i += 6) {
+        hotSlides.push(`<div class="cards-grid hot-marquee-grid">${hotCardList.slice(i, i + 6).join("")}</div>`);
+      }
 
       const nowHot = new Date();
       const isDdmHot = (ev) => (ev.organizer || "").includes("法鼓山");
@@ -1278,9 +1291,15 @@
         </section>
         <section class="hot-section">
           <div class="podcast-banner-box">
-            ${isEn() ? "<strong>Most Watched (Top 6)</strong>: The 6 most-viewed classic lectures on this platform." : L("<strong>全站熱門點閱榜（Top 6）</strong>：依本平台所收錄影音實際點閱人氣精選前 6 部經典講記。", "")}
+            ${isEn() ? "<strong>Most Viewed</strong>: Ranked by actual views of the lectures on this platform, six at a time, paging through the rankings." : L("<strong>全站熱門點閱榜</strong>：依本平台所收錄影音實際點閱人氣排序，一次呈現 6 部，依名次分頁輪播。", "")}
           </div>
-          <div class="cards-grid">${hotCards}</div>
+          ${renderMarquee("hot", hotSlides, L("全站熱門點閱榜", "Most Viewed"), {
+            prevLabel: L("上一頁", "Prev Page"),
+            nextLabel: L("下一頁", "Next Page"),
+            countText: (page) => isEn()
+              ? `Ranks ${page * 6 + 1}–${Math.min((page + 1) * 6, hotTotal)}`
+              : L(`第 ${page * 6 + 1}–${Math.min((page + 1) * 6, hotTotal)} 名`, "")
+          })}
         </section>
         ${lectureSlides.length ? `
         <section class="hot-section">

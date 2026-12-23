@@ -3767,3 +3767,7 @@ html[lang="en"] .mode-tab-btn{font-size:.92rem}
 .marquee-bar i{display:block;height:100%;width:0;background:var(--seal-red);border-radius:999px}
 @media(max-width:480px){.marquee-btn{padding:10px 12px;font-size:1rem}.marquee-count{min-width:44px}}
 @media(prefers-reduced-motion:reduce){.marquee-track{transition:none}}
+/* v4.0.7 點閱榜分頁跑馬燈：名次範圍計數較寬 */
+.marquee[data-marquee="hot"] .marquee-count{min-width:104px}
+.hot-marquee-grid{padding:2px}
+@media(max-width:480px){.marquee[data-marquee="hot"] .marquee-count{min-width:88px}}

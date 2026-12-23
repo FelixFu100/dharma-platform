@@ -5,8 +5,8 @@
       "tag": "進版",
       "tagEn": "Update",
       "type": "notice",
-      "text": "進版 v4.0.6：熱門頁改版（直播中獨立區、精選開示／系列講座／已直播結束跑馬燈、點閱榜 Top 6）、全站三語與手機版面自我審查修復",
-      "textEn": "v4.0.6: Hot page redesign (Live Now section; Featured Talks, Lecture Series and Recent Replays carousels; Most Watched Top 6) plus trilingual and mobile layout audit fixes",
+      "text": "進版 v4.0.7：熱門點閱榜改為跑馬燈，一次呈現 6 格、依名次分頁輪播（第 1–6 名、第 7–12 名…）",
+      "textEn": "v4.0.7: Most Viewed is now a carousel — six at a time, paging through the rankings (ranks 1–6, 7–12, and so on)",
       "targetView": "lectures"
     },
     {
