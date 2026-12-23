@@ -1585,7 +1585,9 @@
   function liveEventEnd(ev) {
     if (ev.endTime) return new Date(ev.endTime);
     const start = new Date(ev.startTime || Date.now());
-    return new Date(start.getTime() + (ev.durationMinutes || 120) * 60000);
+    // 時長只是估計窗：上限 7 小時，避免灌水的 durationMinutes 讓已結束直播還掛著直播中。
+    const mins = Math.min(ev.durationMinutes || 120, 420);
+    return new Date(start.getTime() + mins * 60000);
   }
 
   function liveEventStatus(ev, now) {

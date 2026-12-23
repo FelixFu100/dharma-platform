@@ -5,8 +5,8 @@
       "tag": "進版",
       "tagEn": "Update",
       "type": "notice",
-      "text": "進版 v4.0.8：直播補漏——新增香港佛光道場、台北道場與西來寺彌陀佛七等場次，共修排序改為依時間近到遠（同時間法鼓山優先）",
-      "textEn": "v4.0.8: Missing livestreams restored — Hong Kong Vihara, Taipei Vihara and Hsi Lai Temple Amitabha retreats added; Live hall now sorted by time, nearest first (Dharma Drum Mountain first on ties)",
+      "text": "進版 v4.0.8：直播補漏——新增香港佛光道場、台北道場與西來寺彌陀佛七等場次，共修排序改為依時間近到遠",
+      "textEn": "v4.0.8: Missing livestreams restored — Hong Kong Vihara, Taipei Vihara and Hsi Lai Temple Amitabha retreats added; Live hall now sorted by time, nearest first",
       "targetView": "live"
     },
     {

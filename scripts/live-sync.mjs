@@ -128,6 +128,8 @@ async function resolveStartTime(ev) {
   } else if (ev.isLiveNow) {
     ev.startTime = new Date().toISOString();
   }
+  const em = html.match(/"endTimestamp":"([^"]+)"/);
+  if (em) ev.endTime = new Date(em[1]).toISOString();
   delete ev.isLiveNow;
   return ev.startTime ? ev : null;
 }
@@ -148,7 +150,7 @@ async function isEmbeddable(ev) {
 
 function eventEnd(ev) {
   if (ev.endTime) return new Date(ev.endTime);
-  return new Date(new Date(ev.startTime).getTime() + (ev.durationMinutes || 120) * 60000);
+  return new Date(new Date(ev.startTime).getTime() + Math.min(ev.durationMinutes || 120, 420) * 60000);
 }
 
 // 每個單位最多 3 筆：優先最近的即將開始／直播中，其餘給最近結束的回放。
@@ -226,9 +228,12 @@ async function main() {
   // 已結束場次逐一確認回放仍可公開觀看；私人/已刪除影片直接移除，不留死連結。
   const playable = [];
   for (const ev of [...existing, ...newlyFound]) {
-    if (eventEnd(ev) <= now && /youtube\.com\/watch/.test(ev.url || "")) {
+    if (new Date(ev.startTime) <= now && /youtube\.com\/watch/.test(ev.url || "")) {
       const html = await fetchHtml(ev.url);
-      if (html.includes('"reason":"Private video"') || html.includes("這是私人影片")) {
+      // 已開始場次抓 YouTube 實際結束時間，結束後前端立刻撤下直播中，不靠估計時長。
+      const em = html.match(/"endTimestamp":"([^"]+)"/);
+      if (em && !ev.endTime) ev.endTime = new Date(em[1]).toISOString();
+      if (eventEnd(ev) <= now && (html.includes('"reason":"Private video"') || html.includes("這是私人影片"))) {
         console.log(`Removed unavailable replay: ${ev.title}`);
         continue;
       }
