@@ -590,6 +590,11 @@
     "法鼓山齋明寺": "Chai Ming Monastery (DDM)",
     "佛光山西來寺": "Fo Guang Shan Hsi Lai Temple (Los Angeles)",
     "馬來西亞佛光文教中心": "Fo Guang Shan Malaysia (PJFGS)",
+    "香港佛光道場": "Fo Guang Shan Hong Kong Vihara",
+    "法鼓山安和分院": "An Ho Branch (DDM)",
+    "法鼓山紫雲寺": "Tzu Yun Monastery (DDM)",
+    "法鼓山寶雲寺": "Pao Yun Monastery (DDM)",
+    "法鼓山新竹精舍": "Hsinchu Center (DDM)",
     "佛光山東禪寺": "Fo Guang Shan Dong Zen Temple (Malaysia)"
   };
   function liveOrgName(ev) {
@@ -643,6 +648,14 @@
       ["三時繫念", "Three Periods of Amitabha Recitation"],
       ["線上共修", "Online Group Practice"],
       ["彌陀法會", "Amitabha Dharma Service"],
+      ["金剛寶懺", "Diamond Repentance Ceremony"],
+      ["念佛共修", "Buddha Recitation Group Practice"],
+      ["地藏法會", "Ksitigarbha Dharma Service"],
+      ["金剛經共修", "Diamond Sutra Group Practice"],
+      ["華嚴經共修", "Avatamsaka Sutra Group Practice"],
+      ["三昧水懺法會", "Samadhi Water Repentance Ceremony"],
+      ["佛陀成道紀念日法會", "Buddha's Enlightenment Day Ceremony"],
+      ["香港佛光道場", "Fo Guang Shan Hong Kong Vihara"],
       ["西來寺", "Hsi Lai Temple"],
       ["佛光山金光明寺", "Jin Guang Ming Temple"],
       ["佛光山桃園講堂", "Taoyuan Lecture Hall"],
@@ -678,7 +691,11 @@
         if (status === "live") return true;
         return status === "upcoming" && sameDay(new Date(ev.startTime));
       })
-      .sort((a, b) => new Date(a.startTime) - new Date(b.startTime))
+      .sort((a, b) => {
+        const rank = (ev) => (liveEventStatus(ev, now) === "live" ? 0 : 1);
+        const isDdmAnn = (ev) => ((ev.organizer || "").includes("法鼓山") ? 1 : 0);
+        return (rank(a) - rank(b)) || (new Date(a.startTime) - new Date(b.startTime)) || (isDdmAnn(b) - isDdmAnn(a));
+      })
       .map((ev) => {
         const status = liveEventStatus(ev, now);
         const hhmm = formatLiveTime(ev.startTime).slice(-5);
@@ -1209,13 +1226,13 @@
       }
 
       const nowHot = new Date();
-      const isDdmHot = (ev) => (ev.organizer || "").includes("法鼓山");
+      const isDdmHot = (ev) => ((ev.organizer || "").includes("法鼓山") ? 1 : 0);
       const liveNowList = (appState.liveEvents || [])
         .filter((ev) => liveEventStatus(ev, nowHot) === "live")
-        .sort((a, b) => (isDdmHot(b) - isDdmHot(a)) || (new Date(a.startTime) - new Date(b.startTime)));
+        .sort((a, b) => (new Date(a.startTime) - new Date(b.startTime)) || (isDdmHot(b) - isDdmHot(a)));
       const endedRecent = (appState.liveEvents || [])
         .filter((ev) => liveEventStatus(ev, nowHot) === "ended")
-        .sort((a, b) => new Date(b.startTime) - new Date(a.startTime))
+        .sort((a, b) => (new Date(b.startTime) - new Date(a.startTime)) || (isDdmHot(b) - isDdmHot(a)))
         .slice(0, 10);
       const livePinCards = liveNowList
         .map((ev) => `
@@ -1754,13 +1771,13 @@
       selected.push(...upcoming.slice(0, 3), ...ended.slice(0, Math.max(0, 3 - Math.min(upcoming.length, 3))));
     });
 
-    const isDdm = (ev) => (ev.organizer || "").includes("法鼓山");
+    const isDdm = (ev) => ((ev.organizer || "").includes("法鼓山") ? 1 : 0);
     const upcomingList = selected
       .filter((ev) => liveEventStatus(ev, now) !== "ended")
-      .sort((a, b) => (isDdm(b) - isDdm(a)) || (new Date(a.startTime) - new Date(b.startTime)));
+      .sort((a, b) => (new Date(a.startTime) - new Date(b.startTime)) || (isDdm(b) - isDdm(a)));
     const endedList = selected
       .filter((ev) => liveEventStatus(ev, now) === "ended")
-      .sort((a, b) => (isDdm(b) - isDdm(a)) || (new Date(b.startTime) - new Date(a.startTime)));
+      .sort((a, b) => (new Date(b.startTime) - new Date(a.startTime)) || (isDdm(b) - isDdm(a)));
 
     const renderCard = (ev) => {
       const status = liveEventStatus(ev, now);

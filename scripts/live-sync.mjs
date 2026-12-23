@@ -24,12 +24,18 @@ const CHANNELS = [
   { unit: "法鼓山齋明寺", streamsUrl: "https://www.youtube.com/@%E6%B3%95%E9%BC%93%E5%B1%B1%E9%BD%8B%E6%98%8E%E5%AF%BA-j9t/streams" },
   { unit: "法鼓山安和分院", streamsUrl: "https://www.youtube.com/@%E5%AE%89%E5%92%8C%E7%9B%B4%E6%92%AD/streams" },
   { unit: "法鼓山紫雲寺", streamsUrl: "https://www.youtube.com/@%E6%B3%95%E9%BC%93%E5%B1%B1%E7%B4%AB%E9%9B%B2%E5%AF%BA-d5f/streams" },
-  { unit: "法鼓山寶雲寺", streamsUrl: "https://www.youtube.com/@ddmtaiching_gongxiu/streams" }
+  { unit: "法鼓山寶雲寺", streamsUrl: "https://www.youtube.com/@ddmtaiching_gongxiu/streams" },
+  // 2026-12-23 felix 指出漏網後驗證新增：香港佛光道場官方頻道（官網 fgshk.org.hk 自述 YouTube @hkfgv，
+  // 影片 oEmbed author_url 反查一致）；彌陀佛七整串因不在掃描清單而全漏。
+  { unit: "香港佛光道場", streamsUrl: "https://www.youtube.com/@hkfgv/streams" },
+  // 2026-12-23 稽核新增：法鼓山新竹精舍官方頻道（12/6 大悲懺直播回放驗證頻道存在，
+  // 目前無排程，先納入掃描等未來場次）。台南分院 12/19 大悲懺回放 oEmbed 403 禁止嵌入，未加。
+  { unit: "法鼓山新竹精舍", streamsUrl: "https://www.youtube.com/@hcDDM/streams" }
 ];
 
 // v4.0.6: normalize known Simplified terms in synced titles to Traditional,
 // so e.g. 马来西亚佛光文教中心 never re-enters the Traditional interface.
-const S2T_TERMS = [["马来西亚","馬來西亞"],["佛光文教中心","佛光文教中心"],["禅净共修","禪淨共修"],["弥陀","彌陀"],["法会","法會"],["讲座","講座"],["开示","開示"],["师父","師父"],["法师","法師"],["继程","繼程"],["编辑","編輯"],["录影","錄影"],["诵经","誦經"],["净土","淨土"],["决疑","決疑"],["论","論"],["复","復"],["从","從"],["撷录","擷錄"],["个","個"],["确","確"],["禅","禪"],["师","師"],["辑","輯"],["录","錄"],["诵","誦"],["编","編"],["净","淨"],["决","決"]];
+const S2T_TERMS = [["金 刚 宝 忏","金剛寶懺"],["金刚宝忏","金剛寶懺"],["缐上共修","線上共修"],["缐上","線上"],["马来西亚","馬來西亞"],["佛光文教中心","佛光文教中心"],["禅净共修","禪淨共修"],["弥陀","彌陀"],["法会","法會"],["讲座","講座"],["开示","開示"],["师父","師父"],["法师","法師"],["继程","繼程"],["编辑","編輯"],["录影","錄影"],["诵经","誦經"],["净土","淨土"],["决疑","決疑"],["论","論"],["复","復"],["从","從"],["撷录","擷錄"],["个","個"],["确","確"],["禅","禪"],["师","師"],["辑","輯"],["录","錄"],["诵","誦"],["编","編"],["净","淨"],["决","決"],["刚","剛"],["宝","寶"],["忏","懺"]];
 function toTraditionalTitle(t) { let out = String(t || ""); for (const [a,b] of S2T_TERMS) out = out.split(a).join(b); return out; }
 
 const UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36";
@@ -80,7 +86,13 @@ function extractScheduledStreams(html, unit) {
         const title = toTraditionalTitle((md?.title?.content || "").trim());
         const mdText = JSON.stringify(md || {});
         const isLiveNow = JSON.stringify(lv).includes('"LIVE"');
-        if (title && (mdText.includes("預定") || isLiveNow)) {
+        // 首播（premiere）也是排程共修（如寶雲寺每日法華一刻鐘），一併視為排程候選；
+        // 但只收 14 天內者（見 main），避免頻道頁只露出遠期首播時誤導「下一場」。
+        const isPremiere = mdText.includes("首播");
+        // 已結束回放：metadata 含「直播時間：x 前」。頻道頁在排程之後依最近結束排序，
+        // 用來回補同步時機錯過的場次（漏了不再永遠漏）。
+        const isEnded = !isLiveNow && mdText.includes("直播時間");
+        if (title && (mdText.includes("預定") || isLiveNow || isPremiere || isEnded)) {
           found.push({
             id: `yt-live-${lv.contentId}`,
             title,
@@ -88,6 +100,8 @@ function extractScheduledStreams(html, unit) {
             platform: "youtube",
             startTime: null,
             isLiveNow,
+            isPremiere: isPremiere && !isLiveNow,
+            isEnded,
             durationMinutes: 120,
             url: `https://www.youtube.com/watch?v=${lv.contentId}`,
             channel: "",
@@ -116,6 +130,20 @@ async function resolveStartTime(ev) {
   }
   delete ev.isLiveNow;
   return ev.startTime ? ev : null;
+}
+
+// 站內必須能嵌入播放：oEmbed 對禁止嵌入／私人影片回 401/403，查到即不收錄。
+// 網路錯誤時不誤殺（回 true，交由回放公開檢查與人工稽核）。
+async function isEmbeddable(ev) {
+  try {
+    const res = await fetch(
+      `https://www.youtube.com/oembed?url=${encodeURIComponent(ev.url)}&format=json`,
+      { headers: { "User-Agent": UA } }
+    );
+    return res.ok;
+  } catch {
+    return true;
+  }
 }
 
 function eventEnd(ev) {
@@ -153,18 +181,44 @@ async function main() {
   const knownIds = new Set(existing.map((e) => videoIdOf(e.url)).filter(Boolean));
   const newlyFound = [];
 
+  const nowMs = Date.now();
   for (const ch of CHANNELS) {
     const html = await fetchHtml(ch.streamsUrl);
-    // 每頻道最多驗證 8 場排程，避免遠期場次大量抓取；capPerUnit 最終每單位留 3 筆。
-    const candidates = extractScheduledStreams(html, ch.unit)
-      .filter((s) => !knownIds.has(videoIdOf(s.url)))
-      .slice(0, 8);
-    for (const s of candidates) {
+    const all = extractScheduledStreams(html, ch.unit)
+      .filter((s) => !knownIds.has(videoIdOf(s.url)));
+    // 關鍵修正（2026-12-23 台北道場佛七漏網根因）：頻道「直播」頁排序是
+    // 最遠的排程在最前面、最近的在最後面。舊邏輯只驗證頁面順序前 8 筆，
+    // 排程多的頻道（如台北道場同時排到 1 月底）最近場次永遠排不進前 8。
+    // 改為：全部候選先驗證開始時間，依開始時間由近到遠取最近 6 場。
+    const upcoming = all.filter((s) => !s.isEnded);
+    const resolvedUpcoming = [];
+    for (const s of upcoming) {
       const resolved = await resolveStartTime(s);
-      if (resolved) {
-        knownIds.add(videoIdOf(s.url));
-        newlyFound.push(resolved);
-      }
+      if (!resolved) continue;
+      // 首播只收 14 天內，避免只露出遠期首播的頻道誤導下一場時間。
+      if (resolved.isPremiere && new Date(resolved.startTime).getTime() > nowMs + 14 * 86400000) continue;
+      delete resolved.isPremiere;
+      delete resolved.isEnded;
+      resolvedUpcoming.push(resolved);
+    }
+    resolvedUpcoming.sort((a, b) => new Date(a.startTime) - new Date(b.startTime));
+    for (const s of resolvedUpcoming.slice(0, 6)) {
+      if (!(await isEmbeddable(s))) continue;
+      knownIds.add(videoIdOf(s.url));
+      newlyFound.push(s);
+    }
+    // 回補最近結束的回放（頁面順序即最近結束在前，取前 3 場驗證）：
+    // 同步時機（每日兩次）錯過的直播，結束後仍能進回放區，不再永遠漏。
+    // 只收 14 天內結束、回放公開（下方 playable 檢查）且可嵌入者。
+    for (const s of all.filter((x) => x.isEnded).slice(0, 3)) {
+      const resolved = await resolveStartTime(s);
+      if (!resolved) continue;
+      delete resolved.isPremiere;
+      delete resolved.isEnded;
+      if (new Date(resolved.startTime).getTime() < nowMs - 14 * 86400000) continue;
+      if (!(await isEmbeddable(resolved))) continue;
+      knownIds.add(videoIdOf(resolved.url));
+      newlyFound.push(resolved);
     }
   }
 

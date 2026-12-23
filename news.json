@@ -1,13 +1,13 @@
 {
-  "updatedAt": "2026-12-23T08:30:00+08:00",
+  "updatedAt": "2026-12-23T21:05:00+08:00",
   "items": [
     {
       "tag": "進版",
       "tagEn": "Update",
       "type": "notice",
-      "text": "進版 v4.0.7：熱門點閱榜改為跑馬燈，一次呈現 6 格、依名次分頁輪播（第 1–6 名、第 7–12 名…）",
-      "textEn": "v4.0.7: Most Viewed is now a carousel — six at a time, paging through the rankings (ranks 1–6, 7–12, and so on)",
-      "targetView": "lectures"
+      "text": "進版 v4.0.8：直播補漏——新增香港佛光道場、台北道場與西來寺彌陀佛七等場次，共修排序改為依時間近到遠（同時間法鼓山優先）",
+      "textEn": "v4.0.8: Missing livestreams restored — Hong Kong Vihara, Taipei Vihara and Hsi Lai Temple Amitabha retreats added; Live hall now sorted by time, nearest first (Dharma Drum Mountain first on ties)",
+      "targetView": "live"
     },
     {
       "tag": "新片",
