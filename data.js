@@ -3337,7 +3337,7 @@ window.DHARMA_DATA = {
       description: "精選自誠法師長篇專題佛學講座與修心對談，從無常、欲望、生死到佛號與去我執，溫暖陪伴大眾安定身心。",
       episodes: [
         { title: "在不安的時代，安定自己的心（加拿大靈巖山寺佛學講座）", videoId: "K0qAsQjKETE", duration: "2:23:55", channel: "加拿大靈巖山寺" },
-        { title: "人生無常，如何安住自己的心？談修心、欲望與生死", videoId: "-Am1UHbwf1Q", duration: "1:01:50", channel: "有个编辑部" },
+        { title: "人生無常，如何安住自己的心？談修心、欲望與生死", videoId: "-Am1UHbwf1Q", duration: "1:01:50", channel: "有個編輯部" },
         { title: "齋天壇場儀軌探討（淨土院專題講解）", videoId: "1ilC2FOUEkI", duration: "2:34:26", channel: "淨土院" },
         { title: "自誠大和尚說故事（加拿大靈巖山寺）", videoId: "T32uY5hCv94", duration: "1:18:05", channel: "加拿大靈巖山寺" },
         { title: "佛號裡，藏著成佛的路（淨土院談佛法）", videoId: "OnvwxlUBnLw", duration: "11:17", channel: "自誠法師談佛法" },

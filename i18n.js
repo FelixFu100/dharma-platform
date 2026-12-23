@@ -18,13 +18,42 @@
     }
   }
 
+  // v4.0.6: missing-char supplement + word-level conversion (char map alone
+  // produced errors like 祖师着作 / 计画 / 关螢幕)
+  const T2S_EXTRA = {"礎":"础","螢":"萤","佈":"布","運":"运","響":"响","惱":"恼","詰":"诘","勝":"胜","訶":"诃","巖":"岩","簷":"檐","樓":"楼","唄":"呗","暉":"晖","廬":"庐","悅":"悦","籟":"籁","礙":"碍","盞":"盏","粵":"粤","迴":"回","臺":"台","簫":"箫","鷲":"鹫","詮":"诠","諍":"诤","祕":"秘","曇":"昙","鸞":"鸾","係":"系","囑":"嘱","鉅":"巨","紓":"纾","崗":"岗","膩":"腻","縷":"缕","惡":"恶","盜":"盗","繫":"系","憤":"愤","劃":"划","妝":"妆","恆":"恒","槓":"杠","駒":"驹","綢":"绸","箋":"笺","勳":"勋","暈":"晕","囂":"嚣","姍":"姗","瑋":"玮","鍾":"钟","啓":"启","証":"证","罣":"挂","牠":"它","妳":"你","敗":"败","儉":"俭","鍊":"炼","佔":"占","嚐":"尝","恥":"耻","喫":"吃","闆":"板","羨":"羡","撿":"捡","墊":"垫","樸":"朴","撓":"挠","榮":"荣","遊":"游","纏":"缠","擷":"撷","摺":"折","乾":"干","藉":"借","覆":"覆","沈":"沈"};
+  Object.assign(T2S_MAP, T2S_EXTRA);
+  delete T2S_MAP["著"]; // 著作/著名 keep 著 in Simplified; only 著急/著涼 take 着 (word layer)
+  delete T2S_MAP["乾"]; // 乾隆/乾坤 keep 乾; 乾燥/乾淨 handled by word layer
+  delete T2S_MAP["藉"];
+  const T2S_WORDS = [
+    ["著作","著作"],["著名","著名"],["顯著","显著"],["著者","著者"],["著述","著述"],["執著","执著"],
+    ["著急","着急"],["著涼","着凉"],["計畫","计划"],["計劃","计划"],["規劃","规划"],["劃分","划分"],["劃定","划定"],
+    ["乾燥","干燥"],["乾淨","干净"],["乾杯","干杯"],["藉口","借口"],["覆蓋","覆盖"],
+    ["螢幕","屏幕"],["主畫面","主屏幕"],["軟體","软件"],["網路","网络"],["檔案","文件"],["滑鼠","鼠标"],
+    ["品質","质量"],["水準","水平"],["透過","通过"],["支援","支持"],["資訊","信息"],["伺服器","服务器"],
+    ["帳號","账号"],["登入","登录"],["訊息","信息"],["音檔","音频"],["播放清單","播放列表"],["視窗","窗口"],
+    ["捲動","滚动"],["備份","备份"],["匯出","导出"],["匯入","导入"],["連結","链接"],["點選","点击"],
+    ["預設","默认"],["設定","设置"],["介面","界面"],["搜尋","搜索"],["檢視","查看"],["儲存","保存"],
+    ["線上","在线"],["捷徑","快捷方式"],["截圖","截图"],["圓滿","圆满"],["台灣","台湾"]
+  ];
+
   function toSimplified(text) {
     if (!text) return "";
+    let s = String(text);
+    const held = [];
+    T2S_WORDS.forEach(([zh, simp]) => {
+      if (s.includes(zh)) {
+        const token = "\uE000" + held.length + "\uE001";
+        held.push(simp);
+        s = s.split(zh).join(token);
+      }
+    });
     let out = "";
-    for (let i = 0; i < text.length; i++) {
-      const ch = text[i];
+    for (let i = 0; i < s.length; i++) {
+      const ch = s[i];
       out += T2S_MAP[ch] || ch;
     }
+    held.forEach((simp, i) => { out = out.split("\uE000" + i + "\uE001").join(simp); });
     return out;
   }
 
@@ -111,8 +140,6 @@
       footerNote: "影音與純音均連結自各弘法道場公開頻道，版權歸原道場所有；本平台不蒐集個人資料，紀錄皆存於您的裝置。如有版權異議請來信聯繫，將立即配合下架。",
       footerSeal: "寬證",
       footerCredit: "發心整理與設計：寬證（Felix）　｜　聯繫窗口：<a href=\"mailto:yusiang.felix@gmail.com\">yusiang.felix@gmail.com</a>",
-      footerFeedback: "若您在使用操作上有任何優化建議，或有推薦收錄的正信佛法頻道，誠摯歡迎來信分享，讓這座法海津梁更加圓滿。",
-      footerCopyrightNotice: "© 法海讲经阁　内容仅供个人修学，转载请注明出处",
       toastLang: "已切換為繁體中文"
     },
     "en": {
@@ -174,10 +201,10 @@
       fmtVideo: "Video Edition",
       tileNianfo: "Nianfo",
       tileMantra: "Mantras",
-      tileMorning: "Morning/Evening",
-      tilePuja: "Group Practice",
+      tileMorning: "Chants",
+      tilePuja: "Repentance",
       tileMeditation: "Meditation",
-      tileMusic: "Zen Music",
+      tileMusic: "Music",
       podBanner: "<strong>Native Audio Podcasts</strong>: Background & screen-off playback ready, with single-track loop, volume control, and sleep timer.",
       podScopeLectures: "Dharma Talks",
       podScopePractice: "Daily Chants",
@@ -238,9 +265,11 @@
         if (converted !== orig) node.nodeValue = converted;
       }
     }
-    root.querySelectorAll("input[placeholder], textarea[placeholder]").forEach((el) => {
-      const ph = el.getAttribute("placeholder");
-      if (ph) el.setAttribute("placeholder", toSimplified(ph));
+    root.querySelectorAll("[placeholder], [title], [aria-label], [alt]").forEach((el) => {
+      ["placeholder", "title", "aria-label", "alt"].forEach((attr) => {
+        const v = el.getAttribute(attr);
+        if (v) { const c = toSimplified(v); if (c !== v) el.setAttribute(attr, c); }
+      });
     });
   }
 

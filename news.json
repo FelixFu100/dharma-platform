@@ -1,22 +1,28 @@
 {
-  "updatedAt": "2026-12-23T00:54:33+08:00",
+  "updatedAt": "2026-12-23T08:30:00+08:00",
   "items": [
     {
       "tag": "進版",
+      "tagEn": "Update",
       "type": "notice",
-      "text": "進版 v4.0.4：五入口改版（聞法／藏經／共修／修持／我的）、修持分類重新規劃、直播同步擴充15頻道、AI英文字幕《情緒》",
+      "text": "進版 v4.0.6：熱門頁改版（直播中獨立區、精選開示／系列講座／已直播結束跑馬燈、點閱榜 Top 6）、全站三語與手機版面自我審查修復",
+      "textEn": "v4.0.6: Hot page redesign (Live Now section; Featured Talks, Lecture Series and Recent Replays carousels; Most Watched Top 6) plus trilingual and mobile layout audit fixes",
       "targetView": "lectures"
     },
     {
       "tag": "新片",
+      "tagEn": "New",
       "type": "new",
       "text": "果慨法師系列上線：天台心鑰、法華三昧懺儀、大悲懺法等10系列60集",
+      "textEn": "Ven. Guo Kai series now available: 10 series, 60 episodes",
       "targetView": "lectures"
     },
     {
       "tag": "進版",
+      "tagEn": "Update",
       "type": "notice",
-      "text": "進版 v4.0：電子藏經閣上線，63部經典分類搜尋、講經影音整合",
+      "text": "電子藏經閣上線，63部經典分類搜尋、講經影音整合",
+      "textEn": "Digital Buddhist Library: 63 classics with categories, search and related lectures",
       "targetView": "library"
     }
   ]

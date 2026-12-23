@@ -27,6 +27,11 @@ const CHANNELS = [
   { unit: "法鼓山寶雲寺", streamsUrl: "https://www.youtube.com/@ddmtaiching_gongxiu/streams" }
 ];
 
+// v4.0.6: normalize known Simplified terms in synced titles to Traditional,
+// so e.g. 马来西亚佛光文教中心 never re-enters the Traditional interface.
+const S2T_TERMS = [["马来西亚","馬來西亞"],["佛光文教中心","佛光文教中心"],["禅净共修","禪淨共修"],["弥陀","彌陀"],["法会","法會"],["讲座","講座"],["开示","開示"],["师父","師父"],["法师","法師"],["继程","繼程"],["编辑","編輯"],["录影","錄影"],["诵经","誦經"],["净土","淨土"],["决疑","決疑"],["论","論"],["复","復"],["从","從"],["撷录","擷錄"],["个","個"],["确","確"],["禅","禪"],["师","師"],["辑","輯"],["录","錄"],["诵","誦"],["编","編"],["净","淨"],["决","決"]];
+function toTraditionalTitle(t) { let out = String(t || ""); for (const [a,b] of S2T_TERMS) out = out.split(a).join(b); return out; }
+
 const UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36";
 
 async function fetchHtml(url) {
@@ -49,7 +54,7 @@ function extractScheduledStreams(html, unit) {
       if (!obj || typeof obj !== "object") return;
       const v = obj.videoRenderer;
       if (v && v.videoId) {
-        const title = (v.title?.runs || []).map((x) => x.text).join("").trim();
+        const title = toTraditionalTitle((v.title?.runs || []).map((x) => x.text).join("").trim());
         const upcoming = v.upcomingEventData?.startTime;
         const isLiveNow = JSON.stringify(v.badges || []).includes('"LIVE"');
         if (title && (upcoming || isLiveNow)) {
@@ -61,7 +66,7 @@ function extractScheduledStreams(html, unit) {
             startTime: upcoming ? new Date(Number(upcoming) * 1000).toISOString() : new Date().toISOString(),
             durationMinutes: 120,
             url: `https://www.youtube.com/watch?v=${v.videoId}`,
-            channel: unit,
+            channel: "",
             description: `${unit}官方 YouTube 直播場次（自動同步）。`,
             autoSynced: true
           });
@@ -72,7 +77,7 @@ function extractScheduledStreams(html, unit) {
       const lv = obj.lockupViewModel;
       if (lv && lv.contentId) {
         const md = lv.metadata?.lockupMetadataViewModel;
-        const title = (md?.title?.content || "").trim();
+        const title = toTraditionalTitle((md?.title?.content || "").trim());
         const mdText = JSON.stringify(md || {});
         const isLiveNow = JSON.stringify(lv).includes('"LIVE"');
         if (title && (mdText.includes("預定") || isLiveNow)) {
@@ -85,7 +90,7 @@ function extractScheduledStreams(html, unit) {
             isLiveNow,
             durationMinutes: 120,
             url: `https://www.youtube.com/watch?v=${lv.contentId}`,
-            channel: unit,
+            channel: "",
             description: `${unit}官方 YouTube 直播場次（自動同步）。`,
             autoSynced: true
           });

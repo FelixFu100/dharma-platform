@@ -20,37 +20,37 @@ window.DHARMA_PODCASTS = [
     "description": "繼程法師談面對困境、轉負面為正面與盡心盡力。",
     "episodes": [
       {
-        "title": "《禅心修慧》EP 1 第一辑：面对困境的智慧 - 转被动为主动 | 继程法师著",
+        "title": "《禪心修慧》EP 1 第一輯：面對困境的智慧 - 轉被動為主動 | 繼程法師著",
         "audioUrl": "https://anchor.fm/s/1113b2a9c/podcast/play/118746901/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-3-20%2F422455183-44100-2-e57b1f4a167d4.m4a",
         "duration": "00:17:23"
       },
       {
-        "title": "《禅心修慧》EP 2 第一辑：面对困境的智慧 - 口中留德，德留后世 | 继程法师著",
+        "title": "《禪心修慧》EP 2 第一輯：面對困境的智慧 - 口中留德，德留後世 | 繼程法師著",
         "audioUrl": "https://anchor.fm/s/1113b2a9c/podcast/play/121003295/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-5-4%2F425506347-44100-2-1b919b56c4634.m4a",
         "duration": "00:08:39"
       },
       {
-        "title": "《禅心修慧》EP 3 第一辑：面对困境的智慧 - 转负面为正面 | 继程法师著",
+        "title": "《禪心修慧》EP 3 第一輯：面對困境的智慧 - 轉負面為正面 | 繼程法師著",
         "audioUrl": "https://anchor.fm/s/1113b2a9c/podcast/play/122508530/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-6-7%2F427520122-44100-2-36154b8c9a505.m4a",
         "duration": "00:12:54"
       },
       {
-        "title": "《禅心修慧》EP4 第一辑：面对困境的智慧 - 谁也别想活着离开 | 继程法师著",
+        "title": "《禪心修慧》EP4 第一輯：面對困境的智慧 - 誰也別想活著離開 | 繼程法師著",
         "audioUrl": "https://anchor.fm/s/1113b2a9c/podcast/play/123916905/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-7-8%2F429451636-44100-2-1f74dd31bb0c7.m4a",
         "duration": "00:14:19"
       },
       {
-        "title": "《禅心修慧》EP 5 第一辑：面对困境的智慧 - 愿消三障诸烦恼 | 继程法师著",
+        "title": "《禪心修慧》EP 5 第一輯：面對困境的智慧 - 願消三障諸煩惱 | 繼程法師著",
         "audioUrl": "https://anchor.fm/s/1113b2a9c/podcast/play/125384750/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-8-8%2F431426491-44100-2-71aa775a34f2.m4a",
         "duration": "00:13:33"
       },
       {
-        "title": "《禅心修慧》EP 6 第一辑：面对困境的智慧 ‑ 信仰的力量 | 继程法师著",
+        "title": "《禪心修慧》EP 6 第一輯：面對困境的智慧 ‑ 信仰的力量 | 繼程法師著",
         "audioUrl": "https://anchor.fm/s/1113b2a9c/podcast/play/126334874/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-8-26%2F432702332-44100-2-3ad08abfaa86a.m4a",
         "duration": "00:12:04"
       },
       {
-        "title": "《禅心修慧》EP 7 第一辑：面对困境的智慧 ‑ 尽心尽力 | 继程法师著",
+        "title": "《禪心修慧》EP 7 第一輯：面對困境的智慧 ‑ 盡心盡力 | 繼程法師著",
         "audioUrl": "https://anchor.fm/s/1113b2a9c/podcast/play/129080359/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-10-9%2F1687b92e-4d15-5b7f-5745-20813a3cb966.mp3",
         "duration": "00:15:15"
       }
@@ -5504,222 +5504,222 @@ window.DHARMA_PODCASTS = [
     "description": "恭誦印光大師法語精華，老實念佛、敦倫盡分。",
     "episodes": [
       {
-        "title": "第01集｜《印光大师全集撷录》｜景从居士恭诵",
+        "title": "第01集｜《印光大師全集擷錄》｜景從居士恭誦",
         "audioUrl": "https://anchor.fm/s/112d1aef8/podcast/play/120406090/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-4-22%2Fb707e058-03af-e849-984f-7f5b34587f8d.m4a",
         "duration": "00:34:28"
       },
       {
-        "title": "第02集｜《印光大师全集撷录》｜景从居士恭诵",
+        "title": "第02集｜《印光大師全集擷錄》｜景從居士恭誦",
         "audioUrl": "https://anchor.fm/s/112d1aef8/podcast/play/120406345/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-4-22%2F4fa72b81-774d-e253-d20a-6e09c3a269ee.mp3",
         "duration": "00:30:37"
       },
       {
-        "title": "第03集｜《印光大师全集撷录》｜景从居士恭诵",
+        "title": "第03集｜《印光大師全集擷錄》｜景從居士恭誦",
         "audioUrl": "https://anchor.fm/s/112d1aef8/podcast/play/120406512/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-4-22%2F6b1da60a-3f8e-ae3b-64da-d2b8cd296e2a.mp3",
         "duration": "00:31:49"
       },
       {
-        "title": "第04集｜《印光大师全集撷录》｜景从居士恭诵",
+        "title": "第04集｜《印光大師全集擷錄》｜景從居士恭誦",
         "audioUrl": "https://anchor.fm/s/112d1aef8/podcast/play/120406562/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-4-22%2F5c0a11f3-f0be-d9ea-0a30-523bcd6cd15f.m4a",
         "duration": "00:31:11"
       },
       {
-        "title": "第05集｜《印光大师全集撷录》｜景从居士恭诵",
+        "title": "第05集｜《印光大師全集擷錄》｜景從居士恭誦",
         "audioUrl": "https://anchor.fm/s/112d1aef8/podcast/play/120406629/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-4-22%2F87d0bceb-e3ae-22b2-fcde-0ab93dae25dd.mp3",
         "duration": "00:32:26"
       },
       {
-        "title": "第06集｜《印光大师全集撷录》｜景从居士恭诵",
+        "title": "第06集｜《印光大師全集擷錄》｜景從居士恭誦",
         "audioUrl": "https://anchor.fm/s/112d1aef8/podcast/play/120406663/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-4-22%2F64a385bd-ea54-3250-3e84-9a3c952f5ed4.mp3",
         "duration": "00:35:22"
       },
       {
-        "title": "第07集｜《印光大师全集撷录》｜景从居士恭诵",
+        "title": "第07集｜《印光大師全集擷錄》｜景從居士恭誦",
         "audioUrl": "https://anchor.fm/s/112d1aef8/podcast/play/120413917/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-4-23%2Fbfd23b78-4b14-8009-dbaa-8fe6da06c2dc.mp3",
         "duration": "00:37:18"
       },
       {
-        "title": "第08集｜《印光大师全集撷录》｜景从居士恭诵",
+        "title": "第08集｜《印光大師全集擷錄》｜景從居士恭誦",
         "audioUrl": "https://anchor.fm/s/112d1aef8/podcast/play/120413937/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-4-23%2F1815cefb-f4ea-da7b-4ee7-9c699072bf1d.m4a",
         "duration": "00:30:00"
       },
       {
-        "title": "第09集｜《印光大师全集撷录》｜景从居士恭诵",
+        "title": "第09集｜《印光大師全集擷錄》｜景從居士恭誦",
         "audioUrl": "https://anchor.fm/s/112d1aef8/podcast/play/120414038/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-4-23%2F53bd18d9-dd03-83c0-f348-af6633109f43.mp3",
         "duration": "00:31:39"
       },
       {
-        "title": "第10集｜《印光大师全集撷录》｜景从居士恭诵",
+        "title": "第10集｜《印光大師全集擷錄》｜景從居士恭誦",
         "audioUrl": "https://anchor.fm/s/112d1aef8/podcast/play/120414060/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-4-23%2F1554a391-fdd8-ff6d-901c-4b8cf7933d4a.mp3",
         "duration": "00:34:27"
       },
       {
-        "title": "第11集｜《印光大师全集撷录》｜景从居士恭诵",
+        "title": "第11集｜《印光大師全集擷錄》｜景從居士恭誦",
         "audioUrl": "https://anchor.fm/s/112d1aef8/podcast/play/120414097/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-4-23%2Fc63e3db1-8f21-4cad-cc2e-57a8793e24c2.mp3",
         "duration": "00:32:36"
       },
       {
-        "title": "第12集｜《印光大师全集撷录》｜景从居士恭诵",
+        "title": "第12集｜《印光大師全集擷錄》｜景從居士恭誦",
         "audioUrl": "https://anchor.fm/s/112d1aef8/podcast/play/120414112/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-4-23%2F7d0eb5c9-f0fb-378f-89f0-f0b4e9ba8c59.mp3",
         "duration": "00:40:07"
       },
       {
-        "title": "第13集｜《印光大师全集撷录》·净土决疑论｜景从居士恭诵",
+        "title": "第13集｜《印光大師全集擷錄》·淨土決疑論｜景從居士恭誦",
         "audioUrl": "https://anchor.fm/s/112d1aef8/podcast/play/120414138/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-4-23%2Fb95ff4c5-980c-9d72-21c1-810c6ff1c5a5.mp3",
         "duration": "00:15:38"
       },
       {
-        "title": "第14集｜《印光大师全集撷录》·宗教不宜混滥论｜景从居士恭诵",
+        "title": "第14集｜《印光大師全集擷錄》·宗教不宜混濫論｜景從居士恭誦",
         "audioUrl": "https://anchor.fm/s/112d1aef8/podcast/play/120414166/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-4-23%2F264367ca-ae47-2010-23b8-e108ac97dd4b.mp3",
         "duration": "00:17:49"
       },
       {
-        "title": "第15集｜《印光大师全集撷录》｜景从居士恭诵",
+        "title": "第15集｜《印光大師全集擷錄》｜景從居士恭誦",
         "audioUrl": "https://anchor.fm/s/112d1aef8/podcast/play/120414179/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-4-23%2F59fcbe8e-4699-78b1-35ce-6e1f99d4cbf1.mp3",
         "duration": "00:25:15"
       },
       {
-        "title": "第16集｜《印光大师全集撷录》｜景从居士恭诵",
+        "title": "第16集｜《印光大師全集擷錄》｜景從居士恭誦",
         "audioUrl": "https://anchor.fm/s/112d1aef8/podcast/play/120414194/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-4-23%2F99a79acf-9afe-91d8-dfb9-3e81f5190834.mp3",
         "duration": "00:15:03"
       },
       {
-        "title": "第17集｜《印光大师全集撷录》｜景从居士恭诵",
+        "title": "第17集｜《印光大師全集擷錄》｜景從居士恭誦",
         "audioUrl": "https://anchor.fm/s/112d1aef8/podcast/play/120414211/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-4-23%2F74d893ad-c6e5-48a9-024e-84a339af2287.mp3",
         "duration": "00:35:31"
       },
       {
-        "title": "第18集｜《印光大师全集撷录》｜景从居士恭诵",
+        "title": "第18集｜《印光大師全集擷錄》｜景從居士恭誦",
         "audioUrl": "https://anchor.fm/s/112d1aef8/podcast/play/120414228/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-4-23%2Fd2cc2f5c-3cbe-8f04-f5a9-b629b3b4b416.mp3",
         "duration": "00:33:05"
       },
       {
-        "title": "第19集｜《印光大师全集撷录》｜景从居士恭诵",
+        "title": "第19集｜《印光大師全集擷錄》｜景從居士恭誦",
         "audioUrl": "https://anchor.fm/s/112d1aef8/podcast/play/120414247/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-4-23%2Fd00801c8-3063-fee2-7d51-8d6a14122cbc.mp3",
         "duration": "00:31:08"
       },
       {
-        "title": "第20集｜《印光大师全集撷录》｜景从居士恭诵",
+        "title": "第20集｜《印光大師全集擷錄》｜景從居士恭誦",
         "audioUrl": "https://anchor.fm/s/112d1aef8/podcast/play/120414263/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-4-23%2F79a6352c-3555-46a5-9409-6cebcd0a6085.mp3",
         "duration": "00:26:06"
       },
       {
-        "title": "第21集｜《印光大师全集撷录》｜景从居士恭诵",
+        "title": "第21集｜《印光大師全集擷錄》｜景從居士恭誦",
         "audioUrl": "https://anchor.fm/s/112d1aef8/podcast/play/120414285/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-4-23%2F32f3a2f4-254b-a746-ab7e-3d0403021d30.mp3",
         "duration": "00:20:43"
       },
       {
-        "title": "第22集｜《印光大师全集撷录》｜景从居士恭诵",
+        "title": "第22集｜《印光大師全集擷錄》｜景從居士恭誦",
         "audioUrl": "https://anchor.fm/s/112d1aef8/podcast/play/120414293/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-4-23%2F34d8a5ae-3c3e-26b9-e8ea-ef82e93c7b8f.mp3",
         "duration": "00:12:52"
       },
       {
-        "title": "第23集｜《印光大师全集撷录》｜景从居士恭诵",
+        "title": "第23集｜《印光大師全集擷錄》｜景從居士恭誦",
         "audioUrl": "https://anchor.fm/s/112d1aef8/podcast/play/120414317/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-4-23%2F65a613f8-a8e7-be2c-46f0-ab054eaf0056.m4a",
         "duration": "00:23:06"
       },
       {
-        "title": "第24集｜《印光大师全集撷录》｜景从居士恭诵",
+        "title": "第24集｜《印光大師全集擷錄》｜景從居士恭誦",
         "audioUrl": "https://anchor.fm/s/112d1aef8/podcast/play/120414334/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-4-23%2Fdf906cf3-8c17-07ec-ede9-d9910e7b32c9.mp3",
         "duration": "00:29:45"
       },
       {
-        "title": "第25集｜《印光大师全集撷录》｜景从居士恭诵",
+        "title": "第25集｜《印光大師全集擷錄》｜景從居士恭誦",
         "audioUrl": "https://anchor.fm/s/112d1aef8/podcast/play/120414354/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-4-23%2F1bfd5192-3f64-dd6b-d034-752b360023e9.mp3",
         "duration": "00:32:17"
       },
       {
-        "title": "第26集｜《印光大师全集撷录》｜景从居士恭诵",
+        "title": "第26集｜《印光大師全集擷錄》｜景從居士恭誦",
         "audioUrl": "https://anchor.fm/s/112d1aef8/podcast/play/120414377/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-4-23%2Fcf52fb8c-eea2-1846-cea3-35842f264b4f.mp3",
         "duration": "00:33:19"
       },
       {
-        "title": "第27集｜《印光大师全集撷录》｜景从居士恭诵",
+        "title": "第27集｜《印光大師全集擷錄》｜景從居士恭誦",
         "audioUrl": "https://anchor.fm/s/112d1aef8/podcast/play/120414407/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-4-23%2Fcba52b91-168e-2524-0139-9d96cc10154e.mp3",
         "duration": "00:30:02"
       },
       {
-        "title": "第28集｜《印光大师全集撷录》｜景从居士恭诵",
+        "title": "第28集｜《印光大師全集擷錄》｜景從居士恭誦",
         "audioUrl": "https://anchor.fm/s/112d1aef8/podcast/play/120414420/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-4-23%2Fddc69d12-b067-5dac-6ef5-9846b0824212.mp3",
         "duration": "00:32:57"
       },
       {
-        "title": "第29集｜《印光大师全集撷录》·一函遍复｜景从居士恭诵",
+        "title": "第29集｜《印光大師全集擷錄》·一函遍復｜景從居士恭誦",
         "audioUrl": "https://anchor.fm/s/112d1aef8/podcast/play/120414455/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-4-23%2Fbc4c7578-283b-6d88-f6ea-9f2333b34847.mp3",
         "duration": "00:35:57"
       },
       {
-        "title": "第30集｜《印光大师全集撷录》｜景从居士恭诵",
+        "title": "第30集｜《印光大師全集擷錄》｜景從居士恭誦",
         "audioUrl": "https://anchor.fm/s/112d1aef8/podcast/play/120414843/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-4-23%2F5f6456c5-1cf9-9a05-21ba-1d94e0166af9.mp3",
         "duration": "00:35:36"
       },
       {
-        "title": "第31集｜《印光大师全集撷录》｜景从居士恭诵",
+        "title": "第31集｜《印光大師全集擷錄》｜景從居士恭誦",
         "audioUrl": "https://anchor.fm/s/112d1aef8/podcast/play/120414864/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-4-23%2Fac3dc14d-d10d-e3fd-7b17-6fcdb73c9c3e.mp3",
         "duration": "00:34:25"
       },
       {
-        "title": "第32集｜《印光大师全集撷录》｜景从居士恭诵",
+        "title": "第32集｜《印光大師全集擷錄》｜景從居士恭誦",
         "audioUrl": "https://anchor.fm/s/112d1aef8/podcast/play/120414891/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-4-23%2F6e59db21-f757-8d32-0bda-9254b84b6b49.mp3",
         "duration": "00:32:39"
       },
       {
-        "title": "第33集｜《印光大师全集撷录》｜景从居士恭诵",
+        "title": "第33集｜《印光大師全集擷錄》｜景從居士恭誦",
         "audioUrl": "https://anchor.fm/s/112d1aef8/podcast/play/120414912/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-4-23%2F342c0578-29ea-2291-3e33-373b9017389a.m4a",
         "duration": "00:34:29"
       },
       {
-        "title": "第34集｜《印光大师全集撷录》｜景从居士恭诵",
+        "title": "第34集｜《印光大師全集擷錄》｜景從居士恭誦",
         "audioUrl": "https://anchor.fm/s/112d1aef8/podcast/play/120414942/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-4-23%2F4f6b428f-851a-0275-0b81-3eced65481c7.m4a",
         "duration": "00:33:51"
       },
       {
-        "title": "第35集｜《印光大师全集撷录》｜景从居士恭诵",
+        "title": "第35集｜《印光大師全集擷錄》｜景從居士恭誦",
         "audioUrl": "https://anchor.fm/s/112d1aef8/podcast/play/120414961/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-4-23%2F94f289ed-9a6c-4dc0-4da6-17e7bc60fe40.m4a",
         "duration": "00:34:00"
       },
       {
-        "title": "第36集｜《印光大师全集撷录》｜景从居士恭诵",
+        "title": "第36集｜《印光大師全集擷錄》｜景從居士恭誦",
         "audioUrl": "https://anchor.fm/s/112d1aef8/podcast/play/120414993/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-4-23%2Fad7a961d-d5d5-fcc9-1b53-728272cd476e.m4a",
         "duration": "00:36:30"
       },
       {
-        "title": "第37集｜《印光大师全集撷录》｜景从居士恭诵",
+        "title": "第37集｜《印光大師全集擷錄》｜景從居士恭誦",
         "audioUrl": "https://anchor.fm/s/112d1aef8/podcast/play/120415018/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-4-23%2Fceec37e2-a00b-9a48-cb6b-acf25716f09f.mp3",
         "duration": "00:30:39"
       },
       {
-        "title": "第38集｜《印光大师全集撷录》｜景从居士恭诵",
+        "title": "第38集｜《印光大師全集擷錄》｜景從居士恭誦",
         "audioUrl": "https://anchor.fm/s/112d1aef8/podcast/play/120415032/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-4-23%2Faab59787-aeec-aa03-c10e-d41552ecee95.mp3",
         "duration": "00:41:21"
       },
       {
-        "title": "第39集｜《印光大师全集撷录》｜景从居士恭诵",
+        "title": "第39集｜《印光大師全集擷錄》｜景從居士恭誦",
         "audioUrl": "https://anchor.fm/s/112d1aef8/podcast/play/120415044/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-4-23%2Fc033221b-d2f3-bb22-5910-59f13a81925b.mp3",
         "duration": "00:32:00"
       },
       {
-        "title": "第40集｜《印光大师全集撷录》｜景从居士恭诵",
+        "title": "第40集｜《印光大師全集擷錄》｜景從居士恭誦",
         "audioUrl": "https://anchor.fm/s/112d1aef8/podcast/play/120415065/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-4-23%2F07b1af86-72ed-e556-7854-999ba7e995a2.mp3",
         "duration": "00:37:07"
       },
       {
-        "title": "第41集｜《印光大师全集撷录》｜景从居士恭诵",
+        "title": "第41集｜《印光大師全集擷錄》｜景從居士恭誦",
         "audioUrl": "https://anchor.fm/s/112d1aef8/podcast/play/120415093/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-4-23%2F24906adb-31b5-1fed-f5c8-fbceb9b295ae.mp3",
         "duration": "00:10:24"
       },
       {
-        "title": "第42集｜《印光大师全集撷录》｜景从居士恭诵",
+        "title": "第42集｜《印光大師全集擷錄》｜景從居士恭誦",
         "audioUrl": "https://anchor.fm/s/112d1aef8/podcast/play/120415107/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-4-23%2Fdae9feac-3be4-8d4f-3a18-344b806ee1bb.mp3",
         "duration": "00:16:23"
       },
       {
-        "title": "第43集｜《印光大师全集撷录》｜景从居士恭诵",
+        "title": "第43集｜《印光大師全集擷錄》｜景從居士恭誦",
         "audioUrl": "https://anchor.fm/s/112d1aef8/podcast/play/120415127/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-4-23%2F60d55c31-019c-9e01-6156-49e48ea86954.mp3",
         "duration": "00:31:43"
       },
       {
-        "title": "第44集｜《印光大师全集撷录》｜景从居士恭诵",
+        "title": "第44集｜《印光大師全集擷錄》｜景從居士恭誦",
         "audioUrl": "https://anchor.fm/s/112d1aef8/podcast/play/120415146/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-4-23%2F928b2524-611d-71dc-1f2b-696bcc39b58f.mp3",
         "duration": "00:25:49"
       }

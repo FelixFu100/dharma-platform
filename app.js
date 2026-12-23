@@ -58,6 +58,7 @@
     newsPaused: false,
     liveEvents: [],
     liveLoaded: false,
+    marquees: {}, // v4.0.6 hot-page marquee state (survives re-renders)
     user: loadUserState()
   };
 
@@ -315,7 +316,7 @@
   function showToast(msg) {
     const el = document.getElementById("toast");
     if (!el) return;
-    el.textContent = msg;
+    el.textContent = appState.user.lang === "zh-Hans" && window.DHARMA_I18N ? window.DHARMA_I18N.toSimplified(msg) : msg;
     el.classList.add("show");
     clearTimeout(toastTimer);
     toastTimer = setTimeout(() => el.classList.remove("show"), 2600);
@@ -466,7 +467,7 @@
     const isPod = series.type === "podcast";
 
     const countLabel = isEn()
-      ? series.type === "video" ? "Single video" : series.type === "channel" ? "Channel" : `${prog.total} episodes`
+      ? series.type === "video" ? "Single video" : series.type === "channel" ? "Channel" : epCountLabel(prog.total)
       : isPod
         ? `${prog.total} 集`
         : series.type === "collection"
@@ -524,7 +525,13 @@
     return ((appState && appState.user && appState.user.lang) || "zh-Hant") === "en";
   }
   function L(zh, en) {
-    return isEn() ? en : zh;
+    if (isEn()) return en;
+    const lang = (appState && appState.user && appState.user.lang) || "zh-Hant";
+    if (lang === "zh-Hans" && window.DHARMA_I18N) return window.DHARMA_I18N.toSimplified(zh);
+    return zh;
+  }
+  function epCountLabel(n) {
+    return isEn() ? (n === 1 ? "1 episode" : `${n} episodes`) : `${n} 集`;
   }
 
   function shuffleArray(arr) {
@@ -588,7 +595,22 @@
   function liveOrgName(ev) {
     return isEn() ? LIVE_ORG_EN[ev.organizer] || ev.organizer || "" : ev.organizer || "";
   }
+  function cleanLiveTitle(ev) {
+    let t = String((ev && ev.title) || "").trim();
+    const org = String((ev && ev.organizer) || "").trim();
+    if (org && t.startsWith(org)) t = t.slice(org.length).trim();
+    t = t.replace(/^《(.+)》$/, "$1").trim();
+    return t || String((ev && ev.title) || "");
+  }
+  function liveChannelLabel(ev) {
+    // Hide channel when it duplicates the organizer (avoids 法鼓山・法鼓山)
+    let ch = String((ev && ev.channel) || "").replace(/\s*\(@[^)]*\)\s*/g, "").trim();
+    const org = String((ev && ev.organizer) || "").trim();
+    if (!ch || ch === org || org.includes(ch) || ch.includes(org)) return "";
+    return ch;
+  }
   function liveTitleName(ev) {
+    if (isEn() && ev.titleEn) return ev.titleEn;
     if (!isEn()) return ev.title || "";
     let s = String(ev.title || "");
     const terms = [
@@ -609,6 +631,16 @@
       ["開示", "Dharma Talk"],
       ["上午香別", "Morning Session"],
       ["下午香別", "Afternoon Session"],
+      ["晚課香", "Evening Session"],
+      ["上午香", "Morning Session"],
+      ["下午香", "Afternoon Session"],
+      ["馬來西亞佛光文教中心", "Fo Guang Shan Malaysia (PJFGS)"],
+      ["马来西亚佛光文教中心", "Fo Guang Shan Malaysia (PJFGS)"],
+      ["禪淨共修", "Chan & Pure Land Group Practice"],
+      ["三時繫念", "Three Periods of Amitabha Recitation"],
+      ["線上共修", "Online Group Practice"],
+      ["彌陀法會", "Amitabha Dharma Service"],
+      ["西來寺", "Hsi Lai Temple"],
       ["佛光山金光明寺", "Jin Guang Ming Temple"],
       ["佛光山桃園講堂", "Taoyuan Lecture Hall"],
       ["佛光山惠中寺", "Hui Chung Temple"],
@@ -621,8 +653,13 @@
       ["法師", "Ven. "],
       ["年", "/"], ["月", "/"], ["日", ""]
     ];
-    terms.forEach(([zh, en]) => { s = s.split(zh).join(en); });
-    return s.replace(/[【】《》〈〉「」]/g, " ").replace(/\s+/g, " ").trim();
+    terms.forEach(([zh, en]) => { s = s.split(zh).join(" " + en + " "); });
+    return s
+      .replace(/[【】《》〈〉「」]/g, " ")
+      .replace(/：/g, ": ").replace(/（/g, " (").replace(/）/g, ") ")
+      .replace(/｜/g, " | ").replace(/・/g, " · ").replace(/～/g, " — ")
+      .replace(/([a-z])([A-Z])/g, "$1 $2")
+      .replace(/\s+/g, " ").replace(/\s+([:,.|)])/g, "$1").trim();
   }
 
   // 當天直播公告：直播中或今天稍後開始的場次，置頂於佈告欄
@@ -643,8 +680,8 @@
           tag: status === "live" ? L("LIVE 直播中", "LIVE NOW") : L("今日直播", "Today's Live"),
           type: "live",
           text: status === "live"
-            ? L(`🔴 正在直播：${ev.organizer || ""}《${ev.title}》點此進入直播共修`, `🔴 Live now: ${liveOrgName(ev)} — ${liveTitleName(ev)} · Tap to join`)
-            : L(`📺 今日 ${hhmm} 直播：${ev.organizer || ""}《${ev.title}》點此查看`, `📺 Today ${hhmm} live: ${liveOrgName(ev)} — ${liveTitleName(ev)} · Tap to view`),
+            ? L(`🔴 正在直播：${ev.organizer || ""}《${cleanLiveTitle(ev)}》點此進入直播共修`, `🔴 Live now: ${liveOrgName(ev)} — ${liveTitleName(ev)} · Tap to join`)
+            : L(`📺 今日 ${hhmm} 直播：${ev.organizer || ""}《${cleanLiveTitle(ev)}》點此查看`, `📺 Today ${hhmm} live: ${liveOrgName(ev)} — ${liveTitleName(ev)} · Tap to view`),
           targetView: "live",
           targetLiveId: ev.id
         };
@@ -659,8 +696,8 @@
   }
 
   function getVisibleNewsItems() {
-    const items = !isEn() && appState.newsItems.length
-      ? appState.newsItems
+    const items = appState.newsItems.length
+      ? appState.newsItems.map((it) => isEn() && it.textEn ? { ...it, tag: it.tagEn || it.tag, text: it.textEn } : it)
       : [
           {
             tag: L("公告", "Notice"),
@@ -833,6 +870,117 @@
   /* ========================================================================
      主視圖 1：日常修持共修（宋版題印美學・支援純音關螢幕與優美影音）
      ======================================================================== */
+  /* v4.0.6 共用跑馬燈：右進左出 0.9s、無縫循環、暫停（hover/觸碰/鍵盤焦點）、
+     上一項/下一項大按鈕、進度條與計數。狀態存 appState，重渲染不遺失。 */
+  function marqueeDwell(id, idx) {
+    if (id === "featured") return idx === 0 ? 30000 : 10000;
+    return 6000;
+  }
+  function marqueeState(id, count) {
+    if (!appState.marquees[id]) {
+      appState.marquees[id] = { idx: 0, count: count, deadline: Date.now() + marqueeDwell(id, 0), remaining: marqueeDwell(id, 0), reasons: {}, jumping: false };
+    }
+    const st = appState.marquees[id];
+    st.count = count;
+    if (st.idx >= count) st.idx = 0;
+    return st;
+  }
+  function renderMarquee(id, slides, label) {
+    if (!slides.length) return "";
+    const st = marqueeState(id, slides.length);
+    const wrap = (html, clone) => `<div class="marquee-slide${clone ? " marquee-clone" : ""}"${clone ? ' aria-hidden="true"' : ""}>${html}</div>`;
+    const track = wrap(slides[slides.length - 1], true) + slides.map((h) => wrap(h, false)).join("") + wrap(slides[0], true);
+    return `
+      <div class="marquee" data-marquee="${id}" role="region" aria-roledescription="carousel" aria-label="${escapeHtml(label)}" tabindex="0">
+        <div class="marquee-viewport"><div class="marquee-track" style="transform:translateX(-${(st.idx + 1) * 100}%);">${track}</div></div>
+        <div class="marquee-controls">
+          <button type="button" class="marquee-btn" data-marquee-prev="${id}" aria-label="${L("上一項", "Previous")}">‹ ${L("上一項", "Prev")}</button>
+          <span class="marquee-count" data-marquee-count="${id}">${st.idx + 1} / ${slides.length}</span>
+          <div class="marquee-bar" aria-hidden="true"><i data-marquee-bar="${id}"></i></div>
+          <button type="button" class="marquee-btn" data-marquee-next="${id}" aria-label="${L("下一項", "Next")}">${L("下一項", "Next")} ›</button>
+        </div>
+      </div>`;
+  }
+  function marqueeEl(id) { return document.querySelector(`[data-marquee="${id}"]`); }
+  function marqueePaint(id, animate) {
+    const root = marqueeEl(id);
+    const st = appState.marquees[id];
+    if (!root || !st) return;
+    const track = root.querySelector(".marquee-track");
+    if (track) {
+      track.style.transition = animate ? "" : "none";
+      track.style.transform = `translateX(-${(st.idx + 1) * 100}%)`;
+      if (!animate) { void track.offsetWidth; track.style.transition = ""; }
+    }
+    const countEl = root.querySelector(`[data-marquee-count="${id}"]`);
+    if (countEl) countEl.textContent = `${((st.idx % st.count) + st.count) % st.count + 1} / ${st.count}`;
+  }
+  function marqueeGo(id, dir) {
+    const st = appState.marquees[id];
+    if (!st || st.count < 2 || st.jumping) return;
+    st.idx += dir;
+    marqueePaint(id, true);
+    st.deadline = Date.now() + marqueeDwell(id, ((st.idx % st.count) + st.count) % st.count);
+    st.remaining = marqueeDwell(id, ((st.idx % st.count) + st.count) % st.count);
+    if (st.idx >= st.count || st.idx < 0) {
+      st.jumping = true;
+      setTimeout(() => {
+        st.idx = ((st.idx % st.count) + st.count) % st.count;
+        st.jumping = false;
+        marqueePaint(id, false);
+      }, 930);
+    }
+  }
+  function marqueePause(id, reason, on) {
+    const st = appState.marquees[id];
+    if (!st) return;
+    if (on) {
+      if (!Object.keys(st.reasons).length) st.remaining = Math.max(0, st.deadline - Date.now());
+      st.reasons[reason] = true;
+    } else {
+      delete st.reasons[reason];
+      if (!Object.keys(st.reasons).length) st.deadline = Date.now() + st.remaining;
+    }
+  }
+  function bindMarquees(root) {
+    root.querySelectorAll("[data-marquee]").forEach((el) => {
+      const id = el.getAttribute("data-marquee");
+      el.addEventListener("mouseenter", () => marqueePause(id, "hover", true));
+      el.addEventListener("mouseleave", () => marqueePause(id, "hover", false));
+      el.addEventListener("focusin", () => marqueePause(id, "focus", true));
+      el.addEventListener("focusout", () => marqueePause(id, "focus", false));
+      el.addEventListener("pointerdown", () => marqueePause(id, "pointer", true));
+      ["pointerup", "pointercancel", "pointerleave"].forEach((ev) =>
+        el.addEventListener(ev, () => setTimeout(() => marqueePause(id, "pointer", false), 600)));
+      el.addEventListener("keydown", (e) => {
+        if (e.key === "ArrowLeft") { e.preventDefault(); marqueeGo(id, -1); }
+        if (e.key === "ArrowRight") { e.preventDefault(); marqueeGo(id, 1); }
+      });
+    });
+    root.querySelectorAll("[data-marquee-prev]").forEach((btn) =>
+      btn.addEventListener("click", (e) => { e.stopPropagation(); marqueeGo(btn.getAttribute("data-marquee-prev"), -1); }));
+    root.querySelectorAll("[data-marquee-next]").forEach((btn) =>
+      btn.addEventListener("click", (e) => { e.stopPropagation(); marqueeGo(btn.getAttribute("data-marquee-next"), 1); }));
+  }
+  setInterval(() => {
+    if (document.hidden) return;
+    const reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    document.querySelectorAll("[data-marquee]").forEach((el) => {
+      const id = el.getAttribute("data-marquee");
+      const st = appState.marquees[id];
+      if (!st || st.count < 2) return;
+      const dwell = marqueeDwell(id, ((st.idx % st.count) + st.count) % st.count);
+      const bar = el.querySelector(`[data-marquee-bar="${id}"]`);
+      if (Object.keys(st.reasons).length) {
+        if (bar) bar.style.width = `${Math.min(100, Math.max(0, (1 - st.remaining / dwell) * 100))}%`;
+        return;
+      }
+      const remain = st.deadline - Date.now();
+      if (bar) bar.style.width = `${Math.min(100, Math.max(0, (1 - remain / dwell) * 100))}%`;
+      if (!reduced && remain <= 0) marqueeGo(id, 1);
+    });
+  }, 250);
+
   function renderHomeView() {
     const groups = window.DHARMA_DATA.practiceGroups || [];
     const allPractice = getPracticeSeries().filter((s) => {
@@ -1029,7 +1177,7 @@
               </div>
               <h4 class="series-title">${escapeHtml(series.title)}</h4>
               <div class="card-action-row">
-                <span class="series-meta">${escapeHtml(master.name)} ・ ${escapeHtml(isEn() && window.DHARMA_I18N && window.DHARMA_I18N.TOPIC_EN[sutra.id] ? window.DHARMA_I18N.TOPIC_EN[sutra.id] : (sutra.tagline || sutra.shortTitle))} ・ ${prog.total} ${L("集", "episodes")}</span>
+                <span class="series-meta">${escapeHtml(master.name)} ・ ${escapeHtml(isEn() && window.DHARMA_I18N && window.DHARMA_I18N.TOPIC_EN[sutra.id] ? window.DHARMA_I18N.TOPIC_EN[sutra.id] : (sutra.tagline || sutra.shortTitle))} ・ ${epCountLabel(prog.total)}</span>
                 <span class="card-play-pill">${L("立即觀看", "Watch Now")}</span>
               </div>
             </article>
@@ -1038,11 +1186,14 @@
         .join("");
 
       const nowHot = new Date();
-      const liveNowList = (appState.liveEvents || []).filter((ev) => liveEventStatus(ev, nowHot) === "live");
-      const endedTop3 = (appState.liveEvents || [])
+      const isDdmHot = (ev) => (ev.organizer || "").includes("法鼓山");
+      const liveNowList = (appState.liveEvents || [])
+        .filter((ev) => liveEventStatus(ev, nowHot) === "live")
+        .sort((a, b) => (isDdmHot(b) - isDdmHot(a)) || (new Date(a.startTime) - new Date(b.startTime)));
+      const endedRecent = (appState.liveEvents || [])
         .filter((ev) => liveEventStatus(ev, nowHot) === "ended")
         .sort((a, b) => new Date(b.startTime) - new Date(a.startTime))
-        .slice(0, 3);
+        .slice(0, 10);
       const livePinCards = liveNowList
         .map((ev) => `
             <article class="simple-card hot-live-pin" data-open-live="${escapeHtml(ev.id)}" style="cursor:pointer;">
@@ -1051,84 +1202,88 @@
               </div>
               <h4 class="series-title">${escapeHtml(liveTitleName(ev))}</h4>
               <div class="card-action-row">
-                <span class="series-meta">${escapeHtml(liveOrgName(ev))} ・ ${escapeHtml(formatLiveTime(ev.startTime))}</span>
+                <span class="series-meta">${escapeHtml(liveOrgName(ev))} · ${escapeHtml(formatLiveTime(ev.startTime))}</span>
                 <span class="card-play-pill">${L("進入直播", "Join Live")}</span>
               </div>
             </article>`)
         .join("");
-      const endedCards = endedTop3
-        .map((ev, idx) => `
-            <article class="simple-card" data-open-live="${escapeHtml(ev.id)}" style="cursor:pointer;">
-              <div class="simple-card-top">
-                <span class="hot-rank-badge">${L("回放", "Replay")} TOP ${idx + 1}</span>
-              </div>
-              <h4 class="series-title">${escapeHtml(liveTitleName(ev))}</h4>
-              <div class="card-action-row">
-                <span class="series-meta">${escapeHtml(liveOrgName(ev))} ・ ${escapeHtml(formatLiveTime(ev.startTime))}</span>
-                <span class="card-play-pill">${L("觀看回放", "Watch Replay")}</span>
-              </div>
-            </article>`)
-        .join("");
-
-      return `
-        ${topHeader}
-        <div class="section-bar" style="margin:0 0 14px;">
-          <h3>${livePinCards ? `🔴 ${L("直播中", "Live Now")} ・ ` : ""}⭐ ${L("精選開示", "Featured Talks")}</h3>
-          <span class="series-meta">${L("精選開示輪播", "Featured talks, rotating")}</span>
-        </div>
-        <div class="cards-grid" style="margin-bottom:14px;">
-        ${livePinCards || ""}
-        ${(() => {
-          const ddmMasters = ["shengyen","chi-chern","guo-yuan","guo-ru","guo-xing","guo-hui","guo-che","guo-jing","hui-min","chang-qi","chang-kuan","ddm-sangha","jian-hui"];
-          const fgsMasters = ["hsing-yun","hui-dun","hui-zhao","yong-ben","hui-kai","jue-pei","miao-guang","hui-kuan","yong-dong","hui-jing","fgs-chant"];
-          const orgRank = (s) => ddmMasters.includes(s.masterId) ? 0 : fgsMasters.includes(s.masterId) ? 1 : 2;
-          const featured = videoLectures.filter((s) => s.sutraId === "featured-talks")
-            .sort((a, b) => (a.id === "featured-29" ? -1 : b.id === "featured-29" ? 1 : orgRank(a) - orgRank(b)));
-          if (!featured.length) return "";
-          const cycleSec = 30 + (featured.length - 1) * 10; const posSec = Math.floor(Date.now() / 1000) % cycleSec; const idx = posSec < 30 ? 0 : 1 + Math.floor((posSec - 30) / 10);
-          const pick = featured[idx];
-          const master = getMasterById(pick.masterId);
-          return `
-          <article class="simple-card editor-pick-card" data-open-series="${escapeHtml(pick.id)}">
+      // 精選開示跑馬燈（妙淨固定第一 30 秒，其後法鼓山→佛光山→其他每支 10 秒）
+      const featuredSlides = (() => {
+        const ddmMasters = ["shengyen","chi-chern","guo-yuan","guo-ru","guo-xing","guo-hui","guo-che","guo-jing","hui-min","chang-qi","chang-kuan","ddm-sangha","jian-hui","guo-kai","chang-hu"];
+        const fgsMasters = ["hsing-yun","hui-dun","hui-zhao","yong-ben","hui-kai","jue-pei","miao-guang","hui-kuan","yong-dong","hui-jing","fgs-chant"];
+        const orgRank = (s) => ddmMasters.includes(s.masterId) ? 0 : fgsMasters.includes(s.masterId) ? 1 : 2;
+        return videoLectures.filter((s) => s.sutraId === "featured-talks")
+          .sort((a, b) => (a.id === "featured-29" ? -1 : b.id === "featured-29" ? 1 : orgRank(a) - orgRank(b)))
+          .map((pick) => `
+          <article class="simple-card editor-pick-card" data-open-series="${escapeHtml(pick.id)}" style="cursor:pointer;">
             <div class="simple-card-top"><span class="hot-rank-badge">${L("精選開示", "Featured Talks")}</span></div>
             <h4 class="series-title">${escapeHtml(pick.title)}</h4>
             <div class="card-action-row">
-              <span class="series-meta">${escapeHtml(master.name)} ・ ${L("精選開示", "Featured Talks")}</span>
+              <span class="series-meta">${escapeHtml(getMasterById(pick.masterId).name)} · ${L("精選開示", "Featured Talks")}</span>
               <span class="card-play-pill">${L("立即觀看", "Watch Now")}</span>
             </div>
-          </article>`;
-        })()}
-        </div>
-        ${(() => {
-          const groups = Array.isArray(window.DHARMA_LECTURES) ? window.DHARMA_LECTURES : [];
-          const g2026 = groups.find((g) => g.title.includes("2026")) || groups[0];
-          if (!g2026) return "";
-          const top3 = lectureTopics().filter((tp) => tp.group === g2026).slice(0, 5);
-          return `
-        <div class="section-bar" style="margin:0 0 14px;">
-          <h3>🎤 ${L("系列講座 Top 5", "Lecture Series Top 5")}</h3>
-          <span class="series-meta">${escapeHtml(lectureGroupName(g2026))}</span>
-        </div>
-        <div class="lecture-tiles">
-          ${top3.map((tp, idx) => `
-            <button type="button" class="lecture-tile" data-open-series="${tp.id}" data-open-ep="1">
-              <span class="hot-rank-badge">TOP ${idx + 1}</span>
-              <span class="lecture-tile-title">${escapeHtml(isEn() ? lectureTitleName(tp.episodes[0].title) : tp.base)}</span>
-              <span class="lecture-tile-play">▶ ${L("觀看", "Watch")}</span>
-            </button>`).join("")}
-        </div>`;
-        })()}
-        <div class="podcast-banner-box">
-          ${isEn() ? "<strong>Most Watched (Top 6)</strong>: The 6 most-viewed classic lectures on this platform." : "<strong>全站熱門點閱榜（Top 6）</strong>：依本平台所收錄影音實際點閱人氣精選前 6 部經典講記。"}
-        </div>
-        <div class="cards-grid">${hotCards}</div>
-        ${endedCards ? `
-        <div class="section-bar" style="margin-top:22px;">
-          <h3>📺 ${L("已直播結束 Top 3", "Recent Livestream Replays Top 3")}</h3>
-          <span class="series-meta">${L("每週日固定確認更新", "Reviewed every Sunday")}</span>
-        </div>
-        <div class="cards-grid">${endedCards}</div>` : ""}
+          </article>`);
+      })();
+      // 系列講座跑馬燈：2026「未來與希望」28 項 + 2025 同系列前 2 項 = 30 項
+      const lectureSlides = (() => {
+        const groups = Array.isArray(window.DHARMA_LECTURES) ? window.DHARMA_LECTURES : [];
+        const g2026 = groups.find((g) => g.title.startsWith('2026「未來與希望」'));
+        const g2025 = groups.find((g) => g.title.startsWith('2025「未來與希望」'));
+        if (!g2026) return [];
+        const topics = lectureTopics();
+        const pool = topics.filter((tp) => tp.group === g2026)
+          .concat(g2025 ? topics.filter((tp) => tp.group === g2025).slice(0, 2) : []);
+        return pool.map((tp) => `
+          <article class="simple-card lecture-marquee-card" data-open-series="${tp.id}" data-open-ep="1" style="cursor:pointer;">
+            <div class="simple-card-top"><span class="hot-rank-badge">🎤 ${escapeHtml(lectureGroupName(tp.group))}</span></div>
+            <h4 class="series-title">${escapeHtml(isEn() ? lectureTitleName(tp.episodes[0].title) : tp.base)}</h4>
+            <div class="card-action-row">
+              <span class="series-meta">${escapeHtml(lectureGroupName(tp.group))}</span>
+              <span class="card-play-pill">▶ ${L("觀看", "Watch")}</span>
+            </div>
+          </article>`);
+      })();
+      const endedSlides = endedRecent.map((ev) => `
+            <article class="simple-card" data-open-live="${escapeHtml(ev.id)}" style="cursor:pointer;">
+              <div class="simple-card-top">
+                <span class="hot-rank-badge">${L("回放", "Replay")}</span>
+              </div>
+              <h4 class="series-title">${escapeHtml(liveTitleName(ev))}</h4>
+              <div class="card-action-row">
+                <span class="series-meta">${escapeHtml(liveOrgName(ev))} · ${escapeHtml(formatLiveTime(ev.startTime))}</span>
+                <span class="card-play-pill">${L("觀看回放", "Watch Replay")}</span>
+              </div>
+            </article>`);
+
+      return `
+        ${topHeader}
+        ${livePinCards ? `
+        <section class="hot-section">
+          <div class="section-bar"><h3>🔴 ${L("直播中", "Live Now")}</h3><span class="series-meta">${L("正在直播，點卡片進入共修", "Streaming now — tap a card to join")}</span></div>
+          <div class="cards-grid">${livePinCards}</div>
+        </section>` : ""}
+        <section class="hot-section">
+          <div class="section-bar"><h3>⭐ ${L("精選開示", "Featured Talks")}</h3><span class="series-meta">${L("精選開示輪播", "Featured talks, rotating")}</span></div>
+          ${renderMarquee("featured", featuredSlides, L("精選開示", "Featured Talks"))}
+        </section>
+        <section class="hot-section">
+          <div class="podcast-banner-box">
+            ${isEn() ? "<strong>Most Watched (Top 6)</strong>: The 6 most-viewed classic lectures on this platform." : L("<strong>全站熱門點閱榜（Top 6）</strong>：依本平台所收錄影音實際點閱人氣精選前 6 部經典講記。", "")}
+          </div>
+          <div class="cards-grid">${hotCards}</div>
+        </section>
+        ${lectureSlides.length ? `
+        <section class="hot-section">
+          <div class="section-bar"><h3>🎤 ${L("系列講座", "Lecture Series")}</h3><span class="series-meta">${L("未來與希望系列講座輪播", "Future and Hope lectures, rotating")}</span></div>
+          ${renderMarquee("lectures", lectureSlides, L("系列講座", "Lecture Series"))}
+        </section>` : ""}
+        ${endedSlides.length ? `
+        <section class="hot-section">
+          <div class="section-bar"><h3>📺 ${L("已直播結束", "Recent Livestream Replays")}</h3><span class="series-meta">${L("最近回放輪播，完整列表在共修頁", "Recent replays — full list in Live")}</span></div>
+          ${renderMarquee("replays", endedSlides, L("已直播結束", "Recent Livestream Replays"))}
+        </section>` : ""}
       `;
+
     }
 
     // 分頁 C：純音播客（講經播客＋修持純音）
@@ -1432,6 +1587,7 @@
       return query.split(/\s+/).every((w) => hay.includes(w));
     });
   }
+  function libEn(c) { return (window.DHARMA_LIBRARY_EN && window.DHARMA_LIBRARY_EN[c.id]) || {}; }
   function libCard(c, lib) {
     const rel = libRelatedSeries(c);
     const fav = lib.favs.includes(c.id);
@@ -1446,8 +1602,8 @@
           </div>
           <button type="button" class="fav-toggle ${fav ? "active" : ""}" data-lib-fav="${escapeHtml(c.id)}" aria-label="${L("收藏經典", "Favorite classic")}">${fav ? "★" : "☆"}</button>
         </div>
-        <p class="lib-card-desc">${escapeHtml(c.description || "")}</p>
-        <div class="series-meta">${escapeHtml([c.dynasty, c.translator || c.author].filter(Boolean).join(" ・ "))} ・ ${escapeHtml(c.difficulty || "")} ・ ${L(`約 ${c.minutes} 分鐘（預估）`, `~${c.minutes} min (est.)`)}${rel.length ? ` ・ 🎬 ${L(`${rel.length} 部講經影音`, `${rel.length} lecture series`)}` : ""}${prog ? ` ・ ${L(`已讀 ${prog}%`, `${prog}% read`)}` : ""}</div>
+        <p class="lib-card-desc">${escapeHtml(isEn() ? (libEn(c).enDescription || c.description || "") : (c.description || ""))}</p>
+        <div class="series-meta">${escapeHtml(isEn() ? (libEn(c).enSource || "") : [c.dynasty, c.translator || c.author, c.difficulty].filter(Boolean).join(" ・ "))} ・ ${L(`約 ${c.minutes} 分鐘（預估）`, `~${c.minutes} min (est.)`)}${rel.length ? ` ・ 🎬 ${L(`${rel.length} 部講經影音`, `${rel.length} lecture series`)}` : ""}${prog ? ` ・ ${L(`已讀 ${prog}%`, `${prog}% read`)}` : ""}</div>
         <div class="lib-card-actions">
           ${c.sourceUrl ? `<a class="btn-primary lib-btn" href="${escapeHtml(c.sourceUrl)}" target="_blank" rel="noopener noreferrer">${L("閱讀經文 ↗", "Read Text ↗")}</a>` : ""}
           <button type="button" class="btn-secondary lib-btn" data-lib-detail="${escapeHtml(c.id)}">${L("經典介紹", "About")}</button>
@@ -1521,16 +1677,16 @@
       <button type="button" class="btn-secondary lib-btn" id="libBackBtn">${L("← 返回電子藏經閣", "← Back to Library")}</button>
       <section class="lib-detail">
         <h2>${escapeHtml(isEn() ? c.enTitle : c.title)}</h2>
-        <div class="series-meta">${escapeHtml(c.shortTitle)} ・ ${escapeHtml(c.categories.map(libCatName).join(" ・ "))} ・ ${escapeHtml(c.type || "")}</div>
+        <div class="series-meta">${escapeHtml(isEn() ? (libEn(c).enSource || "") : `${c.shortTitle} ・ ${c.categories.map(libCatName).join(" ・ ")} ・ ${c.type || ""}`)}</div>
         <div class="lib-detail-meta">
-          <div><strong>${L("譯者／作者", "Translator / Author")}</strong><span>${escapeHtml([c.dynasty, c.translator || c.author].filter(Boolean).join(" ・ ") || L("待查證", "To verify"))}</span></div>
-          <div><strong>${L("大藏經編號", "Canon ID")}</strong><span>${escapeHtml(c.canonId || L("待查證", "To verify"))}${c.volumes ? ` ・ ${c.volumes} ${L("卷", "fascicles")}` : ""}</span></div>
-          <div><strong>${L("閱讀難度", "Difficulty")}</strong><span>${escapeHtml(c.difficulty || "")} ・ ${L(`約 ${c.minutes} 分鐘（預估）`, `~${c.minutes} min (est.)`)}</span></div>
+          <div><strong>${L("譯者／作者", "Translator / Author")}</strong><span>${escapeHtml(isEn() ? (libEn(c).enSource || "To verify") : ([c.dynasty, c.translator, c.author].filter(Boolean).join(" ・ ") || L("待查證", "To verify")))}</span></div>
+          <div><strong>${L("大藏經編號", "Canon ID")}</strong><span>${escapeHtml(c.canonId || L("待查證", "To verify"))}${c.volumes ? ` ・ ${c.volumes} ${L("卷", c.volumes === 1 ? "fascicle" : "fascicles")}` : ""}</span></div>
+          <div><strong>${L("閱讀難度", "Difficulty")}</strong><span>${escapeHtml(isEn() ? ({ "入門": "Beginner", "進階": "Intermediate", "深入": "Advanced" }[c.difficulty] || c.difficulty || "") : (c.difficulty || ""))} ・ ${L(`約 ${c.minutes} 分鐘（預估）`, `~${c.minutes} min (est.)`)}</span></div>
         </div>
-        <h3>${L("經典簡介", "Introduction")}</h3><p>${escapeHtml(c.description || "")}</p>
-        <h3>${L("核心思想", "Core Teaching")}</h3><p>${escapeHtml(c.coreIdea || "")}</p>
-        <h3>${L("適合哪些人閱讀", "Who Should Read It")}</h3><p>${escapeHtml(c.audience || "")}</p>
-        ${c.excerpt ? `<h3>${L("重要經文摘錄", "Key Excerpt")}</h3><blockquote class="lib-excerpt">「${escapeHtml(c.excerpt)}」<footer>${escapeHtml(c.excerptSource || c.title)}</footer></blockquote>` : ""}
+        <h3>${L("經典簡介", "Introduction")}</h3><p>${escapeHtml(isEn() ? (libEn(c).enDescription || "") : (c.description || ""))}</p>
+        <h3>${L("核心思想", "Core Teaching")}</h3><p>${escapeHtml(isEn() ? (libEn(c).enCoreIdea || "") : (c.coreIdea || ""))}</p>
+        <h3>${L("適合哪些人閱讀", "Who Should Read It")}</h3><p>${escapeHtml(isEn() ? (libEn(c).enAudience || "") : (c.audience || ""))}</p>
+        ${c.excerpt ? `<h3>${L("重要經文摘錄", "Key Excerpt")}</h3><blockquote class="lib-excerpt">${isEn() ? `“${escapeHtml(libEn(c).enExcerpt || c.excerpt)}”` : `「${escapeHtml(c.excerpt)}」`}<footer>${escapeHtml(isEn() ? (c.enTitle || c.title) + " (guide rendering)" : (c.excerptSource || c.title))}</footer></blockquote>` : ""}
         <div class="lib-card-actions" style="margin:16px 0;">
           ${c.sourceUrl ? `<a class="btn-primary lib-btn" href="${escapeHtml(c.sourceUrl)}" target="_blank" rel="noopener noreferrer" data-lib-read="${escapeHtml(c.id)}">${L("閱讀經文（CBETA）↗", "Read Text (CBETA) ↗")}</a>` : ""}
           <button type="button" class="btn-secondary lib-btn" data-lib-fav="${escapeHtml(c.id)}">${fav ? L("★ 已收藏", "★ Favorited") : L("☆ 加入收藏", "☆ Add to Favorites")}</button>
@@ -1584,21 +1740,21 @@
       const gcal = buildGoogleCalUrl(ev);
       const timeText = ev.timeLabel
         ? ev.timeLabel
-        : formatLiveTime(ev.startTime) + (ev.endTime ? ` – ${formatLiveTime(ev.endTime).slice(11)}` : "");
+        : formatLiveTime(ev.startTime) + (ev.endTime ? ` – ${formatLiveTime(ev.endTime).slice(-5)}` : "");
       return `
         <article class="live-card live-card-${status}" data-live-card-id="${escapeHtml(ev.id)}">
           <div class="live-card-head">
             <span class="live-platform-tag plat-${pKey}">${escapeHtml(platLabel[pKey] || "線上直播")}</span>
             <span class="live-status-tag status-${status}">${escapeHtml(statusLabel[status])}</span>
           </div>
-          <div class="live-unit">${escapeHtml(liveOrgName(ev))}${ev.channel && !isEn() ? `<span class="live-channel">・${escapeHtml(ev.channel)}</span>` : ""}</div>
+          <div class="live-unit">${escapeHtml(liveOrgName(ev))}${!isEn() && liveChannelLabel(ev) ? `<span class="live-channel">・${escapeHtml(liveChannelLabel(ev))}</span>` : ""}</div>
           <h4 class="live-title">${escapeHtml(liveTitleName(ev))}</h4>
           <div class="live-time-box">🕒 ${escapeHtml(timeText)}</div>
-          ${isEn() ? "" : `<p class="live-desc">${escapeHtml(ev.description || "")}</p>`}
+          ${isEn() && !ev.descriptionEn ? "" : `<p class="live-desc">${escapeHtml(isEn() ? ev.descriptionEn : (ev.description || ""))}</p>`}
           <div class="live-actions">
             ${
               pKey === "zoom" && status !== "ended"
-                ? `<button type="button" class="btn-primary" style="min-height:38px;padding:7px 14px;" data-open-meeting="${escapeHtml(ev.id)}">開啟會議室資訊</button>`
+                ? `<button type="button" class="btn-primary" style="min-height:38px;padding:7px 14px;" data-open-meeting="${escapeHtml(ev.id)}">${L("開啟會議室資訊", "View meeting details")}</button>`
                 : safeUrl
                   ? `<button type="button" class="btn-primary" style="min-height:38px;padding:7px 14px;" data-open-live="${escapeHtml(ev.id)}">${status === "ended" ? L("觀看回放", "Watch Replay") : status === "live" ? L("進入直播", "Join Live") : L("前往直播頁", "Open Stream")}</button>`
                   : ""
@@ -1633,8 +1789,8 @@
         ${isEn() ? "Real YouTube / Facebook live streams from <strong>Dharma Drum Mountain, Fo Guang Shan and their branch temples</strong>. Ended streams move to the replay section automatically. Tap <strong>🔔 Reminder</strong> to be notified before a stream starts." : "彙整<strong>法鼓山、佛光山及各分院分寺</strong>之 YouTube／Facebook 真實直播場次；直播結束後自動移至「已直播結束」回放區。點選 <strong>🔔 提醒</strong> 可於開播前準時通知。"}
       </div>
       <div class="live-tab-switch" role="tablist" aria-label="${L("直播狀態切換", "Stream status")}">
-        <button type="button" class="live-tab-btn ${appState.liveTab !== "ended" ? "active" : ""}" data-live-tab="upcoming">🔴 ${L("即將開始（含直播中）", "Upcoming / Live")}（${upcomingList.length}）</button>
-        <button type="button" class="live-tab-btn ${appState.liveTab === "ended" ? "active" : ""}" data-live-tab="ended">▶ ${L("已直播結束（觀看回放）", "Ended · Replays")}（${endedList.length}）</button>
+        <button type="button" class="live-tab-btn ${appState.liveTab !== "ended" ? "active" : ""}" data-live-tab="upcoming">🔴 ${L("即將開始（含直播中）", "Upcoming / Live")}(${upcomingList.length})</button>
+        <button type="button" class="live-tab-btn ${appState.liveTab === "ended" ? "active" : ""}" data-live-tab="ended">▶ ${L("已直播結束（觀看回放）", "Ended · Replays")}(${endedList.length})</button>
       </div>
       ${appState.liveTab === "ended"
         ? renderSection(L("已直播結束（觀看回放）", "Ended · Replays"), endedList, L("目前尚無可回放的已結束直播。", "No ended streams available for replay yet."))
@@ -1857,7 +2013,7 @@
         ${
           favs.length > 0
             ? `<div class="cards-grid">${favs.map(renderSimpleCard).join("")}</div>`
-            : `<p style="margin:0;color:var(--text-muted);">點選卡片右上角的「☆」即可把常聽的念佛或講經收入此處。</p>`
+            : `<p style="margin:0;color:var(--text-muted);">${L("點選卡片右上角的「☆」即可把常聽的念佛或講經收入此處。", "Tap the ☆ at the top right of a card to save your regular Buddha-recitation or lecture series here.")}</p>`
         }
       </section>
 
@@ -1866,7 +2022,7 @@
         ${
           recents.length > 0
             ? `<div class="cards-grid">${recents.map(renderSimpleCard).join("")}</div>`
-            : `<p style="margin:0;color:var(--text-muted);">尚未有播放紀錄。</p>`
+            : `<p style="margin:0;color:var(--text-muted);">${L("尚未有播放紀錄。", "No listening history yet.")}</p>`
         }
       </section>
 
@@ -2675,13 +2831,6 @@
     } catch (e) {}
   }
   setInterval(() => {
-    if (appState.view === "lectures" && appState.lectureSubView === "hot" && !appState.searchQuery) {
-      const cycleSec = 30 + 28 * 10; const posSec = Math.floor(Date.now() / 1000) % cycleSec;
-      const idx = posSec < 30 ? 0 : 1 + Math.floor((posSec - 30) / 10);
-      if (idx !== window.__featuredIdx) { window.__featuredIdx = idx; renderCurrentView(true); }
-    }
-  }, 1000);
-  setInterval(() => {
     if (appState.view === "player" && ytPlayer && typeof ytPlayer.getPlayerState === "function") {
       try {
         if (ytPlayer.getPlayerState() === 1) {
@@ -3027,7 +3176,7 @@
 
         const strongLabel = root.querySelector(".player-controls strong");
         if (strongLabel) {
-          strongLabel.textContent = `第 ${currentEp} / ${prog.total} ${series.type === "collection" ? "首" : "集"}`;
+          strongLabel.textContent = isEn() ? `Episode ${currentEp} / ${prog.total}` : L(`第 ${currentEp} / ${prog.total} ${series.type === "collection" ? "首" : "集"}`, "");
         }
 
         const aside = document.querySelector(".episode-panel");
@@ -3090,6 +3239,7 @@
   function bindViewEvents() {
     const root = document.getElementById("appMain");
     if (!root) return;
+    bindMarquees(root);
 
     root.querySelectorAll("[data-lecture-video]").forEach((el) => {
       el.addEventListener("click", () => openLecturePlayer(el.getAttribute("data-lecture-video"), el.getAttribute("data-lecture-title"), el.getAttribute("data-lecture-group")));
@@ -3647,9 +3797,9 @@
     const manifestLink = document.querySelector('link[rel="manifest"]');
     if (manifestLink) manifestLink.setAttribute("href", lang === "en" ? "./manifest-en.webmanifest" : "./manifest.webmanifest");
     const appleTitle = document.querySelector('meta[name="apple-mobile-web-app-title"]');
-    if (appleTitle) appleTitle.setAttribute("content", lang === "en" ? "Dharma Ocean" : "法海講經閣");
+    if (appleTitle) appleTitle.setAttribute("content", lang === "en" ? "Dharma Ocean" : lang === "zh-Hans" ? "法海讲经阁" : "法海講經閣");
     const appName = document.querySelector('meta[name="application-name"]');
-    if (appName) appName.setAttribute("content", lang === "en" ? "Dharma Ocean" : "法海講經閣");
+    if (appName) appName.setAttribute("content", lang === "en" ? "Dharma Ocean" : lang === "zh-Hans" ? "法海讲经阁" : "法海講經閣");
 
     const themeLabels = { dark: tr("themeDark"), light: tr("themeLight"), nordic: tr("themeNordic") };
     const themeColors = { dark: "#0B0F17", light: "#F5F3EC", nordic: "#FAF6EF" };
@@ -3658,6 +3808,25 @@
     const metaColor = document.getElementById("metaThemeColor");
     if (metaColor) metaColor.setAttribute("content", themeColors[theme] || "#0B0F17");
 
+    // v4.0.6: 靜態區（頁首/頁尾/彈窗/底部導覽/迷你播放條）簡體轉換，原文快取可還原
+    document.querySelectorAll("header.site-header, footer.site-footer, .modal-backdrop, .mobile-bottom-nav, #miniAudioBar").forEach((area) => {
+      const walker = document.createTreeWalker(area, NodeFilter.SHOW_TEXT, null);
+      let node;
+      while ((node = walker.nextNode())) {
+        if (node.parentNode && (node.parentNode.tagName === "SCRIPT" || node.parentNode.tagName === "STYLE")) continue;
+        if (node.__zhOrig === undefined) node.__zhOrig = node.nodeValue;
+        node.nodeValue = lang === "zh-Hans" && window.DHARMA_I18N ? window.DHARMA_I18N.toSimplified(node.__zhOrig) : node.__zhOrig;
+      }
+      area.querySelectorAll("[title], [aria-label], [alt]").forEach((el) => {
+        ["title", "aria-label", "alt"].forEach((attr) => {
+          const v = el.getAttribute(attr);
+          if (!v) return;
+          const key = "__zh_" + attr.replace("-", "_");
+          if (el[key] === undefined) el[key] = v;
+          el.setAttribute(attr, lang === "zh-Hans" && window.DHARMA_I18N ? window.DHARMA_I18N.toSimplified(el[key]) : el[key]);
+        });
+      });
+    });
     document.querySelectorAll("[data-i18n]").forEach((el) => {
       el.textContent = tr(el.getAttribute("data-i18n"));
     });
@@ -3666,16 +3835,17 @@
     });
     // 靜態彈窗／安裝說明等元素：英文介面換英文，回到中文還原原文
     document.querySelectorAll("[data-en]").forEach((el) => {
+      if (el.id === "visitorCountVal") return; // count is live data, not a label
       if (!el.dataset.zhText) el.dataset.zhText = el.textContent;
-      el.textContent = lang === "en" ? el.getAttribute("data-en") : el.dataset.zhText;
+      el.textContent = lang === "en" ? el.getAttribute("data-en") : lang === "zh-Hans" && window.DHARMA_I18N ? window.DHARMA_I18N.toSimplified(el.dataset.zhText) : el.dataset.zhText;
     });
     document.querySelectorAll("[data-en-html]").forEach((el) => {
       if (!el.dataset.zhHtml) el.dataset.zhHtml = el.innerHTML;
-      el.innerHTML = lang === "en" ? el.getAttribute("data-en-html") : el.dataset.zhHtml;
+      el.innerHTML = lang === "en" ? el.getAttribute("data-en-html") : lang === "zh-Hans" && window.DHARMA_I18N ? window.DHARMA_I18N.toSimplified(el.dataset.zhHtml) : el.dataset.zhHtml;
     });
     document.querySelectorAll("[data-en-placeholder]").forEach((el) => {
       if (!el.dataset.zhPlaceholder) el.dataset.zhPlaceholder = el.getAttribute("placeholder") || "";
-      el.setAttribute("placeholder", lang === "en" ? el.getAttribute("data-en-placeholder") : el.dataset.zhPlaceholder);
+      el.setAttribute("placeholder", lang === "en" ? el.getAttribute("data-en-placeholder") : lang === "zh-Hans" && window.DHARMA_I18N ? window.DHARMA_I18N.toSimplified(el.dataset.zhPlaceholder) : el.dataset.zhPlaceholder);
     });
 
     document.querySelectorAll(".lang-chip[data-set-lang]").forEach((chip) => {
@@ -4060,15 +4230,16 @@
     let localCount = parseInt(localStorage.getItem(localKey) || "1280", 10) + 1;
     localStorage.setItem(localKey, String(localCount));
 
-    fetch("https://api.counterapi.dev/v1/dharma-ocean-pavilion/visits/up")
+    countEl.textContent = localCount.toLocaleString();
+    const ctrl = typeof AbortController !== "undefined" ? new AbortController() : null;
+    const timer = ctrl ? setTimeout(() => ctrl.abort(), 3000) : null;
+    fetch("https://api.counterapi.dev/v1/dharma-ocean-pavilion/visits/up", ctrl ? { signal: ctrl.signal } : undefined)
       .then((r) => (r.ok ? r.json() : null))
       .then((d) => {
-        const val = d && typeof d.count === "number" ? d.count : localCount;
-        countEl.textContent = Number(val).toLocaleString();
+        if (d && typeof d.count === "number") countEl.textContent = Number(d.count).toLocaleString();
       })
-      .catch(() => {
-        countEl.textContent = localCount.toLocaleString();
-      });
+      .catch(() => {})
+      .finally(() => { if (timer) clearTimeout(timer); });
   }
 
   document.addEventListener("DOMContentLoaded", () => {

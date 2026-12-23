@@ -2203,7 +2203,7 @@ window.DHARMA_LIBRARY = {
       "volumes": 4,
       "difficulty": "深入",
       "minutes": 720,
-      "description": "善導大師註解觀無量壽經，确立本願稱名、凡夫入報的淨土教義，影響中日淨土宗。",
+      "description": "善導大師註解觀無量壽經，確立本願稱名、凡夫入報的淨土教義，影響中日淨土宗。",
       "coreIdea": "本願稱名，凡夫入報，念佛往生是佛本願。",
       "audience": "適合研讀善導淨土思想者。",
       "excerpt": "一心專念彌陀名號，行住坐臥，不問時節久近。",
