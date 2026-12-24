@@ -124,48 +124,6 @@
       "descriptionEn": "Great Compassion Repentance Ceremony at Hui Chung Temple, streamed live on site."
     },
     {
-      "id": "yt-live-48kNjNlkP2g",
-      "title": "2026.12.23【彌陀佛七：上午香 Amitabha Buddha Dharma Service：Morning Sessions】佛光山西來寺 FGS Hsi Lai Temple",
-      "organizer": "佛光山西來寺",
-      "platform": "youtube",
-      "startTime": "2026-12-23T17:30:00.000Z",
-      "durationMinutes": 120,
-      "url": "https://www.youtube.com/watch?v=48kNjNlkP2g",
-      "channel": "",
-      "description": "佛光山西來寺官方 YouTube 直播場次（自動同步）。",
-      "autoSynced": true,
-      "titleEn": "Hsi Lai Temple Amitabha Buddha Recitation Retreat — Morning Session (2026.12.23)",
-      "descriptionEn": "Morning session of the Amitabha Buddha Recitation Retreat at Hsi Lai Temple, Los Angeles."
-    },
-    {
-      "id": "yt-live-8836ckrKIFM",
-      "title": "2026.12.23【彌陀佛七：下午香 Amitabha Buddha Dharma Service：Afternoon Sessions】佛光山西來寺 FGS Hsi Lai Temple",
-      "organizer": "佛光山西來寺",
-      "platform": "youtube",
-      "startTime": "2026-12-23T22:00:00.000Z",
-      "durationMinutes": 120,
-      "url": "https://www.youtube.com/watch?v=8836ckrKIFM",
-      "channel": "",
-      "description": "佛光山西來寺官方 YouTube 直播場次（自動同步）。",
-      "autoSynced": true,
-      "titleEn": "Hsi Lai Temple Amitabha Buddha Recitation Retreat — Afternoon Session (2026.12.23)",
-      "descriptionEn": "Afternoon session of the Amitabha Buddha Recitation Retreat at Hsi Lai Temple, Los Angeles."
-    },
-    {
-      "id": "yt-live-jY2pshLr9WQ",
-      "title": "佛光山金光明寺彌陀佛七法會 - 2026.12.24【上午香別】",
-      "organizer": "佛光山金光明寺",
-      "platform": "youtube",
-      "startTime": "2026-12-24T01:00:00.000Z",
-      "durationMinutes": 120,
-      "url": "https://www.youtube.com/watch?v=jY2pshLr9WQ",
-      "channel": "",
-      "description": "佛光山金光明寺官方 YouTube 直播場次（自動同步）。",
-      "autoSynced": true,
-      "titleEn": "Jin Guang Ming Temple Amitabha Buddha Recitation Retreat — Morning Session (2026.12.24)",
-      "descriptionEn": "Morning session of the Amitabha Buddha Recitation Retreat at Jin Guang Ming Temple."
-    },
-    {
       "id": "yt-live-EaO4SSXQ3RA",
       "title": "2026.12.23【彌陀佛七：晚課香 Amitabha Buddha Dharma Service：Evening Session】佛光山西來寺 FGS Hsi Lai Temple",
       "organizer": "佛光山西來寺",
@@ -236,6 +194,30 @@
       "descriptionEn": "Weekly Buddha recitation group practice at Chai Ming Monastery (DDM), streamed online."
     },
     {
+      "id": "yt-live-U1MeyDYVFcA",
+      "title": "2026.12.24【彌陀佛七：上午香 Amitabha Buddha Dharma Service：Morning Sessions】佛光山西來寺 FGS Hsi Lai Temple",
+      "organizer": "佛光山西來寺",
+      "platform": "youtube",
+      "startTime": "2026-12-24T17:30:00.000Z",
+      "durationMinutes": 120,
+      "url": "https://www.youtube.com/watch?v=U1MeyDYVFcA",
+      "channel": "",
+      "description": "佛光山西來寺官方 YouTube 直播場次（自動同步）。",
+      "autoSynced": true
+    },
+    {
+      "id": "yt-live-1tE8u69ODws",
+      "title": "2026.12.24【彌陀佛七：下午香 Amitabha Buddha Dharma Service：Afternoon Sessions】佛光山西來寺 FGS Hsi Lai Temple",
+      "organizer": "佛光山西來寺",
+      "platform": "youtube",
+      "startTime": "2026-12-24T22:00:00.000Z",
+      "durationMinutes": 120,
+      "url": "https://www.youtube.com/watch?v=1tE8u69ODws",
+      "channel": "",
+      "description": "佛光山西來寺官方 YouTube 直播場次（自動同步）。",
+      "autoSynced": true
+    },
+    {
       "id": "yt-live-qM-NNcWXMVw",
       "title": "佛光山金光明寺彌陀佛七法會 - 2026.12.25【上午香別】",
       "organizer": "佛光山金光明寺",
@@ -248,6 +230,18 @@
       "autoSynced": true,
       "titleEn": "Jin Guang Ming Temple Amitabha Buddha Recitation Retreat — Morning Session (2026.12.25)",
       "descriptionEn": "Morning session of the Amitabha Buddha Recitation Retreat at Jin Guang Ming Temple."
+    },
+    {
+      "id": "yt-live-_r7-FxhwesQ",
+      "title": "佛光山金光明寺彌陀佛七法會 - 2026.12.25【下午香別】",
+      "organizer": "佛光山金光明寺",
+      "platform": "youtube",
+      "startTime": "2026-12-25T05:30:00.000Z",
+      "durationMinutes": 120,
+      "url": "https://www.youtube.com/watch?v=_r7-FxhwesQ",
+      "channel": "",
+      "description": "佛光山金光明寺官方 YouTube 直播場次（自動同步）。",
+      "autoSynced": true
     },
     {
       "id": "yt-live-8H4gQ9gzVks",
@@ -396,5 +390,5 @@
     }
   ],
   "note": "僅列逐一驗證過的真實直播場次；每個道場單位最多 3 筆。前端依 endTime（無則 startTime+durationMinutes）自動區分即將開始（含直播中）與已直播結束。",
-  "updatedAt": "2026-12-23T16:51:35.684Z"
+  "updatedAt": "2026-12-24T04:55:30.982Z"
 }
