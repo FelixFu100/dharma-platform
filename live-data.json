@@ -111,89 +111,6 @@
       "descriptionEn": "Session 3 of the Humanistic Buddhism Classics Forum, Taoyuan Lecture Hall livestream replay."
     },
     {
-      "channel": "佛光山惠中寺",
-      "description": "惠中寺大悲懺法會，現場同步線上直播（官方 Facebook、YouTube）。",
-      "endTime": "2026-12-23T21:30:00+08:00",
-      "id": "fgs-huichung-20261223",
-      "organizer": "佛光山惠中寺",
-      "platform": "youtube",
-      "startTime": "2026-12-23T19:00:00+08:00",
-      "title": "佛光山惠中寺《大悲懺法會》",
-      "url": "https://www.youtube.com/watch?v=6JLTRXi2fAw",
-      "titleEn": "Hui Chung Temple Great Compassion Repentance Ceremony",
-      "descriptionEn": "Great Compassion Repentance Ceremony at Hui Chung Temple, streamed live on site."
-    },
-    {
-      "id": "yt-live-EaO4SSXQ3RA",
-      "title": "2026.12.23【彌陀佛七：晚課香 Amitabha Buddha Dharma Service：Evening Session】佛光山西來寺 FGS Hsi Lai Temple",
-      "organizer": "佛光山西來寺",
-      "platform": "youtube",
-      "startTime": "2026-12-24T03:30:00.000Z",
-      "durationMinutes": 120,
-      "url": "https://www.youtube.com/watch?v=EaO4SSXQ3RA",
-      "channel": "",
-      "description": "佛光山西來寺官方 YouTube 直播場次（自動同步）。",
-      "autoSynced": true,
-      "titleEn": "Hsi Lai Temple Amitabha Buddha Recitation Retreat — Evening Session (2026.12.23)",
-      "descriptionEn": "Evening session of the Amitabha Buddha Recitation Retreat at Hsi Lai Temple, Los Angeles."
-    },
-    {
-      "id": "yt-live-cMKTsFA70IQ",
-      "title": "佛光山金光明寺彌陀佛七法會 - 2026.12.24【下午香別】",
-      "organizer": "佛光山金光明寺",
-      "platform": "youtube",
-      "startTime": "2026-12-24T05:30:00.000Z",
-      "durationMinutes": 120,
-      "url": "https://www.youtube.com/watch?v=cMKTsFA70IQ",
-      "channel": "",
-      "description": "佛光山金光明寺官方 YouTube 直播場次（自動同步）。",
-      "autoSynced": true,
-      "titleEn": "Jin Guang Ming Temple Amitabha Buddha Recitation Retreat — Afternoon Session (2026.12.24)",
-      "descriptionEn": "Afternoon session of the Amitabha Buddha Recitation Retreat at Jin Guang Ming Temple."
-    },
-    {
-      "id": "yt-live-eITFwItXQ2g",
-      "title": "【12.24】香港佛光道場-2026彌陀佛七法會（四）",
-      "organizer": "香港佛光道場",
-      "platform": "youtube",
-      "startTime": "2026-12-24T06:00:00.000Z",
-      "durationMinutes": 420,
-      "url": "https://www.youtube.com/watch?v=eITFwItXQ2g",
-      "channel": "",
-      "description": "香港佛光道場 2026 彌陀佛七法會，官方 YouTube 線上共修直播（14:00 開始）。",
-      "autoSynced": true,
-      "titleEn": "Hong Kong Vihara 2026 Amitabha Buddha Recitation Retreat (Day 4, 12.24)",
-      "descriptionEn": "Day 4 of the 2026 Amitabha Buddha Recitation Retreat at Fo Guang Shan Hong Kong Vihara, streamed online."
-    },
-    {
-      "id": "yt-live-7bfBdx0hBRc",
-      "title": "2026年12月24日 台北道場  彌陀佛七 (19:00)",
-      "organizer": "佛光山台北道場",
-      "platform": "youtube",
-      "startTime": "2026-12-24T11:00:00.000Z",
-      "durationMinutes": 120,
-      "url": "https://www.youtube.com/watch?v=7bfBdx0hBRc",
-      "channel": "",
-      "description": "佛光山台北道場官方 YouTube 直播場次（自動同步）。",
-      "autoSynced": true,
-      "titleEn": "Taipei Vihara Amitabha Buddha Recitation Retreat (2026.12.24 19:00)",
-      "descriptionEn": "Evening session of the Amitabha Buddha Recitation Retreat at Fo Guang Shan Taipei Vihara."
-    },
-    {
-      "id": "yt-live-VaY6zgaWaGA",
-      "title": "2026/12/24 念佛共修",
-      "organizer": "法鼓山齋明寺",
-      "platform": "youtube",
-      "startTime": "2026-12-24T11:00:00.000Z",
-      "durationMinutes": 120,
-      "url": "https://www.youtube.com/watch?v=VaY6zgaWaGA",
-      "channel": "",
-      "description": "齋明寺週四念佛共修，官方 YouTube 直播（粉專公告 12/24 19:00–21:00）。",
-      "autoSynced": true,
-      "titleEn": "Buddha Recitation Group Practice (2026/12/24)",
-      "descriptionEn": "Weekly Buddha recitation group practice at Chai Ming Monastery (DDM), streamed online."
-    },
-    {
       "id": "yt-live-U1MeyDYVFcA",
       "title": "2026.12.24【彌陀佛七：上午香 Amitabha Buddha Dharma Service：Morning Sessions】佛光山西來寺 FGS Hsi Lai Temple",
       "organizer": "佛光山西來寺",
@@ -230,6 +147,18 @@
       "autoSynced": true,
       "titleEn": "Jin Guang Ming Temple Amitabha Buddha Recitation Retreat — Morning Session (2026.12.25)",
       "descriptionEn": "Morning session of the Amitabha Buddha Recitation Retreat at Jin Guang Ming Temple."
+    },
+    {
+      "id": "yt-live-TBd5BslYuuc",
+      "title": "2026.12.24【彌陀佛七：晚課香 Amitabha Buddha Dharma Service：Evening Session】佛光山西來寺 FGS Hsi Lai Temple",
+      "organizer": "佛光山西來寺",
+      "platform": "youtube",
+      "startTime": "2026-12-25T03:30:00.000Z",
+      "durationMinutes": 120,
+      "url": "https://www.youtube.com/watch?v=TBd5BslYuuc",
+      "channel": "",
+      "description": "佛光山西來寺官方 YouTube 直播場次（自動同步）。",
+      "autoSynced": true
     },
     {
       "id": "yt-live-_r7-FxhwesQ",
@@ -286,6 +215,18 @@
       "descriptionEn": "Amitabha Dharma Service and Chan & Pure Land group practice, online from Fo Guang Shan Malaysia."
     },
     {
+      "id": "yt-live-s30DZ6sAX0c",
+      "title": "佛光山金光明寺彌陀佛七法會 - 2026.12.26【上午香別】",
+      "organizer": "佛光山金光明寺",
+      "platform": "youtube",
+      "startTime": "2026-12-26T01:00:00.000Z",
+      "durationMinutes": 120,
+      "url": "https://www.youtube.com/watch?v=s30DZ6sAX0c",
+      "channel": "",
+      "description": "佛光山金光明寺官方 YouTube 直播場次（自動同步）。",
+      "autoSynced": true
+    },
+    {
       "id": "yt-live-XEMnEkAYVbc",
       "title": "2026 馬來西亞佛光文教中心 彌陀法會 | 禪淨共修【線上共修】",
       "organizer": "馬來西亞佛光文教中心",
@@ -307,6 +248,18 @@
       "startTime": "2026-12-26T02:40:00.000Z",
       "durationMinutes": 120,
       "url": "https://www.youtube.com/watch?v=wQOXucMrGRA",
+      "channel": "",
+      "description": "佛光山台北道場官方 YouTube 直播場次（自動同步）。",
+      "autoSynced": true
+    },
+    {
+      "id": "yt-live-2a9NZwgNBCs",
+      "title": "2026年12月26日 台北道場  彌陀佛七三時繫念總迴向 (13:30)",
+      "organizer": "佛光山台北道場",
+      "platform": "youtube",
+      "startTime": "2026-12-26T05:30:00.000Z",
+      "durationMinutes": 120,
+      "url": "https://www.youtube.com/watch?v=2a9NZwgNBCs",
       "channel": "",
       "description": "佛光山台北道場官方 YouTube 直播場次（自動同步）。",
       "autoSynced": true
@@ -347,6 +300,18 @@
       "url": "https://www.youtube.com/watch?v=Pvgu2O6tIVc",
       "titleEn": "Hui Chung Temple Compassion Samadhi Water Repentance Ceremony",
       "descriptionEn": "Compassion Samadhi Water Repentance Ceremony at Hui Chung Temple, streamed live on site."
+    },
+    {
+      "id": "yt-live-BxafdcRhD2I",
+      "title": "【12.27】香港佛光道場-2026彌陀佛七法會—三時繫念",
+      "organizer": "香港佛光道場",
+      "platform": "youtube",
+      "startTime": "2026-12-27T05:30:00.000Z",
+      "durationMinutes": 120,
+      "url": "https://www.youtube.com/watch?v=BxafdcRhD2I",
+      "channel": "",
+      "description": "香港佛光道場官方 YouTube 直播場次（自動同步）。",
+      "autoSynced": true
     },
     {
       "id": "yt-live-ZjNVz-zeGxA",
@@ -390,5 +355,5 @@
     }
   ],
   "note": "僅列逐一驗證過的真實直播場次；每個道場單位最多 3 筆。前端依 endTime（無則 startTime+durationMinutes）自動區分即將開始（含直播中）與已直播結束。",
-  "updatedAt": "2026-12-24T04:55:30.982Z"
+  "updatedAt": "2026-12-24T16:49:21.069Z"
 }
