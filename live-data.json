@@ -111,44 +111,6 @@
       "descriptionEn": "Session 3 of the Humanistic Buddhism Classics Forum, Taoyuan Lecture Hall livestream replay."
     },
     {
-      "id": "yt-live-U1MeyDYVFcA",
-      "title": "2026.12.24【彌陀佛七：上午香 Amitabha Buddha Dharma Service：Morning Sessions】佛光山西來寺 FGS Hsi Lai Temple",
-      "organizer": "佛光山西來寺",
-      "platform": "youtube",
-      "startTime": "2026-12-24T17:30:00.000Z",
-      "durationMinutes": 120,
-      "url": "https://www.youtube.com/watch?v=U1MeyDYVFcA",
-      "channel": "",
-      "description": "佛光山西來寺官方 YouTube 直播場次（自動同步）。",
-      "autoSynced": true
-    },
-    {
-      "id": "yt-live-1tE8u69ODws",
-      "title": "2026.12.24【彌陀佛七：下午香 Amitabha Buddha Dharma Service：Afternoon Sessions】佛光山西來寺 FGS Hsi Lai Temple",
-      "organizer": "佛光山西來寺",
-      "platform": "youtube",
-      "startTime": "2026-12-24T22:00:00.000Z",
-      "durationMinutes": 120,
-      "url": "https://www.youtube.com/watch?v=1tE8u69ODws",
-      "channel": "",
-      "description": "佛光山西來寺官方 YouTube 直播場次（自動同步）。",
-      "autoSynced": true
-    },
-    {
-      "id": "yt-live-qM-NNcWXMVw",
-      "title": "佛光山金光明寺彌陀佛七法會 - 2026.12.25【上午香別】",
-      "organizer": "佛光山金光明寺",
-      "platform": "youtube",
-      "startTime": "2026-12-25T01:00:00.000Z",
-      "durationMinutes": 120,
-      "url": "https://www.youtube.com/watch?v=qM-NNcWXMVw",
-      "channel": "",
-      "description": "佛光山金光明寺官方 YouTube 直播場次（自動同步）。",
-      "autoSynced": true,
-      "titleEn": "Jin Guang Ming Temple Amitabha Buddha Recitation Retreat — Morning Session (2026.12.25)",
-      "descriptionEn": "Morning session of the Amitabha Buddha Recitation Retreat at Jin Guang Ming Temple."
-    },
-    {
       "id": "yt-live-TBd5BslYuuc",
       "title": "2026.12.24【彌陀佛七：晚課香 Amitabha Buddha Dharma Service：Evening Session】佛光山西來寺 FGS Hsi Lai Temple",
       "organizer": "佛光山西來寺",
@@ -215,6 +177,30 @@
       "descriptionEn": "Amitabha Dharma Service and Chan & Pure Land group practice, online from Fo Guang Shan Malaysia."
     },
     {
+      "id": "yt-live-oaC2qUsER7s",
+      "title": "2026.12.25【彌陀佛七：上午香 Amitabha Buddha Dharma Service：Morning Sessions】佛光山西來寺 FGS Hsi Lai Temple",
+      "organizer": "佛光山西來寺",
+      "platform": "youtube",
+      "startTime": "2026-12-25T17:30:00.000Z",
+      "durationMinutes": 120,
+      "url": "https://www.youtube.com/watch?v=oaC2qUsER7s",
+      "channel": "",
+      "description": "佛光山西來寺官方 YouTube 直播場次（自動同步）。",
+      "autoSynced": true
+    },
+    {
+      "id": "yt-live-MrVaht5AT0c",
+      "title": "2026.12.25【彌陀佛七：下午香 Amitabha Buddha Dharma Service：Afternoon Sessions】佛光山西來寺 FGS Hsi Lai Temple",
+      "organizer": "佛光山西來寺",
+      "platform": "youtube",
+      "startTime": "2026-12-25T22:00:00.000Z",
+      "durationMinutes": 120,
+      "url": "https://www.youtube.com/watch?v=MrVaht5AT0c",
+      "channel": "",
+      "description": "佛光山西來寺官方 YouTube 直播場次（自動同步）。",
+      "autoSynced": true
+    },
+    {
       "id": "yt-live-s30DZ6sAX0c",
       "title": "佛光山金光明寺彌陀佛七法會 - 2026.12.26【上午香別】",
       "organizer": "佛光山金光明寺",
@@ -250,6 +236,18 @@
       "url": "https://www.youtube.com/watch?v=wQOXucMrGRA",
       "channel": "",
       "description": "佛光山台北道場官方 YouTube 直播場次（自動同步）。",
+      "autoSynced": true
+    },
+    {
+      "id": "yt-live-n1wIpIYgl6I",
+      "title": "佛光山金光明寺彌陀佛七法會 - 2026.12.26【下午香別】",
+      "organizer": "佛光山金光明寺",
+      "platform": "youtube",
+      "startTime": "2026-12-26T05:30:00.000Z",
+      "durationMinutes": 120,
+      "url": "https://www.youtube.com/watch?v=n1wIpIYgl6I",
+      "channel": "",
+      "description": "佛光山金光明寺官方 YouTube 直播場次（自動同步）。",
       "autoSynced": true
     },
     {
@@ -355,5 +353,5 @@
     }
   ],
   "note": "僅列逐一驗證過的真實直播場次；每個道場單位最多 3 筆。前端依 endTime（無則 startTime+durationMinutes）自動區分即將開始（含直播中）與已直播結束。",
-  "updatedAt": "2026-12-24T16:49:21.069Z"
+  "updatedAt": "2026-12-25T04:56:49.514Z"
 }
