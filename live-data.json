@@ -125,68 +125,6 @@
       "descriptionEn": "Day 5 of the 2026 Amitabha Buddha Recitation Retreat at Fo Guang Shan Hong Kong Vihara, streamed online."
     },
     {
-      "id": "yt-live-oaC2qUsER7s",
-      "title": "2026.12.25【彌陀佛七：上午香 Amitabha Buddha Dharma Service：Morning Sessions】佛光山西來寺 FGS Hsi Lai Temple",
-      "organizer": "佛光山西來寺",
-      "platform": "youtube",
-      "startTime": "2026-12-25T17:30:00.000Z",
-      "durationMinutes": 120,
-      "url": "https://www.youtube.com/watch?v=oaC2qUsER7s",
-      "channel": "",
-      "description": "佛光山西來寺官方 YouTube 直播場次（自動同步）。",
-      "autoSynced": true
-    },
-    {
-      "id": "yt-live-MrVaht5AT0c",
-      "title": "2026.12.25【彌陀佛七：下午香 Amitabha Buddha Dharma Service：Afternoon Sessions】佛光山西來寺 FGS Hsi Lai Temple",
-      "organizer": "佛光山西來寺",
-      "platform": "youtube",
-      "startTime": "2026-12-25T22:00:00.000Z",
-      "durationMinutes": 120,
-      "url": "https://www.youtube.com/watch?v=MrVaht5AT0c",
-      "channel": "",
-      "description": "佛光山西來寺官方 YouTube 直播場次（自動同步）。",
-      "autoSynced": true
-    },
-    {
-      "id": "yt-live-s30DZ6sAX0c",
-      "title": "佛光山金光明寺彌陀佛七法會 - 2026.12.26【上午香別】",
-      "organizer": "佛光山金光明寺",
-      "platform": "youtube",
-      "startTime": "2026-12-26T01:00:00.000Z",
-      "durationMinutes": 120,
-      "url": "https://www.youtube.com/watch?v=s30DZ6sAX0c",
-      "channel": "",
-      "description": "佛光山金光明寺官方 YouTube 直播場次（自動同步）。",
-      "autoSynced": true
-    },
-    {
-      "id": "yt-live-XEMnEkAYVbc",
-      "title": "2026 馬來西亞佛光文教中心 彌陀法會 | 禪淨共修【線上共修】",
-      "organizer": "馬來西亞佛光文教中心",
-      "platform": "youtube",
-      "startTime": "2026-12-26T01:45:00.000Z",
-      "durationMinutes": 120,
-      "url": "https://www.youtube.com/watch?v=XEMnEkAYVbc",
-      "channel": "",
-      "description": "馬來西亞佛光文教中心官方 YouTube 直播場次（自動同步）。",
-      "autoSynced": true,
-      "titleEn": "Fo Guang Shan Malaysia (PJFGS) Amitabha Dharma Service | Chan & Pure Land Group Practice (Online)",
-      "descriptionEn": "Amitabha Dharma Service and Chan & Pure Land group practice, online from Fo Guang Shan Malaysia."
-    },
-    {
-      "id": "yt-live-wQOXucMrGRA",
-      "title": "2026年12月26日 彌陀佛七 午供  (10:40)",
-      "organizer": "佛光山台北道場",
-      "platform": "youtube",
-      "startTime": "2026-12-26T02:40:00.000Z",
-      "durationMinutes": 120,
-      "url": "https://www.youtube.com/watch?v=wQOXucMrGRA",
-      "channel": "",
-      "description": "佛光山台北道場官方 YouTube 直播場次（自動同步）。",
-      "autoSynced": true
-    },
-    {
       "id": "yt-live-gLAF2L5gXrs",
       "title": "2026.12.25【彌陀佛七：晚課香 Amitabha Buddha Dharma Service：Evening Session】佛光山西來寺 FGS Hsi Lai Temple",
       "organizer": "佛光山西來寺",
@@ -259,6 +197,42 @@
       "autoSynced": true
     },
     {
+      "id": "yt-live-6R0Ck5DRm_A",
+      "title": "2026 馬來西亞佛光文教中心 彌陀法會 | 禪淨共修【線上共修】",
+      "organizer": "馬來西亞佛光文教中心",
+      "platform": "youtube",
+      "startTime": "2026-12-26T11:15:00.000Z",
+      "durationMinutes": 120,
+      "url": "https://www.youtube.com/watch?v=6R0Ck5DRm_A",
+      "channel": "",
+      "description": "馬來西亞佛光文教中心官方 YouTube 直播場次（自動同步）。",
+      "autoSynced": true
+    },
+    {
+      "id": "yt-live-mCDjwzq1mJ8",
+      "title": "2026.12.26【彌陀佛七：上午香 Amitabha Buddha Dharma Service：Morning Sessions】佛光山西來寺 FGS Hsi Lai Temple",
+      "organizer": "佛光山西來寺",
+      "platform": "youtube",
+      "startTime": "2026-12-26T17:30:00.000Z",
+      "durationMinutes": 120,
+      "url": "https://www.youtube.com/watch?v=mCDjwzq1mJ8",
+      "channel": "",
+      "description": "佛光山西來寺官方 YouTube 直播場次（自動同步）。",
+      "autoSynced": true
+    },
+    {
+      "id": "yt-live-aHECWKTJQw8",
+      "title": "2026.12.26【彌陀佛七：下午香 Amitabha Buddha Dharma Service：Afternoon Sessions】佛光山西來寺 FGS Hsi Lai Temple",
+      "organizer": "佛光山西來寺",
+      "platform": "youtube",
+      "startTime": "2026-12-26T22:00:00.000Z",
+      "durationMinutes": 120,
+      "url": "https://www.youtube.com/watch?v=aHECWKTJQw8",
+      "channel": "",
+      "description": "佛光山西來寺官方 YouTube 直播場次（自動同步）。",
+      "autoSynced": true
+    },
+    {
       "id": "yt-live-zjcyAIITAPc",
       "title": "佛光山金光明寺彌陀佛七法會 - 2026.12.27【佛供】",
       "organizer": "佛光山金光明寺",
@@ -266,6 +240,18 @@
       "startTime": "2026-12-27T01:30:00.000Z",
       "durationMinutes": 120,
       "url": "https://www.youtube.com/watch?v=zjcyAIITAPc",
+      "channel": "",
+      "description": "佛光山金光明寺官方 YouTube 直播場次（自動同步）。",
+      "autoSynced": true
+    },
+    {
+      "id": "yt-live-zGMwDrlWbW8",
+      "title": "佛光山金光明寺彌陀佛七法會 - 2026.12.27【三時繫念】",
+      "organizer": "佛光山金光明寺",
+      "platform": "youtube",
+      "startTime": "2026-12-27T05:00:00.000Z",
+      "durationMinutes": 120,
+      "url": "https://www.youtube.com/watch?v=zGMwDrlWbW8",
       "channel": "",
       "description": "佛光山金光明寺官方 YouTube 直播場次（自動同步）。",
       "autoSynced": true
@@ -336,6 +322,18 @@
       "autoSynced": true
     },
     {
+      "id": "yt-live-cLfXxFMHRYE",
+      "title": "2027年01月02日 八關齋戒佛學講座 講題： 星雲大師一筆字的雲水家風 主講人：覺具法師",
+      "organizer": "佛光山台北道場",
+      "platform": "youtube",
+      "startTime": "2027-01-02T08:00:00.000Z",
+      "durationMinutes": 120,
+      "url": "https://www.youtube.com/watch?v=cLfXxFMHRYE",
+      "channel": "",
+      "description": "佛光山台北道場官方 YouTube 直播場次（自動同步）。",
+      "autoSynced": true
+    },
+    {
       "id": "yt-live-F3fwmdvOurg",
       "title": "生命的永續經營~從今生到來世的無縫接軌",
       "organizer": "佛光山普門寺",
@@ -349,5 +347,5 @@
     }
   ],
   "note": "僅列逐一驗證過的真實直播場次；每個道場單位最多 3 筆。前端依 endTime（無則 startTime+durationMinutes）自動區分即將開始（含直播中）與已直播結束。",
-  "updatedAt": "2026-12-25T16:44:58.514Z"
+  "updatedAt": "2026-12-26T04:47:53.493Z"
 }
