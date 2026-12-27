@@ -232,20 +232,6 @@
       "autoSynced": true
     },
     {
-      "id": "yt-live-ZjNVz-zeGxA",
-      "title": "2026/12/27 地藏法會",
-      "organizer": "法鼓山齋明寺",
-      "platform": "youtube",
-      "startTime": "2026-12-27T06:00:00.000Z",
-      "durationMinutes": 120,
-      "url": "https://www.youtube.com/watch?v=ZjNVz-zeGxA",
-      "channel": "",
-      "description": "法鼓山齋明寺官方 YouTube 直播場次（自動同步）。",
-      "autoSynced": true,
-      "titleEn": "Ksitigarbha Dharma Service (2026/12/27)",
-      "descriptionEn": "Ksitigarbha Dharma Service at Chai Ming Monastery (DDM), streamed online."
-    },
-    {
       "id": "yt-live-ml9UWOJkDCc",
       "title": "2026.12.27【彌陀佛七：消災總回向 Amitabha Buddha Dharma Service：Blessing Dedication】佛光山西來寺 FGS Hsi Lai Temple",
       "organizer": "佛光山西來寺",
@@ -333,5 +319,5 @@
     }
   ],
   "note": "僅列逐一驗證過的真實直播場次；每個道場單位最多 3 筆。前端依 endTime（無則 startTime+durationMinutes）自動區分即將開始（含直播中）與已直播結束。",
-  "updatedAt": "2026-12-27T04:51:32.784Z"
+  "updatedAt": "2026-12-27T16:38:23.442Z"
 }
