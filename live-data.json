@@ -159,30 +159,6 @@
       "autoSynced": true
     },
     {
-      "id": "yt-live-mCDjwzq1mJ8",
-      "title": "2026.12.26【彌陀佛七：上午香 Amitabha Buddha Dharma Service：Morning Sessions】佛光山西來寺 FGS Hsi Lai Temple",
-      "organizer": "佛光山西來寺",
-      "platform": "youtube",
-      "startTime": "2026-12-26T17:30:00.000Z",
-      "durationMinutes": 120,
-      "url": "https://www.youtube.com/watch?v=mCDjwzq1mJ8",
-      "channel": "",
-      "description": "佛光山西來寺官方 YouTube 直播場次（自動同步）。",
-      "autoSynced": true
-    },
-    {
-      "id": "yt-live-aHECWKTJQw8",
-      "title": "2026.12.26【彌陀佛七：下午香 Amitabha Buddha Dharma Service：Afternoon Sessions】佛光山西來寺 FGS Hsi Lai Temple",
-      "organizer": "佛光山西來寺",
-      "platform": "youtube",
-      "startTime": "2026-12-26T22:00:00.000Z",
-      "durationMinutes": 120,
-      "url": "https://www.youtube.com/watch?v=aHECWKTJQw8",
-      "channel": "",
-      "description": "佛光山西來寺官方 YouTube 直播場次（自動同步）。",
-      "autoSynced": true
-    },
-    {
       "id": "yt-live-zjcyAIITAPc",
       "title": "佛光山金光明寺彌陀佛七法會 - 2026.12.27【佛供】",
       "organizer": "佛光山金光明寺",
@@ -270,6 +246,30 @@
       "descriptionEn": "Ksitigarbha Dharma Service at Chai Ming Monastery (DDM), streamed online."
     },
     {
+      "id": "yt-live-ml9UWOJkDCc",
+      "title": "2026.12.27【彌陀佛七：消災總回向 Amitabha Buddha Dharma Service：Blessing Dedication】佛光山西來寺 FGS Hsi Lai Temple",
+      "organizer": "佛光山西來寺",
+      "platform": "youtube",
+      "startTime": "2026-12-27T18:00:00.000Z",
+      "durationMinutes": 120,
+      "url": "https://www.youtube.com/watch?v=ml9UWOJkDCc",
+      "channel": "",
+      "description": "佛光山西來寺官方 YouTube 直播場次（自動同步）。",
+      "autoSynced": true
+    },
+    {
+      "id": "yt-live-aRiSC2v4yT8",
+      "title": "2026.12.27【彌陀佛七：三時繫念總回向 Amitabha Buddha Dharma Service：Memorial Dedication】佛光山西來寺 FGS Hsi Lai Temple",
+      "organizer": "佛光山西來寺",
+      "platform": "youtube",
+      "startTime": "2026-12-27T21:30:00.000Z",
+      "durationMinutes": 120,
+      "url": "https://www.youtube.com/watch?v=aRiSC2v4yT8",
+      "channel": "",
+      "description": "佛光山西來寺官方 YouTube 直播場次（自動同步）。",
+      "autoSynced": true
+    },
+    {
       "id": "yt-live--iHKnlXtZ9k",
       "title": "2026/12/31 念佛共修",
       "organizer": "法鼓山齋明寺",
@@ -333,5 +333,5 @@
     }
   ],
   "note": "僅列逐一驗證過的真實直播場次；每個道場單位最多 3 筆。前端依 endTime（無則 startTime+durationMinutes）自動區分即將開始（含直播中）與已直播結束。",
-  "updatedAt": "2026-12-26T16:38:29.916Z"
+  "updatedAt": "2026-12-27T04:51:32.784Z"
 }
