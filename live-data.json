@@ -135,18 +135,6 @@
       "autoSynced": true
     },
     {
-      "id": "yt-live-uTY8kr9Nio8",
-      "title": "2026.12.26【彌陀佛七：晚課香 Amitabha Buddha Dharma Service：Evening Session】佛光山西來寺 FGS Hsi Lai Temple",
-      "organizer": "佛光山西來寺",
-      "platform": "youtube",
-      "startTime": "2026-12-27T03:30:00.000Z",
-      "durationMinutes": 120,
-      "url": "https://www.youtube.com/watch?v=uTY8kr9Nio8",
-      "channel": "",
-      "description": "佛光山西來寺官方 YouTube 直播場次（自動同步）。",
-      "autoSynced": true
-    },
-    {
       "id": "yt-live-60rr40nh0FI",
       "title": "2026 馬來西亞佛光文教中心 彌陀法會 | 三 時 繫 念【線上共修】",
       "organizer": "馬來西亞佛光文教中心",
@@ -156,30 +144,6 @@
       "url": "https://www.youtube.com/watch?v=60rr40nh0FI",
       "channel": "",
       "description": "馬來西亞佛光文教中心官方 YouTube 直播場次（自動同步）。",
-      "autoSynced": true
-    },
-    {
-      "id": "yt-live-ml9UWOJkDCc",
-      "title": "2026.12.27【彌陀佛七：消災總回向 Amitabha Buddha Dharma Service：Blessing Dedication】佛光山西來寺 FGS Hsi Lai Temple",
-      "organizer": "佛光山西來寺",
-      "platform": "youtube",
-      "startTime": "2026-12-27T18:00:00.000Z",
-      "durationMinutes": 120,
-      "url": "https://www.youtube.com/watch?v=ml9UWOJkDCc",
-      "channel": "",
-      "description": "佛光山西來寺官方 YouTube 直播場次（自動同步）。",
-      "autoSynced": true
-    },
-    {
-      "id": "yt-live-aRiSC2v4yT8",
-      "title": "2026.12.27【彌陀佛七：三時繫念總回向 Amitabha Buddha Dharma Service：Memorial Dedication】佛光山西來寺 FGS Hsi Lai Temple",
-      "organizer": "佛光山西來寺",
-      "platform": "youtube",
-      "startTime": "2026-12-27T21:30:00.000Z",
-      "durationMinutes": 120,
-      "url": "https://www.youtube.com/watch?v=aRiSC2v4yT8",
-      "channel": "",
-      "description": "佛光山西來寺官方 YouTube 直播場次（自動同步）。",
       "autoSynced": true
     },
     {
@@ -206,6 +170,18 @@
       "url": "https://www.youtube.com/watch?v=GOjffeYK-64",
       "channel": "",
       "description": "佛光山台北道場官方 YouTube 直播場次（自動同步）。",
+      "autoSynced": true
+    },
+    {
+      "id": "yt-live-z7T0hs78xCM",
+      "title": "2027.01.01 【元旦祈福法會 New Year's Blessing Dharma Service】佛光山西來寺 FGS Hsi Lai Temple",
+      "organizer": "佛光山西來寺",
+      "platform": "youtube",
+      "startTime": "2027-01-01T18:00:00.000Z",
+      "durationMinutes": 120,
+      "url": "https://www.youtube.com/watch?v=z7T0hs78xCM",
+      "channel": "",
+      "description": "佛光山西來寺官方 YouTube 直播場次（自動同步）。",
       "autoSynced": true
     },
     {
@@ -269,6 +245,30 @@
       "autoSynced": true
     },
     {
+      "id": "yt-live-Mwsr5cFicAo",
+      "title": "2027.01.03【週日共修會：八十八佛大懺悔文 Sunday Communal Cultivation：88 Buddhas Repentance】佛光山西來寺FGS Hsi Lai Temple",
+      "organizer": "佛光山西來寺",
+      "platform": "youtube",
+      "startTime": "2027-01-03T18:00:00.000Z",
+      "durationMinutes": 120,
+      "url": "https://www.youtube.com/watch?v=Mwsr5cFicAo",
+      "channel": "",
+      "description": "佛光山西來寺官方 YouTube 直播場次（自動同步）。",
+      "autoSynced": true
+    },
+    {
+      "id": "yt-live-WEdRBbou4O0",
+      "title": "2026/1/7  念佛共修",
+      "organizer": "法鼓山齋明寺",
+      "platform": "youtube",
+      "startTime": "2027-01-07T11:00:00.000Z",
+      "durationMinutes": 120,
+      "url": "https://www.youtube.com/watch?v=WEdRBbou4O0",
+      "channel": "",
+      "description": "法鼓山齋明寺官方 YouTube 直播場次（自動同步）。",
+      "autoSynced": true
+    },
+    {
       "id": "yt-live-F3fwmdvOurg",
       "title": "生命的永續經營~從今生到來世的無縫接軌",
       "organizer": "佛光山普門寺",
@@ -279,8 +279,32 @@
       "channel": "",
       "description": "佛光山普門寺官方 YouTube 直播場次（自動同步）。",
       "autoSynced": true
+    },
+    {
+      "id": "yt-live-yzeQ0K8eTgU",
+      "title": "2027.01.08 【光明燈法會 Light Offering Dedication Service】佛光山西來寺 FGS Hsi Lai Temple",
+      "organizer": "佛光山西來寺",
+      "platform": "youtube",
+      "startTime": "2027-01-08T18:00:00.000Z",
+      "durationMinutes": 120,
+      "url": "https://www.youtube.com/watch?v=yzeQ0K8eTgU",
+      "channel": "",
+      "description": "佛光山西來寺官方 YouTube 直播場次（自動同步）。",
+      "autoSynced": true
+    },
+    {
+      "id": "yt-live-x14sqH0oTOA",
+      "title": "2021/1/10 大悲懺法會",
+      "organizer": "法鼓山齋明寺",
+      "platform": "youtube",
+      "startTime": "2027-01-10T06:00:00.000Z",
+      "durationMinutes": 120,
+      "url": "https://www.youtube.com/watch?v=x14sqH0oTOA",
+      "channel": "",
+      "description": "法鼓山齋明寺官方 YouTube 直播場次（自動同步）。",
+      "autoSynced": true
     }
   ],
   "note": "僅列逐一驗證過的真實直播場次；每個道場單位最多 3 筆。前端依 endTime（無則 startTime+durationMinutes）自動區分即將開始（含直播中）與已直播結束。",
-  "updatedAt": "2026-12-30T16:48:07.676Z"
+  "updatedAt": "2026-12-31T04:57:22.964Z"
 }
