@@ -147,20 +147,6 @@
       "autoSynced": true
     },
     {
-      "id": "yt-live--iHKnlXtZ9k",
-      "title": "2026/12/31 念佛共修",
-      "organizer": "法鼓山齋明寺",
-      "platform": "youtube",
-      "startTime": "2026-12-31T11:00:00.000Z",
-      "durationMinutes": 120,
-      "url": "https://www.youtube.com/watch?v=-iHKnlXtZ9k",
-      "channel": "",
-      "description": "法鼓山齋明寺官方 YouTube 直播場次（自動同步）。",
-      "autoSynced": true,
-      "titleEn": "Buddha Recitation Group Practice (2026/12/31)",
-      "descriptionEn": "Weekly Buddha recitation group practice at Chai Ming Monastery (DDM), streamed online."
-    },
-    {
       "id": "yt-live-GOjffeYK-64",
       "title": "2027年01月01日 金剛經共修",
       "organizer": "佛光山台北道場",
@@ -303,8 +289,20 @@
       "channel": "",
       "description": "法鼓山齋明寺官方 YouTube 直播場次（自動同步）。",
       "autoSynced": true
+    },
+    {
+      "id": "yt-live--KdkofrIKvI",
+      "title": "2027/1/14 菩薩戒誦戒會暨念佛共修",
+      "organizer": "法鼓山齋明寺",
+      "platform": "youtube",
+      "startTime": "2027-01-14T11:00:00.000Z",
+      "durationMinutes": 120,
+      "url": "https://www.youtube.com/watch?v=-KdkofrIKvI",
+      "channel": "",
+      "description": "法鼓山齋明寺官方 YouTube 直播場次（自動同步）。",
+      "autoSynced": true
     }
   ],
   "note": "僅列逐一驗證過的真實直播場次；每個道場單位最多 3 筆。前端依 endTime（無則 startTime+durationMinutes）自動區分即將開始（含直播中）與已直播結束。",
-  "updatedAt": "2026-12-31T04:57:22.964Z"
+  "updatedAt": "2026-12-31T16:49:08.389Z"
 }
